@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:showphaze/routes/RouteGenerator.dart';
+import 'package:showphaze/routes/Routes.dart';
+import 'package:sizer/sizer.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return Sizer(builder: (context, orientation, deviceType) {
+      return GetMaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          appBarTheme: const AppBarTheme(
+              systemOverlayStyle: SystemUiOverlayStyle.light),
+          fontFamily: 'Kanit',
+          primaryColor: Colors.white,
+          brightness: Brightness.light,
+          backgroundColor: Colors.white,
+          scaffoldBackgroundColor: Colors.white,
+          dividerColor: Colors.grey,
+          cardColor: Colors.white,
+          sliderTheme: const SliderThemeData(
+            activeTrackColor: Color(0xff89CFF0),
+            inactiveTrackColor: Color(0x0c000000),
+          ),
+          colorScheme:
+          ColorScheme.fromSwatch().copyWith(secondary: Colors.white),
+          textSelectionTheme:
+          const TextSelectionThemeData(cursorColor: Colors.white),
+        ),
+        title: 'ShowPhaze',
+        initialRoute: Routes.splashScreen,
+        navigatorObservers: [ClearFocusOnPush()],
+        defaultTransition: Transition.native,
+        onGenerateRoute: RouteGenerator.generateRoute,
+      );
+    });
+  }
+}
+class ClearFocusOnPush extends NavigatorObserver {
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    super.didPush(route, previousRoute);
+    final focus = FocusManager.instance.primaryFocus;
+    focus?.unfocus();
+  }
+}

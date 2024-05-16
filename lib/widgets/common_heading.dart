@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+import 'package:sizer/sizer.dart';
+
+import 'colors.dart';
+import 'custom_text.dart';
+
+CommonHeading(){
+  return  Padding(
+    padding: const EdgeInsets.all(15),
+    child: Row(
+      children: [
+        Expanded(
+          child: Image(
+            image:
+            const AssetImage("assets/images/ic_splash_logo.png"),
+            height: 4.5.h,
+          ),
+        ),
+        Expanded(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      CustomText(
+                        text: "Hi, ",
+                        textColor: whiteColor,
+                        textSize: 10,
+                        fontWeight: FontWeight.w400,
+                      ),
+                      CustomText(
+                        text: "Muhammad Asad",
+                        textColor: nameColor,
+                        textSize: 10,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ],
+                  ),
+                  CustomText(
+                    text: "Welcome Back",
+                    textColor: whiteColor,
+                    textSize: 10,
+                    fontWeight: FontWeight.w300,
+                  ),
+                ],
+              ),
+              SizedBox(
+                width: 1.5.w,
+              ),
+              Container(
+                height: 4.5.h,
+                width: 4.5.h,
+                decoration: BoxDecoration(
+                    color: whiteColor,
+                    borderRadius: BorderRadius.circular(100)),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
