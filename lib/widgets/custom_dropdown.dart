@@ -54,7 +54,7 @@ class CustomDropdownButton extends StatelessWidget {
                   hint: Text(
                     selectedValue ?? "Select City",
                     style: TextStyle(
-                      fontSize: 9.sp,
+                      fontSize: 11.sp,
                       fontWeight: FontWeight.w500,
                       color: Colors.white,
                     ),
@@ -64,8 +64,8 @@ class CustomDropdownButton extends StatelessWidget {
                       value: value,
                       child: Text(
                         value,
-                        style: const TextStyle(
-                          fontSize: 13,
+                        style:  TextStyle(
+                          fontSize: 11.sp,
                         ),
                       ),
                     );

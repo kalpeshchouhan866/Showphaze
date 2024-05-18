@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:showphaze/routes/Routes.dart';
-import 'package:showphaze/ui/onboarding_contractor/onboarding1_screen.dart';
+import 'package:showphaze/routes/constants_keys.dart';
+import 'package:showphaze/storage/get_storage.dart';
+import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
@@ -11,6 +13,11 @@ import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
+
+import '../../network/client/api_url.dart';
+import '../../network/client/dio_client.dart';
+import '../../network/model/common_models/single_model.dart';
+import '../../network/model/user_model.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -85,14 +92,19 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: emailController,
                   heading: "Email",
                   hintText: "Enter your email",
+                  textInputType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
                   prefixIcon: "assets/images/ic_mail.png"),
               SizedBox(
-                height: 2.h,
+                height: 1.5.h,
               ),
               CustomTextField(
                   controller: passwordController,
                   heading: "Password:",
                   hintText: "Enter password here",
+                  password: true,
+                  maxLines: 1,
+                  textInputAction: TextInputAction.done,
                   prefixIcon: "assets/images/ic_password.png"),
               SizedBox(
                 height: 1.h,
@@ -112,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               CustomButton(
                   onTap: () {
-                    Get.toNamed(Routes.homeScreen);
+                    hitLoginApi();
                   },
                   color: const Color(0xffD175B6),
                   title: "Contractor Login".toUpperCase()),
@@ -194,5 +206,48 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
       ),
     );
+  }
+
+  hitLoginApi() async {
+    if (!validate()) {
+      return;
+    }
+    var map = {
+      "email": emailController.text.trim(),
+      "password": passwordController.text.trim()
+    };
+    CustomWidgets.showLoader();
+    await DioClient().post(ApiUrls.signInContractor, map).then((value) {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<UserModel>.fromJson(
+          value.data,
+          (json) => UserModel.fromJson(json),
+        );
+        if (response.success ?? false) {
+          Get.find<Storage>().storeUserData(response.data ?? UserModel());
+          Get.find<Storage>().storeValue(ConstantKeys.refreshToken, response.token??"");
+          Get.offAllNamed(Routes.loginScreen);
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
+  }
+
+  bool validate() {
+    if (emailController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter email");
+      return false;
+    }
+    if (!CustomWidgets.validateEmail(emailController.text.trim())) {
+      CustomWidgets.errorSnackBar(content: "Please enter valid email");
+      return false;
+    }
+    if (passwordController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter password");
+      return false;
+    }
+    return true;
   }
 }

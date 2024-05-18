@@ -109,7 +109,7 @@ class CustomWidgets {
                     ),
                     CustomText(
                       text:
-                          "This will take up to 20 seconds depending on the word count.",
+                          "Please wait...",
                       textSize: 12,
                       textAlign: TextAlign.center,
                       fontWeight: FontWeight.w500,

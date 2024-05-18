@@ -40,6 +40,10 @@ dependencies:
   sizer: 2.0.15
   permission_handler: 10.2.0
   intl: 0.18.1
+  dio:
+  file_picker:
+  image_cropper:
+  image_picker:
 
 
 dev_dependencies:

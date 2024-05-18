@@ -3,30 +3,31 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-// import 'package:permission_handler/permission_handler.dart';
+import 'package:image_cropper/image_cropper.dart';
+import 'package:image_picker/image_picker.dart';
 
-import 'package:path/path.dart' as path;
+import 'package:permission_handler/permission_handler.dart';
+import 'package:showphaze/widgets/colors.dart';
 import 'package:sizer/sizer.dart';
 
 import 'custom_button.dart';
 
 class ImagePickerUtility {
   // /// Pick image from Gallery and return cropped image
-  // static Future<File> pickImageFromGallery() async {
-  //   checkPermsissions();
-  //   var path = await ImagePicker().pickImage(source: ImageSource.gallery);
-  //   CroppedFile? croppedPath = await cropSelectedImage(path!.path);
-  //   // print(croppedPath!.path);
-  //   return File(croppedPath!.path);
-  // }
-  //
-  // /// Pick image from Camera and return cropped image
-  // static Future pickImageFromCamera() async {
-  //   checkPermsissions();
-  //   var path = await ImagePicker().pickImage(source: ImageSource.camera);
-  //   CroppedFile? croppedPath = await cropSelectedImage(path!.path);
-  //   return File(croppedPath!.path);
-  // }
+  static Future<File> pickImageFromGallery() async {
+    checkPermsissions();
+    var path = await ImagePicker().pickImage(source: ImageSource.gallery);
+    CroppedFile? croppedPath = await cropSelectedImage(path!.path);
+    return File(croppedPath?.path??"");
+  }
+
+  /// Pick image from Camera and return cropped image
+  static Future pickImageFromCamera() async {
+    checkPermsissions();
+    var path = await ImagePicker().pickImage(source: ImageSource.camera);
+    CroppedFile? croppedPath = await cropSelectedImage(path!.path);
+    return File(croppedPath?.path??"");
+  }
 
   static String generateRandomString(int len) {
     var r = Random();
@@ -35,35 +36,29 @@ class ImagePickerUtility {
   }
 
   /// Takes image input
-  // static Future cropSelectedImage(String filePath) async {
-  //   return await ImageCropper().cropImage(
-  //       sourcePath: filePath,
-  //       compressFormat: ImageCompressFormat.png,
-  //       aspectRatioPresets: [
-  //         CropAspectRatioPreset.square,
-  //       ],
-  //       aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1),
-  //       uiSettings: [
-  //         AndroidUiSettings(
-  //             toolbarTitle: 'Cropper',
-  //             toolbarColor: Colors.black,
-  //             toolbarWidgetColor: Colors.white,
-  //             initAspectRatio: CropAspectRatioPreset.original,
-  //             lockAspectRatio: false),
-  //         IOSUiSettings(
-  //           title: 'Cropper',
-  //         ),
-  //       ]);
-  // }
+  static Future cropSelectedImage(String filePath) async {
+    return await ImageCropper()
+        .cropImage(sourcePath: filePath,compressQuality: 100, aspectRatioPresets: [
+      CropAspectRatioPreset.square,
+    ], uiSettings: [
+      AndroidUiSettings(
+          toolbarTitle: 'Cropper',
+          toolbarColor: Colors.black,
+          toolbarWidgetColor: Colors.white,
+          initAspectRatio: CropAspectRatioPreset.original,
+          lockAspectRatio: false),
+      IOSUiSettings(
+        title: 'Cropper',
+      ),
+    ]);
+  }
 
   static Future checkPermsissions() async {
-    // Map<Permission, PermissionStatus> statuses = await [
-    //   Permission.photos,
-    //   Permission.camera,
-    //   Permission.storage,
-    //   Permission.accessMediaLocation,
-    //   Permission.manageExternalStorage,
-    // ].request();
+    Map<Permission, PermissionStatus> statuses = await [
+      Permission.photos,
+      Permission.camera,
+      Permission.storage
+    ].request();
   }
 
   static openPermissionDialog(String permission) {
@@ -84,12 +79,12 @@ class ImagePickerUtility {
                   child: SizedBox(
                     width: double.infinity,
                     child: CustomButton(
-                      color: Colors.grey,
+                      title: 'Open Settings',
+                      color: pinkColor,
                       onTap: () {
                         Get.back();
-                        // openAppSettings();
+                        openAppSettings();
                       },
-                      title: 'Open Settings',
                     ),
                   ),
                 ),

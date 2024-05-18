@@ -1,9 +1,7 @@
-
-
-
-
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+
+import '../network/model/user_model.dart';
 
 class Storage extends GetxController {
   final box = GetStorage();
@@ -24,12 +22,12 @@ class Storage extends GetxController {
     return box.erase();
   }
 
-  // void storeUserData(UserModel model) {
-  //   box.write('model', model.toJson());
-  // }
-  //
-  // UserModel restoreUserData() {
-  //   final map = box.read('model') ?? UserModel().toJson();
-  //   return UserModel.fromJson(map);
-  // }
+  void storeUserData(UserModel model) {
+    box.write('model', model.toJson());
+  }
+
+  UserModel restoreUserData() {
+    final map = box.read('model') ?? UserModel().toJson();
+    return UserModel.fromJson(map);
+  }
 }

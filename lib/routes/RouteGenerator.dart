@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:showphaze/ui/authentication/login_screen.dart';
-import 'package:showphaze/ui/onboarding_contractor/onboarding1_screen.dart';
+import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
 import '../ui/authentication/splash_screen.dart';
 import '../ui/home/home_screen.dart';
 import '../ui/home/oppertunities/opportunities_detail_screen.dart';

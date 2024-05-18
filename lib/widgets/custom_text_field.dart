@@ -87,7 +87,7 @@ class CustomTextField extends StatelessWidget {
         ),
         SizedBox(height: (heading ?? "").isNotEmpty ? .5.h : 0),
         SizedBox(
-          height: maxLines != null ? null : (underLine ? 4.5.h : 5.h),
+          height: maxLines != null ? null : (underLine ? 4.5.h : 6.h),
           child: TextFormField(
             controller: controller,
             obscureText: password ?? false,
@@ -96,6 +96,8 @@ class CustomTextField extends StatelessWidget {
             maxLines: isMultiline ? 4 : maxLines,
             onChanged: onChanged,
             focusNode: focusNode,
+            autocorrect: false,
+            enableSuggestions: false,
             textAlign: textAlign ?? TextAlign.start,
             textAlignVertical: TextAlignVertical.center,
             textCapitalization: textCapitalization ?? TextCapitalization.none,
@@ -121,7 +123,7 @@ class CustomTextField extends StatelessWidget {
                         : isAddedSurfix
                             ? const EdgeInsets.fromLTRB(12, 0, 30, 0)
                             :  EdgeInsets.symmetric(
-                                horizontal: 12, vertical:maxLines != null?12: 0)),
+                                horizontal: 12, vertical:maxLines != null?10: 0)),
                 border: underLine
                     ? UnderlineInputBorder(
                         borderSide: BorderSide(
@@ -168,7 +170,7 @@ class CustomTextField extends StatelessWidget {
                 hintStyle: TextStyle(
                   color: whiteColor.withAlpha(90),
                   fontWeight: FontWeight.w400,
-                  fontSize: isTab ? 8.sp : 11.sp,
+                  fontSize: isTab ? 8.sp : 12.sp,
                 ),
                 errorStyle: TextStyle(
                   color: Colors.red,
@@ -196,7 +198,7 @@ class CustomTextField extends StatelessWidget {
                     ? Container(
                         height: 30,
                         width: 30,
-                        padding: const EdgeInsets.all(12),
+                        padding: const EdgeInsets.all(13),
                         child: Image(
                           image: AssetImage(prefixIcon ?? ""),
                           color: isDark ? Colors.white : surfixIconColor,

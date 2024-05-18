@@ -3,9 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/routes/RouteGenerator.dart';
 import 'package:showphaze/routes/Routes.dart';
+import 'package:showphaze/storage/get_storage.dart';
 import 'package:sizer/sizer.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Get.put(Storage()).initStorage();
   runApp(const MyApp());
 }
 

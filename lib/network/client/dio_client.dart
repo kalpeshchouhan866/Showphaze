@@ -1,0 +1,255 @@
+// Flutter imports:
+
+import 'dart:developer';
+
+import 'package:dio/dio.dart';
+
+// Flutter imports:
+import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart' as Get;
+import 'package:showphaze/network/client/login_interceptor.dart';
+
+import '../../routes/Routes.dart';
+import '../../routes/constants_keys.dart';
+import '../../storage/get_storage.dart';
+import '../../widgets/custom_widgets.dart';
+
+class DioClient {
+  static BaseOptions options = BaseOptions(
+    receiveTimeout: const Duration(seconds: 90),
+    connectTimeout: const Duration(seconds: 90),
+  );
+  final Dio _dio = Dio(options);
+
+  DioClient() {
+    _dio.interceptors.add(LoggingInterceptors());
+  }
+
+  String slash = "/";
+
+  Future<Response?> post(String apiUrl, dynamic params) async {
+    String token =
+        Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
+
+    var headerOptions = Options(
+      headers: {'Accept': "application/json", 'Authorization': token},
+    );
+
+    try {
+      Response response =
+          await _dio.post(apiUrl, data: params, options: headerOptions);
+
+      return response;
+    } on DioError catch (e) {
+      handleError(e.response);
+    } catch (error, stacktrace) {
+      debugPrint("Exception occured: $error stackTrace: $stacktrace");
+      CustomWidgets.errorSnackBar(content: _handleError(error));
+    }
+    return null;
+  }
+
+  Future<Response?> postMultipartApi(String apiUrl, dynamic params) async {
+    String token =
+        Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
+
+    var headerOptions = Options(
+      headers: {
+        'Accept': "application/json",
+        'Authorization': token,
+        'Content-Type': 'multipart/form-data'
+      },
+    );
+    // Response response =
+    //     await _dio.post(apiUrl, data: params, options: headerOptions);
+
+    try {
+      Response response =
+          await _dio.post(apiUrl, data: params, options: headerOptions);
+
+      return response;
+    } on DioError catch (e) {
+      handleError(e.response);
+    } catch (error, stacktrace) {
+      debugPrint("Exception occured: $error stackTrace: $stacktrace");
+      CustomWidgets.errorSnackBar(content: _handleError(error));
+    }
+    return null;
+  }
+
+  Future<Response?> get(String apiUrl) async {
+    String token =
+        Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
+
+    var headerOptions = Options(
+      headers: {
+        'Accept': "application/json",
+        'Authorization': token,
+        'Content-Type': 'multipart/form-data'
+      },
+    );
+
+    try {
+      Response response = await _dio.get(apiUrl, options: headerOptions);
+
+      return response;
+    } on DioError catch (e) {
+      handleError(e.response);
+    } catch (error, stacktrace) {
+      debugPrint("Exception occured: $error stackTrace: $stacktrace");
+      CustomWidgets.errorSnackBar(content: _handleError(error));
+    }
+    return null;
+  }
+
+  Future<Response?> put(String apiUrl, dynamic params,
+      {String? loginToken}) async {
+    String token = loginToken ??
+        (Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "");
+
+    var headerOptions = Options(
+      headers: {'Accept': "application/json", 'Authorization': token},
+    );
+
+    try {
+      Response response =
+          await _dio.put(apiUrl, data: params, options: headerOptions);
+
+      return response;
+    } on DioError catch (e) {
+      handleError(e.response);
+    } catch (error, stacktrace) {
+      debugPrint("Exception occured: $error stackTrace: $stacktrace");
+      CustomWidgets.errorSnackBar(content: _handleError(error));
+    }
+    return null;
+  }
+
+  Future<Response?> putMultipart(String apiUrl, dynamic params) async {
+    String token =
+        Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
+
+    var headerOptions = Options(
+      headers: {
+        'Accept': "application/json",
+        'Authorization': token,
+        'Content-Type': 'multipart/form-data'
+      },
+    );
+
+    try {
+      Response response =
+          await _dio.put(apiUrl, data: params, options: headerOptions);
+
+      return response;
+    } on DioError catch (e) {
+      handleError(e.response);
+    } catch (error, stacktrace) {
+      debugPrint("Exception occured: $error stackTrace: $stacktrace");
+      CustomWidgets.errorSnackBar(content: _handleError(error));
+    }
+    return null;
+  }
+
+  Future<Response?> delete(String apiUrl) async {
+    String token =
+        Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
+
+    var headerOptions = Options(
+      headers: {'Accept': "application/json", 'Authorization': token},
+    );
+
+    try {
+      Response response = await _dio.delete(apiUrl, options: headerOptions);
+
+      return response;
+    } on DioError catch (e) {
+      handleError(e.response);
+    } catch (error, stacktrace) {
+      debugPrint("Exception occured: $error stackTrace: $stacktrace");
+      CustomWidgets.errorSnackBar(content: _handleError(error));
+    }
+    return null;
+  }
+
+  dynamic handleError(Response? response) {
+    print(response?.statusCode ?? "");
+    switch (response?.statusCode ?? 409) {
+      case 400:
+        log(response!.data.toString());
+
+        CustomWidgets.errorSnackBar(content: response.data['message']);
+        return null;
+
+      case 401:
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          CustomWidgets.errorSnackBar(content: response!.data['message']);
+        });
+        return null;
+      case 403:
+        CustomWidgets.errorSnackBar(content: "Unauthorised Access");
+        return null;
+
+      case 404:
+        CustomWidgets.errorSnackBar(content: "Not found");
+        return null;
+
+      case 409:
+        CustomWidgets.errorSnackBar(content: "No Internet");
+        return null;
+
+      case 408:
+        CustomWidgets.errorSnackBar(content: "Timeout.");
+        return null;
+
+      case 500:
+        CustomWidgets.errorSnackBar(content: "Server Error");
+        return null;
+
+      case 503:
+        CustomWidgets.errorSnackBar(content: "Server Error");
+        return null;
+      default:
+        CustomWidgets.errorSnackBar(
+            content:
+                'Error occured while Communication with Server with StatusCode: ${response!.statusCode}');
+    }
+  }
+
+  String _handleError(error) {
+    String errorDescription = "";
+    if (error is DioError) {
+      DioError dioError = error;
+      switch (dioError.type) {
+        case DioErrorType.cancel:
+          errorDescription = "Request to API server was cancelled";
+          break;
+        case DioErrorType.connectionTimeout:
+          errorDescription = "Connection timeout with API server";
+          break;
+        case DioErrorType.connectionError:
+          errorDescription = "No internet";
+          break;
+        case DioErrorType.receiveTimeout:
+          errorDescription = "Receive timeout in connection with API server";
+          break;
+        case DioErrorType.badResponse:
+          errorDescription =
+              "Received invalid status code: ${dioError.response?.statusCode}";
+          break;
+        case DioErrorType.sendTimeout:
+          errorDescription = "Send timeout in connection with API server";
+          break;
+        case DioExceptionType.badCertificate:
+          errorDescription = "Bad Network";
+          break;
+        case DioExceptionType.unknown:
+          errorDescription = "Invalid response from server";
+          break;
+      }
+    } else {
+      errorDescription = "Invalid response from server";
+    }
+    return errorDescription;
+  }
+}
