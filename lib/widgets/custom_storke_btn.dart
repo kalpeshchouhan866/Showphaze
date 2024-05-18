@@ -40,7 +40,7 @@ class CustomStrokeBtn extends StatelessWidget {
                 MaterialStateColor.resolveWith((states) => Colors.transparent),
             shape: MaterialStateProperty.resolveWith(
               (states) => RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(6),
                 side: BorderSide(color: Colors.white)
 
               ),

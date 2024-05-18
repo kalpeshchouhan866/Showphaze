@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:sizer/sizer.dart';
-
 import '../../../widgets/colors.dart';
 import '../../../widgets/custom_widgets.dart';
 

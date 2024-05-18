@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/ui/home/oppertunities/opportunities_screen.dart';
+import 'package:showphaze/ui/home/schedule/schedule_screen.dart';
 import 'package:showphaze/widgets/common_heading.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
@@ -54,7 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     },
                     children: [
                   OpportunitiesScreen(),
-                  Container(),
+                  ScheduleScreen(),
                   Container(),
                   Container()
                 ])),
