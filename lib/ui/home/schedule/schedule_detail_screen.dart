@@ -223,11 +223,15 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                           SizedBox(
                             height: 2.h,
                           ),
-                          CustomButton(onTap: (){}, color: greenColor, title: "View PO"),
+                          CustomButton(onTap: (){
+                            Get.toNamed("");
+                          }, color: greenColor, title: "View PO"),
                           SizedBox(
                             height: 1.h,
                           ),
-                          CustomButton(onTap: (){}, color: greenColor, title: "View SOW")
+                          CustomButton(onTap: (){
+                            Get.toNamed(Routes.scheduleSowScreen);
+                          }, color: greenColor, title: "View SOW")
                         ],
                       ),
                     ),

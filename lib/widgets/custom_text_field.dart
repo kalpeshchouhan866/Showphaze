@@ -7,35 +7,38 @@ import 'colors.dart';
 class CustomTextField extends StatelessWidget {
   const CustomTextField(
       {Key? key,
-      required this.controller,
-      this.hintText,
-      this.fillColor,
-      this.textCapitalization,
-      this.maxLines,
-      this.enabled = true,
-      this.validator,
-      this.textInputType,
-      this.suffixIcon,
-      this.prefixIcon,
-      this.onTapSurfix,
-      this.onChanged,
-      this.focusNode,
-      this.textAlign,
-      this.textInputAction,
-      this.onSumbit,
-      this.inputFormatters,
-      this.heading,
-      this.maxLength,
-      this.password,
-      this.suffixPadding,
-      this.underLine = false,
-      this.surfixIconColor = Colors.white,
-      this.isAddedSurfix = false,
-      this.isDark = false,
-      this.isMultiline = false,
-      this.contentPadding})
+        required this.controller,
+        this.hintText,
+        this.fillColor,
+        this.textCapitalization,
+        this.maxLines,
+        this.enabled = true,
+        this.validator,
+        this.textInputType,
+        this.suffixIcon,
+        this.prefixIcon,
+        this.onTapSurfix,
+        this.onChanged,
+        this.focusNode,
+        this.textAlign,
+        this.textInputAction,
+        this.onSumbit,
+        this.inputFormatters,
+        this.heading,
+        this.maxLength,
+        this.password,
+        this.suffixPadding,
+        this.underLine = false,
+        this.surfixIconColor = Colors.white,
+        this.isAddedSurfix = false,
+        this.isDark = false,
+        this.isMultiline = false,
+        this.contentPadding,
+        this.height,
+        this.borderRadius, this.expands})
       : super(key: key);
 
+  final double? height;
   final TextEditingController controller;
   final String? hintText;
   final Color? fillColor;
@@ -65,8 +68,11 @@ class CustomTextField extends StatelessWidget {
   final bool isAddedSurfix;
   final bool isDark;
   final bool isMultiline;
+  final bool? expands;
 
   final Color surfixIconColor;
+
+  final double? borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +93,8 @@ class CustomTextField extends StatelessWidget {
         ),
         SizedBox(height: (heading ?? "").isNotEmpty ? .5.h : 0),
         SizedBox(
-          height: maxLines != null ? null : (underLine ? 4.5.h : 5.h),
+          height:
+          height ?? (maxLines != null ? null : (underLine ? 4.5.h : 6.h)),
           child: TextFormField(
             controller: controller,
             obscureText: password ?? false,
@@ -96,6 +103,9 @@ class CustomTextField extends StatelessWidget {
             maxLines: isMultiline ? 4 : maxLines,
             onChanged: onChanged,
             focusNode: focusNode,
+            expands: expands ?? false,
+            autocorrect: false,
+            enableSuggestions: false,
             textAlign: textAlign ?? TextAlign.start,
             textAlignVertical: TextAlignVertical.center,
             textCapitalization: textCapitalization ?? TextCapitalization.none,
@@ -116,59 +126,60 @@ class CustomTextField extends StatelessWidget {
                 contentPadding: contentPadding ??
                     (maxLines == 1
                         ? EdgeInsets.symmetric(
-                            horizontal: underLine ? 0 : 12,
-                            vertical: isTab ? 10 : 0)
+                        horizontal: underLine ? 0 : 12,
+                        vertical: isTab ? 10 : 0)
                         : isAddedSurfix
-                            ? const EdgeInsets.fromLTRB(12, 0, 30, 0)
-                            :  EdgeInsets.symmetric(
-                                horizontal: 12, vertical:maxLines != null?12: 0)),
+                        ? const EdgeInsets.fromLTRB(12, 0, 30, 0)
+                        : EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: maxLines != null ? 10 : 0)),
                 border: underLine
                     ? UnderlineInputBorder(
-                        borderSide: BorderSide(
-                            color: fillColor ??
-                                (isDark ? whiteColor : whiteColor)))
+                    borderSide: BorderSide(
+                        color: fillColor ??
+                            (isDark ? whiteColor : whiteColor)))
                     : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5),
-                        borderSide: BorderSide(
-                            color: fillColor ??
-                                (isDark ? whiteColor : whiteColor))),
+                    borderRadius: BorderRadius.circular(borderRadius ?? 5),
+                    borderSide: BorderSide(
+                        color: fillColor ??
+                            (isDark ? whiteColor : whiteColor))),
                 enabledBorder: underLine
                     ? UnderlineInputBorder(
-                        borderSide: BorderSide(
-                            color: fillColor ??
-                                (isDark ? whiteColor : whiteColor)))
+                    borderSide: BorderSide(
+                        color: fillColor ??
+                            (isDark ? whiteColor : whiteColor)))
                     : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5),
-                        borderSide: BorderSide(
-                            color: fillColor ??
-                                (isDark ? whiteColor : whiteColor))),
+                    borderRadius: BorderRadius.circular(borderRadius ?? 5),
+                    borderSide: BorderSide(
+                        color: fillColor ??
+                            (isDark ? whiteColor : whiteColor))),
                 focusedBorder: underLine
                     ? UnderlineInputBorder(
-                        borderSide: BorderSide(
-                            color: fillColor ??
-                                (isDark ? whiteColor : whiteColor)))
+                    borderSide: BorderSide(
+                        color: fillColor ??
+                            (isDark ? whiteColor : whiteColor)))
                     : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5),
-                        borderSide: BorderSide(
-                          color:
-                              fillColor ?? (isDark ? whiteColor : whiteColor),
-                        )),
+                    borderRadius: BorderRadius.circular(borderRadius ?? 5),
+                    borderSide: BorderSide(
+                      color:
+                      fillColor ?? (isDark ? whiteColor : whiteColor),
+                    )),
                 disabledBorder: underLine
                     ? UnderlineInputBorder(
-                        borderSide: BorderSide(
-                            color: fillColor ??
-                                (isDark ? whiteColor : whiteColor)))
+                    borderSide: BorderSide(
+                        color: fillColor ??
+                            (isDark ? whiteColor : whiteColor)))
                     : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5),
-                        borderSide: BorderSide(
-                          color:
-                              fillColor ?? (isDark ? whiteColor : whiteColor),
-                        )),
+                    borderRadius: BorderRadius.circular(borderRadius ?? 5),
+                    borderSide: BorderSide(
+                      color:
+                      fillColor ?? (isDark ? whiteColor : whiteColor),
+                    )),
                 hintText: hintText ?? "",
                 hintStyle: TextStyle(
                   color: whiteColor.withAlpha(90),
                   fontWeight: FontWeight.w400,
-                  fontSize: isTab ? 8.sp : 11.sp,
+                  fontSize: isTab ? 8.sp : 12.sp,
                 ),
                 errorStyle: TextStyle(
                   color: Colors.red,
@@ -180,28 +191,28 @@ class CustomTextField extends StatelessWidget {
                 filled: true,
                 suffixIcon: suffixIcon != null
                     ? InkWell(
-                        onTap: onTapSurfix,
-                        child: Container(
-                          height: 30,
-                          width: 30,
-                          padding: suffixPadding ?? const EdgeInsets.all(14),
-                          child: Image(
-                            image: AssetImage(suffixIcon ?? ""),
-                            color: isDark ? Colors.white : surfixIconColor,
-                          ),
-                        ),
-                      )
+                  onTap: onTapSurfix,
+                  child: Container(
+                    height: 30,
+                    width: 30,
+                    padding: suffixPadding ?? const EdgeInsets.all(14),
+                    child: Image(
+                      image: AssetImage(suffixIcon ?? ""),
+                      color: isDark ? Colors.white : surfixIconColor,
+                    ),
+                  ),
+                )
                     : null,
                 prefixIcon: prefixIcon != null
                     ? Container(
-                        height: 30,
-                        width: 30,
-                        padding: const EdgeInsets.all(12),
-                        child: Image(
-                          image: AssetImage(prefixIcon ?? ""),
-                          color: isDark ? Colors.white : surfixIconColor,
-                        ),
-                      )
+                  height: 30,
+                  width: 30,
+                  padding: const EdgeInsets.all(13),
+                  child: Image(
+                    image: AssetImage(prefixIcon ?? ""),
+                    color: isDark ? Colors.white : surfixIconColor,
+                  ),
+                )
                     : null),
           ),
         ),

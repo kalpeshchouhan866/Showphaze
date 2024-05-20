@@ -1,0 +1,282 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:showphaze/widgets/custom_widgets.dart';
+import 'package:sizer/sizer.dart';
+import '../../routes/Routes.dart';
+import '../../widgets/colors.dart';
+import '../../widgets/custom_button.dart';
+import '../../widgets/custom_text.dart';
+import '../../widgets/custom_text_field.dart';
+import 'complete_forgot_password_screen.dart';
+import 'complete_forgot_password_screen.dart';
+
+class OtpVerifyScreen extends StatefulWidget {
+  const OtpVerifyScreen({super.key});
+
+  @override
+  State<OtpVerifyScreen> createState() => _OtpVerifyScreenState();
+}
+
+class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
+  final otp1Controller = TextEditingController();
+  final otp2Controller = TextEditingController();
+  final otp3Controller = TextEditingController();
+  final otp4Controller = TextEditingController();
+  final otp5Controller = TextEditingController();
+
+  final focusNode1 = FocusNode();
+  final focusNode2 = FocusNode();
+  final focusNode3 = FocusNode();
+  final focusNode4 = FocusNode();
+  final focusNode5 = FocusNode();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomWidgets.noAppBar(),
+      backgroundColor: blackColor,
+      body: Container(
+        height: double.infinity,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: const AssetImage("assets/images/ic_loginbg.png"),
+            fit: BoxFit.cover,
+            colorFilter: ColorFilter.mode(
+              Colors.black.withOpacity(0.7),
+              BlendMode.darken,
+            ),
+          ),
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(15),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Image(
+                image: const AssetImage(
+                  "assets/images/ic_splash_logo.png",
+                ),
+                height: 15.h,
+              ),
+              Center(
+                child: CustomText(
+                  text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                  fontWeight: FontWeight.w400,
+                  textAlign: TextAlign.center,
+                  textColor: whiteColor,
+                  textSize: 16,
+                ),
+              ),
+              SizedBox(
+                height: 15.h,
+              ),
+              Center(
+                child: CustomText(
+                  text: "Forget Password",
+                  fontWeight: FontWeight.w500,
+                  textAlign: TextAlign.center,
+                  textColor: whiteColor,
+                  textSize: 30,
+                ),
+              ),
+              SizedBox(
+                height: 3.h,
+              ),
+              Center(
+                child: CustomText(
+                  text:
+                  "We have send an OPT to your\nphone number: +1 234 ***** 3.",
+                  fontWeight: FontWeight.w400,
+                  textAlign: TextAlign.center,
+                  textColor: whiteColor,
+                  textSize: 12,
+                ),
+              ),
+              SizedBox(
+                height: 4.h,
+              ),
+              CustomText(
+                text: "Enter the OTP to continue.",
+                textColor: Colors.white,
+                fontWeight: FontWeight.w300,
+                textSize: 12,
+              ),
+              SizedBox(
+                height: 1.h,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: CustomTextField(
+                      maxLength: 1,
+                      height: 7.h,
+                      controller: otp1Controller,
+                      textInputType: TextInputType.number,
+                      textInputAction: TextInputAction.next,
+                      textAlign: TextAlign.center,
+                      borderRadius: 15,
+                      focusNode: focusNode1,
+                      expands: true,
+                      onChanged: (value) {
+                        if ((value ?? "").isNotEmpty) {
+                          focusNode2.requestFocus();
+                        }
+                      },
+                    ),
+                  ),
+                  Center(
+                    child: CustomText(
+                      text: " - ",
+                      textColor: whiteColor,
+                    ),
+                  ),
+                  Expanded(
+                    child: CustomTextField(
+                      maxLength: 1,
+                      height: 7.h,
+                      controller: otp2Controller,
+                      textInputType: TextInputType.number,
+                      textInputAction: TextInputAction.next,
+                      textAlign: TextAlign.center,
+                      borderRadius: 15,
+                      focusNode: focusNode2,
+                      expands: true,
+                      onChanged: (value) {
+                        if ((value ?? "").isNotEmpty) {
+                          focusNode3.requestFocus();
+                        } else {
+                          focusNode1.requestFocus();
+                        }
+                      },
+                    ),
+                  ),
+                  Center(
+                    child: CustomText(
+                      text: " - ",
+                      textColor: whiteColor,
+                    ),
+                  ),
+                  Expanded(
+                    child: CustomTextField(
+                      maxLength: 1,
+                      height: 7.h,
+                      controller: otp3Controller,
+                      textInputType: TextInputType.number,
+                      textInputAction: TextInputAction.next,
+                      textAlign: TextAlign.center,
+                      borderRadius: 15,
+                      focusNode: focusNode3,
+                      expands: true,
+                      onChanged: (value) {
+                        if ((value ?? "").isNotEmpty) {
+                          focusNode4.requestFocus();
+                        } else {
+                          focusNode2.requestFocus();
+                        }
+                      },
+                    ),
+                  ),
+                  Center(
+                    child: CustomText(
+                      text: " - ",
+                      textColor: whiteColor,
+                    ),
+                  ),
+                  Expanded(
+                    child: CustomTextField(
+                      maxLength: 1,
+                      height: 7.h,
+                      controller: otp4Controller,
+                      textInputType: TextInputType.number,
+                      textInputAction: TextInputAction.next,
+                      textAlign: TextAlign.center,
+                      borderRadius: 15,
+                      focusNode: focusNode4,
+                      expands: true,
+                      onChanged: (value) {
+                        if ((value ?? "").isNotEmpty) {
+                          focusNode5.requestFocus();
+                        } else {
+                          focusNode3.requestFocus();
+                        }
+                      },
+                    ),
+                  ),
+                  Center(
+                    child: CustomText(
+                      text: " - ",
+                      textColor: whiteColor,
+                    ),
+                  ),
+                  Expanded(
+                    child: CustomTextField(
+                      maxLength: 1,
+                      height: 7.h,
+                      controller: otp5Controller,
+                      textInputType: TextInputType.number,
+                      textInputAction: TextInputAction.next,
+                      textAlign: TextAlign.center,
+                      borderRadius: 15,
+                      focusNode: focusNode5,
+                      expands: true,
+                      onChanged: (value) {
+                        if ((value ?? "").isNotEmpty) {
+                        } else {
+                          focusNode4.requestFocus();
+                        }
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 3.h,
+              ),
+              Center(
+                  child: CustomText(
+                    text: "01:30",
+                    textColor: pinkColor,
+                  )),
+              SizedBox(
+                height: 1.h,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CustomText(
+                    text: "Didn’t receive the OTP? ",
+                    textColor: whiteColor,
+                    textSize: 12,
+                    fontWeight: FontWeight.w300,
+                    underline: true,
+                  ),CustomText(
+                    text: "Resend Code",
+                    textColor: whiteColor,
+                    textSize: 12,
+                    fontWeight: FontWeight.w300,
+                    underline: true,
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 3.h,
+              ),
+              CustomButton(
+                  onTap: () {
+                    Get.toNamed(Routes.completeForgotPasswordScreen);
+                  },
+                  color: const Color(0xffD175B6),
+                  title: "Verify".toUpperCase()),
+              SizedBox(
+                height: 1.h,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

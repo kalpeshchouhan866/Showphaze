@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:showphaze/ui/authentication/login_screen.dart';
 import 'package:showphaze/ui/onboarding_contractor/onboarding1_screen.dart';
+import '../ui/authentication/complete_forgot_password_screen.dart';
+import '../ui/authentication/forgot_password_screen.dart';
+import '../ui/authentication/otp_verify_screen.dart';
+import '../ui/authentication/security_pin_screen.dart';
 import '../ui/authentication/splash_screen.dart';
-import '../ui/home/calendarshow_screen.dart';
 import '../ui/home/home_screen.dart';
 import '../ui/home/oppertunities/opportunities_detail_screen.dart';
+import '../ui/home/resources/content_detail_screen.dart';
+import '../ui/home/resources/resources_detail_screen.dart';
 import '../ui/home/schedule/report_issue_screen.dart';
 import '../ui/home/schedule/schedule_detail_screen.dart';
+import '../ui/home/schedule/schedule_sow_screen.dart';
 import 'Routes.dart';
 
 class RouteGenerator {
@@ -34,11 +40,29 @@ class RouteGenerator {
       case Routes.scheduleDetailScreen:
         widgetScreen = const ScheduleDetailScreen();
         break;
-      case Routes.monthlyTab:
-        widgetScreen = MonthlyTab();
-        break;
       case Routes.reportIssueScreen:
         widgetScreen = ReportIssueScreen();
+        break;
+      case Routes.securityPinScreen:
+        widgetScreen = SecurityPinScreen();
+        break;
+      case Routes.forgotPasswordScreen:
+        widgetScreen = ForgotPasswordScreen();
+        break;
+      case Routes.otpVerifyScreen:
+        widgetScreen = OtpVerifyScreen();
+        break;
+      case Routes.completeForgotPasswordScreen:
+        widgetScreen = CompleteForgotPasswordScreen();
+        break;
+      case Routes.scheduleSowScreen:
+        widgetScreen = ScheduleSowScreen();
+        break;
+      case Routes.resourceDetailScreen:
+        widgetScreen = ResourceDetailScreen();
+        break;
+      case Routes.contentDetailScreen:
+        widgetScreen = ContentDetailScreen();
         break;
       default:
         widgetScreen = _errorRoute();

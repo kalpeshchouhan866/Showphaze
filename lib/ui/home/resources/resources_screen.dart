@@ -1,0 +1,116 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:showphaze/routes/Routes.dart';
+import 'package:showphaze/widgets/colors.dart';
+import 'package:showphaze/widgets/custom_text.dart';
+import 'package:showphaze/widgets/custom_text_field.dart';
+import 'package:showphaze/widgets/custom_widgets.dart';
+import 'package:sizer/sizer.dart';
+
+class ResourceScreen extends StatefulWidget {
+  const ResourceScreen({super.key});
+
+  @override
+  State<ResourceScreen> createState() => _ResourceScreenState();
+}
+
+class _ResourceScreenState extends State<ResourceScreen>
+    with SingleTickerProviderStateMixin {
+  late TabController tabController;
+  final searchController = TextEditingController();
+
+  @override
+  void initState() {
+    tabController = TabController(length: 2, vsync: this);
+    tabController.addListener(() {
+      setState(() {});
+    });
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomWidgets.noAppBar(),
+      backgroundColor: Colors.transparent,
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 15),
+        child: Column(
+          children: [
+            Center(
+                child: CustomText(
+              text: "Resources",
+              textColor: whiteColor,
+              fontWeight: FontWeight.w500,
+              textSize: 20,
+            )),
+            SizedBox(
+              height: 1.5.h,
+            ),
+            CustomTextField(
+              controller: searchController,
+              hintText: 'Search here',
+              prefixIcon:"assets/images/ic_search.png"
+            ),
+            SizedBox(
+              height: 1.5.h,
+            ),
+            Expanded(
+              child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: 8,
+                  scrollDirection: Axis.vertical,
+                  itemBuilder: (context, index) {
+                    return InkWell(
+                      onTap: () {
+                        Get.toNamed(Routes.resourceDetailScreen);
+                      },
+                      child: Container(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                        margin: EdgeInsets.only(bottom: 10),
+                        decoration: BoxDecoration(
+                            color: index.isEven
+                                ? whiteColor.withAlpha(30)
+                                : Colors.transparent,
+                            border: Border.all(
+                                color: whiteColor.withAlpha(30), width: 1.5),
+                            borderRadius: BorderRadius.circular(5)),
+                        child: Row(
+                          children: [
+                            Expanded(
+                                child: CustomText(
+                              text: '4.29.24 - 5.5.24',
+                              textColor: whiteColor,
+                              fontWeight: FontWeight.w300,
+                              textSize: 10,
+                            )),
+                            Expanded(
+                                child: CustomText(
+                              text: 'Kentucky Derby Lighting Assist',
+                              textAlign: TextAlign.center,
+                              textColor: whiteColor,
+                              fontWeight: FontWeight.w300,
+                              textSize: 10,
+                            )),
+                            Expanded(
+                                child: CustomText(
+                              text: 'Louisville, KY Churchill Downs',
+                              textAlign: TextAlign.end,
+                              textColor: whiteColor,
+                              fontWeight: FontWeight.w300,
+                              textSize: 10,
+                            ))
+                          ],
+                        ),
+                      ),
+                    );
+                  }),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

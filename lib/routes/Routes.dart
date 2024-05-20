@@ -4,7 +4,13 @@ class Routes {
   static const String onboardingScreen = "/onboardingScreen";
   static const String homeScreen = "/homeScreen";
   static const String scheduleDetailScreen = "/scheduleDetailScreen";
-  static const String monthlyTab = "/monthlyTab";
+  static const String securityPinScreen = "/securityPinScreen";
+  static const String forgotPasswordScreen = "/forgotPasswordScreen";
+  static const String otpVerifyScreen = "/OtpVerifyScreen";
+  static const String completeForgotPasswordScreen = "/CompleteForgotPasswordScreen";
+  static const String scheduleSowScreen = "/ScheduleSowScreen";
+  static const String resourceDetailScreen = "/ResourceDetailScreen";
+  static const String contentDetailScreen = "/ContentDetailScreen";
 
   static const String opportunitiesDetailScreen = "/opportunitiesDetailScreen";
   static const String reportIssueScreen = "/reportIssueScreen";
