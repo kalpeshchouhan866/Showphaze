@@ -2,11 +2,18 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/routes/Routes.dart';
+import 'package:showphaze/routes/constants_keys.dart';
+import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
+
+import '../../network/client/api_url.dart';
+import '../../network/client/dio_client.dart';
+import '../../network/model/common_models/single_model.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -16,12 +23,30 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
   @override
   void initState() {
     super.initState();
+
+    UserModel userModel = Get.find<Storage>().restoreUserData() ?? UserModel();
+    String token = Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
+
     Timer(const Duration(seconds: 3), () {
-      Get.offNamed(Routes.loginScreen);
+      if (token.isNotEmpty) {
+        if (!(userModel.isRoleInformationAdded ?? false)) {
+          Get.offAllNamed(Routes.onboardingScreen,
+              arguments: {"isFromLogin": true, "page": 1});
+        } else if (!(userModel.isCareerGoalsAdded ?? false)) {
+          Get.offAllNamed(Routes.onboardingScreen,
+              arguments: {"isFromLogin": true, "page": 2});
+        } else if (((userModel.roleExperience??[]).isEmpty)) {
+          Get.offAllNamed(Routes.onboardingScreen,
+              arguments: {"isFromLogin": true, "page": 3});
+        } else {
+          Get.offAllNamed(Routes.homeScreen);
+        }
+      } else {
+        Get.offNamed(Routes.loginScreen);
+      }
     });
   }
 

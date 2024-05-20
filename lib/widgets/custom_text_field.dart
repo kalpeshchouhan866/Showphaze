@@ -33,9 +33,12 @@ class CustomTextField extends StatelessWidget {
       this.isAddedSurfix = false,
       this.isDark = false,
       this.isMultiline = false,
-      this.contentPadding})
+      this.contentPadding,
+      this.height,
+      this.borderRadius, this.expands})
       : super(key: key);
 
+  final double? height;
   final TextEditingController controller;
   final String? hintText;
   final Color? fillColor;
@@ -65,8 +68,11 @@ class CustomTextField extends StatelessWidget {
   final bool isAddedSurfix;
   final bool isDark;
   final bool isMultiline;
+  final bool? expands;
 
   final Color surfixIconColor;
+
+  final double? borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +93,8 @@ class CustomTextField extends StatelessWidget {
         ),
         SizedBox(height: (heading ?? "").isNotEmpty ? .5.h : 0),
         SizedBox(
-          height: maxLines != null ? null : (underLine ? 4.5.h : 6.h),
+          height:
+              height ?? (maxLines != null ? null : (underLine ? 4.5.h : 6.h)),
           child: TextFormField(
             controller: controller,
             obscureText: password ?? false,
@@ -96,6 +103,7 @@ class CustomTextField extends StatelessWidget {
             maxLines: isMultiline ? 4 : maxLines,
             onChanged: onChanged,
             focusNode: focusNode,
+            expands: expands ?? false,
             autocorrect: false,
             enableSuggestions: false,
             textAlign: textAlign ?? TextAlign.start,
@@ -122,15 +130,16 @@ class CustomTextField extends StatelessWidget {
                             vertical: isTab ? 10 : 0)
                         : isAddedSurfix
                             ? const EdgeInsets.fromLTRB(12, 0, 30, 0)
-                            :  EdgeInsets.symmetric(
-                                horizontal: 12, vertical:maxLines != null?10: 0)),
+                            : EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: maxLines != null ? 10 : 0)),
                 border: underLine
                     ? UnderlineInputBorder(
                         borderSide: BorderSide(
                             color: fillColor ??
                                 (isDark ? whiteColor : whiteColor)))
                     : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5),
+                        borderRadius: BorderRadius.circular(borderRadius ?? 5),
                         borderSide: BorderSide(
                             color: fillColor ??
                                 (isDark ? whiteColor : whiteColor))),
@@ -140,7 +149,7 @@ class CustomTextField extends StatelessWidget {
                             color: fillColor ??
                                 (isDark ? whiteColor : whiteColor)))
                     : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5),
+                        borderRadius: BorderRadius.circular(borderRadius ?? 5),
                         borderSide: BorderSide(
                             color: fillColor ??
                                 (isDark ? whiteColor : whiteColor))),
@@ -150,7 +159,7 @@ class CustomTextField extends StatelessWidget {
                             color: fillColor ??
                                 (isDark ? whiteColor : whiteColor)))
                     : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5),
+                        borderRadius: BorderRadius.circular(borderRadius ?? 5),
                         borderSide: BorderSide(
                           color:
                               fillColor ?? (isDark ? whiteColor : whiteColor),
@@ -161,7 +170,7 @@ class CustomTextField extends StatelessWidget {
                             color: fillColor ??
                                 (isDark ? whiteColor : whiteColor)))
                     : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5),
+                        borderRadius: BorderRadius.circular(borderRadius ?? 5),
                         borderSide: BorderSide(
                           color:
                               fillColor ?? (isDark ? whiteColor : whiteColor),

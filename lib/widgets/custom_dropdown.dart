@@ -35,7 +35,7 @@ class CustomDropdownButton extends StatelessWidget {
         Stack(
           children: [
             Container(
-              height: 5.h, // or adjust it according to your needs
+              height: 6.h, // or adjust it according to your needs
               width: MediaQuery.of(context).orientation == Orientation.portrait
                   ? MediaQuery.of(context).size.width
                   : MediaQuery.of(context).size.width * 0.8,
@@ -54,7 +54,7 @@ class CustomDropdownButton extends StatelessWidget {
                   hint: Text(
                     selectedValue ?? "Select City",
                     style: TextStyle(
-                      fontSize: 11.sp,
+                      fontSize: 12.sp,
                       fontWeight: FontWeight.w500,
                       color: Colors.white,
                     ),
@@ -78,7 +78,7 @@ class CustomDropdownButton extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Padding(
-                  padding: EdgeInsets.only(right: 15),
+                  padding: EdgeInsets.only(right: 10),
                   child: Icon(Icons.keyboard_arrow_down_sharp,color: Colors.white,),
                 ),
               ),

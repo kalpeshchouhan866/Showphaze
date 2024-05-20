@@ -132,8 +132,8 @@ class DioClient {
     var headerOptions = Options(
       headers: {
         'Accept': "application/json",
-        'Authorization': token,
-        'Content-Type': 'multipart/form-data'
+        'Content-Type': 'multipart/form-data',
+        'Authorization': token
       },
     );
 
@@ -203,7 +203,9 @@ class DioClient {
         return null;
 
       case 500:
-        CustomWidgets.errorSnackBar(content: "Server Error");
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          CustomWidgets.errorSnackBar(content: "Server Error");
+        });
         return null;
 
       case 503:

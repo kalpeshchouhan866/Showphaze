@@ -124,6 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               CustomButton(
                   onTap: () {
+
                     hitLoginApi();
                   },
                   color: const Color(0xffD175B6),
@@ -143,7 +144,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   InkWell(
                     onTap: () {
-                      Get.to(const OnboardingScreen());
+                      Get.toNamed(Routes.onboardingScreen,
+                          arguments: {"isFromLogin": false, "page": 0});
                     },
                     child: CustomText(
                       text: " Register As Contractor",
@@ -216,6 +218,7 @@ class _LoginScreenState extends State<LoginScreen> {
       "email": emailController.text.trim(),
       "password": passwordController.text.trim()
     };
+    Get.find<Storage>().storeValue("password", passwordController.text.trim());
     CustomWidgets.showLoader();
     await DioClient().post(ApiUrls.signInContractor, map).then((value) {
       Get.back();
@@ -225,9 +228,27 @@ class _LoginScreenState extends State<LoginScreen> {
           (json) => UserModel.fromJson(json),
         );
         if (response.success ?? false) {
-          Get.find<Storage>().storeUserData(response.data ?? UserModel());
-          Get.find<Storage>().storeValue(ConstantKeys.refreshToken, response.token??"");
-          Get.offAllNamed(Routes.loginScreen);
+          UserModel userModel = response.data ?? UserModel();
+
+          Get.find<Storage>().storeUserData(userModel);
+          Get.find<Storage>()
+              .storeValue(ConstantKeys.userToken, response.token ?? "");
+          Get.find<Storage>().storeValue(
+              ConstantKeys.refreshToken, response.refreshToken ?? "");
+
+          if (!(userModel.isRoleInformationAdded ?? false)) {
+            Get.offAllNamed(Routes.onboardingScreen,
+                arguments: {"isFromLogin": true, "page": 1});
+          } else if (!(userModel.isCareerGoalsAdded ?? false)) {
+            Get.offAllNamed(Routes.onboardingScreen,
+                arguments: {"isFromLogin": true, "page": 2});
+          } else if (((userModel.roleExperience??[]).isEmpty)) {
+            Get.offAllNamed(Routes.onboardingScreen,
+
+                arguments: {"isFromLogin": true, "page": 3});
+          } else {
+            Get.offAllNamed(Routes.homeScreen);
+          }
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }

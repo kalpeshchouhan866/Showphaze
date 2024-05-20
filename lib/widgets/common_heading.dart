@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:showphaze/network/model/user_model.dart';
+import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
 
+import '../storage/get_storage.dart';
 import 'colors.dart';
 import 'custom_text.dart';
 
-CommonHeading(){
-  return  Padding(
+CommonHeading() {
+  UserModel userModel = Get.find<Storage>().restoreUserData();
+
+  return Padding(
     padding: const EdgeInsets.all(15),
     child: Row(
       children: [
         Expanded(
           child: Image(
-            image:
-            const AssetImage("assets/images/ic_splash_logo.png"),
+            image: const AssetImage("assets/images/ic_splash_logo.png"),
             height: 4.5.h,
           ),
         ),
@@ -34,7 +39,7 @@ CommonHeading(){
                         fontWeight: FontWeight.w400,
                       ),
                       CustomText(
-                        text: "Muhammad Asad",
+                        text: userModel.name ?? "",
                         textColor: nameColor,
                         textSize: 10,
                         fontWeight: FontWeight.w400,
@@ -52,12 +57,19 @@ CommonHeading(){
               SizedBox(
                 width: 1.5.w,
               ),
-              Container(
-                height: 4.5.h,
-                width: 4.5.h,
-                decoration: BoxDecoration(
-                    color: whiteColor,
-                    borderRadius: BorderRadius.circular(100)),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(100),
+                child: Container(
+                  height: 4.5.h,
+                  width: 4.5.h,
+                  decoration: BoxDecoration(
+                      color: whiteColor,
+                      borderRadius: BorderRadius.circular(100)),
+                  child: userModel.profileImageUrl != null
+                      ? CustomWidgets.cachedNetworkImageCustom(
+                          imageUrl: userModel.profileImageUrl ?? "")
+                      : Container(),
+                ),
               ),
             ],
           ),

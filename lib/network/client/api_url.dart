@@ -3,7 +3,7 @@ class ApiUrls {
   // Dev url
   static String baseUrlV2 = 'http://3.99.73.60:8000/mobile/api/v2/';
 
-  static String baseUrlV1 = 'http://3.99.73.60:8000/mobile/api/v2/';
+  static String baseUrlV1 = 'http://3.99.73.60:8000/mobile/api/v1/';
 
   static String signInContractor = '${baseUrlV2}signinContractor';
 
@@ -16,5 +16,7 @@ class ApiUrls {
   static String addRoleExperience = '${baseUrlV2}addRoleExperience/';
 
   static String fetchPositions = '${baseUrlV1}fetchPositions';
+
+  static String viewOpportunities = '${baseUrlV2}viewOpportunities';
 
 }

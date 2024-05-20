@@ -1,5 +1,5 @@
 import 'dart:io';
-
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/network/model/positions_model.dart';
 
@@ -21,6 +21,8 @@ class OnboardingController extends GetxController {
 
   var positionsList = <Positions>[].obs;
 
+  var pageController = PageController().obs;
+
 
   @override
   void onInit() {
@@ -30,7 +32,6 @@ class OnboardingController extends GetxController {
 
   hitGetPositionsApi() async {
     await DioClient().get(ApiUrls.fetchPositions).then((value) {
-      Get.back();
       if (value != null) {
         var response = SingleResponse<PositionsModel>.fromJson(
           value.data,

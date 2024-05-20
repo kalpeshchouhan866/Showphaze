@@ -1,13 +1,16 @@
 import 'dart:ffi';
 import 'dart:io';
-
+import 'dart:math';
 import 'package:dio/dio.dart' as Dio;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:showphaze/network/model/positions_model.dart';
+import 'package:showphaze/routes/Routes.dart';
+import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_button.dart';
@@ -49,24 +52,61 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final tellUsCareerController = TextEditingController();
   final professtionalGoalController = TextEditingController();
 
-  PageController pageController = PageController();
-
-  List<Widget> widgetsList = [];
-
   OnboardingController onboardingController = Get.put(OnboardingController());
 
   UserModel userModel = UserModel();
 
+  ScrollController controller = ScrollController();
+
+  int jumpToPage = 0;
+
+  bool isFromLogin = false;
+
   @override
   void initState() {
     super.initState();
-    widgetsList = [
-      pageOne(),
-      pageTwo(),
-      pageThree(),
-      pageFourth(),
-      pageFifth()
-    ];
+    onboardingController.hitGetPositionsApi();
+
+    isFromLogin = Get.arguments["isFromLogin"] ?? false;
+    jumpToPage = Get.arguments["page"] ?? 0;
+
+    if (isFromLogin) {
+      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+        onboardingController.pageController.value.jumpToPage(jumpToPage);
+        onboardingController.pageIndex.value = jumpToPage;
+
+        setUiData();
+      });
+    }
+  }
+
+  setUiData() {
+    userModel = Get.find<Storage>().restoreUserData();
+
+    nameController.text = (userModel.name ?? "").split(" ")[0];
+    lastNameController.text = (userModel.name ?? "").split(" ")[1];
+    emailController.text = userModel.email ?? "";
+    numberController.text = userModel.mobile ?? "";
+    addressController.text = userModel.mailingAddress ?? "";
+    cityController.text = userModel.city ?? "";
+    stateController.text = userModel.state ?? "";
+    postalCodeController.text = userModel.zipCode ?? "";
+    companyNameController.text = userModel.companyName ?? "";
+    einNumberController.text = (userModel.einNumber ?? 0).toString();
+
+    listRolesController.text = userModel.rolesWorked ?? "";
+    whatPreferController.text = userModel.preferredPiecesOfGear ?? "";
+    certificateController.text = userModel.certificatesAccreditations ?? "";
+    tellUsCareerController.text = userModel.careerHighlights ?? "";
+    professtionalGoalController.text = userModel.professionalGoals ?? "";
+    (userModel.roleExperience ?? []).forEach((element2) {
+      onboardingController.positionsList.forEach((element) {
+        if (element.positionName == element2.role) {
+          element.experience = element2.experience;
+          onboardingController.positionsList.refresh();
+        }
+      });
+    });
   }
 
   @override
@@ -89,6 +129,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
           child: SingleChildScrollView(
+            controller: controller,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
@@ -211,16 +252,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 SizedBox(
                   height: 1.h,
                 ),
-                SizedBox(
-                  height: 100.h,
-                  child: PageView(
-                      controller: pageController,
-                      physics: const NeverScrollableScrollPhysics(),
-                      onPageChanged: (index) {
-                        onboardingController.pageIndex.value = index;
-                      },
-                      children: widgetsList),
-                ),
+                Obx(() {
+                  return SizedBox(
+                    height: 100.h,
+                    child: PageView(
+                        controller: onboardingController.pageController.value,
+                        physics: const NeverScrollableScrollPhysics(),
+                        onPageChanged: (index) {
+                          onboardingController.pageIndex.value = index;
+                        },
+                        children: [
+                          pageOne(),
+                          pageTwo(),
+                          pageThree(),
+                          pageFourth(),
+                          pageFifth()
+                        ]),
+                  );
+                }),
               ],
             ),
           )),
@@ -259,6 +308,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       controller: nameController,
                       heading: "Name",
                       hintText: "First Name",
+                      textInputType: TextInputType.text,
+                      textInputAction: TextInputAction.next,
                     ),
                   ),
                   SizedBox(
@@ -269,6 +320,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       heading: "  ",
                       controller: lastNameController,
                       hintText: "Last Name",
+                      textInputType: TextInputType.text,
+                      textInputAction: TextInputAction.next,
                     ),
                   ),
                 ],
@@ -283,6 +336,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       controller: emailController,
                       heading: "Email",
                       hintText: "Enter your email",
+                      textInputType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      maxLines: 1,
                     ),
                   ),
                   SizedBox(
@@ -293,67 +349,58 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       controller: numberController,
                       heading: "Phone",
                       hintText: "Enter phone number",
+                      textInputType: TextInputType.number,
+                      textInputAction: TextInputAction.next,
                     ),
                   ),
                 ],
               ),
               SizedBox(
-                height: 1.5.h,
+                height: 1.h,
               ),
               CustomTextField(
                 controller: addressController,
                 heading: "Mailing Address",
                 hintText: "Enter your address to receive mails",
+                textInputType: TextInputType.text,
+                textInputAction: TextInputAction.next,
               ),
               SizedBox(
                 height: 1.h,
               ),
-              Obx(() {
-                return Row(
-                  children: [
-                    Expanded(
-                      child: CustomDropdownButton(
-                        items: const [
-                          "City 1",
-                          "City 2",
-                          "City 3",
-                          "City 4",
-                        ],
-                        onChanged: (value) {
-                          onboardingController.city.value = value ?? "";
-                        },
-                        selectedValue: onboardingController.city.value,
-                        heading: "City",
-                      ),
+              Row(
+                children: [
+                  Expanded(
+                    child: CustomTextField(
+                      controller: cityController,
+                      heading: "City",
+                      hintText: "Enter your city",
+                      textInputType: TextInputType.text,
+                      textInputAction: TextInputAction.next,
                     ),
-                    SizedBox(
-                      width: 1.5.h,
-                    ),
-                    Expanded(
-                      child: CustomDropdownButton(
-                        items: const [
-                          "State 1",
-                          "State 2",
-                          "State 3",
-                          "State 4",
-                        ],
-                        onChanged: (value) {
-                          onboardingController.state.value = value ?? "";
-                        },
-                        selectedValue: onboardingController.state.value,
-                        heading: "State",
-                      ),
-                    ),
-                  ],
-                );
-              }),
+                  ),
+                  SizedBox(
+                    width: 1.5.h,
+                  ),
+                  Expanded(
+                      child: CustomTextField(
+                    controller: stateController,
+                    heading: "State",
+                    hintText: "Enter your state",
+                    textInputType: TextInputType.text,
+                    textInputAction: TextInputAction.next,
+                  )),
+                ],
+              ),
               SizedBox(
-                height: 1.5.h,
+                height: 1.h,
               ),
               CustomTextField(
                 controller: postalCodeController,
                 heading: "Zip",
                 hintText: "Enter your zip code",
+                textInputType: TextInputType.number,
+                textInputAction: TextInputAction.next,
               ),
               SizedBox(
                 height: 1.h,
@@ -365,6 +412,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       controller: companyNameController,
                       heading: "Company Name",
                       hintText: "Enter your business name",
+                      textInputType: TextInputType.text,
+                      textInputAction: TextInputAction.next,
                     ),
                   ),
                   SizedBox(
@@ -375,6 +424,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       controller: einNumberController,
                       heading: "EIN Number ",
                       hintText: "Enter your EIN",
+                      textInputType: TextInputType.number,
+                      textInputAction: TextInputAction.done,
                     ),
                   ),
                 ],
@@ -567,7 +618,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               CustomButton(
                   onTap: () {
-                    // pageController.jumpToPage(1);
+                    // onboardingController.pageController.value.jumpToPage(1);
                     if (!validate()) {
                       return;
                     }
@@ -612,12 +663,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         "email": emailController.text.trim(),
         "mailingAddress": addressController.text.trim(),
         "mobile": numberController.text.trim(),
-        "city": onboardingController.city.value,
-        "state": onboardingController.state.value,
+        "city": cityController.text.trim(),
+        "state": stateController.text.trim(),
         "zipCode": postalCodeController.text.trim(),
         "einNumber": einNumberController.text.trim(),
         "companyName": companyNameController.text.trim(),
-        "file": Dio.MultipartFile.fromFileSync(
+        "ownCompany": onboardingController.radioOption.value == 0,
+        "workIndividual": onboardingController.radioOption.value == 1,
+        "files": Dio.MultipartFile.fromFileSync(
             onboardingController.imageFile.value.path,
             filename:
                 onboardingController.imageFile.value.path.split('/').last),
@@ -629,11 +682,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         "email": emailController.text.trim(),
         "mailingAddress": addressController.text.trim(),
         "mobile": numberController.text.trim(),
-        "city": onboardingController.city.value,
-        "state": onboardingController.state.value,
+        "city": cityController.text.trim(),
+        "state": stateController.text.trim(),
         "zipCode": postalCodeController.text.trim(),
         "einNumber": einNumberController.text.trim(),
-        "companyName": companyNameController.text.trim()
+        "companyName": companyNameController.text.trim(),
+        "ownCompany": onboardingController.radioOption.value == 0,
+        "workIndividual": onboardingController.radioOption.value == 1
       });
     }
 
@@ -649,7 +704,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         );
         if (response.success ?? false) {
           userModel = response.data ?? UserModel();
-          pageController.jumpToPage(1);
+          onboardingController.pageController.value.jumpToPage(1);
+          controller.jumpTo(controller.position.minScrollExtent);
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -678,12 +734,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       CustomWidgets.errorSnackBar(content: "Please enter phone number");
       return false;
     }
-    if (onboardingController.city.value == 'Select City') {
-      CustomWidgets.errorSnackBar(content: "Please select city");
+    if (cityController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter city");
       return false;
     }
-    if (onboardingController.state.value == 'Select State') {
-      CustomWidgets.errorSnackBar(content: "Please select state");
+    if (stateController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter state");
       return false;
     }
     if (postalCodeController.text.trim().isEmpty) {
@@ -828,6 +884,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 heading: "List roles worked.",
                 hintText: "Enter text here...",
                 maxLines: 3,
+                textInputType: TextInputType.text,
+                textInputAction: TextInputAction.next,
               ),
               SizedBox(
                 height: 1.h,
@@ -837,6 +895,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 heading: "What are your preferred pieces of gear?",
                 hintText: "Enter text here...",
                 maxLines: 3,
+                textInputType: TextInputType.text,
+                textInputAction: TextInputAction.next,
               ),
               SizedBox(
                 height: 1.h,
@@ -847,6 +907,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     "List your certifications, accreditations and/or references.",
                 hintText: "Enter text here...",
                 maxLines: 3,
+                textInputType: TextInputType.text,
+                textInputAction: TextInputAction.done,
               ),
               SizedBox(
                 height: 2.h,
@@ -865,7 +927,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
         InkWell(
           onTap: () {
-            pageController.jumpToPage(1);
+            onboardingController.pageController.value.jumpToPage(0);
           },
           child: CustomText(
             text: "Go Back",
@@ -903,7 +965,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           (json) => UserModel.fromJson(json),
         );
         if (response.success ?? false) {
-          pageController.jumpToPage(2);
+          UserModel userModel = Get.find<Storage>().restoreUserData();
+          userModel.isRoleInformationAdded = true;
+          userModel.rolesWorked = listRolesController.text.trim();
+          userModel.preferredPiecesOfGear = whatPreferController.text.trim();
+          userModel.certificatesAccreditations =
+              certificateController.text.trim();
+          Get.find<Storage>().storeUserData(userModel);
+          onboardingController.pageController.value.jumpToPage(2);
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -947,6 +1016,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 heading: "Tell us about your career highlights",
                 hintText: "Enter text here...",
                 maxLines: 5,
+                textInputType: TextInputType.text,
+                textInputAction: TextInputAction.next,
               ),
               SizedBox(
                 height: 1.h,
@@ -956,6 +1027,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 heading: "What are your professional goals",
                 hintText: "Enter text here...",
                 maxLines: 5,
+                textInputType: TextInputType.text,
+                textInputAction: TextInputAction.done,
               ),
               SizedBox(
                 height: 1.h,
@@ -974,7 +1047,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
         InkWell(
           onTap: () {
-            pageController.jumpToPage(2);
+            onboardingController.pageController.value.jumpToPage(1);
           },
           child: CustomText(
             text: "Go Back",
@@ -1011,7 +1084,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           (json) => UserModel.fromJson(json),
         );
         if (response.success ?? false) {
-          pageController.jumpToPage(3);
+          UserModel userModel = Get.find<Storage>().restoreUserData();
+          userModel.isCareerGoalsAdded = true;
+          userModel.careerHighlights = tellUsCareerController.text.trim();
+          userModel.professionalGoals = professtionalGoalController.text.trim();
+          Get.find<Storage>().storeUserData(userModel);
+          onboardingController.pageController.value.jumpToPage(3);
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -1168,7 +1246,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           InkWell(
             onTap: () {
-              pageController.jumpToPage(3);
+              onboardingController.pageController.value.jumpToPage(2);
             },
             child: CustomText(
               text: "Go Back",
@@ -1192,12 +1270,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
     List<Map<String, String>> experienceArrayObject = [];
 
-    onboardingController.positionsList.forEach((element) {
+    for (var element in onboardingController.positionsList) {
       experienceArrayObject.add({
         "role": element.positionName ?? "",
         "experience": element.experience.toString()
       });
-    });
+    }
 
     var formData = {"roleExperience": experienceArrayObject};
 
@@ -1212,7 +1290,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           (json) => UserModel.fromJson(json),
         );
         if (response.success ?? false) {
-          pageController.jumpToPage(4);
+          UserModel userModel = Get.find<Storage>().restoreUserData();
+          List<RoleExperience> roleExperience = [];
+          int index = 0;
+          onboardingController.positionsList.forEach((element) {
+            roleExperience.add(RoleExperience(
+                role: onboardingController.positionsList[index].positionName,
+                experience:
+                    onboardingController.positionsList[index].experience));
+            index++;
+          });
+          userModel.roleExperience = roleExperience;
+          Get.find<Storage>().storeUserData(userModel);
+          onboardingController.pageController.value.jumpToPage(4);
+          setState(() {});
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -1252,7 +1343,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               textSize: 20,
             ),
             CustomText(
-              text: userModel.name ?? "",
+              text: "${nameController.text ?? ""} ${lastNameController.text ?? ""}",
               textColor: const Color(0xff00BFCD),
               fontWeight: FontWeight.w500,
               textSize: 20,
@@ -1306,10 +1397,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 10),
           child: CustomButton(
               onTap: () {
-                Get.back();
+                if (isFromLogin) {
+                  Get.toNamed(Routes.homeScreen);
+                } else {
+                  Get.back();
+                }
               },
               color: const Color(0xff0087D1),
-              title: "Log out".toUpperCase()),
+              title: isFromLogin
+                  ? "Continue".toUpperCase()
+                  : "Log out".toUpperCase()),
         ),
         SizedBox(
           height: 1.h,

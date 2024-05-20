@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -246,30 +247,30 @@ class CustomWidgets {
         duration: duration);
   }
 
-  // static CachedNetworkImage cachedNetworkImageCustom(
-  //         {required String imageUrl,
-  //         double? height,
-  //         double? width,
-  //         bool isShowLoader = true,
-  //         BoxFit fit = BoxFit.cover,
-  //         Color? color}) =>
-  //     CachedNetworkImage(
-  //         fit: fit,
-  //         imageUrl: imageUrl,
-  //         height: height,
-  //         width: width,
-  //         memCacheHeight: 500,
-  //         // memCacheHeight: 800,
-  //         // memCacheWidth: 800,
-  //         // cacheManager: CacheManager(Config("fluttercampus",
-  //         //     stalePeriod: const Duration(days: 2), maxNrOfCacheObjects: 200
-  //         //   //one week cache period
-  //         // )),
-  //         filterQuality: FilterQuality.high,
-  //         placeholder: (context, url) => CupertinoActivityIndicator(
-  //               color: color ?? Colors.grey,
-  //             ),
-  //         errorWidget: (context, url, error) => Container());
+  static CachedNetworkImage cachedNetworkImageCustom(
+          {required String imageUrl,
+          double? height,
+          double? width,
+          bool isShowLoader = true,
+          BoxFit fit = BoxFit.cover,
+          Color? color}) =>
+      CachedNetworkImage(
+          fit: fit,
+          imageUrl: imageUrl,
+          height: height,
+          width: width,
+          // memCacheHeight: 500,
+          // memCacheHeight: 800,
+          // memCacheWidth: 800,
+          // cacheManager: CacheManager(Config("fluttercampus",
+          //     stalePeriod: const Duration(days: 2), maxNrOfCacheObjects: 200
+          //   //one week cache period
+          // )),
+          filterQuality: FilterQuality.high,
+          placeholder: (context, url) => CupertinoActivityIndicator(
+                color: color ?? Colors.grey,
+              ),
+          errorWidget: (context, url, error) => Container());
 
   static String getGreetings() {
     var hour = DateTime.now().hour;

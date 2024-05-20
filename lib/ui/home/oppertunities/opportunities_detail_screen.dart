@@ -43,7 +43,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                   children: [
                     InkWell(
                       onTap: () {
-                        Get.back();
+                       Navigator.pop(context);
                       },
                       child: Image(
                         image: AssetImage("assets/images/ic_back.png"),
