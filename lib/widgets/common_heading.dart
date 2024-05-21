@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:showphaze/routes/Routes.dart';
 import 'package:sizer/sizer.dart';
 import 'colors.dart';
 import 'custom_text.dart';
@@ -51,12 +53,16 @@ CommonHeading(){
               SizedBox(
                 width: 1.5.w,
               ),
-              Container(
-                height: 4.5.h,
-                width: 4.5.h,
-                decoration: BoxDecoration(
-                    color: whiteColor,
-                    borderRadius: BorderRadius.circular(100)),
+              InkWell(
+                onTap: (){
+                },
+                child: Container(
+                  height: 4.5.h,
+                  width: 4.5.h,
+                  decoration: BoxDecoration(
+                      color: whiteColor,
+                      borderRadius: BorderRadius.circular(100)),
+                ),
               ),
             ],
           ),

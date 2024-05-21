@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -323,93 +324,97 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                         Center(
                           child: SingleChildScrollView(
                             scrollDirection: Axis.horizontal,
-                            child: DataTable(
-                              columns: [
-                                DataColumn(
-                                    label: Text('Event Date',
-                                        style: TextStyle(color: Colors.white))),
-                                DataColumn(
-                                    label: Text('In',
-                                        style: TextStyle(color: Colors.white))),
-                                DataColumn(
-                                    label: Text('Out',
-                                        style: TextStyle(color: Colors.white))),
-                                DataColumn(
-                                    label: Text('Role',
-                                        style: TextStyle(color: Colors.white))),
-                                DataColumn(
-                                    label: Text('Rate',
-                                        style: TextStyle(color: Colors.white))),
-                                DataColumn(
-                                    label: Text('Applied Rate',
-                                        style: TextStyle(color: Colors.white))),
-                                DataColumn(
-                                    label: Text('Check-In Location',
-                                        style: TextStyle(color: Colors.white))),
-                                DataColumn(
-                                    label: Text('Onsite Contact',
-                                        style: TextStyle(color: Colors.white))),
-                                DataColumn(
-                                    label: Text('Attire',
-                                        style: TextStyle(color: Colors.white))),
-                                DataColumn(
-                                    label: Text('Amount',
-                                        style: TextStyle(color: Colors.white))),
-                              ],
-                              rows: List<DataRow>.generate(
-                                5,
-                                (index) => DataRow(
-                                  cells: [
-                                    DataCell(Text('Event Date',
-                                        style: TextStyle(color: Colors.white))),
-                                    DataCell(Text('8:00 AM',
-                                        style: TextStyle(color: Colors.white))),
-                                    DataCell(Text('8:00 AM',
-                                        style: TextStyle(color: Colors.white))),
-                                    DataCell(Text('-',
-                                        style: TextStyle(color: Colors.white))),
-                                    DataCell(Text('-',
-                                        style: TextStyle(color: Colors.white))),
-                                    DataCell(Container(
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: 8.0, vertical: 4.0),
-                                      decoration: BoxDecoration(
-                                        border:
-                                            Border.all(color: pinkColor
-                                            ),
-                                        borderRadius:
-                                            BorderRadius.circular(4.0),
-                                      ),
-                                      child: Text('\$00.00',
-                                          style:
-                                              TextStyle(color: Colors.white)),
-                                    )),
-                                    DataCell(Text('-',
-                                        style: TextStyle(color: Colors.white))),
-                                    DataCell(Text('-',
-                                        style: TextStyle(color: Colors.white))),
-                                    DataCell(Text('Black',
-                                        style: TextStyle(color: Colors.white))),
-                                    DataCell(Text('--',
-                                        style: TextStyle(color: Colors.white))),
-                                  ],
+                            child: Container(
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(color: pinkColor)
+                              ),
+                              padding: EdgeInsets.symmetric(vertical: 5),
+                              child: DataTable(
+                                columns: [
+                                  DataColumn(
+                                      label: Text('Event Date',
+                                          style: TextStyle(color: Colors.white))),
+                                  DataColumn(
+                                      label: Text('In',
+                                          style: TextStyle(color: Colors.white))),
+                                  DataColumn(
+                                      label: Text('Out',
+                                          style: TextStyle(color: Colors.white))),
+                                  DataColumn(
+                                      label: Text('Role',
+                                          style: TextStyle(color: Colors.white))),
+                                  DataColumn(
+                                      label: Text('Rate',
+                                          style: TextStyle(color: Colors.white))),
+                                  DataColumn(
+                                      label: Text('Applied Rate',
+                                          style: TextStyle(color: Colors.white))),
+                                  DataColumn(
+                                      label: Text('Check-In Location',
+                                          style: TextStyle(color: Colors.white))),
+                                  DataColumn(
+                                      label: Text('Onsite Contact',
+                                          style: TextStyle(color: Colors.white))),
+                                  DataColumn(
+                                      label: Text('Attire',
+                                          style: TextStyle(color: Colors.white))),
+                                  DataColumn(
+                                      label: Text('Amount',
+                                          style: TextStyle(color: Colors.white))),
+                                ],
+                                rows: List<DataRow>.generate(
+                                  5,
+                                  (index) => DataRow(
+                                    cells: [
+                                      DataCell(Text('Event Date',
+                                          style: TextStyle(color: Colors.white))),
+                                      DataCell(Text('8:00 AM',
+                                          style: TextStyle(color: Colors.white))),
+                                      DataCell(Text('8:00 AM',
+                                          style: TextStyle(color: Colors.white))),
+                                      DataCell(Text('-',
+                                          style: TextStyle(color: Colors.white))),
+                                      DataCell(Text('-',
+                                          style: TextStyle(color: Colors.white))),
+                                      DataCell(Container(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 8.0, vertical: 4.0),
+                                        decoration: BoxDecoration(
+                                          border:
+                                              Border.all(color: pinkColor
+                                              ),
+                                          borderRadius:
+                                              BorderRadius.circular(4.0),
+                                        ),
+                                        child: Text('\$00.00',
+                                            style:
+                                                TextStyle(color: Colors.white)),
+                                      )),
+                                      DataCell(Text('-',
+                                          style: TextStyle(color: Colors.white))),
+                                      DataCell(Text('-',
+                                          style: TextStyle(color: Colors.white))),
+                                      DataCell(Text('Black',
+                                          style: TextStyle(color: Colors.white))),
+                                      DataCell(Text('--',
+                                          style: TextStyle(color: Colors.white))),
+                                    ],
+                                  ),
                                 ),
+                                headingRowColor:
+                                    MaterialStateProperty.all(Colors.black),
+                                dataRowColor:
+                                    MaterialStateProperty.all(Colors.black),
+                                headingRowHeight: 50.0,
+                                dataRowHeight: 50.0,
+                                border: TableBorder(
+
+                                  horizontalInside: BorderSide(color: pinkColor),
+                                  borderRadius: BorderRadius.circular(10)
+                                ),
+                                columnSpacing: 24.0,
                               ),
-                              headingRowColor:
-                                  MaterialStateProperty.all(Colors.black),
-                              dataRowColor:
-                                  MaterialStateProperty.all(Colors.black),
-                              headingRowHeight: 56.0,
-                              dataRowHeight: 56.0,
-                              border: TableBorder(
-                                top: BorderSide(color: pinkColor),
-                                bottom: BorderSide(color: pinkColor),
-                                left: BorderSide(color:  pinkColor),
-                                right: BorderSide(color: pinkColor),
-                                horizontalInside: BorderSide(color: pinkColor),
-                                borderRadius: BorderRadius.circular(10)
-                              ),
-                              columnSpacing: 24.0,
                             ),
                           ),
                         ),

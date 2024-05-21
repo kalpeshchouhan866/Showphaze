@@ -127,51 +127,166 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                           SizedBox(
                             height: 2.h,
                           ),
-                          ListView.builder(
-                              itemCount: 4,
-                              shrinkWrap: true,
-                              physics: NeverScrollableScrollPhysics(),
-                              itemBuilder: (context, index) {
-                                return Container(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 10, vertical: 10),
-                                  margin: EdgeInsets.only(bottom: 10),
-                                  decoration: BoxDecoration(
-                                      color: whiteColor.withAlpha(30),
-                                      border: Border.all(
-                                          color: whiteColor.withAlpha(30),
-                                          width: 1.5),
-                                      borderRadius: BorderRadius.circular(5)),
-                                  child: Row(
-                                    children: [
-                                      Expanded(
-                                          child: CustomText(
-                                        text: "Time\n10am - 12pm",
+                          Container(
+                            decoration: BoxDecoration(
+                                border: Border.all(color: pinkColor),
+                                borderRadius: BorderRadius.circular(6)),
+                            padding: EdgeInsets.all(15),
+                            child: Column(
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    CustomText(
+                                      text: 'Date Start:',
+                                      textColor: pinkColor,
+                                      fontWeight: FontWeight.w400,
+                                      textSize: 12,
+                                    ),
+                                    CustomText(
+                                      text: ' Jan 14, 2024',
+                                      textAlign: TextAlign.end,
+                                      textColor: whiteColor,
+                                      fontWeight: FontWeight.w400,
+                                      textSize: 12,
+                                    ),
+                                  ],
+                                ),
+                                Divider(
+                                  color: pinkColor,
+                                  height: 3.h,
+                                ),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Row(
+                                        children: [
+                                          CustomText(
+                                            text: "Time In: ",
+                                            textColor: pinkColor,
+                                            textSize: 11,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                          CustomText(
+                                            text: "12:00 pm",
+                                            textColor: whiteColor,
+                                            textSize: 11,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: Row(
+                                        children: [
+                                          CustomText(
+                                            text: "Time End: ",
+                                            textColor: pinkColor,
+                                            textSize: 11,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                          CustomText(
+                                            text: "12:00 pm",
+                                            textColor: whiteColor,
+                                            textSize: 11,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Divider(
+                                  color: pinkColor,
+                                  height: 3.h,
+                                ),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Row(
+                                        children: [
+                                          CustomText(
+                                            text: "Complexity: ",
+                                            textColor: pinkColor,
+                                            textSize: 11,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                          CustomText(
+                                            text: "Medium",
+                                            textColor: whiteColor,
+                                            textSize: 11,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: Row(
+                                        children: [
+                                          CustomText(
+                                            text: "Attire: ",
+                                            textColor: pinkColor,
+                                            textSize: 11,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                          CustomText(
+                                            text: "AV Black",
+                                            textColor: whiteColor,
+                                            textSize: 11,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Divider(
+                                  color: pinkColor,
+                                  height: 3.h,
+                                ),
+                                Row(
+                                  children: [
+                                    CustomText(
+                                      text: "Info: ",
+                                      textColor: pinkColor,
+                                      textSize: 11,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                    CustomText(
+                                      text: "Launch Provided",
+                                      textColor: whiteColor,
+                                      textSize: 11,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ],
+                                ),
+                                Divider(
+                                  color: pinkColor,
+                                  height: 3.h,
+                                ),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    CustomText(
+                                      text: "Comments: ",
+                                      textColor: pinkColor,
+                                      textSize: 11,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                    Expanded(
+                                      child: CustomText(
+                                        text:
+                                        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sed libero sit amet urna hendrerit sollicitudin.",
                                         textColor: whiteColor,
-                                        fontWeight: FontWeight.w500,
-                                        textSize: 10,
-                                      )),
-                                      Expanded(
-                                          child: Center(
-                                        child: CustomText(
-                                          text: "G.A.V",
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w500,
-                                          textSize: 10,
-                                        ),
-                                      )),
-                                      Expanded(
-                                          child: CustomText(
-                                        text: '\$350',
-                                        textAlign: TextAlign.end,
-                                        textColor: whiteColor,
-                                        fontWeight: FontWeight.w300,
-                                        textSize: 10,
-                                      )),
-                                    ],
-                                  ),
-                                );
-                              }),
+                                        textSize: 11,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
                           SizedBox(
                             height: 2.h,
                           ),
