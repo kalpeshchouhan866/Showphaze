@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:showphaze/routes/Routes.dart';
-import 'package:showphaze/ui/onboarding_contractor/onboarding1_screen.dart';
+import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';

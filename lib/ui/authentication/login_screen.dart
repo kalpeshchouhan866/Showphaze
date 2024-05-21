@@ -130,9 +130,8 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               CustomButton(
                   onTap: () {
-
                     hitLoginApi();
-                    Get.toNamed(Routes.securityPinScreen);
+                    // Get.toNamed(Routes.securityPinScreen);
                   },
                   color: const Color(0xffD175B6),
                   title: "Contractor Login".toUpperCase()),

@@ -31,6 +31,8 @@ class HomeController extends GetxController {
           (json) => OpportunitiesModel.fromJson(json),
         );
         if (response.success ?? false) {
+          notRespondingList.clear();
+          appliedList.clear();
           List<OpportunitiesModel> opportunitiesList = response.data ?? [];
           opportunitiesList.forEach((element) {
             if (element.response?.pending ?? false) {
