@@ -24,6 +24,7 @@ import '../../network/client/api_url.dart';
 import '../../network/client/dio_client.dart';
 import '../../network/model/common_models/single_model.dart';
 import '../../network/model/user_model.dart';
+import '../../network/notifications_services.dart';
 import '../../widgets/image_utility.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -67,6 +68,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.initState();
     onboardingController.hitGetPositionsApi();
     onboardingController.imageFile.value = File("");
+    onboardingController.isDisableEmail.value = false;
 
     isFromLogin = Get.arguments["isFromLogin"] ?? false;
     jumpToPage = Get.arguments["page"] ?? 0;
@@ -341,14 +343,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Row(
                 children: [
                   Expanded(
-                    child: CustomTextField(
-                      controller: emailController,
-                      heading: "Email",
-                      hintText: "Enter your email",
-                      textInputType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      maxLines: 1,
-                    ),
+                    child: Obx(() {
+                      return CustomTextField(
+                        controller: emailController,
+                        heading: "Email",
+                        hintText: "Enter your email",
+                        textInputType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.next,
+                        maxLines: 1,
+                        enabled: !onboardingController.isDisableEmail.value,
+                        isDisableText: onboardingController.isDisableEmail.value,
+                      );
+                    }),
                   ),
                   SizedBox(
                     width: 2.h,
@@ -665,6 +671,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       return;
     }
 
+    String deviceToken = await NotificationServices().getDeviceToken();
+
     Dio.FormData formData;
     if (onboardingController.imageFile.value.path.isNotEmpty) {
       formData = Dio.FormData.fromMap({
@@ -680,6 +688,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         "companyName": companyNameController.text.trim(),
         "ownCompany": onboardingController.radioOption.value == 0,
         "workIndividual": onboardingController.radioOption.value == 1,
+        "deviceToken": deviceToken,
         "files": Dio.MultipartFile.fromFileSync(
             onboardingController.imageFile.value.path,
             filename:
@@ -698,29 +707,52 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         "einNumber": einNumberController.text.trim(),
         "companyName": companyNameController.text.trim(),
         "ownCompany": onboardingController.radioOption.value == 0,
-        "workIndividual": onboardingController.radioOption.value == 1
+        "workIndividual": onboardingController.radioOption.value == 1,
+        "deviceToken": deviceToken
       });
     }
 
     CustomWidgets.showLoader();
-    await DioClient()
-        .putMultipart(ApiUrls.personalInfo, formData)
-        .then((value) {
-      Get.back();
-      if (value != null) {
-        var response = SingleResponse<UserModel>.fromJson(
-          value.data,
-          (json) => UserModel.fromJson(json),
-        );
-        if (response.success ?? false) {
-          userModel = response.data ?? UserModel();
-          onboardingController.pageController.value.jumpToPage(1);
-          controller.jumpTo(controller.position.minScrollExtent);
-        } else {
-          CustomWidgets.errorSnackBar(content: response.message.toString());
+    if (onboardingController.isDisableEmail.value) {
+      await DioClient()
+          .putMultipart("${ApiUrls.personalInfo}/${userModel.id??""}", formData)
+          .then((value) {
+        Get.back();
+        if (value != null) {
+          var response = SingleResponse<UserModel>.fromJson(
+            value.data,
+            (json) => UserModel.fromJson(json),
+          );
+          if (response.success ?? false) {
+            userModel = response.data ?? UserModel();
+            onboardingController.pageController.value.jumpToPage(1);
+            controller.jumpTo(controller.position.minScrollExtent);
+          } else {
+            CustomWidgets.errorSnackBar(content: response.message.toString());
+          }
         }
-      }
-    });
+      });
+    } else {
+      await DioClient()
+          .postMultipartApi(ApiUrls.personalInfo, formData)
+          .then((value) {
+        Get.back();
+        if (value != null) {
+          var response = SingleResponse<UserModel>.fromJson(
+            value.data,
+            (json) => UserModel.fromJson(json),
+          );
+          if (response.success ?? false) {
+            userModel = response.data ?? UserModel();
+            onboardingController.pageController.value.jumpToPage(1);
+            onboardingController.isDisableEmail.value = true;
+            controller.jumpTo(controller.position.minScrollExtent);
+          } else {
+            CustomWidgets.errorSnackBar(content: response.message.toString());
+          }
+        }
+      });
+    }
   }
 
   bool validate() {
@@ -744,7 +776,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       CustomWidgets.errorSnackBar(content: "Please enter phone number");
       return false;
     }
-    if (numberController.text.length<10) {
+    if (numberController.text.length < 10) {
       CustomWidgets.errorSnackBar(content: "Please enter valid phone number");
       return false;
     }
@@ -1291,7 +1323,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     for (var element in onboardingController.positionsList) {
       experienceArrayObject.add({
         "role": element.positionName ?? "",
-        "experience": (element.experience??0).toString()
+        "experience": (element.experience ?? 0).toString()
       });
     }
 

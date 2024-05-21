@@ -176,8 +176,10 @@ class DioClient {
     switch (response?.statusCode ?? 409) {
       case 400:
         log(response!.data.toString());
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          CustomWidgets.errorSnackBar(content: response.data['message']);
+        });
 
-        CustomWidgets.errorSnackBar(content: response.data['message']);
         return null;
 
       case 401:

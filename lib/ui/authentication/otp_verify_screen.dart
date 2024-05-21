@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
+import '../../network/client/api_url.dart';
+import '../../network/client/dio_client.dart';
 import '../../routes/Routes.dart';
 import '../../widgets/colors.dart';
 import '../../widgets/custom_button.dart';
@@ -24,12 +28,53 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
   final otp3Controller = TextEditingController();
   final otp4Controller = TextEditingController();
   final otp5Controller = TextEditingController();
+  final otp6Controller = TextEditingController();
 
   final focusNode1 = FocusNode();
   final focusNode2 = FocusNode();
   final focusNode3 = FocusNode();
   final focusNode4 = FocusNode();
   final focusNode5 = FocusNode();
+  final focusNode6 = FocusNode();
+
+  String userId = '';
+  String email = '';
+
+  final interval = const Duration(seconds: 1);
+
+  final int timerMaxSeconds = 90;
+
+  int currentSeconds = 0;
+
+  String get timerText =>
+      '${((timerMaxSeconds - currentSeconds) ~/ 60).toString().padLeft(2, '0')}: ${((timerMaxSeconds - currentSeconds) % 60).toString().padLeft(2, '0')}';
+
+  Timer?timer;
+
+  startTimeout([int? milliseconds]) {
+    var duration = interval;
+    timer=  Timer.periodic(duration, (timer) {
+      setState(() {
+        print(timer.tick);
+        currentSeconds = timer.tick;
+        if (timer.tick >= timerMaxSeconds) timer.cancel();
+      });
+    });
+  }
+
+  @override
+  void initState() {
+    startTimeout();
+    userId = Get.arguments["userId"] ?? "";
+    email = Get.arguments["email"] ?? "";
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    timer!.cancel();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +115,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                 ),
               ),
               SizedBox(
-                height: 15.h,
+                height: 12.h,
               ),
               Center(
                 child: CustomText(
@@ -86,8 +131,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
               ),
               Center(
                 child: CustomText(
-                  text:
-                  "We have send an OPT to your\nphone number: +1 234 ***** 3.",
+                  text: "We have send an OTP to your\nemail address: $email.",
                   fontWeight: FontWeight.w400,
                   textAlign: TextAlign.center,
                   textColor: whiteColor,
@@ -224,8 +268,34 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                       expands: true,
                       onChanged: (value) {
                         if ((value ?? "").isNotEmpty) {
+                          focusNode6.requestFocus();
                         } else {
                           focusNode4.requestFocus();
+                        }
+                      },
+                    ),
+                  ),
+                  Center(
+                    child: CustomText(
+                      text: " - ",
+                      textColor: whiteColor,
+                    ),
+                  ),
+                  Expanded(
+                    child: CustomTextField(
+                      maxLength: 1,
+                      height: 7.h,
+                      controller: otp6Controller,
+                      textInputType: TextInputType.number,
+                      textInputAction: TextInputAction.next,
+                      textAlign: TextAlign.center,
+                      borderRadius: 15,
+                      focusNode: focusNode6,
+                      expands: true,
+                      onChanged: (value) {
+                        if ((value ?? "").isNotEmpty) {
+                        } else {
+                          focusNode5.requestFocus();
                         }
                       },
                     ),
@@ -237,9 +307,9 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
               ),
               Center(
                   child: CustomText(
-                    text: "01:30",
-                    textColor: pinkColor,
-                  )),
+                text: timerText,
+                textColor: pinkColor,
+              )),
               SizedBox(
                 height: 1.h,
               ),
@@ -251,13 +321,22 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                     textColor: whiteColor,
                     textSize: 12,
                     fontWeight: FontWeight.w300,
-                    underline: true,
-                  ),CustomText(
-                    text: "Resend Code",
-                    textColor: whiteColor,
-                    textSize: 12,
-                    fontWeight: FontWeight.w300,
-                    underline: true,
+                  ),
+                  InkWell(
+                    onTap: (){
+                      if(currentSeconds==90){
+callResendCodeApi();
+                      }
+                    },
+                    child: CustomText(
+                      text: "Resend Code",
+                      textColor: currentSeconds!=90
+                          ? whiteColor.withAlpha(90)
+                          : pinkColor,
+                      textSize: 12,
+                      fontWeight: FontWeight.w500,
+                      underline: true,
+                    ),
                   ),
                 ],
               ),
@@ -266,17 +345,74 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
               ),
               CustomButton(
                   onTap: () {
-                    Get.toNamed(Routes.completeForgotPasswordScreen);
+                    callVerifyApi();
                   },
                   color: const Color(0xffD175B6),
                   title: "Verify".toUpperCase()),
               SizedBox(
-                height: 1.h,
+                height: 2.h,
+              ),
+              Center(
+                child: InkWell(
+                  onTap: () {
+                    Get.back();
+                  },
+                  child: CustomText(
+                    text: "Go Back",
+                    textSize: 12,
+                    underline: true,
+                    textColor: whiteColor,
+                  ),
+                ),
               ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  callResendCodeApi() async {
+    var formData = {"email": email};
+    CustomWidgets.showLoader();
+    await DioClient()
+        .post(ApiUrls.generateOTPForgotPassword, formData)
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        if (value.data["status"] == 200) {
+         startTimeout();
+        }
+      }
+    });
+  }
+
+  callVerifyApi() async {
+    String otp =otp1Controller.text.trim()+
+        otp2Controller.text.trim()+
+        otp3Controller.text.trim()+
+        otp4Controller.text.trim()+
+        otp5Controller.text.trim()+
+        otp6Controller.text.trim();
+
+    if(otp.length<6){
+      CustomWidgets.errorSnackBar(content: "Please enter valid OTP");
+      return;
+    }
+
+    var formData = {"otp": otp};
+    CustomWidgets.showLoader();
+    await DioClient()
+        .post(ApiUrls.otpVerification+"/"+userId, formData)
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        if (value.data["status"] == 200) {
+          // Get.back();
+          // Get.back();
+          Get.toNamed(Routes.completeForgotPasswordScreen);
+        }
+      }
+    });
   }
 }

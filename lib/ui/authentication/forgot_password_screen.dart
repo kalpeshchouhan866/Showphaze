@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
+import '../../network/client/api_url.dart';
+import '../../network/client/dio_client.dart';
 import '../../routes/Routes.dart';
 import '../../widgets/colors.dart';
 import '../../widgets/custom_button.dart';
@@ -81,7 +83,7 @@ class _State extends State<ForgotPasswordScreen> {
                   heading: "Email",
                   hintText: "Enter your email",
                   textInputType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
+                  textInputAction: TextInputAction.done,
                   prefixIcon: "assets/images/ic_mail.png"),
               SizedBox(
                 height: 1.5.h,
@@ -91,17 +93,53 @@ class _State extends State<ForgotPasswordScreen> {
               ),
               CustomButton(
                   onTap: () {
-                    Get.toNamed(Routes.otpVerifyScreen);
+                    callApi();
                   },
                   color: const Color(0xffD175B6),
                   title: "Verify".toUpperCase()),
               SizedBox(
-                height: 1.h,
+                height: 2.h,
+              ),
+              InkWell(
+                onTap: () {
+                  Get.back();
+                },
+                child: CustomText(
+                  text: "Go Back",
+                  textSize: 12,
+                  underline: true,
+                  textColor: whiteColor,
+                ),
               ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  callApi() async {
+    if (emailController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter email");
+      return;
+    }
+    if (!CustomWidgets.validateEmail(emailController.text.trim())) {
+      CustomWidgets.errorSnackBar(content: "Please enter valid email");
+      return;
+    }
+
+    var formData = {"email": emailController.text.trim()};
+    CustomWidgets.showLoader();
+    await DioClient()
+        .post(ApiUrls.generateOTPForgotPassword, formData)
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        if (value.data["status"] == 200) {
+          Get.toNamed(Routes.otpVerifyScreen,
+              arguments: {"userId": value.data["data"],"email":emailController.text.trim()});
+        }
+      }
+    });
   }
 }

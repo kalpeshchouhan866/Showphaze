@@ -23,6 +23,7 @@ class OnboardingController extends GetxController {
 
   var pageController = PageController().obs;
 
+  var isDisableEmail =false.obs;
 
   @override
   void onInit() {

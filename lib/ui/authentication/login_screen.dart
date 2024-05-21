@@ -19,6 +19,7 @@ import '../../network/client/api_url.dart';
 import '../../network/client/dio_client.dart';
 import '../../network/model/common_models/single_model.dart';
 import '../../network/model/user_model.dart';
+import '../../network/notifications_services.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -220,9 +221,11 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!validate()) {
       return;
     }
+    String deviceToken = await NotificationServices().getDeviceToken();
     var map = {
       "email": emailController.text.trim(),
-      "password": passwordController.text.trim()
+      "password": passwordController.text.trim(),
+      "deviceToken": deviceToken
     };
     Get.find<Storage>().storeValue("password", passwordController.text.trim());
     CustomWidgets.showLoader();
@@ -248,9 +251,8 @@ class _LoginScreenState extends State<LoginScreen> {
           } else if (!(userModel.isCareerGoalsAdded ?? false)) {
             Get.offAllNamed(Routes.onboardingScreen,
                 arguments: {"isFromLogin": true, "page": 2});
-          } else if (((userModel.roleExperience??[]).isEmpty)) {
+          } else if (((userModel.roleExperience ?? []).isEmpty)) {
             Get.offAllNamed(Routes.onboardingScreen,
-
                 arguments: {"isFromLogin": true, "page": 3});
           } else {
             Get.offAllNamed(Routes.homeScreen);

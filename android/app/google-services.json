@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "584825692991",
+    "project_id": "dev-showphaze",
+    "storage_bucket": "dev-showphaze.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:584825692991:android:66b1ede9958ea7965e698a",
+        "android_client_info": {
+          "package_name": "com.app.dev_showphaze"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBBygCklafsnXlyOnnvPtNqq1WjbKq_mgE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:584825692991:android:91f0a50cd71760545e698a",
+        "android_client_info": {
+          "package_name": "com.app.showphaze"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBBygCklafsnXlyOnnvPtNqq1WjbKq_mgE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

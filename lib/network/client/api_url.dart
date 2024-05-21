@@ -19,4 +19,8 @@ class ApiUrls {
 
   static String viewOpportunities = '${baseUrlV2}viewOpportunities';
 
+  static String generateOTPForgotPassword = '${baseUrlV2}generateOTPForgotPassword';
+
+  static String otpVerification = '${baseUrlV2}OtpVerification';
+
 }
