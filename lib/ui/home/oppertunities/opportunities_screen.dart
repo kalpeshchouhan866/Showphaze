@@ -7,6 +7,7 @@ import 'package:showphaze/ui/home/controller/home_controller.dart';
 import 'package:showphaze/ui/home/oppertunities/opportunities_detail_screen.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_text.dart';
+import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
 
 class OpportunitiesScreen extends StatefulWidget {
@@ -20,7 +21,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
 
-  HomeController homeController= Get.put(HomeController());
+  HomeController homeController = Get.put(HomeController());
 
   @override
   void initState() {
@@ -83,122 +84,75 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
             Expanded(
                 child: TabBarView(
                     physics: NeverScrollableScrollPhysics(),
-                    controller: tabController, children: [
-                  Obx(
-                    () {
-                      return ListView.builder(
-                          shrinkWrap: true,
-                          itemCount: homeController.notRespondingList.length,
-                          itemBuilder: (context, index) {
-                            OpportunitiesModel model =homeController.notRespondingList[index];
-                            return InkWell(
-                              onTap: (){
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(builder: (context) => OpportunitiesDetailScreen()),
-                                );
-                                // Get.toNamed(Routes.opportunitiesDetailScreen);
-                              },
-                              child: Container(
-                                padding:
-                                EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-                                margin: EdgeInsets.only(bottom: 10),
-                                decoration: BoxDecoration(
-                                    color: index.isEven
-                                        ? whiteColor.withAlpha(30)
-                                        : Colors.transparent,
-                                    border: Border.all(
-                                        color: whiteColor.withAlpha(30), width: 1.5),
-                                    borderRadius: BorderRadius.circular(5)),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                        child: CustomText(
-                                          text: '4.29.24 - 5.5.24',
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w300,
-                                          textSize: 10,
-                                        )),
-                                    Expanded(
-                                        child: CustomText(
-                                          text: 'Kentucky Derby Lighting Assist',
-                                          textAlign: TextAlign.center,
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w300,
-                                          textSize: 10,
-                                        )),
-                                    Expanded(
-                                        child: CustomText(
-                                          text: 'Louisville, KY Churchill Downs',
-                                          textAlign: TextAlign.end,
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w300,
-                                          textSize: 10,
-                                        ))
-                                  ],
-                                ),
-                              ),
-                            );
-                          });
-                    }
-                  ),
-                      commonList()
-            ]))
+                    controller: tabController,
+                    children: [
+                  Obx(() {
+                    return commonList(homeController.notRespondingList);
+                  }),
+                  Obx(() {
+                    return commonList(homeController.appliedList);
+                  }),
+                ]))
           ],
         ),
       ),
     );
   }
 
-  commonList(){
+  commonList(List<OpportunitiesModel> list) {
     return ListView.builder(
         shrinkWrap: true,
-        itemCount: 8,
+        itemCount: list.length,
         itemBuilder: (context, index) {
+          OpportunitiesModel model = list[index];
           return InkWell(
-            onTap: (){
+            onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => OpportunitiesDetailScreen()),
+                MaterialPageRoute(
+                    builder: (context) => OpportunitiesDetailScreen()),
               );
               // Get.toNamed(Routes.opportunitiesDetailScreen);
             },
             child: Container(
-              padding:
-              EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+              padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
               margin: EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(
                   color: index.isEven
                       ? whiteColor.withAlpha(30)
                       : Colors.transparent,
-                  border: Border.all(
-                      color: whiteColor.withAlpha(30), width: 1.5),
+                  border:
+                      Border.all(color: whiteColor.withAlpha(30), width: 1.5),
                   borderRadius: BorderRadius.circular(5)),
               child: Row(
                 children: [
                   Expanded(
                       child: CustomText(
-                        text: '4.29.24 - 5.5.24',
-                        textColor: whiteColor,
-                        fontWeight: FontWeight.w300,
-                        textSize: 10,
-                      )),
+                    text: CustomWidgets.formattedStringDate2(
+                            model.startDate ?? "") +
+                        " - " +
+                        CustomWidgets.formattedStringDate2(
+                            model.updatedDate ?? ""),
+                    textColor: whiteColor,
+                    fontWeight: FontWeight.w300,
+                    textSize: 10,
+                  )),
                   Expanded(
                       child: CustomText(
-                        text: 'Kentucky Derby Lighting Assist',
-                        textAlign: TextAlign.center,
-                        textColor: whiteColor,
-                        fontWeight: FontWeight.w300,
-                        textSize: 10,
-                      )),
+                    text: "${model.firstName ?? ""} ${model.lastName ?? ""}",
+                    textAlign: TextAlign.center,
+                    textColor: whiteColor,
+                    fontWeight: FontWeight.w300,
+                    textSize: 10,
+                  )),
                   Expanded(
                       child: CustomText(
-                        text: 'Louisville, KY Churchill Downs',
-                        textAlign: TextAlign.end,
-                        textColor: whiteColor,
-                        fontWeight: FontWeight.w300,
-                        textSize: 10,
-                      ))
+                    text: model.location ?? "",
+                    textAlign: TextAlign.end,
+                    textColor: whiteColor,
+                    fontWeight: FontWeight.w300,
+                    textSize: 10,
+                  ))
                 ],
               ),
             ),

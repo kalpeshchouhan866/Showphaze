@@ -66,6 +66,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void initState() {
     super.initState();
     onboardingController.hitGetPositionsApi();
+    onboardingController.imageFile.value = File("");
 
     isFromLogin = Get.arguments["isFromLogin"] ?? false;
     jumpToPage = Get.arguments["page"] ?? 0;
@@ -93,6 +94,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     postalCodeController.text = userModel.zipCode ?? "";
     companyNameController.text = userModel.companyName ?? "";
     einNumberController.text = (userModel.einNumber ?? 0).toString();
+
+    if (userModel.ownCompany ?? false) {
+      onboardingController.radioOption.value = 0;
+    }
+
+    if (userModel.workIndividual ?? false) {
+      onboardingController.radioOption.value = 1;
+    }
 
     listRolesController.text = userModel.rolesWorked ?? "";
     whatPreferController.text = userModel.preferredPiecesOfGear ?? "";
@@ -351,6 +360,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       hintText: "Enter phone number",
                       textInputType: TextInputType.number,
                       textInputAction: TextInputAction.next,
+                      maxLength: 10,
                     ),
                   ),
                 ],
@@ -732,6 +742,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
     if (numberController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter phone number");
+      return false;
+    }
+    if (numberController.text.length<10) {
+      CustomWidgets.errorSnackBar(content: "Please enter valid phone number");
+      return false;
+    }
+    if (addressController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter mailing address");
       return false;
     }
     if (cityController.text.trim().isEmpty) {
@@ -1273,7 +1291,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     for (var element in onboardingController.positionsList) {
       experienceArrayObject.add({
         "role": element.positionName ?? "",
-        "experience": element.experience.toString()
+        "experience": (element.experience??0).toString()
       });
     }
 
@@ -1343,7 +1361,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               textSize: 20,
             ),
             CustomText(
-              text: "${nameController.text ?? ""} ${lastNameController.text ?? ""}",
+              text:
+                  "${nameController.text ?? ""} ${lastNameController.text ?? ""}",
               textColor: const Color(0xff00BFCD),
               fontWeight: FontWeight.w500,
               textSize: 20,

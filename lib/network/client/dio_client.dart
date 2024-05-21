@@ -85,7 +85,6 @@ class DioClient {
       headers: {
         'Accept': "application/json",
         'Authorization': token,
-        'Content-Type': 'multipart/form-data'
       },
     );
 
