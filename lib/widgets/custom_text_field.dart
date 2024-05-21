@@ -129,41 +129,41 @@ class CustomTextField extends StatelessWidget {
                             horizontal: underLine ? 0 : 12,
                             vertical: isTab ? 10 : 0)
                         : isAddedSurfix
-                            ? const EdgeInsets.fromLTRB(12, 0, 30, 0)
-                            : EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: maxLines != null ? 10 : 0)),
+                        ? const EdgeInsets.fromLTRB(12, 0, 30, 0)
+                        : EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: maxLines != null ? 10 : 0)),
                 border: underLine
                     ? UnderlineInputBorder(
                         borderSide: BorderSide(
                             color: fillColor ??
                                 (isDark ? whiteColor : whiteColor)))
                     : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(borderRadius ?? 5),
-                        borderSide: BorderSide(
-                            color: fillColor ??
-                                (isDark ? whiteColor : whiteColor))),
+                    borderRadius: BorderRadius.circular(borderRadius ?? 5),
+                    borderSide: BorderSide(
+                        color: fillColor ??
+                            (isDark ? whiteColor : whiteColor))),
                 enabledBorder: underLine
                     ? UnderlineInputBorder(
                         borderSide: BorderSide(
                             color: fillColor ??
                                 (isDark ? whiteColor : whiteColor)))
                     : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(borderRadius ?? 5),
-                        borderSide: BorderSide(
-                            color: fillColor ??
-                                (isDark ? whiteColor : whiteColor))),
+                    borderRadius: BorderRadius.circular(borderRadius ?? 5),
+                    borderSide: BorderSide(
+                        color: fillColor ??
+                            (isDark ? whiteColor : whiteColor))),
                 focusedBorder: underLine
                     ? UnderlineInputBorder(
                         borderSide: BorderSide(
                             color: fillColor ??
                                 (isDark ? whiteColor : whiteColor)))
                     : OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(borderRadius ?? 5),
-                        borderSide: BorderSide(
-                          color:
-                              fillColor ?? (isDark ? whiteColor : whiteColor),
-                        )),
+                    borderRadius: BorderRadius.circular(borderRadius ?? 5),
+                    borderSide: BorderSide(
+                      color:
+                      fillColor ?? (isDark ? whiteColor : whiteColor),
+                    )),
                 disabledBorder: underLine
                     ? UnderlineInputBorder(
                         borderSide: BorderSide(
@@ -191,17 +191,17 @@ class CustomTextField extends StatelessWidget {
                 filled: true,
                 suffixIcon: suffixIcon != null
                     ? InkWell(
-                        onTap: onTapSurfix,
-                        child: Container(
-                          height: 30,
-                          width: 30,
-                          padding: suffixPadding ?? const EdgeInsets.all(14),
-                          child: Image(
-                            image: AssetImage(suffixIcon ?? ""),
-                            color: isDark ? Colors.white : surfixIconColor,
-                          ),
-                        ),
-                      )
+                  onTap: onTapSurfix,
+                  child: Container(
+                    height: 30,
+                    width: 30,
+                    padding: suffixPadding ?? const EdgeInsets.all(12),
+                    child: Image(
+                      image: AssetImage(suffixIcon ?? ""),
+                      color: isDark ? Colors.white : surfixIconColor,
+                    ),
+                  ),
+                )
                     : null,
                 prefixIcon: prefixIcon != null
                     ? Container(

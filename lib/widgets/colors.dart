@@ -18,7 +18,7 @@ const lightTextColor = Color(0xff5E5E5E);
 const bgColor = Color(0xffF8F8FF);
 
 
-const redColor = Color(0xffd42020);
+const redColor = Color(0xffAA1724);
 const pinkColor = Color(0xffD175B6);
 const nameColor = Color(0xff00BFCD);
 const greenColor = Color(0xff00EEC5);

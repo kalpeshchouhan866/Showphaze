@@ -6,6 +6,7 @@ import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/routes/constants_keys.dart';
 import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
+import 'package:showphaze/ui/authentication/security_pin_screen.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
@@ -111,12 +112,17 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               Align(
                 alignment: Alignment.centerRight,
-                child: CustomText(
-                  text: "Forgot Password?",
-                  underline: true,
-                  fontWeight: FontWeight.w400,
-                  textColor: whiteColor,
-                  textSize: 12,
+                child: InkWell(
+                  onTap: () {
+                    Get.toNamed(Routes.forgotPasswordScreen);
+                  },
+                  child: CustomText(
+                    text: "Forgot Password?",
+                    underline: true,
+                    fontWeight: FontWeight.w400,
+                    textColor: whiteColor,
+                    textSize: 12,
+                  ),
                 ),
               ),
               SizedBox(
@@ -126,6 +132,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   onTap: () {
 
                     hitLoginApi();
+                    Get.toNamed(Routes.securityPinScreen);
                   },
                   color: const Color(0xffD175B6),
                   title: "Contractor Login".toUpperCase()),

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
+import 'package:get/get.dart';
+import 'package:showphaze/routes/Routes.dart';
 import 'package:sizer/sizer.dart';
 
 import '../storage/get_storage.dart';
@@ -17,7 +19,8 @@ CommonHeading() {
       children: [
         Expanded(
           child: Image(
-            image: const AssetImage("assets/images/ic_splash_logo.png"),
+            image:
+            const AssetImage("assets/images/ic_splash_logo.png"),
             height: 4.5.h,
           ),
         ),
