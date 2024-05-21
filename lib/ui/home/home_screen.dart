@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:showphaze/ui/home/notification/notification_screen.dart';
 import 'package:showphaze/ui/home/oppertunities/opportunities_screen.dart';
 import 'package:showphaze/ui/home/resources/resources_screen.dart';
 import 'package:showphaze/ui/home/schedule/schedule_screen.dart';
@@ -46,7 +47,9 @@ class _HomeScreenState extends State<HomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.max,
           children: [
-            CommonHeading(),
+            CommonHeading(
+
+            ),
             Expanded(
                 child: PageView(
                     controller: pageController,
@@ -57,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                   OpportunitiesScreen(),
                   ScheduleScreen(),
-                  Container(),
+                  NotificationScreen(),
                   ResourceScreen()
                 ])),
             Obx(() {

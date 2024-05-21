@@ -15,5 +15,7 @@ class Routes {
   static const String opportunitiesDetailScreen = "/opportunitiesDetailScreen";
   static const String reportIssueScreen = "/reportIssueScreen";
 
+  static const String profileScreen = "/profileScreen";
+  static const String reportedIssueScreen = "/reportedIssueScreen";
 
 }

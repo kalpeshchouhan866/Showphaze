@@ -62,16 +62,21 @@ CommonHeading() {
               ),
               ClipRRect(
                 borderRadius: BorderRadius.circular(100),
-                child: Container(
-                  height: 4.5.h,
-                  width: 4.5.h,
-                  decoration: BoxDecoration(
-                      color: whiteColor,
-                      borderRadius: BorderRadius.circular(100)),
-                  child: userModel.profileImageUrl != null
-                      ? CustomWidgets.cachedNetworkImageCustom(
-                          imageUrl: userModel.profileImageUrl ?? "")
-                      : Container(),
+                child: InkWell(
+                  onTap: (){
+                    Get.toNamed(Routes.profileScreen);
+                  },
+                  child: Container(
+                    height: 4.5.h,
+                    width: 4.5.h,
+                    decoration: BoxDecoration(
+                        color: whiteColor,
+                        borderRadius: BorderRadius.circular(100)),
+                    child: userModel.profileImageUrl != null
+                        ? CustomWidgets.cachedNetworkImageCustom(
+                            imageUrl: userModel.profileImageUrl ?? "")
+                        : Container(),
+                  ),
                 ),
               ),
             ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:showphaze/ui/authentication/login_screen.dart';
 import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
+import 'package:showphaze/ui/profile/profile_screen.dart';
 import '../ui/authentication/complete_forgot_password_screen.dart';
 import '../ui/authentication/forgot_password_screen.dart';
 import '../ui/authentication/otp_verify_screen.dart';
@@ -13,6 +14,7 @@ import '../ui/home/resources/resources_detail_screen.dart';
 import '../ui/home/schedule/report_issue_screen.dart';
 import '../ui/home/schedule/schedule_detail_screen.dart';
 import '../ui/home/schedule/schedule_sow_screen.dart';
+import '../ui/profile/reported_issue_screen.dart';
 import 'Routes.dart';
 
 class RouteGenerator {
@@ -63,6 +65,12 @@ class RouteGenerator {
         break;
       case Routes.contentDetailScreen:
         widgetScreen = ContentDetailScreen();
+        break;
+      case Routes.profileScreen:
+        widgetScreen = ProfileScreen();
+        break;
+      case Routes.reportedIssueScreen:
+        widgetScreen = ReportedIssueScreen();
         break;
       default:
         widgetScreen = _errorRoute();
