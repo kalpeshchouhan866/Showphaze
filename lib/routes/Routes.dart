@@ -21,4 +21,6 @@ class Routes {
 
   static const String changePasswordScreen = "/changePasswordScreen";
 
+  static const String contactInformationScreen = "/contactInformationScreen";
+
 }

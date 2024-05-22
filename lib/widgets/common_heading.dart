@@ -5,7 +5,6 @@ import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:sizer/sizer.dart';
-
 import '../storage/get_storage.dart';
 import 'colors.dart';
 import 'custom_text.dart';
@@ -21,7 +20,7 @@ CommonHeading() {
           child: Image(
             image:
             const AssetImage("assets/images/ic_splash_logo.png"),
-            height: 4.5.h,
+            height: 5.h,
           ),
         ),
         Expanded(
@@ -29,7 +28,7 @@ CommonHeading() {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
@@ -42,7 +41,7 @@ CommonHeading() {
                         fontWeight: FontWeight.w400,
                       ),
                       CustomText(
-                        text: userModel.name ?? "",
+                        text: userModel.name ?? " User",
                         textColor: nameColor,
                         textSize: 10,
                         fontWeight: FontWeight.w400,

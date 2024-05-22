@@ -93,12 +93,17 @@ class _LoginOptionScreenState extends State<LoginOptionScreen> {
                       ),
                       Positioned.fill(
                         child: Center(
-                          child: CustomText(
-                            text: "Build Your Event Now",
-                            textColor: whiteColor,
-                            textSize: 12,
-                            fontWeight: FontWeight.w400,
-                            textAlign: TextAlign.center,
+                          child: InkWell(
+                            onTap: (){
+                              Get.toNamed(Routes.contactInformationScreen);
+                            },
+                            child: CustomText(
+                              text: "Build Your Event Now",
+                              textColor: whiteColor,
+                              textSize: 12,
+                              fontWeight: FontWeight.w400,
+                              textAlign: TextAlign.center,
+                            ),
                           ),
                         ),
                       ),

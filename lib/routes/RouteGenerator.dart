@@ -9,6 +9,7 @@ import '../ui/authentication/login_option_screen.dart';
 import '../ui/authentication/otp_verify_screen.dart';
 import '../ui/authentication/security_pin_screen.dart';
 import '../ui/authentication/splash_screen.dart';
+import '../ui/create_event/contact_information_screen.dart';
 import '../ui/home/home_screen.dart';
 import '../ui/home/oppertunities/opportunities_detail_screen.dart';
 import '../ui/home/resources/content_detail_screen.dart';
@@ -79,6 +80,9 @@ class RouteGenerator {
         break;
       case Routes.loginOptionScreen:
         widgetScreen = LoginOptionScreen();
+        break;
+      case Routes.contactInformationScreen:
+        widgetScreen = ContactInformationScreen();
         break;
       default:
         widgetScreen = _errorRoute();
