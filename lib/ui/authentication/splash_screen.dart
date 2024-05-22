@@ -41,7 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
           Get.offAllNamed(Routes.homeScreen);
         }
       } else {
-        Get.offNamed(Routes.loginScreen);
+        Get.offNamed(Routes.loginOptionScreen);
       }
     });
   }
