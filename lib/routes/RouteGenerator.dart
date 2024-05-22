@@ -4,6 +4,7 @@ import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
 import 'package:showphaze/ui/profile/profile_screen.dart';
 import '../ui/authentication/complete_forgot_password_screen.dart';
 import '../ui/authentication/forgot_password_screen.dart';
+import '../ui/authentication/login_option_screen.dart';
 import '../ui/authentication/otp_verify_screen.dart';
 import '../ui/authentication/security_pin_screen.dart';
 import '../ui/authentication/splash_screen.dart';
@@ -71,6 +72,9 @@ class RouteGenerator {
         break;
       case Routes.reportedIssueScreen:
         widgetScreen = ReportedIssueScreen();
+        break;
+      case Routes.loginOptionScreen:
+        widgetScreen = LoginOptionScreen();
         break;
       default:
         widgetScreen = _errorRoute();
