@@ -2,9 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:showphaze/network/model/positions_model.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:sizer/sizer.dart';
+import '../../../network/model/opportunities_model.dart';
 import '../../../widgets/colors.dart';
 import '../../../widgets/custom_widgets.dart';
 
@@ -17,6 +19,16 @@ class OpportunitiesDetailScreen extends StatefulWidget {
 }
 
 class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
+  OpportunitiesModel opportunitiesModel = OpportunitiesModel();
+
+  @override
+  void initState() {
+    super.initState();
+
+    opportunitiesModel =
+        OpportunitiesModel.fromJson(Get.arguments["opportunitiesModel"] ?? {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,7 +54,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                   children: [
                     InkWell(
                       onTap: () {
-                       Navigator.pop(context);
+                        Navigator.pop(context);
                       },
                       child: Image(
                         image: AssetImage("assets/images/ic_back.png"),
@@ -67,15 +79,17 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
-                        SizedBox(
-                          height: 7.h,
-                          child: CustomButton(
-                            onTap: () {},
-                            color: Color(0xff00BFCD).withAlpha(80),
-                            title: 'APPLIED',
-                            textSize: 16,
-                          ),
-                        ),
+                        (opportunitiesModel.response?.applied ?? false)
+                            ? SizedBox(
+                                height: 7.h,
+                                child: CustomButton(
+                                  onTap: () {},
+                                  color: Color(0xff00BFCD).withAlpha(80),
+                                  title: 'APPLIED',
+                                  textSize: 16,
+                                ),
+                              )
+                            : Container(),
                         SizedBox(
                           height: 2.h,
                         ),
@@ -276,7 +290,6 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                         SizedBox(
                           height: 2.h,
                         ),
-
                         Container(
                           width: double.infinity,
                           padding: EdgeInsets.all(15),

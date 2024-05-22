@@ -107,12 +107,12 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
           OpportunitiesModel model = list[index];
           return InkWell(
             onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => OpportunitiesDetailScreen()),
-              );
-              // Get.toNamed(Routes.opportunitiesDetailScreen);
+              // Navigator.push(
+              //   context,
+              //   MaterialPageRoute(
+              //       builder: (context) => OpportunitiesDetailScreen()),
+              // );
+              Get.toNamed(Routes.opportunitiesDetailScreen,arguments: ["opportunitiesModel", model.toJson()]);
             },
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
