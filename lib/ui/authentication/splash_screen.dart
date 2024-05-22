@@ -11,10 +11,6 @@ import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
 
-import '../../network/client/api_url.dart';
-import '../../network/client/dio_client.dart';
-import '../../network/model/common_models/single_model.dart';
-
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
 

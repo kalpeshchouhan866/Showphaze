@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/routes/constants_keys.dart';
 import 'package:showphaze/storage/get_storage.dart';
@@ -31,6 +32,8 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+
+  var isPasswordOn = false.obs;
 
   @override
   Widget build(BuildContext context) {
@@ -100,14 +103,25 @@ class _LoginScreenState extends State<LoginScreen> {
               SizedBox(
                 height: 1.5.h,
               ),
-              CustomTextField(
-                  controller: passwordController,
-                  heading: "Password:",
-                  hintText: "Enter password here",
-                  password: true,
-                  maxLines: 1,
-                  textInputAction: TextInputAction.done,
-                  prefixIcon: "assets/images/ic_password.png"),
+              Obx(
+                () {
+                  return CustomTextField(
+                      controller: passwordController,
+                      heading: "Password:",
+                      hintText: "Enter password here",
+                      password: !isPasswordOn.value,
+                      maxLines: 1,
+                      textInputAction: TextInputAction.done,
+                      surfixIconColor: whiteColor,
+                      onTapSurfix: () {
+                        isPasswordOn.value = !isPasswordOn.value;
+                      },
+                      suffixIcon: isPasswordOn.value
+                          ? "assets/images/ic_password_off.png"
+                          : "assets/images/ic_password_on.png",
+                      prefixIcon: "assets/images/ic_password.png");
+                }
+              ),
               SizedBox(
                 height: 1.h,
               ),
@@ -137,13 +151,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   color: const Color(0xffD175B6),
                   title: "Contractor Login".toUpperCase()),
               SizedBox(
-                height: 1.h,
+                height: 2.h,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CustomText(
-                    text: "Don’t have an account?",
+                    text: "Don’t have an account? ",
                     fontWeight: FontWeight.w400,
                     textAlign: TextAlign.center,
                     textColor: whiteColor,
@@ -155,7 +169,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           arguments: {"isFromLogin": false, "page": 0});
                     },
                     child: CustomText(
-                      text: " Register As Contractor",
+                      text: "Register As Contractor",
                       fontWeight: FontWeight.w400,
                       textAlign: TextAlign.center,
                       underline: true,
@@ -166,49 +180,20 @@ class _LoginScreenState extends State<LoginScreen> {
                 ],
               ),
               SizedBox(
-                height: 1.h,
+                height: 6.h,
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 15.w,
-                    height: 1,
-                    color: whiteColor,
-                  ),
-                  CustomText(
-                    text: " Or   ",
-                    fontWeight: FontWeight.w400,
-                    textAlign: TextAlign.center,
-                    textColor: whiteColor,
-                    textSize: 16,
-                  ),
-                  Container(
-                    width: 15.w,
-                    height: 1,
-                    color: whiteColor,
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 1.h,
-              ),
-              Row(
-                children: [
-                  Expanded(
-                      child: CustomStrokeBtn(
-                    onTap: () {},
-                    title: 'Client Login'.toUpperCase(),
-                  )),
-                  SizedBox(
-                    width: 2.w,
-                  ),
-                  Expanded(
-                      child: CustomStrokeBtn(
-                    onTap: () {},
-                    title: 'Admin Login'.toUpperCase(),
-                  )),
-                ],
+
+              InkWell(
+                onTap: () {
+                  Get.back();
+                },
+                child: CustomText(
+                  text: "Go Back",
+                  underline: true,
+                  fontWeight: FontWeight.w400,
+                  textColor: whiteColor,
+                  textSize: 12,
+                ),
               )
             ],
           ),
@@ -227,7 +212,6 @@ class _LoginScreenState extends State<LoginScreen> {
       "password": passwordController.text.trim(),
       "deviceToken": deviceToken
     };
-    Get.find<Storage>().storeValue("password", passwordController.text.trim());
     CustomWidgets.showLoader();
     await DioClient().post(ApiUrls.signInContractor, map).then((value) {
       Get.back();

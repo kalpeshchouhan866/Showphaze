@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:showphaze/ui/authentication/change_passswod_screen.dart';
 import 'package:showphaze/ui/authentication/login_screen.dart';
 import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
 import 'package:showphaze/ui/profile/profile_screen.dart';
@@ -71,6 +72,9 @@ class RouteGenerator {
         break;
       case Routes.reportedIssueScreen:
         widgetScreen = ReportedIssueScreen();
+        break;
+      case Routes.changePasswordScreen:
+        widgetScreen = ChangePasswordScreen();
         break;
       default:
         widgetScreen = _errorRoute();

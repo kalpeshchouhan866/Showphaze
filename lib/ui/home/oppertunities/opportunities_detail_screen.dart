@@ -6,6 +6,8 @@ import 'package:showphaze/network/model/positions_model.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:sizer/sizer.dart';
+import '../../../network/client/api_url.dart';
+import '../../../network/client/dio_client.dart';
 import '../../../network/model/opportunities_model.dart';
 import '../../../widgets/colors.dart';
 import '../../../widgets/custom_widgets.dart';
@@ -25,8 +27,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
   void initState() {
     super.initState();
 
-    opportunitiesModel =
-        OpportunitiesModel.fromJson(Get.arguments["opportunitiesModel"] ?? {});
+    opportunitiesModel = OpportunitiesModel.fromJson(Get.arguments ?? {});
   }
 
   @override
@@ -57,7 +58,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                         Navigator.pop(context);
                       },
                       child: Image(
-                        image: AssetImage("assets/images/ic_back.png"),
+                        image: const AssetImage("assets/images/ic_back.png"),
                         height: 4.h,
                       ),
                     ),
@@ -84,20 +85,30 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                 height: 7.h,
                                 child: CustomButton(
                                   onTap: () {},
-                                  color: Color(0xff00BFCD).withAlpha(80),
+                                  color: const Color(0xff00BFCD).withAlpha(80),
                                   title: 'APPLIED',
                                   textSize: 16,
                                 ),
                               )
-                            : Container(),
+                            : (opportunitiesModel.response?.declined ?? false)
+                                ? SizedBox(
+                                    height: 7.h,
+                                    child: CustomButton(
+                                      onTap: () {},
+                                      color: redColor.withAlpha(80),
+                                      title: 'REJECTED',
+                                      textSize: 16,
+                                    ),
+                                  )
+                                : Container(),
                         SizedBox(
                           height: 2.h,
                         ),
                         Container(
                           width: double.infinity,
-                          padding: EdgeInsets.symmetric(
+                          padding: const EdgeInsets.symmetric(
                               horizontal: 15, vertical: 15),
-                          margin: EdgeInsets.only(bottom: 10),
+                          margin: const EdgeInsets.only(bottom: 10),
                           decoration: BoxDecoration(
                               border: Border.all(
                                   color: whiteColor.withAlpha(30), width: 1.5),
@@ -131,20 +142,21 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                           decoration: BoxDecoration(
                               border: Border.all(color: pinkColor),
                               borderRadius: BorderRadius.circular(6)),
-                          padding: EdgeInsets.all(15),
+                          padding: const EdgeInsets.all(15),
                           child: Column(
                             children: [
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   CustomText(
-                                    text: 'Date Start:',
+                                    text: 'Date Start: ',
                                     textColor: pinkColor,
                                     fontWeight: FontWeight.w400,
                                     textSize: 12,
                                   ),
                                   CustomText(
-                                    text: ' Jan 14, 2024',
+                                    text: CustomWidgets.formattedStringDate(
+                                        opportunitiesModel.startDate ?? ''),
                                     textAlign: TextAlign.end,
                                     textColor: whiteColor,
                                     fontWeight: FontWeight.w400,
@@ -168,7 +180,11 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           fontWeight: FontWeight.w400,
                                         ),
                                         CustomText(
-                                          text: "12:00 pm",
+                                          text: CustomWidgets
+                                              .formattedStringDateTimeWithFormatIOS(
+                                                  opportunitiesModel.timeIn ??
+                                                      "",
+                                                  "hh:mm a"),
                                           textColor: whiteColor,
                                           textSize: 11,
                                           fontWeight: FontWeight.w400,
@@ -186,7 +202,11 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           fontWeight: FontWeight.w400,
                                         ),
                                         CustomText(
-                                          text: "12:00 pm",
+                                          text: CustomWidgets
+                                              .formattedStringDateTimeWithFormatIOS(
+                                                  opportunitiesModel.timeEnd ??
+                                                      "",
+                                                  "hh:mm a"),
                                           textColor: whiteColor,
                                           textSize: 11,
                                           fontWeight: FontWeight.w400,
@@ -212,7 +232,8 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           fontWeight: FontWeight.w400,
                                         ),
                                         CustomText(
-                                          text: "Medium",
+                                          text: opportunitiesModel.complexity ??
+                                              "",
                                           textColor: whiteColor,
                                           textSize: 11,
                                           fontWeight: FontWeight.w400,
@@ -230,7 +251,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           fontWeight: FontWeight.w400,
                                         ),
                                         CustomText(
-                                          text: "AV Black",
+                                          text: opportunitiesModel.attire ?? "",
                                           textColor: whiteColor,
                                           textSize: 11,
                                           fontWeight: FontWeight.w400,
@@ -253,7 +274,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                     fontWeight: FontWeight.w400,
                                   ),
                                   CustomText(
-                                    text: "Launch Provided",
+                                    text: opportunitiesModel.info ?? "",
                                     textColor: whiteColor,
                                     textSize: 11,
                                     fontWeight: FontWeight.w400,
@@ -275,8 +296,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                   ),
                                   Expanded(
                                     child: CustomText(
-                                      text:
-                                          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sed libero sit amet urna hendrerit sollicitudin.",
+                                      text: opportunitiesModel.comments ?? "",
                                       textColor: whiteColor,
                                       textSize: 11,
                                       fontWeight: FontWeight.w400,
@@ -292,7 +312,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                         ),
                         Container(
                           width: double.infinity,
-                          padding: EdgeInsets.all(15),
+                          padding: const EdgeInsets.all(15),
                           decoration: BoxDecoration(
                             color: pinkColor.withAlpha(100),
                             borderRadius: BorderRadius.circular(5),
@@ -314,7 +334,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                               SizedBox(
                                 height: 2.h,
                               ),
-                              Image(
+                              const Image(
                                   image: AssetImage("assets/images/ic_map.png"))
                             ],
                           ),
@@ -322,50 +342,57 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                         SizedBox(
                           height: 2.h,
                         ),
-                        Container(
-                          width: double.infinity,
-                          padding: EdgeInsets.all(15),
-                          decoration: BoxDecoration(
-                            color: whiteColor,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                          child: Column(
-                            children: [
-                              CustomText(
-                                text: 'Accept Opportunity',
-                                textColor: pinkColor,
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              Row(
-                                children: [
-                                  Expanded(
-                                      child: SizedBox(
-                                    height: 4.5.h,
-                                    child: CustomButton(
-                                      onTap: () {},
-                                      color: greenColor,
-                                      title: 'ACCEPT',
+                        (opportunitiesModel.response?.applied ?? false) ||
+                                (opportunitiesModel.response?.declined ?? false)
+                            ? Container()
+                            : Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.all(15),
+                                decoration: BoxDecoration(
+                                  color: whiteColor,
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                                child: Column(
+                                  children: [
+                                    CustomText(
+                                      text: 'Accept Opportunity',
+                                      textColor: pinkColor,
                                     ),
-                                  )),
-                                  SizedBox(
-                                    width: 2.w,
-                                  ),
-                                  Expanded(
-                                      child: SizedBox(
-                                    height: 4.5.h,
-                                    child: CustomButton(
-                                      onTap: () {},
-                                      color: pinkColor,
-                                      title: 'DENY',
+                                    SizedBox(
+                                      height: 2.h,
                                     ),
-                                  ))
-                                ],
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                            child: SizedBox(
+                                          height: 4.5.h,
+                                          child: CustomButton(
+                                            onTap: () {
+                                              hitChangeStatusApi(true);
+                                            },
+                                            color: greenColor,
+                                            title: 'ACCEPT',
+                                          ),
+                                        )),
+                                        SizedBox(
+                                          width: 2.w,
+                                        ),
+                                        Expanded(
+                                            child: SizedBox(
+                                          height: 4.5.h,
+                                          child: CustomButton(
+                                            onTap: () {
+                                              hitChangeStatusApi(false);
+                                            },
+                                            color: pinkColor,
+                                            title: 'DENY',
+                                          ),
+                                        ))
+                                      ],
+                                    )
+                                  ],
+                                ),
                               )
-                            ],
-                          ),
-                        )
                       ],
                     ),
                   ),
@@ -374,5 +401,28 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
             ),
           ),
         ));
+  }
+
+  hitChangeStatusApi(bool isApproved) async {
+    var map = {"response": isApproved ? "approved" : "declined"};
+    CustomWidgets.showLoader();
+    await DioClient()
+        .patch(
+            ApiUrls.updateOpportunityResponse +
+                (opportunitiesModel.positionId ?? ""),
+            map)
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        if (value.data["status"] == 200) {
+          if (isApproved) {
+            opportunitiesModel.response?.declined = isApproved;
+          } else {
+            opportunitiesModel.response?.applied = isApproved;
+          }
+          setState(() {});
+        }
+      }
+    });
   }
 }

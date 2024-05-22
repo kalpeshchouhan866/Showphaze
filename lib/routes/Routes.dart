@@ -18,4 +18,6 @@ class Routes {
   static const String profileScreen = "/profileScreen";
   static const String reportedIssueScreen = "/reportedIssueScreen";
 
+  static const String changePasswordScreen = "/changePasswordScreen";
+
 }

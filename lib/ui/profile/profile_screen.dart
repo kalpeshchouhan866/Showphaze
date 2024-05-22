@@ -1,11 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_button_icon.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
 import 'package:sizer/sizer.dart';
+import '../../storage/get_storage.dart';
 import '../../widgets/colors.dart';
 import '../../widgets/common_toolbar.dart';
 import '../../widgets/custom_text.dart';
@@ -19,6 +21,14 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  UserModel userModel = UserModel();
+
+  @override
+  void initState() {
+    super.initState();
+    userModel = Get.find<Storage>().restoreUserData();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -44,13 +54,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
               SizedBox(
                 height: 5.h,
               ),
-              Container(
-                height: 13.h,
-                width: 13.h,
-                decoration: BoxDecoration(
-                    color: whiteColor,
-                    border: Border.all(color: greenColor, width: 2),
-                    borderRadius: BorderRadius.circular(100)),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(100),
+                child: Container(
+                  height: 13.h,
+                  width: 13.h,
+                  decoration: BoxDecoration(
+                      color: whiteColor,
+                      borderRadius: BorderRadius.circular(100)),
+                  child: userModel.profileImageUrl != null
+                      ? CustomWidgets.cachedNetworkImageCustom(
+                          imageUrl: userModel.profileImageUrl ?? "")
+                      : Container(),
+                ),
               ),
               SizedBox(
                 height: 3.h,
@@ -66,7 +82,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     fontWeight: FontWeight.w600,
                   ),
                   CustomText(
-                    text: "Muhammad Asad",
+                    text: userModel.name ?? "",
                     textColor: nameColor,
                     textSize: 18,
                     fontWeight: FontWeight.w600,
@@ -80,11 +96,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Image(
-                    image:
-                        const AssetImage("assets/images/ic_pink_check_box.png"),
-                    height: 2.5.h,
-                  ),
+                  (userModel.isTwoFactorAuthentication ?? false)
+                      ? Image(
+                          image: const AssetImage(
+                              "assets/images/ic_pink_check_box.png"),
+                          height: 2.5.h,
+                        )
+                      : Container(
+                          height: 2.5.h,
+                          width: 2.5.h,
+                          decoration: BoxDecoration(
+                              border: Border.all(color: pinkColor),
+                              borderRadius: BorderRadius.circular(4)),
+                        ),
                   SizedBox(
                     width: 2.w,
                   ),
@@ -102,25 +126,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Row(
                 children: [
                   Expanded(
-                      child: Container(
-                    height: 5.h,
-                    decoration: BoxDecoration(
-                      color: whiteColor,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Image(
-                          image: AssetImage("assets/images/ic_lock_pink.png"),
-                          height: 2.5.h,
-                        ),
-                        CustomText(
-                          text: "  Change Password",
-                          textColor: pinkColor,
-                          textSize: 10,
-                        )
-                      ],
+                      child: InkWell(
+                    onTap: () {
+                      Get.toNamed(Routes.changePasswordScreen);
+                    },
+                    child: Container(
+                      height: 5.h,
+                      decoration: BoxDecoration(
+                        color: whiteColor,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Image(
+                            image: AssetImage("assets/images/ic_lock_pink.png"),
+                            height: 2.5.h,
+                          ),
+                          CustomText(
+                            text: "  Change Password",
+                            textColor: pinkColor,
+                            textSize: 10,
+                          )
+                        ],
+                      ),
                     ),
                   )),
                   SizedBox(
@@ -179,7 +208,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         Expanded(
                           child: CustomText(
-                            text: "Lorem ipsum dolor",
+                            text: userModel.mailingAddress ?? "",
                             textColor: whiteColor,
                             textSize: 11,
                             fontWeight: FontWeight.w300,
@@ -202,7 +231,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         Expanded(
                           child: CustomText(
-                            text: "ABC",
+                            text: userModel.companyName ?? "",
                             textColor: whiteColor,
                             textSize: 11,
                             fontWeight: FontWeight.w300,
@@ -225,7 +254,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         Expanded(
                           child: CustomText(
-                            text: "1234",
+                            text: userModel.einNumber != 0
+                                ? userModel.einNumber.toString()
+                                : "",
                             textColor: whiteColor,
                             textSize: 11,
                             fontWeight: FontWeight.w300,
@@ -248,7 +279,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         Expanded(
                           child: CustomText(
-                            text: "abc@xyz.com",
+                            text: userModel.email ?? "",
                             textColor: whiteColor,
                             textSize: 11,
                             fontWeight: FontWeight.w300,
@@ -271,7 +302,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         Expanded(
                           child: CustomText(
-                            text: "12 Jan, 2023",
+                            text: CustomWidgets.formattedStringDate(
+                                userModel.createdAt ?? ""),
                             textColor: whiteColor,
                             textSize: 11,
                             fontWeight: FontWeight.w300,
@@ -294,7 +326,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         Expanded(
                           child: CustomText(
-                            text: "+123 456 7890",
+                            text: userModel.mobile ?? "",
                             textColor: whiteColor,
                             textSize: 11,
                             fontWeight: FontWeight.w300,
@@ -315,7 +347,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               SizedBox(
                 height: 2.h,
               ),
-              CustomStrokeBtn(onTap: () {}, title: "LOGOUT"),
+              CustomStrokeBtn(
+                  onTap: () {
+                    Get.find<Storage>().clearData();
+                    Get.offAllNamed(Routes.loginScreen);
+                  },
+                  title: "LOGOUT"),
               SizedBox(
                 height: 2.h,
               ),
