@@ -350,7 +350,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               CustomStrokeBtn(
                   onTap: () {
                     Get.find<Storage>().clearData();
-                    Get.offAllNamed(Routes.loginScreen);
+                    Get.offAllNamed(Routes.loginOptionScreen);
                   },
                   title: "LOGOUT"),
               SizedBox(
