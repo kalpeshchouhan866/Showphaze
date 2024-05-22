@@ -1,0 +1,238 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:showphaze/widgets/custom_text_field.dart';
+import 'package:sizer/sizer.dart';
+
+import '../../../widgets/colors.dart';
+import '../../../widgets/custom_text.dart';
+import '../../../widgets/custom_widgets.dart';
+
+class NotificationScreen extends StatefulWidget {
+  const NotificationScreen({super.key});
+
+  @override
+  State<NotificationScreen> createState() => _NotificationScreenState();
+}
+
+class _NotificationScreenState extends State<NotificationScreen>
+    with SingleTickerProviderStateMixin {
+  late TabController tabController;
+
+  @override
+  void initState() {
+    tabController = TabController(length: 2, vsync: this);
+    tabController.addListener(() {
+      setState(() {});
+    });
+    super.initState();
+  }
+
+  final dateFromController = TextEditingController();
+  final dateToController = TextEditingController();
+
+  DateTime selectedDate = DateTime.now();
+
+  Future<void> _selectDate(BuildContext context, bool fromDate) async {
+    final DateTime? picked = await showDatePicker(
+        context: context,
+        initialDate: DateTime.now(),
+        firstDate: DateTime(2015, 8),
+        lastDate: DateTime(3000));
+    if (picked != null && picked != selectedDate) {
+      setState(() {
+        selectedDate = picked;
+        if (fromDate) {
+          dateFromController.text =
+              CustomWidgets.formattedStringDate(selectedDate.toIso8601String());
+        } else {
+          dateToController.text =
+              CustomWidgets.formattedStringDate(selectedDate.toIso8601String());
+        }
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomWidgets.noAppBar(),
+      backgroundColor: Colors.transparent,
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 15),
+        child: Column(
+          children: [
+            Center(
+                child: CustomText(
+              text: "Notifications".toUpperCase(),
+              textColor: greenColor,
+              fontWeight: FontWeight.w500,
+              textSize: 20,
+            )),
+            SizedBox(
+              height: 1.5.h,
+            ),
+            Container(
+              height: 5.5.h,
+              decoration: BoxDecoration(
+                  border: Border.all(color: pinkColor, width: 2),
+                  borderRadius: BorderRadius.circular(5)),
+              child: TabBar(
+                  indicatorSize: TabBarIndicatorSize.tab,
+                  labelStyle: TextStyle(
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: "Kanit"),
+                  dividerColor: Colors.transparent,
+                  indicator: const BoxDecoration(
+                    color: pinkColor,
+                  ),
+                  labelColor: whiteColor,
+                  unselectedLabelColor: whiteColor,
+                  controller: tabController,
+                  tabs: const [
+                    Tab(
+                      text: 'All Notifications',
+                    ),
+                    Tab(
+                      text: 'Unread',
+                    ),
+                  ]),
+            ),
+
+            Expanded(
+                child: TabBarView(
+                    physics: const NeverScrollableScrollPhysics(),
+                    controller: tabController,
+                    children: [
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(
+                        height: 2.h,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: InkWell(
+                              onTap: () {
+                                _selectDate(context, true);
+                              },
+                              child: CustomTextField(
+                                controller: dateFromController,
+                                enabled: false,
+                                hintText: "Select Date",
+                                heading: "Date From",
+                                suffixIcon: "assets/images/ic_calender.png",
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            width: 3.w,
+                          ),
+                          Expanded(
+                            child: InkWell(
+                              onTap: () {
+                                _selectDate(context, false);
+                              },
+                              child: CustomTextField(
+                                controller: dateToController,
+                                enabled: false,
+                                hintText: "Select Date",
+                                heading: "Date To",
+                                suffixIcon: "assets/images/ic_calender.png",
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      commonListView()
+                    ],
+                  ),
+                      commonListView()
+                ]))
+          ],
+        ),
+      ),
+    );
+  }
+
+  commonListView() {
+    return Expanded(
+      child: ListView.builder(
+          shrinkWrap: true,
+          itemCount: 8,
+          itemBuilder: (context, index) {
+            return Column(
+              children: [
+                index == 0 || index == 3
+                    ? Column(
+                        children: [
+                          SizedBox(
+                            height: 2.h,
+                          ),
+                          CustomText(
+                            text: 'May 12, 2024 - 10:00 AM',
+                            textAlign: TextAlign.end,
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w300,
+                            textSize: 9,
+                          ),
+                        ],
+                      )
+                    : Container(),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                  margin: const EdgeInsets.only(top: 10),
+                  decoration: BoxDecoration(
+                      color: index.isEven
+                          ? greenColor.withAlpha(90)
+                          : whiteColor.withAlpha(30),
+                      border: Border.all(
+                          color: whiteColor.withAlpha(30), width: 1.5),
+                      borderRadius: BorderRadius.circular(5)),
+                  child: Row(
+                    children: [
+                      Image(
+                        image: AssetImage("assets/images/ic_calender.png"),
+                        height: 4.5.h,
+                      ),
+                      SizedBox(
+                        width: 3.w,
+                      ),
+                      Expanded(
+                          child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomText(
+                            text: "Notification Title",
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w500,
+                            textSize: 10,
+                          ),
+                          CustomText(
+                            text:
+                                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. arcu.',
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w300,
+                            textSize: 10,
+                          ),
+                          CustomText(
+                            text: 'May 12, 2024 - 10:00 AM',
+                            textAlign: TextAlign.end,
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w300,
+                            textSize: 9,
+                          ),
+                        ],
+                      ))
+                    ],
+                  ),
+                ),
+              ],
+            );
+          }),
+    );
+  }
+}
