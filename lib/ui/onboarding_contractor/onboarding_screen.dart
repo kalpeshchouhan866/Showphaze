@@ -352,7 +352,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         textInputAction: TextInputAction.next,
                         maxLines: 1,
                         enabled: !onboardingController.isDisableEmail.value,
-                        isDisableText: onboardingController.isDisableEmail.value,
+                        isDisableText:
+                            onboardingController.isDisableEmail.value,
                       );
                     }),
                   ),
@@ -424,13 +425,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Row(
                 children: [
                   Expanded(
-                    child: CustomTextField(
-                      controller: companyNameController,
-                      heading: "Company Name",
-                      hintText: "Enter your business name",
-                      textInputType: TextInputType.text,
-                      textInputAction: TextInputAction.next,
-                    ),
+                    child: Obx(() {
+                      return CustomTextField(
+                        controller: companyNameController,
+                        heading: "Company Name",
+                        hintText: "Enter your business name",
+                        textInputType: TextInputType.text,
+                        textInputAction: TextInputAction.next,
+                        showOptional: onboardingController.radioOption.value == 1,
+                      );
+                    }),
                   ),
                   SizedBox(
                     width: 1.5.h,
@@ -715,7 +719,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     CustomWidgets.showLoader();
     if (onboardingController.isDisableEmail.value) {
       await DioClient()
-          .putMultipart("${ApiUrls.personalInfo}/${userModel.id??""}", formData)
+          .putMultipart(
+              "${ApiUrls.personalInfo}/${userModel.id ?? ""}", formData)
           .then((value) {
         Get.back();
         if (value != null) {
@@ -796,9 +801,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       CustomWidgets.errorSnackBar(content: "Please enter zip code");
       return false;
     }
-    if (companyNameController.text.trim().isEmpty) {
-      CustomWidgets.errorSnackBar(content: "Please enter company name");
-      return false;
+    if (onboardingController.radioOption.value == 0) {
+      if (companyNameController.text.trim().isEmpty) {
+        CustomWidgets.errorSnackBar(content: "Please enter company name");
+        return false;
+      }
     }
     if (einNumberController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter ein number");

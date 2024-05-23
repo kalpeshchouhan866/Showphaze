@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:showphaze/ui/admin/admin_main_screen.dart';
 import 'package:showphaze/ui/authentication/change_passswod_screen.dart';
 import 'package:showphaze/ui/authentication/login_screen.dart';
 import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
 import 'package:showphaze/ui/profile/profile_screen.dart';
+import '../ui/admin/home/event_deatil_screen.dart';
 import '../ui/authentication/complete_forgot_password_screen.dart';
 import '../ui/authentication/forgot_password_screen.dart';
 import '../ui/authentication/login_option_screen.dart';
@@ -79,6 +81,14 @@ class RouteGenerator {
         break;
       case Routes.loginOptionScreen:
         widgetScreen = LoginOptionScreen();
+        break;
+
+      ///Admin side screens
+      case Routes.adminHomeScreen:
+        widgetScreen = AdminMainScreen();
+        break;
+      case Routes.eventDetailScreen:
+        widgetScreen = EventDetailScreen();
         break;
       default:
         widgetScreen = _errorRoute();

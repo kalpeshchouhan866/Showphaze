@@ -127,7 +127,9 @@ class _LoginOptionScreenState extends State<LoginOptionScreen> {
                     ),
                     Expanded(
                         child: CustomButton(
-                            onTap: () {},
+                            onTap: () {
+                              Get.toNamed(Routes.adminHomeScreen);
+                            },
                             color: Color(0xff00A4CC),
                             title: "Admin Login"))
                   ],

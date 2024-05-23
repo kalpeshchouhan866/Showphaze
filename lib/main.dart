@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:showphaze/routes/RouteGenerator.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/storage/get_storage.dart';
+import 'package:showphaze/ui/admin/home/event_deatil_screen.dart';
 import 'package:sizer/sizer.dart';
 
 import 'network/notifications_services.dart';
@@ -30,35 +31,37 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
       return GetMaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          appBarTheme: const AppBarTheme(
-              systemOverlayStyle: SystemUiOverlayStyle.light),
-          fontFamily: 'Kanit',
-          primaryColor: Colors.white,
-          brightness: Brightness.light,
-          backgroundColor: Colors.white,
-          scaffoldBackgroundColor: Colors.white,
-          dividerColor: Colors.grey,
-          cardColor: Colors.white,
-          sliderTheme: const SliderThemeData(
-            activeTrackColor: Color(0xff89CFF0),
-            inactiveTrackColor: Color(0x0c000000),
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            appBarTheme: const AppBarTheme(
+                systemOverlayStyle: SystemUiOverlayStyle.light),
+            fontFamily: 'Kanit',
+            primaryColor: Colors.white,
+            brightness: Brightness.light,
+            backgroundColor: Colors.white,
+            scaffoldBackgroundColor: Colors.white,
+            dividerColor: Colors.grey,
+            cardColor: Colors.white,
+            sliderTheme: const SliderThemeData(
+              activeTrackColor: Color(0xff89CFF0),
+              inactiveTrackColor: Color(0x0c000000),
+            ),
+            colorScheme:
+            ColorScheme.fromSwatch().copyWith(secondary: Colors.white),
+            textSelectionTheme:
+            const TextSelectionThemeData(cursorColor: Colors.white),
           ),
-          colorScheme:
-          ColorScheme.fromSwatch().copyWith(secondary: Colors.white),
-          textSelectionTheme:
-          const TextSelectionThemeData(cursorColor: Colors.white),
-        ),
-        title: 'ShowPhaze',
-        initialRoute: Routes.splashScreen,
-        navigatorObservers: [ClearFocusOnPush()],
-        defaultTransition: Transition.native,
-        onGenerateRoute: RouteGenerator.generateRoute,
+          title: 'ShowPhaze',
+          initialRoute: Routes.splashScreen,
+          navigatorObservers: [ClearFocusOnPush()],
+          defaultTransition: Transition.native,
+          onGenerateRoute: RouteGenerator.generateRoute,
+
       );
     });
   }
 }
+
 class ClearFocusOnPush extends NavigatorObserver {
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {

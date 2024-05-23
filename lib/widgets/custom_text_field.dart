@@ -1,5 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:sizer/sizer.dart';
 
 import 'colors.dart';
@@ -34,6 +36,7 @@ class CustomTextField extends StatelessWidget {
       this.isDark = false,
       this.isDisableText = false,
       this.isMultiline = false,
+      this.showOptional = false,
       this.contentPadding,
       this.height,
       this.borderRadius,
@@ -72,6 +75,7 @@ class CustomTextField extends StatelessWidget {
   final bool isDisableText;
   final bool isMultiline;
   final bool? expands;
+  final bool showOptional;
 
   final Color surfixIconColor;
 
@@ -85,13 +89,29 @@ class CustomTextField extends StatelessWidget {
       children: [
         Visibility(
           visible: (heading ?? "").isNotEmpty,
-          child: Text(
-            heading ?? "",
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w300,
-              fontSize: isTab ? 10.sp : 12.sp,
-            ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  heading ?? "",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w300,
+                    fontSize: isTab ? 10.sp : 12.sp,
+                  ),
+                ),
+              ),
+              Visibility(visible: showOptional,
+                child: Text(
+                  " (Optional)",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w300,
+                    fontSize: isTab ? 10.sp : 8.sp,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
         SizedBox(height: (heading ?? "").isNotEmpty ? .5.h : 0),

@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:showphaze/network/model/positions_model.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
@@ -29,6 +30,31 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
 
     opportunitiesModel = OpportunitiesModel.fromJson(Get.arguments ?? {});
   }
+
+  late GoogleMapController mapController;
+
+  final LatLng _currentPosition = const LatLng(37.7749, -122.4194);
+
+  final Set<Marker> _markers = {};
+
+  void _onMapCreated(GoogleMapController controller) {
+    mapController = controller;
+
+    // Add a marker at the initial position
+    setState(() {
+      _markers.add(
+        Marker(
+          markerId: MarkerId('initial_marker'),
+          position: _currentPosition,
+          infoWindow: InfoWindow(
+            title: 'San Francisco',
+            snippet: 'An interesting city',
+          ),
+        ),
+      );
+    });
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -146,21 +172,49 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                           child: Column(
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  CustomText(
-                                    text: 'Date Start: ',
-                                    textColor: pinkColor,
-                                    fontWeight: FontWeight.w400,
-                                    textSize: 12,
+                                  Expanded(
+                                    child: Row(
+                                      children: [
+                                        CustomText(
+                                          text: "Position: ",
+                                          textColor: greenColor,
+                                          textSize: 11,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        CustomText(
+                                          text: "Name here",
+                                          textColor: whiteColor,
+                                          textSize: 11,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                  CustomText(
-                                    text: CustomWidgets.formattedStringDate(
-                                        opportunitiesModel.startDate ?? ''),
-                                    textAlign: TextAlign.end,
-                                    textColor: whiteColor,
-                                    fontWeight: FontWeight.w400,
-                                    textSize: 12,
+                                  Expanded(
+                                    child: Row(
+                                      children: [
+                                        CustomText(
+                                          text: "Date Start: ",
+                                          textColor: pinkColor,
+                                          textSize: 11,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        CustomText(
+                                          text: opportunitiesModel.startDate !=
+                                              null
+                                              ? CustomWidgets
+                                              .formattedStringDate(
+                                              opportunitiesModel
+                                                  .startDate ??
+                                                  "")
+                                              : "",
+                                          textColor: whiteColor,
+                                          textSize: 11,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ],
                               ),
@@ -180,11 +234,15 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           fontWeight: FontWeight.w400,
                                         ),
                                         CustomText(
-                                          text: CustomWidgets
-                                              .formattedStringDateTimeWithFormatIOS(
-                                                  opportunitiesModel.timeIn ??
-                                                      "",
-                                                  "hh:mm a"),
+                                          text: opportunitiesModel.timeIn !=
+                                                  null
+                                              ? CustomWidgets
+                                                  .formattedStringDateTimeWithFormatIOS(
+                                                      opportunitiesModel
+                                                              .timeIn ??
+                                                          "",
+                                                      "hh:mm a")
+                                              : "",
                                           textColor: whiteColor,
                                           textSize: 11,
                                           fontWeight: FontWeight.w400,
@@ -202,11 +260,15 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           fontWeight: FontWeight.w400,
                                         ),
                                         CustomText(
-                                          text: CustomWidgets
-                                              .formattedStringDateTimeWithFormatIOS(
-                                                  opportunitiesModel.timeEnd ??
-                                                      "",
-                                                  "hh:mm a"),
+                                          text: opportunitiesModel.timeEnd !=
+                                                  null
+                                              ? CustomWidgets
+                                                  .formattedStringDateTimeWithFormatIOS(
+                                                      opportunitiesModel
+                                                              .timeEnd ??
+                                                          "",
+                                                      "hh:mm a")
+                                              : "",
                                           textColor: whiteColor,
                                           textSize: 11,
                                           fontWeight: FontWeight.w400,
@@ -334,8 +396,22 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                               SizedBox(
                                 height: 2.h,
                               ),
-                              const Image(
-                                  image: AssetImage("assets/images/ic_map.png"))
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(6),
+                                child: SizedBox(
+                                  height: 16.h,
+                                  child: GoogleMap(
+                                    zoomControlsEnabled: false,
+                                    scrollGesturesEnabled: false,
+                                    markers: _markers,
+                                    onMapCreated: _onMapCreated,
+                                    initialCameraPosition: CameraPosition(
+                                      target: _currentPosition,
+                                      zoom: 16.0,
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
                         ),

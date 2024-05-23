@@ -112,7 +112,8 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
               //   MaterialPageRoute(
               //       builder: (context) => OpportunitiesDetailScreen()),
               // );
-              Get.toNamed(Routes.opportunitiesDetailScreen,arguments:  model.toJson());
+              Get.toNamed(Routes.opportunitiesDetailScreen,
+                  arguments: model.toJson());
             },
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
