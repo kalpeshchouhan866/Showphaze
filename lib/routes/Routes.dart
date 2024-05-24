@@ -25,4 +25,7 @@ class Routes {
   ///Admin Side Screens
   static const String adminHomeScreen = "/adminHomeScreen";
   static const String eventDetailScreen = "/eventDetailScreen";
+  static const String adminPositionScreen = "/adminPositionScreen";
+  static const String estimateDetailScreen = "/estimateDetailScreen";
+  static const String viewCommentsScreen = "/viewCommentsScreen";
 }

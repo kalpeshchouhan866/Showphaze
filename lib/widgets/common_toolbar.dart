@@ -19,7 +19,7 @@ CommonToolBar() {
         ),
         Expanded(
             child: Align(
-              alignment: Alignment.centerRight,
+              alignment: Alignment.center,
               child: Image(
                             image: const AssetImage("assets/images/ic_splash_logo.png"),
                             height: 5.h,

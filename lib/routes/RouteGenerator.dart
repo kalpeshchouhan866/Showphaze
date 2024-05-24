@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:showphaze/ui/admin/admin_main_screen.dart';
+import 'package:showphaze/ui/admin/home/estimate/estimate_detail_screen.dart';
+import 'package:showphaze/ui/admin/home/estimate/view_comments_screen.dart';
+import 'package:showphaze/ui/admin/home/new_request/admin_postion_screen.dart';
 import 'package:showphaze/ui/authentication/change_passswod_screen.dart';
 import 'package:showphaze/ui/authentication/login_screen.dart';
 import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
 import 'package:showphaze/ui/profile/profile_screen.dart';
-import '../ui/admin/home/event_deatil_screen.dart';
+import '../ui/admin/home/new_request/event_deatil_screen.dart';
 import '../ui/authentication/complete_forgot_password_screen.dart';
 import '../ui/authentication/forgot_password_screen.dart';
 import '../ui/authentication/login_option_screen.dart';
@@ -89,6 +92,15 @@ class RouteGenerator {
         break;
       case Routes.eventDetailScreen:
         widgetScreen = EventDetailScreen();
+        break;
+      case Routes.adminPositionScreen:
+        widgetScreen = AdminPositionScreen();
+        break;
+      case Routes.estimateDetailScreen:
+        widgetScreen = EstimateDetailScreen();
+        break;
+      case Routes.viewCommentsScreen:
+        widgetScreen = ViewCommentsScreen();
         break;
       default:
         widgetScreen = _errorRoute();

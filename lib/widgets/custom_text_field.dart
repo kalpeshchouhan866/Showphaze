@@ -233,7 +233,7 @@ class CustomTextField extends StatelessWidget {
                         padding: const EdgeInsets.all(13),
                         child: Image(
                           image: AssetImage(prefixIcon ?? ""),
-                          color: isDark ? Colors.white : surfixIconColor,
+                          color: surfixIconColor,
                         ),
                       )
                     : null),
