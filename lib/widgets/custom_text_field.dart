@@ -37,7 +37,8 @@ class CustomTextField extends StatelessWidget {
       this.contentPadding,
       this.height,
       this.borderRadius,
-      this.expands})
+      this.expands,
+      this.borderColor = Colors.white})
       : super(key: key);
 
   final double? height;
@@ -74,6 +75,7 @@ class CustomTextField extends StatelessWidget {
   final bool? expands;
 
   final Color surfixIconColor;
+  final Color borderColor;
 
   final double? borderRadius;
 
@@ -155,7 +157,7 @@ class CustomTextField extends StatelessWidget {
                         borderRadius: BorderRadius.circular(borderRadius ?? 5),
                         borderSide: BorderSide(
                             color: fillColor ??
-                                (isDark ? whiteColor : whiteColor))),
+                                (isDark ? whiteColor : borderColor))),
                 focusedBorder: underLine
                     ? UnderlineInputBorder(
                         borderSide: BorderSide(
