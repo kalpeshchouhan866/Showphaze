@@ -16,15 +16,19 @@ class HomeController extends GetxController {
   var appliedList = <OpportunitiesModel>[].obs;
   var opportunitiesList = <OpportunitiesModel>[].obs;
 
+  var isLoading = false.obs;
+
   hitGetOpportunitiesApi() async {
+    isLoading.value = true;
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      CustomWidgets.showLoader();
+      // CustomWidgets.showLoader();
     });
 
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
     await DioClient().get("${ApiUrls.viewOpportunities}/${userModel.id}").then((value) {
-      Get.back();
+      isLoading.value = false;
+      // Get.back();
       if (value != null) {
         var response = ListResponse<OpportunitiesModel>.fromJson(
           value.data,

@@ -1,9 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
+import 'package:showphaze/ui/home/notification/controller/notification_controller.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:sizer/sizer.dart';
+import 'package:swipe_refresh/swipe_refresh.dart';
 
+import '../../../network/model/notification_model.dart';
 import '../../../widgets/colors.dart';
 import '../../../widgets/custom_text.dart';
 import '../../../widgets/custom_widgets.dart';
@@ -19,12 +23,15 @@ class _NotificationScreenState extends State<NotificationScreen>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
 
+  final notificationController = Get.put(NotificationController());
+
   @override
   void initState() {
     tabController = TabController(length: 2, vsync: this);
     tabController.addListener(() {
       setState(() {});
     });
+    notificationController.hitGetNotificationsApi();
     super.initState();
   }
 
@@ -58,121 +65,129 @@ class _NotificationScreenState extends State<NotificationScreen>
     return Scaffold(
       appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15),
-        child: Column(
-          children: [
-            Center(
-                child: CustomText(
-              text: "Notifications".toUpperCase(),
-              textColor: greenColor,
-              fontWeight: FontWeight.w500,
-              textSize: 20,
-            )),
-            SizedBox(
-              height: 1.5.h,
-            ),
-            Container(
-              height: 5.5.h,
-              decoration: BoxDecoration(
-                  border: Border.all(color: pinkColor, width: 2),
-                  borderRadius: BorderRadius.circular(5)),
-              child: TabBar(
-                  indicatorSize: TabBarIndicatorSize.tab,
-                  labelStyle: TextStyle(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
-                      fontFamily: "Kanit"),
-                  dividerColor: Colors.transparent,
-                  indicator: const BoxDecoration(
-                    color: pinkColor,
-                  ),
-                  labelColor: whiteColor,
-                  unselectedLabelColor: whiteColor,
-                  controller: tabController,
-                  tabs: const [
-                    Tab(
-                      text: 'All Notifications',
+      body: Obx(() {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 15),
+          child: Column(
+            children: [
+              Center(
+                  child: CustomText(
+                text: "Notifications".toUpperCase(),
+                textColor: greenColor,
+                fontWeight: FontWeight.w500,
+                textSize: 20,
+              )),
+              SizedBox(
+                height: 1.5.h,
+              ),
+              Container(
+                height: 5.5.h,
+                decoration: BoxDecoration(
+                    border: Border.all(color: pinkColor, width: 2),
+                    borderRadius: BorderRadius.circular(5)),
+                child: TabBar(
+                    indicatorSize: TabBarIndicatorSize.tab,
+                    labelStyle: TextStyle(
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w500,
+                        fontFamily: "Kanit"),
+                    dividerColor: Colors.transparent,
+                    indicator: const BoxDecoration(
+                      color: pinkColor,
                     ),
-                    Tab(
-                      text: 'Unread',
-                    ),
-                  ]),
-            ),
-
-            Expanded(
-                child: TabBarView(
-                    physics: const NeverScrollableScrollPhysics(),
+                    labelColor: whiteColor,
+                    unselectedLabelColor: whiteColor,
                     controller: tabController,
-                    children: [
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SizedBox(
-                        height: 2.h,
+                    tabs: const [
+                      Tab(
+                        text: 'All Notifications',
                       ),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: InkWell(
-                              onTap: () {
-                                _selectDate(context, true);
-                              },
-                              child: CustomTextField(
-                                controller: dateFromController,
-                                enabled: false,
-                                hintText: "Select Date",
-                                heading: "Date From",
-                                suffixIcon: "assets/images/ic_calender.png",
+                      Tab(
+                        text: 'Unread',
+                      ),
+                    ]),
+              ),
+              Expanded(
+                  child: TabBarView(
+                      physics: const NeverScrollableScrollPhysics(),
+                      controller: tabController,
+                      children: [
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                          height: 2.h,
+                        ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: InkWell(
+                                onTap: () {
+                                  _selectDate(context, true);
+                                },
+                                child: CustomTextField(
+                                  controller: dateFromController,
+                                  enabled: false,
+                                  hintText: "Select Date",
+                                  heading: "Date From",
+                                  suffixIcon: "assets/images/ic_calender.png",
+                                ),
                               ),
                             ),
-                          ),
-                          SizedBox(
-                            width: 3.w,
-                          ),
-                          Expanded(
-                            child: InkWell(
-                              onTap: () {
-                                _selectDate(context, false);
-                              },
-                              child: CustomTextField(
-                                controller: dateToController,
-                                enabled: false,
-                                hintText: "Select Date",
-                                heading: "Date To",
-                                suffixIcon: "assets/images/ic_calender.png",
+                            SizedBox(
+                              width: 3.w,
+                            ),
+                            Expanded(
+                              child: InkWell(
+                                onTap: () {
+                                  _selectDate(context, false);
+                                },
+                                child: CustomTextField(
+                                  controller: dateToController,
+                                  enabled: false,
+                                  hintText: "Select Date",
+                                  heading: "Date To",
+                                  suffixIcon: "assets/images/ic_calender.png",
+                                ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                      commonListView()
-                    ],
-                  ),
-                      commonListView()
-                ]))
-          ],
-        ),
-      ),
+                          ],
+                        ),
+                        commonListView(
+                            notificationController.notificationList.value)
+                      ],
+                    ),
+                    commonListView(
+                        notificationController.notificationList.value)
+                  ]))
+            ],
+          ),
+        );
+      }),
     );
   }
 
-  commonListView() {
+  Future<void> _refresh() async {
+    notificationController.hitGetNotificationsApi();
+  }
+
+  commonListView(List<dynamic> list) {
     return Expanded(
       child: ListView.builder(
           shrinkWrap: true,
-          itemCount: 8,
+          itemCount: list.length,
           itemBuilder: (context, index) {
+            final notificationModel = list[index];
             return Column(
               children: [
-                index == 0 || index == 3
+                notificationModel is String
                     ? Column(
                         children: [
                           SizedBox(
                             height: 2.h,
                           ),
                           CustomText(
-                            text: 'May 12, 2024 - 10:00 AM',
+                            text: notificationModel,
                             textAlign: TextAlign.end,
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,
@@ -180,15 +195,13 @@ class _NotificationScreenState extends State<NotificationScreen>
                           ),
                         ],
                       )
-                    : Container(),
+                    :
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                   margin: const EdgeInsets.only(top: 10),
                   decoration: BoxDecoration(
-                      color: index.isEven
-                          ? greenColor.withAlpha(90)
-                          : whiteColor.withAlpha(30),
+                      color: whiteColor.withAlpha(30),
                       border: Border.all(
                           color: whiteColor.withAlpha(30), width: 1.5),
                       borderRadius: BorderRadius.circular(5)),
@@ -206,20 +219,23 @@ class _NotificationScreenState extends State<NotificationScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CustomText(
-                            text: "Notification Title",
+                            text: notificationModel.notificationTitle ?? "",
                             textColor: whiteColor,
                             fontWeight: FontWeight.w500,
                             textSize: 10,
                           ),
                           CustomText(
                             text:
-                                'Lorem ipsum dolor sit amet, consectetur adipiscing elit. arcu.',
+                                notificationModel.notificationDescription ?? '',
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,
                             textSize: 10,
                           ),
                           CustomText(
-                            text: 'May 12, 2024 - 10:00 AM',
+                            text: notificationModel.createdAt != null
+                                ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                    notificationModel.createdAt ?? "","MMM dd, yyyy - hh:mm a")
+                                : 'May 12, 2024 - 10:00 AM',
                             textAlign: TextAlign.end,
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,

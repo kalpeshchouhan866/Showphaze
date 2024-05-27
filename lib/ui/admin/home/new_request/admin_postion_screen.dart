@@ -258,7 +258,6 @@ class _AdminPositionScreenState extends State<AdminPositionScreen> {
                       ),
                     );
                   }),
-
             ],
           ),
         ),

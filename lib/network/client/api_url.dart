@@ -27,4 +27,8 @@ class ApiUrls {
 
   static String resetPassword = '${baseUrlV2}resetPassword/';
 
+  static String getNotifications = '${baseUrlV2}getNotifications/';
+
+  static String getPositionsOfAssignedContractor = '${baseUrlV2}getPositionsOfAssignedContractor/';
+
 }

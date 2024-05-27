@@ -49,6 +49,7 @@ dependencies:
   firebase_core:
   flutter_local_notifications:
   google_maps_flutter:
+  swipe_refresh: ^1.1.2
 
 
 dev_dependencies:
