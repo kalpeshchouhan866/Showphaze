@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../network/client/api_url.dart';
 import '../../../../network/client/dio_client.dart';
@@ -18,7 +19,7 @@ class ScheduleController extends GetxController {
 
   var isLoading = false.obs;
 
-  hitGetScheduleApi(String isFrom, String date) async {
+  hitGetScheduleApi(int isFrom) async {
     bool isMonthly = false;
     bool isWeekly = false;
     bool isDaily = false;
@@ -26,25 +27,29 @@ class ScheduleController extends GetxController {
       CustomWidgets.showLoader();
     });
 
-    if (isFrom == "monthly") {
+    if (isFrom == 0) {
       isMonthly = true;
     }
-    if (isFrom == "weekly") {
+    if (isFrom == 1) {
       isWeekly = true;
     }
-    if (isFrom == "daily") {
+    if (isFrom == 2) {
       isDaily = true;
     }
 
     String apiUrl = "";
 
     if (isMonthly) {
+      String date = DateFormat('MM-yyyy').format(selectedDate.value);
+
       apiUrl = "${ApiUrls.getPositionsOfAssignedContractor}?month=$date";
     }
     if (isWeekly) {
+      String date = DateFormat('MM-yyyy').format(selectedDate.value);
       apiUrl = "${ApiUrls.getPositionsOfAssignedContractor}?week=$date";
     }
     if (isDaily) {
+      String date =  DateFormat('yyyy-MM-dd').format(selectedDate.value);
       apiUrl = "${ApiUrls.getPositionsOfAssignedContractor}?daily=$date";
     }
 

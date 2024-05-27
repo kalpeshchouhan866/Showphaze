@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/routes/Routes.dart';
+import 'package:showphaze/ui/home/schedule/controller/schedule_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
 import 'package:showphaze/widgets/custom_button.dart';
@@ -21,11 +22,13 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
 
+  ScheduleController scheduleController = Get.put(ScheduleController());
+
   @override
   void initState() {
     tabController = TabController(length: 2, vsync: this);
     tabController.addListener(() {
-      setState(() {});
+      scheduleController.hitGetScheduleApi(tabController.index);
     });
     super.initState();
   }
