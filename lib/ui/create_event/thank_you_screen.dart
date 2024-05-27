@@ -1,0 +1,203 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:showphaze/widgets/custom_widgets.dart';
+import 'package:get/get.dart';
+import 'package:sizer/sizer.dart';
+import '../../routes/Routes.dart';
+import '../../widgets/colors.dart';
+import '../../widgets/custom_button.dart';
+import '../../widgets/custom_text.dart';
+
+class ThankYouScreen extends StatefulWidget {
+  const ThankYouScreen({super.key});
+
+  @override
+  State<ThankYouScreen> createState() => _ThankYouScreenState();
+}
+
+class _ThankYouScreenState extends State<ThankYouScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return  Scaffold(
+      appBar: CustomWidgets.noAppBar(),
+      body: Container(
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("assets/images/bg_login_options.png"),
+            fit: BoxFit.cover,
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(15),
+          child: Column(
+            children: [
+
+              Image(
+                image: const AssetImage(
+                  "assets/images/ic_splash_logo.png",
+                ),
+                height: 15.h,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      CustomText(
+                        text: "Guest",
+                        textColor: whiteColor,
+                        textSize: 13,
+                        fontWeight: FontWeight.w400,
+                      ),
+                      CustomText(
+                        text: "Login As Client",
+                        textColor: greenColor,
+                        textSize: 12,
+                        underline: true,
+                        fontWeight: FontWeight.w300,
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    width: 1.5.w,
+                  ),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(100),
+                    child: InkWell(
+                      onTap: () {
+                        Get.toNamed(Routes.profileScreen);
+                      },
+                      child: Container(
+                        height: 6.h,
+                        width: 6.h,
+                        decoration: BoxDecoration(
+                            color: whiteColor,
+                            borderRadius: BorderRadius.circular(100)),
+                        child:  Image(
+                            image: AssetImage(
+                                'assets/images/ic_user_placeholder.png')),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height:3.h,
+              ),
+
+              Expanded(
+                child: Container(
+                  decoration: BoxDecoration(border: Border.all(color: pinkColor),
+                  borderRadius: BorderRadius.circular(6)),
+                  padding: EdgeInsets.all(15),
+
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+
+                      CustomText(
+                        text: "Your event details has been submitted.",
+                        fontWeight: FontWeight.w400,
+                        textAlign: TextAlign.center,
+                        textColor: whiteColor,
+                        textSize: 12,
+                      ),
+                      SizedBox(
+                        height:8.h,
+                      ),
+                      CustomText(
+                        text: "Thank You!",
+                        fontWeight: FontWeight.w500,
+                        textAlign: TextAlign.center,
+                        textColor: whiteColor,
+                        textSize: 30,
+                      ),
+                      SizedBox(
+                        height: 7.h,
+                      ),
+                      CustomText(
+                        text: "A summary has been sent to your email address. We will be in touch shortly with further details and next steps.",
+                        fontWeight: FontWeight.w400,
+                        textAlign: TextAlign.center,
+                        textColor: whiteColor,
+                        textSize: 12,
+                      ),
+                      SizedBox(
+                        height: 10.h,
+                      ),
+                      CustomText(
+                        text: "Contact Us for Logistics Solutions",
+                        fontWeight: FontWeight.w400,
+                        textAlign: TextAlign.center,
+                        textColor: pinkColor,
+                        underline: true,
+                        textSize: 12,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: CustomButton(
+                        onTap: () {
+
+                        },
+                        color: whiteColor,
+                        title: 'Back Home',
+                        textColor: pinkColor,
+                      ),
+                    ),
+                    SizedBox(
+                      width: 4.w,
+                    ),
+                    Expanded(
+                      child:
+                      InkWell(
+                        onTap: (){
+
+                        },
+                        child: SizedBox(
+                          height: 5.5.h,
+                          child: Stack(
+                            children: [
+                              const Image(
+                                image: AssetImage("assets/images/ic_gredient_btn.png"),
+                                height: double.infinity,
+                                fit: BoxFit.fill,
+                              ),
+                              Positioned.fill(
+                                child: Center(
+                                  child: CustomText(
+                                    text: "Create New Event",
+                                    textColor: whiteColor,
+                                    textSize: 12,
+                                    fontWeight: FontWeight.w400,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

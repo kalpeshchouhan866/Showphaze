@@ -28,4 +28,11 @@ class Routes {
   static const String adminPositionScreen = "/adminPositionScreen";
   static const String estimateDetailScreen = "/estimateDetailScreen";
   static const String viewCommentsScreen = "/viewCommentsScreen";
+  static const String contactInformationScreen = "/contactInformationScreen";
+  static const String thankYouScreen = "/thankYouScreen";
+
+  static const String clientMainScreen = "/clientMainScreen";
+  static const String submittedEventDetailScreen = "/submittedEventDetailScreen";
+  static const String actionRequireDetailScreen = "/actionRequireDetailScreen";
+
 }
