@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:showphaze/routes/RouteGenerator.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/storage/get_storage.dart';
+import 'package:showphaze/widgets/colors.dart';
 import 'package:sizer/sizer.dart';
 
 import 'network/notifications_services.dart';
@@ -39,7 +40,7 @@ class MyApp extends StatelessWidget {
           brightness: Brightness.light,
           backgroundColor: Colors.white,
           scaffoldBackgroundColor: Colors.white,
-          dividerColor: Colors.grey,
+          dividerColor: pinkColor,
           cardColor: Colors.white,
           sliderTheme: const SliderThemeData(
             activeTrackColor: Color(0xff89CFF0),

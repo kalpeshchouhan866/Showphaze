@@ -22,5 +22,10 @@ class Routes {
   static const String changePasswordScreen = "/changePasswordScreen";
 
   static const String contactInformationScreen = "/contactInformationScreen";
+  static const String thankYouScreen = "/thankYouScreen";
+
+  static const String clientMainScreen = "/clientMainScreen";
+  static const String submittedEventDetailScreen = "/submittedEventDetailScreen";
+  static const String actionRequireDetailScreen = "/actionRequireDetailScreen";
 
 }

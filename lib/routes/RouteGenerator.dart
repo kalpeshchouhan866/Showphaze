@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:showphaze/ui/authentication/change_passswod_screen.dart';
 import 'package:showphaze/ui/authentication/login_screen.dart';
+import 'package:showphaze/ui/client_side/client_main_screen.dart';
+import 'package:showphaze/ui/create_event/thank_you_screen.dart';
 import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
 import 'package:showphaze/ui/profile/profile_screen.dart';
 import '../ui/authentication/complete_forgot_password_screen.dart';
@@ -9,6 +11,8 @@ import '../ui/authentication/login_option_screen.dart';
 import '../ui/authentication/otp_verify_screen.dart';
 import '../ui/authentication/security_pin_screen.dart';
 import '../ui/authentication/splash_screen.dart';
+import '../ui/client_side/home/action_require_detail_screen.dart';
+import '../ui/client_side/home/submitted_event_detail_screen.dart';
 import '../ui/create_event/contact_information_screen.dart';
 import '../ui/home/home_screen.dart';
 import '../ui/home/oppertunities/opportunities_detail_screen.dart';
@@ -46,43 +50,55 @@ class RouteGenerator {
         widgetScreen = const ScheduleDetailScreen();
         break;
       case Routes.reportIssueScreen:
-        widgetScreen = ReportIssueScreen();
+        widgetScreen = const ReportIssueScreen();
         break;
       case Routes.securityPinScreen:
-        widgetScreen = SecurityPinScreen();
+        widgetScreen = const SecurityPinScreen();
         break;
       case Routes.forgotPasswordScreen:
-        widgetScreen = ForgotPasswordScreen();
+        widgetScreen = const ForgotPasswordScreen();
         break;
       case Routes.otpVerifyScreen:
-        widgetScreen = OtpVerifyScreen();
+        widgetScreen = const OtpVerifyScreen();
         break;
       case Routes.completeForgotPasswordScreen:
-        widgetScreen = CompleteForgotPasswordScreen();
+        widgetScreen = const CompleteForgotPasswordScreen();
         break;
       case Routes.scheduleSowScreen:
-        widgetScreen = ScheduleSowScreen();
+        widgetScreen = const ScheduleSowScreen();
         break;
       case Routes.resourceDetailScreen:
-        widgetScreen = ResourceDetailScreen();
+        widgetScreen = const ResourceDetailScreen();
         break;
       case Routes.contentDetailScreen:
-        widgetScreen = ContentDetailScreen();
+        widgetScreen = const ContentDetailScreen();
         break;
       case Routes.profileScreen:
-        widgetScreen = ProfileScreen();
+        widgetScreen = const ProfileScreen();
         break;
       case Routes.reportedIssueScreen:
-        widgetScreen = ReportedIssueScreen();
+        widgetScreen = const ReportedIssueScreen();
         break;
       case Routes.changePasswordScreen:
-        widgetScreen = ChangePasswordScreen();
+        widgetScreen = const ChangePasswordScreen();
         break;
       case Routes.loginOptionScreen:
-        widgetScreen = LoginOptionScreen();
+        widgetScreen = const LoginOptionScreen();
         break;
       case Routes.contactInformationScreen:
-        widgetScreen = ContactInformationScreen();
+        widgetScreen = const ContactInformationScreen();
+        break;
+      case Routes.thankYouScreen:
+        widgetScreen = const ThankYouScreen();
+        break;
+      case Routes.clientMainScreen:
+        widgetScreen = const ClientMainScreen();
+        break;
+      case Routes.submittedEventDetailScreen:
+        widgetScreen = const SubmittedEventDetailScreen();
+        break;
+      case Routes.actionRequireDetailScreen:
+        widgetScreen = const ActionRequireDetailScreen();
         break;
       default:
         widgetScreen = _errorRoute();

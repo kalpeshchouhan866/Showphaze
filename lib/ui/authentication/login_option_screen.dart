@@ -83,20 +83,20 @@ class _LoginOptionScreenState extends State<LoginOptionScreen> {
                 SizedBox(
                   height: 4.h,
                 ),
-                SizedBox(
-                  width: 70.w,
-                  child: Stack(
-                    children: [
-                      Image(
-                        image: AssetImage("assets/images/bg_build_btn.png"),
-                        width: 70.w,
-                      ),
-                      Positioned.fill(
-                        child: Center(
-                          child: InkWell(
-                            onTap: (){
-                              Get.toNamed(Routes.contactInformationScreen);
-                            },
+                InkWell(
+                  onTap: (){
+                    Get.toNamed(Routes.contactInformationScreen);
+                  },
+                  child: SizedBox(
+                    width: 70.w,
+                    child: Stack(
+                      children: [
+                        Image(
+                          image: AssetImage("assets/images/bg_build_btn.png"),
+                          width: 70.w,
+                        ),
+                        Positioned.fill(
+                          child: Center(
                             child: CustomText(
                               text: "Build Your Event Now",
                               textColor: whiteColor,
@@ -106,13 +106,15 @@ class _LoginOptionScreenState extends State<LoginOptionScreen> {
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 Spacer(),
                 CustomButton(
-                    onTap: () {},
+                    onTap: () {
+                      Get.toNamed(Routes.clientMainScreen);
+                    },
                     color: Color(0xff6C61B0),
                     title: "Client Login"),
                 SizedBox(

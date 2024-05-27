@@ -18,8 +18,7 @@ CommonHeading() {
       children: [
         Expanded(
           child: Image(
-            image:
-            const AssetImage("assets/images/ic_splash_logo.png"),
+            image: const AssetImage("assets/images/ic_splash_logo.png"),
             height: 5.h,
           ),
         ),
@@ -62,7 +61,7 @@ CommonHeading() {
               ClipRRect(
                 borderRadius: BorderRadius.circular(100),
                 child: InkWell(
-                  onTap: (){
+                  onTap: () {
                     Get.toNamed(Routes.profileScreen);
                   },
                   child: Container(
@@ -74,7 +73,9 @@ CommonHeading() {
                     child: userModel.profileImageUrl != null
                         ? CustomWidgets.cachedNetworkImageCustom(
                             imageUrl: userModel.profileImageUrl ?? "")
-                        : Container(),
+                        : Image(
+                            image: AssetImage(
+                                'assets/images/ic_user_placeholder.png')),
                   ),
                 ),
               ),
