@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -12,6 +14,14 @@ import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
 
+import '../../network/client/api_url.dart';
+import '../../network/client/dio_client.dart';
+import '../../network/model/common_models/single_model.dart';
+import '../../network/model/user_model.dart';
+import '../../routes/constants_keys.dart';
+import '../../storage/get_storage.dart';
+import '../onboarding_contractor/controller/onboarding_controller.dart';
+
 class SecurityPinScreen extends StatefulWidget {
   const SecurityPinScreen({Key? key}) : super(key: key);
 
@@ -25,13 +35,55 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
   final otp3Controller = TextEditingController();
   final otp4Controller = TextEditingController();
   final otp5Controller = TextEditingController();
-
+  final otp6Controller = TextEditingController();
 
   final focusNode1 = FocusNode();
   final focusNode2 = FocusNode();
   final focusNode3 = FocusNode();
   final focusNode4 = FocusNode();
   final focusNode5 = FocusNode();
+  final focusNode6 = FocusNode();
+
+  String userId = '';
+  String email = '';
+
+  final interval = const Duration(seconds: 1);
+
+  final int timerMaxSeconds = 90;
+
+  int currentSeconds = 0;
+
+  String get timerText =>
+      '${((timerMaxSeconds - currentSeconds) ~/ 60).toString().padLeft(2, '0')}: ${((timerMaxSeconds - currentSeconds) % 60).toString().padLeft(2, '0')}';
+
+  Timer?timer;
+
+  startTimeout([int? milliseconds]) {
+    var duration = interval;
+    timer=  Timer.periodic(duration, (timer) {
+      setState(() {
+        print(timer.tick);
+        currentSeconds = timer.tick;
+        if (timer.tick >= timerMaxSeconds) timer.cancel();
+      });
+    });
+  }
+
+  OnboardingController onboardingController = Get.put(OnboardingController());
+
+  @override
+  void initState() {
+    startTimeout();
+    userId = Get.arguments["userId"] ?? "";
+    email = Get.arguments["email"] ?? "";
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    timer!.cancel();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +106,7 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
           padding: const EdgeInsets.all(15),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Image(
                 image: const AssetImage(
@@ -61,35 +114,50 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                 ),
                 height: 15.h,
               ),
-              CustomText(
-                text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
-                fontWeight: FontWeight.w400,
-                textAlign: TextAlign.center,
-                textColor: whiteColor,
-                textSize: 16,
+              Center(
+                child: CustomText(
+                  text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                  fontWeight: FontWeight.w400,
+                  textAlign: TextAlign.center,
+                  textColor: whiteColor,
+                  textSize: 16,
+                ),
               ),
               SizedBox(
-                height: 10.h,
+                height: 8.h,
               ),
-              CustomText(
-                text: "Confirm It’s You".toUpperCase(),
-                fontWeight: FontWeight.w400,
-                textAlign: TextAlign.center,
-                textColor: whiteColor,
-                textSize: 30,
+              Center(
+                child: CustomText(
+                  text: "Confirm it's you".toUpperCase(),
+                  fontWeight: FontWeight.w500,
+                  textAlign: TextAlign.center,
+                  textColor: whiteColor,
+                  textSize: 30,
+                ),
               ),
               SizedBox(
                 height: 3.h,
               ),
-              CustomText(
-                text: "We have send an OPT to your\nphone number: +1 234 ***** 3.",
-                fontWeight: FontWeight.w300,
-                textAlign: TextAlign.center,
-                textColor: whiteColor,
-                textSize: 10,
+              Center(
+                child: CustomText(
+                  text: "We have send an OTP to your\nemail address: $email.",
+                  fontWeight: FontWeight.w400,
+                  textAlign: TextAlign.center,
+                  textColor: whiteColor,
+                  textSize: 12,
+                ),
               ),
               SizedBox(
                 height: 4.h,
+              ),
+              CustomText(
+                text: "Enter the OTP to continue.",
+                textColor: Colors.white,
+                fontWeight: FontWeight.w300,
+                textSize: 12,
+              ),
+              SizedBox(
+                height: 1.h,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -209,8 +277,34 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                       expands: true,
                       onChanged: (value) {
                         if ((value ?? "").isNotEmpty) {
+                          focusNode6.requestFocus();
                         } else {
                           focusNode4.requestFocus();
+                        }
+                      },
+                    ),
+                  ),
+                  Center(
+                    child: CustomText(
+                      text: " - ",
+                      textColor: whiteColor,
+                    ),
+                  ),
+                  Expanded(
+                    child: CustomTextField(
+                      maxLength: 1,
+                      height: 7.h,
+                      controller: otp6Controller,
+                      textInputType: TextInputType.number,
+                      textInputAction: TextInputAction.next,
+                      textAlign: TextAlign.center,
+                      borderRadius: 15,
+                      focusNode: focusNode6,
+                      expands: true,
+                      onChanged: (value) {
+                        if ((value ?? "").isNotEmpty) {
+                        } else {
+                          focusNode5.requestFocus();
                         }
                       },
                     ),
@@ -218,40 +312,39 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                 ],
               ),
               SizedBox(
-                height: 4.h,
-              ),
-              CustomText(
-                text: "01:30",
-                fontWeight: FontWeight.w500,
-                textAlign: TextAlign.center,
-                textColor: pinkColor,
-                textSize: 20,
-              ),
-              SizedBox(
                 height: 3.h,
+              ),
+              Center(
+                  child: CustomText(
+                    text: timerText,
+                    textColor: pinkColor,
+                  )),
+              SizedBox(
+                height: 1.h,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CustomText(
-                    text: "Didn’t receive the OTP?",
-                    fontWeight: FontWeight.w400,
-                    textAlign: TextAlign.center,
-                    underline: true,
+                    text: "Didn’t receive the OTP? ",
                     textColor: whiteColor,
-                    textSize: 11,
+                    textSize: 12,
+                    fontWeight: FontWeight.w300,
                   ),
                   InkWell(
-                    onTap: () {
-                      Get.to(const OnboardingScreen());
+                    onTap: (){
+                      if(currentSeconds==90){
+                        callResendCodeApi();
+                      }
                     },
                     child: CustomText(
-                      text: " Resend Code",
-                      fontWeight: FontWeight.w400,
-                      textAlign: TextAlign.center,
+                      text: "Resend Code",
+                      textColor: currentSeconds!=90
+                          ? whiteColor.withAlpha(90)
+                          : pinkColor,
+                      textSize: 12,
+                      fontWeight: FontWeight.w500,
                       underline: true,
-                      textColor: whiteColor,
-                      textSize: 11,
                     ),
                   ),
                 ],
@@ -261,17 +354,86 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
               ),
               CustomButton(
                   onTap: () {
-                    Get.toNamed(Routes.homeScreen);
+                    callVerifyApi();
                   },
                   color: const Color(0xffD175B6),
-                  title: "Continue".toUpperCase()),
+                  title: "Verify".toUpperCase()),
               SizedBox(
-                height: 1.h,
+                height: 2.h,
+              ),
+              Center(
+                child: InkWell(
+                  onTap: () {
+                    Get.back();
+                  },
+                  child: CustomText(
+                    text: "Go Back",
+                    textSize: 12,
+                    underline: true,
+                    textColor: whiteColor,
+                  ),
+                ),
               ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  callResendCodeApi() async {
+    var formData = {"email": email};
+    CustomWidgets.showLoader();
+    await DioClient()
+        .post(ApiUrls.generateOTPForgotPassword, formData)
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        if (value.data["status"] == 200) {
+          startTimeout();
+        }
+      }
+    });
+  }
+
+  callVerifyApi() async {
+    String otp =otp1Controller.text.trim()+
+        otp2Controller.text.trim()+
+        otp3Controller.text.trim()+
+        otp4Controller.text.trim()+
+        otp5Controller.text.trim()+
+        otp6Controller.text.trim();
+
+    if(otp.length<6){
+      CustomWidgets.errorSnackBar(content: "Please enter valid OTP");
+      return;
+    }
+
+    var formData = {"otp": otp,
+    "email":email,};
+    CustomWidgets.showLoader();
+    await DioClient()
+        .post(ApiUrls.verifyOtp, formData)
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<UserModel>.fromJson(
+          value.data,
+              (json) => UserModel.fromJson(json),
+        );
+        if (response.success ?? false) {
+          UserModel userModel = response.data ?? UserModel();
+          onboardingController.userModel.value = userModel;
+          Get.find<Storage>().storeUserData(userModel);
+          Get.find<Storage>()
+              .storeValue(ConstantKeys.userToken, response.token ?? "");
+          Get.find<Storage>().storeValue(
+              ConstantKeys.refreshToken, response.refreshToken ?? "");
+          Get.offAllNamed(Routes.homeScreen);
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
   }
 }

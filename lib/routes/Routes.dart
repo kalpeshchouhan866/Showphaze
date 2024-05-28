@@ -4,6 +4,7 @@ class Routes {
   static const String onboardingScreen = "/onboardingScreen";
   static const String homeScreen = "/homeScreen";
   static const String scheduleDetailScreen = "/scheduleDetailScreen";
+  static const String scheduleListScreen = "/scheduleListScreen";
   static const String securityPinScreen = "/securityPinScreen";
   static const String forgotPasswordScreen = "/forgotPasswordScreen";
   static const String otpVerifyScreen = "/OtpVerifyScreen";
@@ -18,6 +19,7 @@ class Routes {
   static const String reportIssueScreen = "/reportIssueScreen";
 
   static const String profileScreen = "/profileScreen";
+  static const String editProfileScreen = "/editProfileScreen";
   static const String reportedIssueScreen = "/reportedIssueScreen";
 
   static const String changePasswordScreen = "/changePasswordScreen";

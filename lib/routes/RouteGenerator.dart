@@ -7,6 +7,7 @@ import 'package:showphaze/ui/authentication/change_passswod_screen.dart';
 import 'package:showphaze/ui/authentication/login_screen.dart';
 import 'package:showphaze/ui/client_side/client_main_screen.dart';
 import 'package:showphaze/ui/create_event/thank_you_screen.dart';
+import 'package:showphaze/ui/home/schedule/schedule_list_screen.dart';
 import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
 import 'package:showphaze/ui/profile/profile_screen.dart';
 import '../ui/admin/home/new_request/event_deatil_screen.dart';
@@ -26,6 +27,7 @@ import '../ui/home/resources/resources_detail_screen.dart';
 import '../ui/home/schedule/report_issue_screen.dart';
 import '../ui/home/schedule/schedule_detail_screen.dart';
 import '../ui/home/schedule/schedule_sow_screen.dart';
+import '../ui/profile/edit_profile_screen.dart';
 import '../ui/profile/reported_issue_screen.dart';
 import 'Routes.dart';
 
@@ -72,6 +74,9 @@ class RouteGenerator {
       case Routes.scheduleSowScreen:
         widgetScreen = const ScheduleSowScreen();
         break;
+      case Routes.scheduleListScreen:
+        widgetScreen = const ScheduleListScreen();
+        break;
       case Routes.resourceDetailScreen:
         widgetScreen = const ResourceDetailScreen();
         break;
@@ -80,6 +85,9 @@ class RouteGenerator {
         break;
       case Routes.profileScreen:
         widgetScreen = const ProfileScreen();
+        break;
+      case Routes.editProfileScreen:
+        widgetScreen = const EditProfileScreen();
         break;
       case Routes.reportedIssueScreen:
         widgetScreen = const ReportedIssueScreen();

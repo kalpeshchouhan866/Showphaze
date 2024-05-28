@@ -4,6 +4,8 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:showphaze/network/model/positions_model.dart';
+import 'package:showphaze/network/model/user_model.dart';
+import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:sizer/sizer.dart';
@@ -12,6 +14,7 @@ import '../../../network/client/dio_client.dart';
 import '../../../network/model/opportunities_model.dart';
 import '../../../widgets/colors.dart';
 import '../../../widgets/custom_widgets.dart';
+import '../controller/home_controller.dart';
 
 class OpportunitiesDetailScreen extends StatefulWidget {
   const OpportunitiesDetailScreen({super.key});
@@ -24,10 +27,11 @@ class OpportunitiesDetailScreen extends StatefulWidget {
 class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
   OpportunitiesModel opportunitiesModel = OpportunitiesModel();
 
+  HomeController homeController = Get.put(HomeController());
+
   @override
   void initState() {
     super.initState();
-
     opportunitiesModel = OpportunitiesModel.fromJson(Get.arguments ?? {});
   }
 
@@ -54,7 +58,6 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
       );
     });
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -183,7 +186,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           fontWeight: FontWeight.w400,
                                         ),
                                         CustomText(
-                                          text: "Name here",
+                                          text: "",
                                           textColor: whiteColor,
                                           textSize: 11,
                                           fontWeight: FontWeight.w400,
@@ -202,12 +205,12 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                         ),
                                         CustomText(
                                           text: opportunitiesModel.startDate !=
-                                              null
+                                                  null
                                               ? CustomWidgets
-                                              .formattedStringDate(
-                                              opportunitiesModel
-                                                  .startDate ??
-                                                  "")
+                                                  .formattedStringDate(
+                                                      opportunitiesModel
+                                                              .startDate ??
+                                                          "")
                                               : "",
                                           textColor: whiteColor,
                                           textSize: 11,
@@ -480,23 +483,28 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
   }
 
   hitChangeStatusApi(bool isApproved) async {
-    var map = {"response": isApproved ? "approved" : "declined"};
+    var map = {
+      "response": isApproved ? "applied" : "declined",
+      "positionId": opportunitiesModel.positionId ?? ""
+    };
+
     CustomWidgets.showLoader();
+
+    UserModel userModel = Get.find<Storage>().restoreUserData();
+
     await DioClient()
-        .patch(
-            ApiUrls.updateOpportunityResponse +
-                (opportunitiesModel.positionId ?? ""),
-            map)
+        .patch(ApiUrls.updateOpportunityResponse + (userModel.id ?? ""), map)
         .then((value) {
       Get.back();
       if (value != null) {
         if (value.data["status"] == 200) {
           if (isApproved) {
-            opportunitiesModel.response?.declined = isApproved;
-          } else {
             opportunitiesModel.response?.applied = isApproved;
+          } else {
+            opportunitiesModel.response?.declined = isApproved;
           }
           setState(() {});
+          homeController.hitGetOpportunitiesApi();
         }
       }
     });

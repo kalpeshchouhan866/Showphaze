@@ -109,8 +109,7 @@ class CustomWidgets {
                       height: 15,
                     ),
                     CustomText(
-                      text:
-                          "Please wait...",
+                      text: "Please wait...",
                       textSize: 12,
                       textAlign: TextAlign.center,
                       fontWeight: FontWeight.w500,
@@ -164,18 +163,32 @@ class CustomWidgets {
   }
 
   static showScreenLoader() {
-    return Container(
-      height: Get.height,
-      width: Get.width,
-      child: Center(
-        child: Container(
-          height: 80,
-          width: 80,
-          decoration: BoxDecoration(
-              color: whiteColor, borderRadius: BorderRadius.circular(10)),
-          child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.asset('assets/images/loader.gif')),
+    return Center(
+      child: Container(
+        height: 15.h,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
+        margin: const EdgeInsets.all(30),
+        decoration: BoxDecoration(
+            color: blackColor, borderRadius: BorderRadius.circular(10)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const CupertinoActivityIndicator(
+              color: whiteColor,
+              radius: 15,
+            ),
+            const SizedBox(
+              height: 15,
+            ),
+            CustomText(
+              text: "Please wait...",
+              textSize: 12,
+              textAlign: TextAlign.center,
+              fontWeight: FontWeight.w500,
+              textColor: Colors.white,
+            ),
+          ],
         ),
       ),
     );
@@ -364,7 +377,6 @@ class CustomWidgets {
     return stringSimilarList;
   }
 
-
   static noDataPlaceHolder() {
     return Center(child: CustomText(text: "No data found"));
   }
@@ -379,7 +391,6 @@ class CustomWidgets {
     final DateFormat formatter = DateFormat('yyyy-MM-dd HH:mm:ss');
     return formatter.format(DateTime.now().toUtc());
   }
-
 
   static Widget commonMoreDataInItem(String title, String value) {
     return Row(

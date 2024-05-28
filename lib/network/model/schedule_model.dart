@@ -1,4 +1,30 @@
 class ScheduleModel {
+  int? eventCount;
+  List<EventData>? eventData;
+
+  ScheduleModel({this.eventCount, this.eventData});
+
+  ScheduleModel.fromJson(Map<String, dynamic> json) {
+    eventCount = json['eventCount'];
+    if (json['eventData'] != null) {
+      eventData = <EventData>[];
+      json['eventData'].forEach((v) {
+        eventData!.add(EventData.fromJson(v));
+      });
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['eventCount'] = eventCount;
+    if (eventData != null) {
+      data['eventData'] = eventData!.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
+
+class EventData {
   String? eventName;
   String? sessionName;
   String? sessionId;
@@ -6,7 +32,7 @@ class ScheduleModel {
   String? positionName;
   String? startDate;
 
-  ScheduleModel(
+  EventData(
       {this.eventName,
         this.sessionName,
         this.sessionId,
@@ -14,7 +40,7 @@ class ScheduleModel {
         this.positionName,
         this.startDate});
 
-  ScheduleModel.fromJson(Map<String, dynamic> json) {
+  EventData.fromJson(Map<String, dynamic> json) {
     eventName = json['eventName'];
     sessionName = json['sessionName'];
     sessionId = json['sessionId'];

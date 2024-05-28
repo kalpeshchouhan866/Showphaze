@@ -196,34 +196,46 @@ class DioClient {
 
   dynamic handleError(Response? response) {
     print(response?.statusCode ?? "");
+    String message = response?.data['message'] ?? "";
     switch (response?.statusCode ?? 409) {
       case 400:
         log(response!.data.toString());
         WidgetsBinding.instance.addPostFrameCallback((_) async {
-          CustomWidgets.errorSnackBar(content: response.data['message']);
+          CustomWidgets.errorSnackBar(content: message);
         });
 
         return null;
 
       case 401:
         WidgetsBinding.instance.addPostFrameCallback((_) async {
-          CustomWidgets.errorSnackBar(content: response!.data['message']);
+          CustomWidgets.errorSnackBar(content: message);
         });
+
         return null;
       case 403:
-        CustomWidgets.errorSnackBar(content: "Unauthorised Access");
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          CustomWidgets.errorSnackBar(content: message);
+        });
+
         return null;
 
       case 404:
-        CustomWidgets.errorSnackBar(content: "Not found");
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          CustomWidgets.errorSnackBar(content: message);
+        });
+
         return null;
 
       case 409:
-        CustomWidgets.errorSnackBar(content: "No Internet");
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          CustomWidgets.errorSnackBar(content: "No Internet");
+        });
         return null;
 
       case 408:
-        CustomWidgets.errorSnackBar(content: "Timeout.");
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          CustomWidgets.errorSnackBar(content: "Timeout.");
+        });
         return null;
 
       case 500:
@@ -233,12 +245,16 @@ class DioClient {
         return null;
 
       case 503:
-        CustomWidgets.errorSnackBar(content: "Server Error");
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          CustomWidgets.errorSnackBar(content: "Server Error");
+        });
         return null;
       default:
-        CustomWidgets.errorSnackBar(
-            content:
-                'Error occured while Communication with Server with StatusCode: ${response!.statusCode}');
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          CustomWidgets.errorSnackBar(
+              content:
+                  'Error occured while Communication with Server with StatusCode: ${response!.statusCode}');
+        });
     }
   }
 

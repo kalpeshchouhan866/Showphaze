@@ -69,6 +69,9 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                   labelColor: whiteColor,
                   unselectedLabelColor: whiteColor,
                   controller: tabController,
+                  onTap: (index){
+                    homeController.hitGetOpportunitiesApi();
+                  },
                   tabs: const [
                     Tab(
                       text: 'Not Responded',
@@ -107,11 +110,6 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
           OpportunitiesModel model = list[index];
           return InkWell(
             onTap: () {
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(
-              //       builder: (context) => OpportunitiesDetailScreen()),
-              // );
               Get.toNamed(Routes.opportunitiesDetailScreen,
                   arguments: model.toJson());
             },

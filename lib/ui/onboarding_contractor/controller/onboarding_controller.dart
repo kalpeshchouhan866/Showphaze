@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/network/model/positions_model.dart';
+import 'package:showphaze/network/model/user_model.dart';
 
 import '../../../network/client/api_url.dart';
 import '../../../network/client/dio_client.dart';
@@ -14,6 +15,7 @@ class OnboardingController extends GetxController {
   var radioOption = 0.obs;
 
   var imageFile = File("").obs;
+  var imageUrl = "".obs;
 
   var city = "Select City".obs;
 
@@ -24,6 +26,8 @@ class OnboardingController extends GetxController {
   var pageController = PageController().obs;
 
   var isDisableEmail =false.obs;
+
+  var userModel = UserModel().obs;
 
   @override
   void onInit() {

@@ -3,6 +3,7 @@ class NotificationModel {
   String? userId;
   String? notificationTitle;
   String? notificationDescription;
+  bool? read;
   String? updatedDate;
   String? createdAt;
   String? updatedAt;
@@ -13,6 +14,7 @@ class NotificationModel {
         this.userId,
         this.notificationTitle,
         this.notificationDescription,
+        this.read,
         this.updatedDate,
         this.createdAt,
         this.updatedAt,
@@ -23,8 +25,9 @@ class NotificationModel {
     userId = json['userId'];
     notificationTitle = json['notificationTitle'];
     notificationDescription = json['notificationDescription'];
+    read = json['read'];
     updatedDate = json['updatedDate'];
-    createdAt = json['createdAt'];
+    createdAt = json['sentDate'];
     updatedAt = json['updatedAt'];
     iV = json['__v'];
   }
@@ -35,8 +38,9 @@ class NotificationModel {
     data['userId'] = userId;
     data['notificationTitle'] = notificationTitle;
     data['notificationDescription'] = notificationDescription;
+    data['read'] = read;
     data['updatedDate'] = updatedDate;
-    data['createdAt'] = createdAt;
+    data['sentDate'] = createdAt;
     data['updatedAt'] = updatedAt;
     data['__v'] = iV;
     return data;

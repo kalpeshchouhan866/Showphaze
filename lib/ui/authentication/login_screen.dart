@@ -21,6 +21,7 @@ import '../../network/client/dio_client.dart';
 import '../../network/model/common_models/single_model.dart';
 import '../../network/model/user_model.dart';
 import '../../network/notifications_services.dart';
+import '../onboarding_contractor/controller/onboarding_controller.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -34,6 +35,8 @@ class _LoginScreenState extends State<LoginScreen> {
   final passwordController = TextEditingController();
 
   var isPasswordOn = false.obs;
+
+  OnboardingController onboardingController = Get.put(OnboardingController());
 
   @override
   Widget build(BuildContext context) {
@@ -103,25 +106,23 @@ class _LoginScreenState extends State<LoginScreen> {
               SizedBox(
                 height: 1.5.h,
               ),
-              Obx(
-                () {
-                  return CustomTextField(
-                      controller: passwordController,
-                      heading: "Password:",
-                      hintText: "Enter password here",
-                      password: !isPasswordOn.value,
-                      maxLines: 1,
-                      textInputAction: TextInputAction.done,
-                      surfixIconColor: whiteColor,
-                      onTapSurfix: () {
-                        isPasswordOn.value = !isPasswordOn.value;
-                      },
-                      suffixIcon: isPasswordOn.value
-                          ? "assets/images/ic_password_off.png"
-                          : "assets/images/ic_password_on.png",
-                      prefixIcon: "assets/images/ic_password.png");
-                }
-              ),
+              Obx(() {
+                return CustomTextField(
+                    controller: passwordController,
+                    heading: "Password:",
+                    hintText: "Enter password here",
+                    password: !isPasswordOn.value,
+                    maxLines: 1,
+                    textInputAction: TextInputAction.done,
+                    surfixIconColor: whiteColor,
+                    onTapSurfix: () {
+                      isPasswordOn.value = !isPasswordOn.value;
+                    },
+                    suffixIcon: isPasswordOn.value
+                        ? "assets/images/ic_password_off.png"
+                        : "assets/images/ic_password_on.png",
+                    prefixIcon: "assets/images/ic_password.png");
+              }),
               SizedBox(
                 height: 1.h,
               ),
@@ -182,7 +183,6 @@ class _LoginScreenState extends State<LoginScreen> {
               SizedBox(
                 height: 6.h,
               ),
-
               InkWell(
                 onTap: () {
                   Get.back();
@@ -222,24 +222,28 @@ class _LoginScreenState extends State<LoginScreen> {
         );
         if (response.success ?? false) {
           UserModel userModel = response.data ?? UserModel();
-
+          onboardingController.userModel.value = userModel;
           Get.find<Storage>().storeUserData(userModel);
           Get.find<Storage>()
               .storeValue(ConstantKeys.userToken, response.token ?? "");
           Get.find<Storage>().storeValue(
               ConstantKeys.refreshToken, response.refreshToken ?? "");
-
-          if (!(userModel.isRoleInformationAdded ?? false)) {
-            Get.offAllNamed(Routes.onboardingScreen,
-                arguments: {"isFromLogin": true, "page": 1});
-          } else if (!(userModel.isCareerGoalsAdded ?? false)) {
-            Get.offAllNamed(Routes.onboardingScreen,
-                arguments: {"isFromLogin": true, "page": 2});
-          } else if (((userModel.roleExperience ?? []).isEmpty)) {
-            Get.offAllNamed(Routes.onboardingScreen,
-                arguments: {"isFromLogin": true, "page": 3});
+          if (userModel.isTwoFactorAuthentication ?? false) {
+            Get.toNamed(Routes.securityPinScreen,
+                arguments: {"userId": userModel.id, "email": userModel.email});
           } else {
-            Get.offAllNamed(Routes.homeScreen);
+            if (!(userModel.isRoleInformationAdded ?? false)) {
+              Get.offAllNamed(Routes.onboardingScreen,
+                  arguments: {"isFromLogin": true, "page": 1});
+            } else if (!(userModel.isCareerGoalsAdded ?? false)) {
+              Get.offAllNamed(Routes.onboardingScreen,
+                  arguments: {"isFromLogin": true, "page": 2});
+            } else if (((userModel.roleExperience ?? []).isEmpty)) {
+              Get.offAllNamed(Routes.onboardingScreen,
+                  arguments: {"isFromLogin": true, "page": 3});
+            } else {
+              Get.offAllNamed(Routes.homeScreen);
+            }
           }
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());

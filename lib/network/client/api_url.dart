@@ -17,6 +17,8 @@ class ApiUrls {
 
   static String fetchPositions = '${baseUrlV1}fetchPositions';
 
+  static String isTwoFactorAuthentication = '${baseUrlV2}Is2FAContractor/';
+
   static String viewOpportunities = '${baseUrlV2}viewOpportunities';
 
   static String updateOpportunityResponse = '${baseUrlV2}updateOpportunityResponse/';
@@ -25,10 +27,16 @@ class ApiUrls {
 
   static String otpVerification = '${baseUrlV2}OtpVerification';
 
+  static String verifyOtp = '${baseUrlV2}verifyOtpContractor';
+
   static String resetPassword = '${baseUrlV2}resetPassword/';
 
   static String getNotifications = '${baseUrlV2}getNotifications/';
 
-  static String getPositionsOfAssignedContractor = '${baseUrlV2}getPositionsOfAssignedContractor/';
+  static String updateNotificationStatus = '${baseUrlV2}updateNotificationStatus';
+
+  static String getPositionsOfAssignedContractor = '${baseUrlV2}getPositionsOfAssignedContractor';
+
+  static String getSinglePositionData = '${baseUrlV2}getSinglePositionData';
 
 }

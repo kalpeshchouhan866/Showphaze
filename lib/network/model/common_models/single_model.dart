@@ -26,6 +26,10 @@ class SingleResponse<T> extends BaseResponse {
         message: json["msg"] ?? json["message"],
         token: json["token"] ?? "",
         refreshToken: json["refreshToken"],
-        data: json["data"] != null ? create(json["data"]) : null);
+        data: json.containsKey("data")
+            ? json["data"] != null
+                ? create(json["data"])
+                : null
+            : create(json));
   }
 }

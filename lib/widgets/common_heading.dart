@@ -6,83 +6,93 @@ import 'package:get/get.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:sizer/sizer.dart';
 import '../storage/get_storage.dart';
+import '../ui/onboarding_contractor/controller/onboarding_controller.dart';
 import 'colors.dart';
 import 'custom_text.dart';
 
 CommonHeading() {
-  UserModel userModel = Get.find<Storage>().restoreUserData();
+  OnboardingController onboardingController = Get.put(OnboardingController());
 
-  return Padding(
-    padding: const EdgeInsets.all(15),
-    child: Row(
-      children: [
-        Expanded(
-          child: Image(
-            image: const AssetImage("assets/images/ic_splash_logo.png"),
-            height: 5.h,
+  return Obx(() {
+    return Padding(
+      padding: const EdgeInsets.all(15),
+      child: Row(
+        children: [
+          Expanded(
+            child: Image(
+              image: const AssetImage("assets/images/ic_splash_logo.png"),
+              height: 5.h,
+            ),
           ),
-        ),
-        Expanded(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      CustomText(
-                        text: "Hi, ",
-                        textColor: whiteColor,
-                        textSize: 10,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      CustomText(
-                        text: userModel.name ?? " User",
-                        textColor: nameColor,
-                        textSize: 10,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ],
-                  ),
-                  CustomText(
-                    text: "Welcome Back",
-                    textColor: whiteColor,
-                    textSize: 10,
-                    fontWeight: FontWeight.w300,
-                  ),
-                ],
-              ),
-              SizedBox(
-                width: 1.5.w,
-              ),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(100),
-                child: InkWell(
-                  onTap: () {
-                    Get.toNamed(Routes.profileScreen);
-                  },
-                  child: Container(
-                    height: 4.5.h,
-                    width: 4.5.h,
-                    decoration: BoxDecoration(
-                        color: whiteColor,
-                        borderRadius: BorderRadius.circular(100)),
-                    child: userModel.profileImageUrl != null
-                        ? CustomWidgets.cachedNetworkImageCustom(
-                            imageUrl: userModel.profileImageUrl ?? "")
-                        : Image(
-                            image: AssetImage(
-                                'assets/images/ic_user_placeholder.png')),
+          Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        CustomText(
+                          text: "Hi, ",
+                          textColor: whiteColor,
+                          textSize: 10,
+                          fontWeight: FontWeight.w400,
+                        ),
+                        CustomText(
+                          text: "${onboardingController
+                                      .userModel.value.firstName ??
+                                  ""} ${onboardingController.userModel.value.lastName ??
+                                  ""}",
+                          textColor: nameColor,
+                          textSize: 10,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ],
+                    ),
+                    CustomText(
+                      text: "Welcome Back",
+                      textColor: whiteColor,
+                      textSize: 10,
+                      fontWeight: FontWeight.w300,
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  width: 1.5.w,
+                ),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(100),
+                  child: InkWell(
+                    onTap: () {
+                      Get.toNamed(Routes.profileScreen);
+                    },
+                    child: Container(
+                      height: 4.5.h,
+                      width: 4.5.h,
+                      decoration: BoxDecoration(
+                          color: whiteColor,
+                          borderRadius: BorderRadius.circular(100)),
+                      child: onboardingController
+                                  .userModel.value.profileImageUrl !=
+                              null
+                          ? CustomWidgets.cachedNetworkImageCustom(
+                              imageUrl: onboardingController
+                                      .userModel.value.profileImageUrl ??
+                                  "")
+                          : Image(
+                              image: AssetImage(
+                                  'assets/images/ic_user_placeholder.png')),
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  });
 }

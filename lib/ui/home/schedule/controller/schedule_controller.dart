@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:showphaze/network/model/common_models/single_model.dart';
+import 'package:showphaze/network/model/schedule_detail_model.dart';
 
 import '../../../../network/client/api_url.dart';
 import '../../../../network/client/dio_client.dart';
@@ -12,14 +14,27 @@ import '../../../../widgets/custom_widgets.dart';
 
 class ScheduleController extends GetxController {
   var selectedDate = DateTime.now().obs;
+  var selectedDate2 = DateTime.now().obs;
+  var weekDates = "".obs;
 
-  var monthlyList = <ScheduleModel>[].obs;
-  var weeklyList = <ScheduleModel>[].obs;
-  var dailyList = <ScheduleModel>[].obs;
+  var monthlyList = <EventData>[].obs;
+  var weeklyList = <EventData>[].obs;
+  var dailyList = <EventData>[].obs;
+
+  var dailyList2 = <EventData>[].obs;
+
+  var monthDates = <String>[].obs;
 
   var isLoading = false.obs;
 
+  var weekDaysListWithData = <Map<String, dynamic>>[].obs;
+
+  var sessionId = "".obs;
+  var positionId = "".obs;
+  var scheduleDetailModel = ScheduleDetailModel().obs;
+
   hitGetScheduleApi(int isFrom) async {
+    monthDates.clear();
     bool isMonthly = false;
     bool isWeekly = false;
     bool isDaily = false;
@@ -46,35 +61,99 @@ class ScheduleController extends GetxController {
     }
     if (isWeekly) {
       String date = DateFormat('MM-yyyy').format(selectedDate.value);
-      apiUrl = "${ApiUrls.getPositionsOfAssignedContractor}?week=$date";
+      apiUrl =
+          "${ApiUrls.getPositionsOfAssignedContractor}?month=$date&week=${weekDates.value}";
     }
     if (isDaily) {
-      String date =  DateFormat('yyyy-MM-dd').format(selectedDate.value);
+      String date = DateFormat('yyyy-MM-dd').format(selectedDate.value);
       apiUrl = "${ApiUrls.getPositionsOfAssignedContractor}?daily=$date";
     }
 
     isLoading.value = true;
     await DioClient().get(apiUrl).then((value) {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<ScheduleModel>.fromJson(
+            value.data, (json) => ScheduleModel.fromJson(json));
+        if (isMonthly) {
+          monthlyList.value = response.data?.eventData ?? [];
+          for (EventData data in monthlyList) {
+            monthDates.add(CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                data.startDate ?? "", "dd"));
+          }
+          Set<String> uniqueStringsSet = monthDates.toSet();
+          monthDates.value = uniqueStringsSet.toList();
+        }
+        if (isWeekly) {
+          weeklyList.value = response.data?.eventData ?? [];
+          List<Map<String, dynamic>> summary =
+              generateEventSummary(response.data?.eventData ?? []);
+          weekDaysListWithData.value = summary;
+        }
+        if (isDaily) {
+          dailyList.value = response.data?.eventData ?? [];
+        }
+        isLoading.value = false;
+      }
+    });
+  }
+
+  List<Map<String, dynamic>> generateEventSummary(List<EventData> events) {
+    Map<String, Map<String, dynamic>> dayEventCount = {
+      'Monday': {'dayName': 'Monday', 'eventCount': 0, 'startDate': ''},
+      'Tuesday': {'dayName': 'Tuesday', 'eventCount': 0, 'startDate': ''},
+      'Wednesday': {'dayName': 'Wednesday', 'eventCount': 0, 'startDate': ''},
+      'Thursday': {'dayName': 'Thursday', 'eventCount': 0, 'startDate': ''},
+      'Friday': {'dayName': 'Friday', 'eventCount': 0, 'startDate': ''},
+      'Saturday': {'dayName': 'Saturday', 'eventCount': 0, 'startDate': ''},
+      'Sunday': {'dayName': 'Sunday', 'eventCount': 0, 'startDate': ''}
+    };
+
+    for (var event in events) {
+      DateTime startDate = DateTime.parse(event.startDate ?? "");
+      String dayName = DateFormat('EEEE').format(startDate); // Get the day name
+
+      if (dayEventCount.containsKey(dayName)) {
+        dayEventCount[dayName]!['eventCount'] += 1;
+        dayEventCount[dayName]!['startDate'] =
+            DateFormat('yyyy-MM-dd').format(startDate);
+      }
+    }
+
+    // Convert the map to a list of maps
+    return dayEventCount.values.toList();
+  }
+
+  hitGetScheduleApiForList() async {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      CustomWidgets.showLoader();
+    });
+
+    String date = DateFormat('yyyy-MM-dd').format(selectedDate2.value);
+    String apiUrl = "${ApiUrls.getPositionsOfAssignedContractor}?daily=$date";
+    isLoading.value = true;
+    await DioClient().get(apiUrl).then((value) {
       isLoading.value = false;
       Get.back();
       if (value != null) {
-        var response = ListResponse<ScheduleModel>.fromJson(
-          value.data,
-          (json) => ScheduleModel.fromJson(json),
-        );
-        if (response.success ?? false) {
-          if (isMonthly) {
-            monthlyList.value = response.data ?? [];
-          }
-          if (isWeekly) {
-            weeklyList.value = response.data ?? [];
-          }
-          if (isDaily) {
-            dailyList.value = response.data ?? [];
-          }
-        } else {
-          CustomWidgets.errorSnackBar(content: response.message.toString());
-        }
+        var response = SingleResponse<ScheduleModel>.fromJson(
+            value.data, (json) => ScheduleModel.fromJson(json));
+        dailyList2.value = response.data?.eventData ?? [];
+      }
+    });
+  }
+
+  hitGetScheduleDetailApi() async {
+    isLoading.value = true;
+    await DioClient()
+        .get(
+            "${ApiUrls.getSinglePositionData}?sessionId=${sessionId.value}&id=${positionId.value}")
+        .then((value) {
+      isLoading.value = false;
+      if (value != null) {
+        var response = SingleResponse<ScheduleDetailModel>.fromJson(
+            value.data, (json) => ScheduleDetailModel.fromJson(json));
+        scheduleDetailModel.value = response.data ?? ScheduleDetailModel();
       }
     });
   }

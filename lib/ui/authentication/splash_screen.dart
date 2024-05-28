@@ -6,6 +6,7 @@ import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/routes/constants_keys.dart';
 import 'package:showphaze/storage/get_storage.dart';
+import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
@@ -19,11 +20,15 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+
+  OnboardingController onboardingController = Get.put(OnboardingController());
+
   @override
   void initState() {
     super.initState();
 
     UserModel userModel = Get.find<Storage>().restoreUserData() ?? UserModel();
+    onboardingController.userModel.value = userModel;
     String token = Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
 
     Timer(const Duration(seconds: 3), () {

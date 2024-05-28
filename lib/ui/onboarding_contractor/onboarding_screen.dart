@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:dio/dio.dart' as Dio;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
@@ -26,6 +27,7 @@ import '../../network/model/common_models/single_model.dart';
 import '../../network/model/user_model.dart';
 import '../../network/notifications_services.dart';
 import '../../widgets/image_utility.dart';
+import '../../widgets/phone_formatter.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({Key? key}) : super(key: key);
@@ -367,7 +369,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       hintText: "Enter phone number",
                       textInputType: TextInputType.number,
                       textInputAction: TextInputAction.next,
-                      maxLength: 10,
+                      maxLength: 12,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        PhoneNumberFormatter(),
+                      ],
                     ),
                   ),
                 ],

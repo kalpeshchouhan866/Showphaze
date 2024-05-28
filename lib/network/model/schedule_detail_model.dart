@@ -1,0 +1,92 @@
+class ScheduleDetailModel {
+  String? eventName;
+  String? positionName;
+  String? startDate;
+  String? timeIn;
+  String? timeOut;
+  String? complexity;
+  String? info;
+  String? attire;
+  String? comments;
+  String? actualStart;
+  String? actualEnd;
+  String? firstBreak;
+  String? afterFirstBreakIn;
+  String? secondBreak;
+  String? afterSecondBreakIn;
+  String? oT;
+  String? dT;
+  String? mealPenalty;
+  String? notes;
+  String? location;
+
+  ScheduleDetailModel(
+      {this.eventName,
+        this.positionName,
+        this.startDate,
+        this.timeIn,
+        this.timeOut,
+        this.complexity,
+        this.info,
+        this.attire,
+        this.comments,
+        this.actualStart,
+        this.actualEnd,
+        this.firstBreak,
+        this.afterFirstBreakIn,
+        this.secondBreak,
+        this.afterSecondBreakIn,
+        this.oT,
+        this.dT,
+        this.mealPenalty,
+        this.notes,
+        this.location});
+
+  ScheduleDetailModel.fromJson(Map<String, dynamic> json) {
+    eventName = json['eventName'];
+    positionName = json['positionName'];
+    startDate = json['startDate'];
+    timeIn = json['timeIn'];
+    timeOut = json['timeOut'];
+    complexity = json['complexity'];
+    info = json['info'];
+    attire = json['attire'];
+    comments = json['comments'];
+    actualStart = json['actualStart'];
+    actualEnd = json['actualEnd'];
+    firstBreak = json['firstBreak'];
+    afterFirstBreakIn = json['afterFirstBreakIn'];
+    secondBreak = json['secondBreak'];
+    afterSecondBreakIn = json['afterSecondBreakIn'];
+    oT = json['oT'];
+    dT = json['dT'];
+    mealPenalty = json['mealPenalty'];
+    notes = json['notes'];
+    location = json['location'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['eventName'] = eventName;
+    data['positionName'] = positionName;
+    data['startDate'] = startDate;
+    data['timeIn'] = timeIn;
+    data['timeOut'] = timeOut;
+    data['complexity'] = complexity;
+    data['info'] = info;
+    data['attire'] = attire;
+    data['comments'] = comments;
+    data['actualStart'] = actualStart;
+    data['actualEnd'] = actualEnd;
+    data['firstBreak'] = firstBreak;
+    data['afterFirstBreakIn'] = afterFirstBreakIn;
+    data['secondBreak'] = secondBreak;
+    data['afterSecondBreakIn'] = afterSecondBreakIn;
+    data['oT'] = oT;
+    data['dT'] = dT;
+    data['mealPenalty'] = mealPenalty;
+    data['notes'] = notes;
+    data['location'] = location;
+    return data;
+  }
+}

@@ -13,23 +13,32 @@ import '../../../../widgets/custom_widgets.dart';
 class NotificationController extends GetxController {
   final dateFormat = DateFormat('MMM dd, yyyy - hh:mm a');
   final notificationList = <dynamic>[].obs;
+  final unreadNotificationList = <dynamic>[].obs;
 
-  String previousDate = '';
+  var startDate = "".obs;
+  var endDate = "".obs;
 
   var isLoading = false.obs;
 
-  hitGetNotificationsApi() async {
+  hitGetNotificationsApi({bool showLoader = true}) async {
     UserModel userModel = Get.find<Storage>().restoreUserData();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      CustomWidgets.showLoader();
-    });
+    if (showLoader) {
+      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+        CustomWidgets.showLoader();
+      });
+    }
     isLoading.value = true;
     await DioClient()
-        .get(ApiUrls.getNotifications + (userModel.id ?? ""))
+        .get(
+            "${ApiUrls.getNotifications}${userModel.id ?? ""}?startDate=${startDate.value}&endDate=${endDate.value}")
         .then((value) {
       isLoading.value = false;
-      Get.back();
+      if (showLoader) {
+        Get.back();
+      }
       if (value != null) {
+        notificationList.clear();
+        unreadNotificationList.clear();
         var response = ListResponse<NotificationModel>.fromJson(
           value.data,
           (json) => NotificationModel.fromJson(json),
@@ -42,8 +51,14 @@ class NotificationController extends GetxController {
             final currentDate =
                 createdAtDate != null ? dateFormat.format(createdAtDate) : '';
             if (currentDate != previousDate && currentDate.isNotEmpty) {
+              if (!(notification.read ?? false)) {
+                unreadNotificationList.add(currentDate);
+              }
               notificationList.add(currentDate);
               previousDate = currentDate;
+            }
+            if (!(notification.read ?? false)) {
+              unreadNotificationList.add(notification);
             }
             notificationList.add(notification);
           }
@@ -51,6 +66,17 @@ class NotificationController extends GetxController {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
       }
+    });
+  }
+
+  hitUpdateNotificationStatusApi() async {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
+      isLoading.value = true;
+      await DioClient()
+          .patch(ApiUrls.updateNotificationStatus, {}).then((value) {
+        isLoading.value = false;
+        hitGetNotificationsApi(showLoader: false);
+      });
     });
   }
 }

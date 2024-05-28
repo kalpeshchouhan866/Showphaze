@@ -29,7 +29,9 @@ class _NotificationScreenState extends State<NotificationScreen>
   void initState() {
     tabController = TabController(length: 2, vsync: this);
     tabController.addListener(() {
-      setState(() {});
+      if(tabController.index == 1) {
+        notificationController.hitUpdateNotificationStatusApi();
+      }
     });
     notificationController.hitGetNotificationsApi();
     super.initState();
@@ -50,12 +52,15 @@ class _NotificationScreenState extends State<NotificationScreen>
       setState(() {
         selectedDate = picked;
         if (fromDate) {
-          dateFromController.text =
+          notificationController.startDate.value =
               CustomWidgets.formattedStringDate(selectedDate.toIso8601String());
+          dateFromController.text = notificationController.startDate.value;
         } else {
-          dateToController.text =
+          notificationController.endDate.value =
               CustomWidgets.formattedStringDate(selectedDate.toIso8601String());
+          dateToController.text = notificationController.endDate.value;
         }
+        notificationController.hitGetNotificationsApi();
       });
     }
   }
@@ -157,18 +162,17 @@ class _NotificationScreenState extends State<NotificationScreen>
                             notificationController.notificationList.value)
                       ],
                     ),
-                    commonListView(
-                        notificationController.notificationList.value)
+                    Column(children: [
+                      commonListView(
+                          notificationController.unreadNotificationList.value)
+                    ],)
+
                   ]))
             ],
           ),
         );
       }),
     );
-  }
-
-  Future<void> _refresh() async {
-    notificationController.hitGetNotificationsApi();
   }
 
   commonListView(List<dynamic> list) {
@@ -195,57 +199,63 @@ class _NotificationScreenState extends State<NotificationScreen>
                           ),
                         ],
                       )
-                    :
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-                  margin: const EdgeInsets.only(top: 10),
-                  decoration: BoxDecoration(
-                      color: whiteColor.withAlpha(30),
-                      border: Border.all(
-                          color: whiteColor.withAlpha(30), width: 1.5),
-                      borderRadius: BorderRadius.circular(5)),
-                  child: Row(
-                    children: [
-                      Image(
-                        image: AssetImage("assets/images/ic_calender.png"),
-                        height: 4.5.h,
+                    : Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 15, vertical: 15),
+                        margin: const EdgeInsets.only(top: 10),
+                        decoration: BoxDecoration(
+                            color: (notificationModel.read ?? false)
+                                ? whiteColor.withAlpha(30)
+                                : greenColor.withAlpha(80),
+                            border: Border.all(
+                                color: whiteColor.withAlpha(30), width: 1.5),
+                            borderRadius: BorderRadius.circular(5)),
+                        child: Row(
+                          children: [
+                            Image(
+                              image: const AssetImage(
+                                  "assets/images/ic_calender.png"),
+                              height: 4.5.h,
+                            ),
+                            SizedBox(
+                              width: 3.w,
+                            ),
+                            Expanded(
+                                child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                CustomText(
+                                  text:
+                                      notificationModel.notificationTitle ?? "",
+                                  textColor: whiteColor,
+                                  fontWeight: FontWeight.w500,
+                                  textSize: 10,
+                                ),
+                                CustomText(
+                                  text: notificationModel
+                                          .notificationDescription ??
+                                      '',
+                                  textColor: whiteColor,
+                                  fontWeight: FontWeight.w300,
+                                  textSize: 10,
+                                ),
+                                CustomText(
+                                  text: notificationModel.createdAt != null
+                                      ? CustomWidgets
+                                          .formattedStringDateTimeWithFormatIOS(
+                                              notificationModel.createdAt ?? "",
+                                              "MMM dd, yyyy - hh:mm a")
+                                      : '',
+                                  textAlign: TextAlign.end,
+                                  textColor: whiteColor,
+                                  fontWeight: FontWeight.w300,
+                                  textSize: 9,
+                                ),
+                              ],
+                            ))
+                          ],
+                        ),
                       ),
-                      SizedBox(
-                        width: 3.w,
-                      ),
-                      Expanded(
-                          child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          CustomText(
-                            text: notificationModel.notificationTitle ?? "",
-                            textColor: whiteColor,
-                            fontWeight: FontWeight.w500,
-                            textSize: 10,
-                          ),
-                          CustomText(
-                            text:
-                                notificationModel.notificationDescription ?? '',
-                            textColor: whiteColor,
-                            fontWeight: FontWeight.w300,
-                            textSize: 10,
-                          ),
-                          CustomText(
-                            text: notificationModel.createdAt != null
-                                ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                    notificationModel.createdAt ?? "","MMM dd, yyyy - hh:mm a")
-                                : 'May 12, 2024 - 10:00 AM',
-                            textAlign: TextAlign.end,
-                            textColor: whiteColor,
-                            fontWeight: FontWeight.w300,
-                            textSize: 9,
-                          ),
-                        ],
-                      ))
-                    ],
-                  ),
-                ),
               ],
             );
           }),
