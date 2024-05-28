@@ -27,7 +27,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
 
   @override
   void initState() {
-    tabController = TabController(length: 2, vsync: this);
+    tabController = TabController(length: 3, vsync: this);
     tabController.addListener(() {
       setState(() {});
     });
@@ -55,7 +55,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                     child: TabBar(
                         indicatorSize: TabBarIndicatorSize.tab,
                         labelStyle: TextStyle(
-                            fontSize: 10.sp,
+                            fontSize: 9.5.sp,
                             fontWeight: FontWeight.w500,
                             fontFamily: "Kanit"),
                         dividerColor: Colors.transparent,
@@ -67,10 +67,13 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                         controller: tabController,
                         tabs: const [
                           Tab(
-                            text: 'Submitted Requests',
+                            text: 'New Requests',
                           ),
                           Tab(
                             text: 'Action Require',
+                          ),
+                          Tab(
+                            text: 'Event',
                           ),
                         ]),
                   ),
@@ -132,7 +135,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                         margin:
                                             const EdgeInsets.only(bottom: 10),
                                         decoration: BoxDecoration(
-                                            color: index.isEven
+                                            color: index.isOdd
                                                 ? whiteColor.withAlpha(30)
                                                 : Colors.transparent,
                                             border: Border.all(
@@ -250,7 +253,139 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                   }),
                             )
                           ],
-                        )
+                        ),
+                            Column(
+                              children: [
+                                SizedBox(
+                                  height: 1.h,
+                                ),
+                                CustomTextField(
+                                  controller: TextEditingController(),
+                                  hintText: "Type here to search an event...",
+                                  prefixIcon: "assets/images/ic_search.png",
+                                ),
+                                SizedBox(
+                                  height: 1.h,
+                                ),
+                                Expanded(
+                                  child: ListView.builder(
+                                      shrinkWrap: true,
+                                      itemCount: 5,
+                                      itemBuilder: (context, index) {
+                                        return InkWell(
+                                          onTap: () {
+                                            Get.toNamed(
+                                                Routes.clientEventDetailScreen);
+                                          },
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 10, vertical: 10),
+                                            margin:
+                                            const EdgeInsets.only(bottom: 10),
+                                            decoration: BoxDecoration(
+                                                color: index.isOdd
+                                                    ? whiteColor.withAlpha(30)
+                                                    : Colors.transparent,
+                                                border: Border.all(
+                                                    color: whiteColor.withAlpha(30),
+                                                    width: 1.5),
+                                                borderRadius:
+                                                BorderRadius.circular(5)),
+                                            child: Column(
+                                              children: [
+                                                Row(
+                                                  children: [
+                                                    Expanded(
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                          CrossAxisAlignment.start,
+                                                          children: [
+                                                            CustomText(
+                                                              text: "Event Name Here",
+                                                              textColor: whiteColor,
+                                                              fontWeight:
+                                                              FontWeight.w300,
+                                                              textSize: 10,
+                                                            ),
+                                                            CustomText(
+                                                              text: "Venue Name Here",
+                                                              textColor: whiteColor,
+                                                              fontWeight:
+                                                              FontWeight.w300,
+                                                              textSize: 9,
+                                                            ),
+                                                          ],
+                                                        )),
+                                                    Expanded(
+                                                        child: Row(
+                                                          crossAxisAlignment:
+                                                          CrossAxisAlignment.end,
+                                                          mainAxisAlignment:
+                                                          MainAxisAlignment.end,
+                                                          children: [
+                                                            Column(
+                                                              mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .start,
+                                                              crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                              children: [
+                                                                CustomText(
+                                                                  text: "Start Date:",
+                                                                  textColor: whiteColor,
+                                                                  fontWeight:
+                                                                  FontWeight.w300,
+                                                                  textSize: 8,
+                                                                ),
+                                                                CustomText(
+                                                                  text: "End Date:",
+                                                                  textColor: whiteColor,
+                                                                  fontWeight:
+                                                                  FontWeight.w300,
+                                                                  textSize: 8,
+                                                                ),
+                                                              ],
+                                                            ),
+                                                            SizedBox(
+                                                              width: 2.w,
+                                                            ),
+                                                            Column(
+                                                              mainAxisAlignment:
+                                                              MainAxisAlignment.end,
+                                                              crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .end,
+                                                              children: [
+                                                                CustomText(
+                                                                  text: "Jan 12, 2024",
+                                                                  textColor: whiteColor,
+                                                                  fontWeight:
+                                                                  FontWeight.w500,
+                                                                  textSize: 9,
+                                                                ),
+                                                                CustomText(
+                                                                  text: "Jan 12, 2024",
+                                                                  textColor: whiteColor,
+                                                                  fontWeight:
+                                                                  FontWeight.w500,
+                                                                  textSize: 9,
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ],
+                                                        ))
+                                                  ],
+                                                ),
+                                                SizedBox(height: 1.h,),
+                                              ],
+                                            ),
+                                          ),
+                                        );
+                                      }),
+                                )
+                              ],
+                            )
                       ]))
                 ],
               ),
@@ -274,7 +409,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
               margin: const EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(
-                  color: index.isEven
+                  color: index.isOdd
                       ? whiteColor.withAlpha(30)
                       : Colors.transparent,
                   border:

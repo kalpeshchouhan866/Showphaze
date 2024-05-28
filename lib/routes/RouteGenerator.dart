@@ -17,6 +17,8 @@ import '../ui/authentication/otp_verify_screen.dart';
 import '../ui/authentication/security_pin_screen.dart';
 import '../ui/authentication/splash_screen.dart';
 import '../ui/client_side/home/action_require_detail_screen.dart';
+import '../ui/client_side/home/client_event_detail_screen.dart';
+import '../ui/client_side/home/client_session_information_screen.dart';
 import '../ui/client_side/home/submitted_event_detail_screen.dart';
 import '../ui/create_event/contact_information_screen.dart';
 import '../ui/home/home_screen.dart';
@@ -105,7 +107,12 @@ class RouteGenerator {
       case Routes.actionRequireDetailScreen:
         widgetScreen = const ActionRequireDetailScreen();
         break;
-
+      case Routes.clientEventDetailScreen:
+        widgetScreen = const ClientEventDetailScreen();
+        break;
+        case Routes.clientSessionInfoScreen:
+        widgetScreen = const ClientSessionInfoScreen();
+        break;
       ///Admin side screens
       case Routes.adminHomeScreen:
         widgetScreen = AdminMainScreen();
