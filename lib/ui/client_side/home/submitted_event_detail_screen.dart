@@ -291,6 +291,103 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                 SizedBox(
                                   height: 1.h,
                                 ),
+                                CustomText(
+                                  text: "Sessions",
+                                  textColor: whiteColor,
+                                  textSize: 15,
+                                ),
+                                SizedBox(
+                                  height: 0.5.h,
+                                ),
+                                ListView.builder(
+                                    shrinkWrap: true,
+                                    physics: NeverScrollableScrollPhysics(),
+                                    itemCount: 3,
+                                    itemBuilder: (context, index) {
+                                      return InkWell(
+                                        onTap: () {
+                                          Get.toNamed(Routes.clientSessionInfoScreen);
+                                        },
+                                        child: Container(
+                                          width: double.infinity,
+                                          padding: EdgeInsets.all(15),
+                                          margin: EdgeInsets.only(bottom: 15),
+                                          decoration: BoxDecoration(
+                                              border: Border.all(color: pinkColor),
+                                              borderRadius: BorderRadius.circular(5)),
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  CustomText(
+                                                    text: "Meeting Room 1",
+                                                    textColor: whiteColor,
+                                                    textSize: 13,
+                                                  ),
+                                                  SizedBox(
+                                                    width: 2.w,
+                                                  ),
+                                                  Image(
+                                                    image: AssetImage("assets/images/ic_star.png"),
+                                                    height: 2.h,
+                                                  ),
+                                                  SizedBox(
+                                                    width: 2.w,
+                                                  ),
+                                                  CustomText(
+                                                    text: "12 Positions",
+                                                    textColor: pinkColor,
+                                                    fontWeight: FontWeight.w300,
+                                                    textSize: 12,
+                                                  ),
+                                                ],
+                                              ),
+                                              SizedBox(
+                                                height: 1.h,
+                                              ),
+                                              CustomText(
+                                                text:
+                                                "Start from 12 Jan, 2023 - Ends at 15 Jan, 2023",
+                                                textColor: whiteColor,
+                                                fontWeight: FontWeight.w300,
+                                                textSize: 10,
+                                              ),
+                                              SizedBox(
+                                                height: 1.5.h,
+                                              ),
+                                              Row(
+                                                children: [
+                                                  InkWell(
+                                                    onTap: () {
+                                                      _showEditDialog();
+                                                    },
+                                                    child: Image(
+                                                      image: AssetImage(
+                                                          "assets/images/ic_edit_admin.png"),
+                                                      height: 4.25.h,
+                                                    ),
+                                                  ),
+                                                  SizedBox(
+                                                    width: 4.w,
+                                                  ),
+                                                  InkWell(
+                                                    onTap: () {
+                                                      _showDialog();
+                                                    },
+                                                    child: Image(
+                                                      image: AssetImage(
+                                                          "assets/images/ic_delete_admin.png"),
+                                                      height: 4.2.h,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    })
 
                               ],
                             ),

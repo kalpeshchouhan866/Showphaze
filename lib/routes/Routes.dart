@@ -37,5 +37,7 @@ class Routes {
   static const String actionRequireDetailScreen = "/actionRequireDetailScreen";
   static const String clientEventDetailScreen = "/clientEventDetailScreen";
   static const String clientSessionInfoScreen = "/clientSessionInfoScreen";
+  static const String eventChatScreen = "/eventChatScreen";
+  static const String adminChatScreen = "/adminChatScreen";
 
 }

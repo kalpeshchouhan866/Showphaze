@@ -6,6 +6,8 @@ import 'package:showphaze/ui/admin/home/new_request/admin_postion_screen.dart';
 import 'package:showphaze/ui/authentication/change_passswod_screen.dart';
 import 'package:showphaze/ui/authentication/login_screen.dart';
 import 'package:showphaze/ui/client_side/client_main_screen.dart';
+import 'package:showphaze/ui/client_side/message/admin_chat_screen.dart';
+import 'package:showphaze/ui/client_side/message/event_chat_screen.dart';
 import 'package:showphaze/ui/create_event/thank_you_screen.dart';
 import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
 import 'package:showphaze/ui/profile/profile_screen.dart';
@@ -110,9 +112,16 @@ class RouteGenerator {
       case Routes.clientEventDetailScreen:
         widgetScreen = const ClientEventDetailScreen();
         break;
-        case Routes.clientSessionInfoScreen:
+      case Routes.clientSessionInfoScreen:
         widgetScreen = const ClientSessionInfoScreen();
         break;
+      case Routes.eventChatScreen:
+        widgetScreen = const EventChatScreen();
+        break;
+      case Routes.adminChatScreen:
+        widgetScreen = const AdminChatScreen();
+        break;
+
       ///Admin side screens
       case Routes.adminHomeScreen:
         widgetScreen = AdminMainScreen();
