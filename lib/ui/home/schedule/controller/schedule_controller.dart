@@ -3,12 +3,14 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:showphaze/network/model/common_models/single_model.dart';
 import 'package:showphaze/network/model/schedule_detail_model.dart';
+import 'package:showphaze/network/model/sow_detail_model.dart';
 
 import '../../../../network/client/api_url.dart';
 import '../../../../network/client/dio_client.dart';
 import '../../../../network/model/common_models/list_response.dart';
 import '../../../../network/model/schedule_model.dart';
 import '../../../../network/model/user_model.dart';
+import '../../../../routes/Routes.dart';
 import '../../../../storage/get_storage.dart';
 import '../../../../widgets/custom_widgets.dart';
 
@@ -32,6 +34,7 @@ class ScheduleController extends GetxController {
   var sessionId = "".obs;
   var positionId = "".obs;
   var scheduleDetailModel = ScheduleDetailModel().obs;
+  var sowDetailModel = SowDetailModel().obs;
 
   hitGetScheduleApi(int isFrom) async {
     monthDates.clear();
@@ -154,6 +157,23 @@ class ScheduleController extends GetxController {
         var response = SingleResponse<ScheduleDetailModel>.fromJson(
             value.data, (json) => ScheduleDetailModel.fromJson(json));
         scheduleDetailModel.value = response.data ?? ScheduleDetailModel();
+      }
+    });
+  }
+
+  hitSowDetailApi() async {
+    UserModel userModel = Get.find<Storage>().restoreUserData();
+    CustomWidgets.showLoader();
+    await DioClient()
+        .get(
+            "${ApiUrls.getEventContractorDetailsForSow}?sessionId=663669361a395ab7b62f7776&contractorId=66478a403f29927b70da400a")
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<SowDetailModel>.fromJson(
+            value.data, (json) => SowDetailModel.fromJson(json));
+        sowDetailModel.value = response.data ?? SowDetailModel();
+        Get.toNamed(Routes.scheduleSowScreen);
       }
     });
   }

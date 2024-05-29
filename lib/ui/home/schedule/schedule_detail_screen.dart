@@ -643,8 +643,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                               Expanded(
                                                 child: CustomButton(
                                                     onTap: () {
-                                                      Get.toNamed(Routes
-                                                          .scheduleSowScreen);
+                                                     scheduleController.hitSowDetailApi();
                                                     },
                                                     color: nameColor,
                                                     title: "View SOW"),

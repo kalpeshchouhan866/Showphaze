@@ -46,10 +46,8 @@ class NotificationController extends GetxController {
         if (response.success ?? false) {
           String previousDate = '';
           for (var notification in (response.data ?? [])) {
-            final DateTime? createdAtDate =
-                DateTime.tryParse(notification.createdAt ?? '');
-            final currentDate =
-                createdAtDate != null ? dateFormat.format(createdAtDate) : '';
+            final DateTime? createdAtDate = DateTime.tryParse(notification.createdAt ?? '')?.toLocal();
+            final currentDate = createdAtDate != null ? DateFormat('yyyy-MM-dd').format(createdAtDate) : '';
             if (currentDate != previousDate && currentDate.isNotEmpty) {
               if (!(notification.read ?? false)) {
                 unreadNotificationList.add(currentDate);

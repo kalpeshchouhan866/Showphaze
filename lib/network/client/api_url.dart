@@ -39,4 +39,6 @@ class ApiUrls {
 
   static String getSinglePositionData = '${baseUrlV2}getSinglePositionData';
 
+  static String getEventContractorDetailsForSow = '${baseUrlV2}getEventContractorDetailsForSow';
+
 }

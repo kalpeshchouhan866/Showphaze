@@ -29,7 +29,7 @@ class _NotificationScreenState extends State<NotificationScreen>
   void initState() {
     tabController = TabController(length: 2, vsync: this);
     tabController.addListener(() {
-      if(tabController.index == 1) {
+      if (tabController.index == 1) {
         notificationController.hitUpdateNotificationStatusApi();
       }
     });
@@ -162,11 +162,12 @@ class _NotificationScreenState extends State<NotificationScreen>
                             notificationController.notificationList.value)
                       ],
                     ),
-                    Column(children: [
-                      commonListView(
-                          notificationController.unreadNotificationList.value)
-                    ],)
-
+                    Column(
+                      children: [
+                        commonListView(
+                            notificationController.unreadNotificationList.value)
+                      ],
+                    )
                   ]))
             ],
           ),
@@ -191,7 +192,11 @@ class _NotificationScreenState extends State<NotificationScreen>
                             height: 2.h,
                           ),
                           CustomText(
-                            text: notificationModel,
+                            text: notificationModel.toString().isNotEmpty
+                                ? CustomWidgets
+                                    .formattedStringDateTimeWithFormatIOS(
+                                        notificationModel, "MMM dd, yyyy")
+                                : "",
                             textAlign: TextAlign.end,
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,

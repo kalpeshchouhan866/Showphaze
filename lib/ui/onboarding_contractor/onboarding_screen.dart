@@ -323,6 +323,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       hintText: "First Name",
                       textInputType: TextInputType.text,
                       textInputAction: TextInputAction.next,
+                      maxLength: 30,
                     ),
                   ),
                   SizedBox(
@@ -335,6 +336,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       hintText: "Last Name",
                       textInputType: TextInputType.text,
                       textInputAction: TextInputAction.next,
+                      maxLength: 30,
                     ),
                   ),
                 ],
@@ -353,6 +355,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         textInputType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.next,
                         maxLines: 1,
+                        maxLength: 30,
                         enabled: !onboardingController.isDisableEmail.value,
                         isDisableText:
                             onboardingController.isDisableEmail.value,
@@ -387,6 +390,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 hintText: "Enter your address to receive mails",
                 textInputType: TextInputType.text,
                 textInputAction: TextInputAction.next,
+                maxLength: 100,
               ),
               SizedBox(
                 height: 1.h,
@@ -399,6 +403,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       heading: "City",
                       hintText: "Enter your city",
                       textInputType: TextInputType.text,
+                      maxLength: 30,
                       textInputAction: TextInputAction.next,
                     ),
                   ),
@@ -411,6 +416,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     heading: "State",
                     hintText: "Enter your state",
                     textInputType: TextInputType.text,
+                    maxLength: 30,
                     textInputAction: TextInputAction.next,
                   )),
                 ],
@@ -422,7 +428,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 controller: postalCodeController,
                 heading: "Zip",
                 hintText: "Enter your zip code",
-                textInputType: TextInputType.number,
+                textInputType: TextInputType.text,
+                maxLength: 30,
                 textInputAction: TextInputAction.next,
               ),
               SizedBox(
@@ -437,8 +444,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         heading: "Company Name",
                         hintText: "Enter your business name",
                         textInputType: TextInputType.text,
+                        maxLength: 30,
                         textInputAction: TextInputAction.next,
-                        showOptional: onboardingController.radioOption.value == 1,
+                        showOptional:
+                            onboardingController.radioOption.value == 1,
                       );
                     }),
                   ),
@@ -452,6 +461,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       hintText: "Enter your EIN",
                       textInputType: TextInputType.number,
                       textInputAction: TextInputAction.done,
+                      maxLength: 30,
                     ),
                   ),
                 ],
