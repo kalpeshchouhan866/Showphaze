@@ -9,6 +9,7 @@ class OpportunitiesModel {
   String? updatedDate;
   Response? response;
   String? positionId;
+  String? positionName;
   String? startDate;
   String? timeIn;
   String? timeEnd;
@@ -17,26 +18,29 @@ class OpportunitiesModel {
   String? info;
   String? comments;
   String? location;
+  String? opportunityId;
 
   OpportunitiesModel(
       {this.sId,
-        this.firstName,
-        this.lastName,
-        this.email,
-        this.mobile,
-        this.companyName,
-        this.contractorId,
-        this.updatedDate,
-        this.response,
-        this.positionId,
-        this.startDate,
-        this.timeIn,
-        this.timeEnd,
-        this.complexity,
-        this.attire,
-        this.info,
-        this.comments,
-        this.location});
+      this.firstName,
+      this.lastName,
+      this.email,
+      this.mobile,
+      this.companyName,
+      this.contractorId,
+      this.updatedDate,
+      this.response,
+      this.positionId,
+      this.positionName,
+      this.startDate,
+      this.timeIn,
+      this.timeEnd,
+      this.complexity,
+      this.attire,
+      this.info,
+      this.comments,
+      this.location,
+      this.opportunityId});
 
   OpportunitiesModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -47,10 +51,10 @@ class OpportunitiesModel {
     companyName = json['companyName'];
     contractorId = json['contractorId'];
     updatedDate = json['updatedDate'];
-    response = json['response'] != null
-        ? Response.fromJson(json['response'])
-        : null;
+    response =
+        json['response'] != null ? Response.fromJson(json['response']) : null;
     positionId = json['positionId'];
+    positionName = json['positionName'];
     startDate = json['startDate'];
     timeIn = json['timeIn'];
     timeEnd = json['timeEnd'];
@@ -59,6 +63,7 @@ class OpportunitiesModel {
     info = json['info'];
     comments = json['comments'];
     location = json['location'];
+    opportunityId = json['opportunityId'];
   }
 
   Map<String, dynamic> toJson() {
@@ -75,6 +80,7 @@ class OpportunitiesModel {
       data['response'] = response!.toJson();
     }
     data['positionId'] = positionId;
+    data['positionName'] = positionName;
     data['startDate'] = startDate;
     data['timeIn'] = timeIn;
     data['timeEnd'] = timeEnd;
@@ -83,6 +89,7 @@ class OpportunitiesModel {
     data['info'] = info;
     data['comments'] = comments;
     data['location'] = location;
+    data['opportunityId'] = opportunityId;
     return data;
   }
 }

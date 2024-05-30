@@ -1,4 +1,3 @@
-
 import 'base_response.dart';
 
 class ListResponse<T> extends BaseResponse {
@@ -13,7 +12,7 @@ class ListResponse<T> extends BaseResponse {
   factory ListResponse.fromJson(
       Map<String, dynamic> json, Function(Map<String, dynamic>) create) {
     var data = <T>[];
-    json['data'].forEach((v) {
+    (json.containsKey("data") ? json['data'] : json).forEach((v) {
       data.add(create(v));
     });
 

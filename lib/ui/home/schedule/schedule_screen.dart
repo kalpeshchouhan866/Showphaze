@@ -354,133 +354,138 @@ class _ScheduleScreenState extends State<ScheduleScreen>
                             ),
                             Expanded(
                               child: SingleChildScrollView(
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                      border: Border.all(color: pinkColor),
-                                      borderRadius: BorderRadius.circular(6)),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Row(
+                                child: Column(
+                                  children: [
+                                    Container(
+                                      decoration: BoxDecoration(
+                                          border: Border.all(color: pinkColor),
+                                          borderRadius: BorderRadius.circular(6)),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          Expanded(
-                                            child: Container(
-                                              height: 5.h,
-                                              decoration: BoxDecoration(
-                                                  border:
-                                                  Border.all(color: pinkColor),
-                                                  borderRadius:
-                                                  const BorderRadius.only(
-                                                      topLeft:
-                                                      Radius.circular(6))),
-                                              child: Center(
-                                                child: CustomText(
-                                                  text: "Mon".toUpperCase(),
-                                                  textColor: greenColor,
-                                                  textSize: 13,
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                child: Container(
+                                                  height: 5.h,
+                                                  decoration: BoxDecoration(
+                                                      border:
+                                                      Border.all(color: pinkColor),
+                                                      borderRadius:
+                                                      const BorderRadius.only(
+                                                          topLeft:
+                                                          Radius.circular(6))),
+                                                  child: Center(
+                                                    child: CustomText(
+                                                      text: "Mon".toUpperCase(),
+                                                      textColor: greenColor,
+                                                      textSize: 13,
+                                                    ),
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Container(
-                                              height: 5.h,
-                                              decoration: BoxDecoration(
-                                                  border:
-                                                  Border.all(color: pinkColor)),
-                                              child: Center(
-                                                child: CustomText(
-                                                  text: "Tue".toUpperCase(),
-                                                  textColor: greenColor,
-                                                  textSize: 13,
+                                              Expanded(
+                                                child: Container(
+                                                  height: 5.h,
+                                                  decoration: BoxDecoration(
+                                                      border:
+                                                      Border.all(color: pinkColor)),
+                                                  child: Center(
+                                                    child: CustomText(
+                                                      text: "Tue".toUpperCase(),
+                                                      textColor: greenColor,
+                                                      textSize: 13,
+                                                    ),
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Container(
-                                              height: 5.h,
-                                              decoration: BoxDecoration(
-                                                  border:
-                                                  Border.all(color: pinkColor)),
-                                              child: Center(
-                                                child: CustomText(
-                                                  text: "Wed".toUpperCase(),
-                                                  textColor: greenColor,
-                                                  textSize: 13,
+                                              Expanded(
+                                                child: Container(
+                                                  height: 5.h,
+                                                  decoration: BoxDecoration(
+                                                      border:
+                                                      Border.all(color: pinkColor)),
+                                                  child: Center(
+                                                    child: CustomText(
+                                                      text: "Wed".toUpperCase(),
+                                                      textColor: greenColor,
+                                                      textSize: 13,
+                                                    ),
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Container(
-                                              height: 5.h,
-                                              decoration: BoxDecoration(
-                                                  border:
-                                                  Border.all(color: pinkColor)),
-                                              child: Center(
-                                                child: CustomText(
-                                                  text: "Thu".toUpperCase(),
-                                                  textColor: greenColor,
-                                                  textSize: 13,
+                                              Expanded(
+                                                child: Container(
+                                                  height: 5.h,
+                                                  decoration: BoxDecoration(
+                                                      border:
+                                                      Border.all(color: pinkColor)),
+                                                  child: Center(
+                                                    child: CustomText(
+                                                      text: "Thu".toUpperCase(),
+                                                      textColor: greenColor,
+                                                      textSize: 13,
+                                                    ),
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Container(
-                                              height: 5.h,
-                                              decoration: BoxDecoration(
-                                                  border:
-                                                  Border.all(color: pinkColor)),
-                                              child: Center(
-                                                child: CustomText(
-                                                  text: "Fri".toUpperCase(),
-                                                  textColor: greenColor,
-                                                  textSize: 13,
+                                              Expanded(
+                                                child: Container(
+                                                  height: 5.h,
+                                                  decoration: BoxDecoration(
+                                                      border:
+                                                      Border.all(color: pinkColor)),
+                                                  child: Center(
+                                                    child: CustomText(
+                                                      text: "Fri".toUpperCase(),
+                                                      textColor: greenColor,
+                                                      textSize: 13,
+                                                    ),
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Container(
-                                              height: 5.h,
-                                              decoration: BoxDecoration(
-                                                  border:
-                                                  Border.all(color: pinkColor)),
-                                              child: Center(
-                                                child: CustomText(
-                                                  text: "Sat".toUpperCase(),
-                                                  textColor: greenColor,
-                                                  textSize: 13,
+                                              Expanded(
+                                                child: Container(
+                                                  height: 5.h,
+                                                  decoration: BoxDecoration(
+                                                      border:
+                                                      Border.all(color: pinkColor)),
+                                                  child: Center(
+                                                    child: CustomText(
+                                                      text: "Sat".toUpperCase(),
+                                                      textColor: greenColor,
+                                                      textSize: 13,
+                                                    ),
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Container(
-                                              height: 5.h,
-                                              decoration: BoxDecoration(
-                                                  border:
-                                                  Border.all(color: pinkColor),
-                                                  borderRadius:
-                                                  const BorderRadius.only(
-                                                      topRight:
-                                                      Radius.circular(6))),
-                                              child: Center(
-                                                child: CustomText(
-                                                  text: "Sun".toUpperCase(),
-                                                  textColor: greenColor,
-                                                  textSize: 13,
+                                              Expanded(
+                                                child: Container(
+                                                  height: 5.h,
+                                                  decoration: BoxDecoration(
+                                                      border:
+                                                      Border.all(color: pinkColor),
+                                                      borderRadius:
+                                                      const BorderRadius.only(
+                                                          topRight:
+                                                          Radius.circular(6))),
+                                                  child: Center(
+                                                    child: CustomText(
+                                                      text: "Sun".toUpperCase(),
+                                                      textColor: greenColor,
+                                                      textSize: 13,
+                                                    ),
+                                                  ),
                                                 ),
                                               ),
-                                            ),
+                                            ],
                                           ),
+                                          _buildCalendar(),
                                         ],
                                       ),
-                                      _buildCalendar(),
-                                    ],
-                                  ),
+                                    ),
+                                    SizedBox(height: 4.h,),
+                                  ],
                                 ),
                               ),
                             ),

@@ -48,9 +48,9 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
     setState(() {
       _markers.add(
         Marker(
-          markerId: MarkerId('initial_marker'),
+          markerId: const MarkerId('initial_marker'),
           position: _currentPosition,
-          infoWindow: InfoWindow(
+          infoWindow: const InfoWindow(
             title: 'San Francisco',
             snippet: 'An interesting city',
           ),
@@ -186,7 +186,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           fontWeight: FontWeight.w400,
                                         ),
                                         CustomText(
-                                          text: "",
+                                          text:opportunitiesModel.positionName?? "",
                                           textColor: whiteColor,
                                           textSize: 11,
                                           fontWeight: FontWeight.w400,
@@ -485,7 +485,6 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
   hitChangeStatusApi(bool isApproved) async {
     var map = {
       "response": isApproved ? "applied" : "declined",
-      "positionId": opportunitiesModel.positionId ?? ""
     };
 
     CustomWidgets.showLoader();
@@ -493,7 +492,9 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
     await DioClient()
-        .patch(ApiUrls.updateOpportunityResponse + (userModel.id ?? ""), map)
+        .patch(
+            "${ApiUrls.updateOpportunityResponse}/${opportunitiesModel.opportunityId ?? ""}",
+            map)
         .then((value) {
       Get.back();
       if (value != null) {

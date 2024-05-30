@@ -320,120 +320,165 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                         SizedBox(
                           height: 2.h,
                         ),
-                        Center(
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(color: pinkColor)),
-                              padding: const EdgeInsets.symmetric(vertical: 5),
-                              child: DataTable(
-                                columns: const [
-                                  DataColumn(
-                                      label: Text('Event Date',
-                                          style:
-                                              TextStyle(color: Colors.white))),
-                                  DataColumn(
-                                      label: Text('In',
-                                          style:
-                                              TextStyle(color: Colors.white))),
-                                  DataColumn(
-                                      label: Text('Out',
-                                          style:
-                                              TextStyle(color: Colors.white))),
-                                  DataColumn(
-                                      label: Text('Role',
-                                          style:
-                                              TextStyle(color: Colors.white))),
-                                  DataColumn(
-                                      label: Text('Rate',
-                                          style:
-                                              TextStyle(color: Colors.white))),
-                                  DataColumn(
-                                      label: Text('Applied Rate',
-                                          style:
-                                              TextStyle(color: Colors.white))),
-                                  DataColumn(
-                                      label: Text('Check-In Location',
-                                          style:
-                                              TextStyle(color: Colors.white))),
-                                  DataColumn(
-                                      label: Text('Onsite Contact',
-                                          style:
-                                              TextStyle(color: Colors.white))),
-                                  DataColumn(
-                                      label: Text('Attire',
-                                          style:
-                                              TextStyle(color: Colors.white))),
-                                  DataColumn(
-                                      label: Text('Amount',
-                                          style:
-                                              TextStyle(color: Colors.white))),
-                                ],
-                                rows: (model.positionData ?? [])
-                                    .map((e) => DataRow(
-                                          cells: [
-                                            const DataCell(Text('Event Date',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                            const DataCell(Text('8:00 AM',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                            const DataCell(Text('8:00 AM',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                            const DataCell(Text('-',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                            const DataCell(Text('-',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                            DataCell(Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 8.0,
-                                                      vertical: 4.0),
-                                              decoration: BoxDecoration(
-                                                border: Border.all(
-                                                    color: pinkColor),
-                                                borderRadius:
-                                                    BorderRadius.circular(4.0),
-                                              ),
-                                              child: const Text('\$00.00',
+                        Obx(() {
+                          return scheduleController.positionDataList.isEmpty
+                              ? Container()
+                              : Center(
+                                  child: SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          border: Border.all(color: pinkColor)),
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 5),
+                                      child: DataTable(
+                                        columns: const [
+                                          DataColumn(
+                                              label: Text('Event Date',
                                                   style: TextStyle(
-                                                      color: Colors.white)),
-                                            )),
-                                            const DataCell(Text('-',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                            const DataCell(Text('-',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                            const DataCell(Text('Black',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                            const DataCell(Text('--',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                          ],
-                                        ))
-                                    .toList(),
-                                headingRowColor:
-                                    MaterialStateProperty.all(Colors.black),
-                                dataRowColor:
-                                    MaterialStateProperty.all(Colors.black),
-                                headingRowHeight: 50.0,
-                                dataRowHeight: 50.0,
-                                border: TableBorder(
-                                    horizontalInside:
-                                        const BorderSide(color: pinkColor),
-                                    borderRadius: BorderRadius.circular(10)),
-                                columnSpacing: 24.0,
-                              ),
-                            ),
-                          ),
-                        ),
+                                                      color: Colors.white))),
+                                          DataColumn(
+                                              label: Text('In',
+                                                  style: TextStyle(
+                                                      color: Colors.white))),
+                                          DataColumn(
+                                              label: Text('Out',
+                                                  style: TextStyle(
+                                                      color: Colors.white))),
+                                          DataColumn(
+                                              label: Text('Role',
+                                                  style: TextStyle(
+                                                      color: Colors.white))),
+                                          DataColumn(
+                                              label: Text('Rate',
+                                                  style: TextStyle(
+                                                      color: Colors.white))),
+                                          DataColumn(
+                                              label: Text('Applied Rate',
+                                                  style: TextStyle(
+                                                      color: Colors.white))),
+                                          DataColumn(
+                                              label: Text('Check-In Location',
+                                                  style: TextStyle(
+                                                      color: Colors.white))),
+                                          DataColumn(
+                                              label: Text('Onsite Contact',
+                                                  style: TextStyle(
+                                                      color: Colors.white))),
+                                          DataColumn(
+                                              label: Text('Attire',
+                                                  style: TextStyle(
+                                                      color: Colors.white))),
+                                          DataColumn(
+                                              label: Text('Amount',
+                                                  style: TextStyle(
+                                                      color: Colors.white))),
+                                        ],
+                                        rows: scheduleController
+                                            .positionDataList
+                                            .map((model) => DataRow(
+                                                  cells: [
+                                                    DataCell(Text(
+                                                        model.startDate ?? "",
+                                                        style: const TextStyle(
+                                                            color:
+                                                                Colors.white))),
+                                                    DataCell(Text(
+                                                        model.timeIn != null
+                                                            ? CustomWidgets
+                                                                .formattedStringDateTimeWithFormatIOS(
+                                                                    model.timeIn ??
+                                                                        "",
+                                                                    "hh:mm a")
+                                                            : "-",
+                                                        style: const TextStyle(
+                                                            color:
+                                                                Colors.white))),
+                                                    DataCell(Text(
+                                                        model.timeIn != null
+                                                            ? CustomWidgets
+                                                                .formattedStringDateTimeWithFormatIOS(
+                                                                    model.timeOut ??
+                                                                        "",
+                                                                    "hh:mm a")
+                                                            : "-",
+                                                        style: const TextStyle(
+                                                            color:
+                                                                Colors.white))),
+                                                    const DataCell(Text('-',
+                                                        style: TextStyle(
+                                                            color:
+                                                                Colors.white))),
+                                                    DataCell(Text(
+                                                        (model.defaultRate ?? 0)
+                                                            .toString(),
+                                                        style: const TextStyle(
+                                                            color:
+                                                                Colors.white))),
+                                                    DataCell(Container(
+                                                      width: 20.w,
+                                                      height: 3.5.h,
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                          horizontal: 8.0,
+                                                          vertical: 4.0),
+                                                      decoration: BoxDecoration(
+                                                        border: Border.all(
+                                                            color: pinkColor),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(4.0),
+                                                      ),
+                                                      child: Center(
+                                                        child: Text(
+                                                            "\$${model.estimateAppliedRate ?? 0}",
+                                                            style:
+                                                                const TextStyle(
+                                                                    color: Colors
+                                                                        .white)),
+                                                      ),
+                                                    )),
+                                                    const DataCell(Text('-',
+                                                        style: TextStyle(
+                                                            color:
+                                                                Colors.white))),
+                                                    const DataCell(Text('-',
+                                                        style: TextStyle(
+                                                            color:
+                                                                Colors.white))),
+                                                    DataCell(Text(
+                                                        model.attire ?? "-",
+                                                        style: const TextStyle(
+                                                            color:
+                                                                Colors.white))),
+                                                    DataCell(Text(
+                                                        "\$${model.totalAmount ?? 0}",
+                                                        style: const TextStyle(
+                                                            color:
+                                                                Colors.white))),
+                                                  ],
+                                                ))
+                                            .toList(),
+                                        headingRowColor:
+                                            MaterialStateProperty.all(
+                                                Colors.black),
+                                        dataRowColor: MaterialStateProperty.all(
+                                            Colors.black),
+                                        headingRowHeight: 50.0,
+                                        dataRowHeight: 50.0,
+                                        border: TableBorder(
+                                            horizontalInside: const BorderSide(
+                                                color: pinkColor),
+                                            borderRadius:
+                                                BorderRadius.circular(10)),
+                                        columnSpacing: 24.0,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                        }),
                       ],
                     ),
                   ),

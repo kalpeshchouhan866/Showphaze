@@ -201,7 +201,8 @@ class DioClient {
       case 400:
         log(response!.data.toString());
         WidgetsBinding.instance.addPostFrameCallback((_) async {
-          String message = response?.data['message'] ?? "";
+          String message =
+              response.data['message'] ?? response.data['error'] ?? "";
           CustomWidgets.errorSnackBar(content: message);
         });
 
@@ -209,14 +210,16 @@ class DioClient {
 
       case 401:
         WidgetsBinding.instance.addPostFrameCallback((_) async {
-          String message = response?.data['message'] ?? "";
+          String message =
+              response?.data['message'] ?? response?.data['error'] ?? "";
           CustomWidgets.errorSnackBar(content: message);
         });
 
         return null;
       case 403:
         WidgetsBinding.instance.addPostFrameCallback((_) async {
-          String message = response?.data['message'] ?? "";
+          String message =
+              response?.data['message'] ?? response?.data['error'] ?? "";
           CustomWidgets.errorSnackBar(content: message);
         });
 
@@ -224,7 +227,8 @@ class DioClient {
 
       case 404:
         WidgetsBinding.instance.addPostFrameCallback((_) async {
-          String message = response?.data['message'] ?? "";
+          String message =
+              response?.data['message'] ?? response?.data['error'] ?? "";
           CustomWidgets.errorSnackBar(content: message);
         });
 

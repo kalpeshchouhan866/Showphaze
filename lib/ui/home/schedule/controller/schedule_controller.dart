@@ -31,6 +31,8 @@ class ScheduleController extends GetxController {
 
   var weekDaysListWithData = <Map<String, dynamic>>[].obs;
 
+  var positionDataList = <PositionDataModel>[].obs;
+
   var sessionId = "".obs;
   var positionId = "".obs;
   var scheduleDetailModel = ScheduleDetailModel().obs;
@@ -166,13 +168,22 @@ class ScheduleController extends GetxController {
     CustomWidgets.showLoader();
     await DioClient()
         .get(
-            "${ApiUrls.getEventContractorDetailsForSow}?sessionId=663669361a395ab7b62f7776&contractorId=66478a403f29927b70da400a")
+            "${ApiUrls.getEventContractorDetailsForSow}?sessionId=${sessionId.value}&contractorId=${userModel.id ?? ""}")
         .then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<SowDetailModel>.fromJson(
             value.data, (json) => SowDetailModel.fromJson(json));
         sowDetailModel.value = response.data ?? SowDetailModel();
+        positionDataList.clear();
+        for (PositionData positionData
+            in (sowDetailModel.value.positionData ?? [])) {
+          for (PositionDataModel positionDataModel
+              in (positionData.positionData ?? [])) {
+            positionDataList.add(positionDataModel);
+          }
+        }
+
         Get.toNamed(Routes.scheduleSowScreen);
       }
     });

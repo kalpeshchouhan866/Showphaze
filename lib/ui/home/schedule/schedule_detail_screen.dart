@@ -2,8 +2,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:showphaze/network/client/api_url.dart';
+import 'package:showphaze/network/client/dio_client.dart';
 import 'package:showphaze/network/model/schedule_detail_model.dart';
+import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/routes/Routes.dart';
+import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/ui/home/schedule/controller/schedule_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
@@ -11,6 +15,9 @@ import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
+
+import '../../../widgets/custom_storke_btn.dart';
+import '../../../widgets/custom_text_field.dart';
 
 class ScheduleDetailScreen extends StatefulWidget {
   const ScheduleDetailScreen({super.key});
@@ -133,7 +140,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                     ),
                                                     CustomText(
                                                       text:
-                                                          "(${model.eventName ?? ""})",
+                                                          "(${model.positionName ?? ""})",
                                                       textColor: greenColor,
                                                       fontWeight:
                                                           FontWeight.w300,
@@ -380,7 +387,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                 FontWeight.w400,
                                                           ),
                                                           CustomText(
-                                                            text: model.oT??"",
+                                                            text:
+                                                                model.oT ?? "",
                                                             textColor:
                                                                 whiteColor,
                                                             textSize: 11,
@@ -405,7 +413,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                 FontWeight.w400,
                                                           ),
                                                           CustomText(
-                                                            text: model.dT??"",
+                                                            text:
+                                                                model.dT ?? "",
                                                             textColor:
                                                                 whiteColor,
                                                             textSize: 11,
@@ -432,7 +441,9 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                 FontWeight.w400,
                                                           ),
                                                           CustomText(
-                                                            text: model.mealPenalty??"",
+                                                            text: model
+                                                                    .mealPenalty ??
+                                                                "",
                                                             textColor:
                                                                 whiteColor,
                                                             textSize: 11,
@@ -566,8 +577,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                 FontWeight.w400,
                                                           ),
                                                           CustomText(
-                                                            text:
-                                                                model.notes??"",
+                                                            text: model.notes ??
+                                                                "",
                                                             textColor:
                                                                 whiteColor,
                                                             textSize: 11,
@@ -599,15 +610,15 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                   child: Column(
                                                     children: [
                                                       CustomText(
-                                                        text:'Churchill Downs',
+                                                        text: 'Churchill Downs',
                                                         textColor: whiteColor,
                                                         fontWeight:
                                                             FontWeight.w300,
                                                         textSize: 9,
                                                       ),
                                                       CustomText(
-                                                        text:
-                                                          model.location??  '',
+                                                        text: model.location ??
+                                                            '',
                                                         textColor: whiteColor,
                                                         textAlign:
                                                             TextAlign.center,
@@ -643,7 +654,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                               Expanded(
                                                 child: CustomButton(
                                                     onTap: () {
-                                                     scheduleController.hitSowDetailApi();
+                                                      scheduleController
+                                                          .hitSowDetailApi();
                                                     },
                                                     color: nameColor,
                                                     title: "View SOW"),
@@ -651,7 +663,9 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                               SizedBox(width: 2.w),
                                               Expanded(
                                                 child: CustomButton(
-                                                    onTap: () {},
+                                                    onTap: () {
+                                                      _showDialog();
+                                                    },
                                                     color: redColor,
                                                     title: "Report Issue"),
                                               ),
@@ -770,6 +784,92 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
             ),
           );
         }),
+      ),
+    );
+  }
+
+  void _showDialog() {
+    TextEditingController controller = TextEditingController();
+
+    showDialog(
+      context: Get.context!,
+      builder: (_) => AlertDialog(
+        contentPadding: EdgeInsets.zero,
+        insetPadding: EdgeInsets.zero,
+        backgroundColor: Colors.black,
+        content: Container(
+          width: double.infinity,
+          height: 38.h,
+          margin: EdgeInsets.all(15),
+          decoration: BoxDecoration(
+              color: blackColor,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: pinkColor, width: 1)),
+          padding: EdgeInsets.all(15),
+          child: Column(
+            children: [
+              CustomText(
+                text: "Report An Issue",
+                textColor: whiteColor,
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              CustomTextField(
+                controller: controller,
+                heading: "Please enter your issue:",
+                hintText: "Please report your issue here...",
+                maxLines: 4,
+              ),
+              SizedBox(
+                height: 2.5.h,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                      child: CustomButton(
+                          onTap: () async {
+                            if (controller.text.toString().isEmpty) {
+                              return;
+                            }
+                            UserModel userModel =
+                                Get.find<Storage>().restoreUserData();
+                            var map = {
+                              "contractorId": userModel.id ?? "",
+                              "contractorMessage": controller.text.trim()
+                            };
+                            CustomWidgets.showLoader();
+                            await DioClient()
+                                .put(
+                                    "${ApiUrls.addIssues}?sessionId=${scheduleController.sessionId.value}&Id=${scheduleController.positionId.value}",
+                                    map)
+                                .then((value) {
+                              Get.back();
+                              if (value != null) {
+                                if (value.statusCode == 200) {
+                                  Get.back();
+                                  CustomWidgets.successSnackBar(
+                                      content: "Issue Reported");
+                                }
+                              }
+                            });
+                          },
+                          color: redColor,
+                          title: "Report Issue")),
+                  SizedBox(
+                    width: 2.w,
+                  ),
+                  Expanded(
+                      child: CustomStrokeBtn(
+                          onTap: () {
+                            Get.back();
+                          },
+                          title: "Cancel"))
+                ],
+              )
+            ],
+          ),
+        ),
       ),
     );
   }

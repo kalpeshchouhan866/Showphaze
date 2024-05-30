@@ -1,7 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:showphaze/network/model/resouces_model.dart';
 import 'package:showphaze/routes/Routes.dart';
+import 'package:showphaze/ui/home/resources/controller/resorcues_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
@@ -20,12 +22,13 @@ class _ResourceScreenState extends State<ResourceScreen>
   late TabController tabController;
   final searchController = TextEditingController();
 
+  final resourcesController = Get.put(ResourcesController());
+
   @override
   void initState() {
     tabController = TabController(length: 2, vsync: this);
-    tabController.addListener(() {
-      setState(() {});
-    });
+    tabController.addListener(() {});
+    resourcesController.hitGetResourcesApi();
     super.initState();
   }
 
@@ -49,64 +52,71 @@ class _ResourceScreenState extends State<ResourceScreen>
               height: 1.5.h,
             ),
             CustomTextField(
-              controller: searchController,
-              hintText: 'Search here',
-              prefixIcon:"assets/images/ic_search.png"
-            ),
+                controller: searchController,
+                hintText: 'Search here',
+                prefixIcon: "assets/images/ic_search.png"),
             SizedBox(
               height: 1.5.h,
             ),
             Expanded(
-              child: ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: 8,
-                  scrollDirection: Axis.vertical,
-                  itemBuilder: (context, index) {
-                    return InkWell(
-                      onTap: () {
-                        Get.toNamed(Routes.resourceDetailScreen);
-                      },
-                      child: Container(
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-                        margin: EdgeInsets.only(bottom: 10),
-                        decoration: BoxDecoration(
-                            color: index.isEven
-                                ? whiteColor.withAlpha(30)
-                                : Colors.transparent,
-                            border: Border.all(
-                                color: whiteColor.withAlpha(30), width: 1.5),
-                            borderRadius: BorderRadius.circular(5)),
-                        child: Row(
-                          children: [
-                            Expanded(
-                                child: CustomText(
-                              text: '4.29.24 - 5.5.24',
-                              textColor: whiteColor,
-                              fontWeight: FontWeight.w300,
-                              textSize: 10,
-                            )),
-                            Expanded(
-                                child: CustomText(
-                              text: 'Kentucky Derby Lighting Assist',
-                              textAlign: TextAlign.center,
-                              textColor: whiteColor,
-                              fontWeight: FontWeight.w300,
-                              textSize: 10,
-                            )),
-                            Expanded(
-                                child: CustomText(
-                              text: 'Louisville, KY Churchill Downs',
-                              textAlign: TextAlign.end,
-                              textColor: whiteColor,
-                              fontWeight: FontWeight.w300,
-                              textSize: 10,
-                            ))
-                          ],
+              child: Obx(() {
+                return ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: resourcesController.resourcesList.length,
+                    scrollDirection: Axis.vertical,
+                    itemBuilder: (context, index) {
+                      ResourcesModel model =
+                          resourcesController.resourcesList[index];
+                      return InkWell(
+                        onTap: () {
+                          Get.toNamed(Routes.resourceDetailScreen);
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 15, vertical: 15),
+                          margin: EdgeInsets.only(bottom: 10),
+                          decoration: BoxDecoration(
+                              color: index.isEven
+                                  ? whiteColor.withAlpha(30)
+                                  : Colors.transparent,
+                              border: Border.all(
+                                  color: whiteColor.withAlpha(30), width: 1.5),
+                              borderRadius: BorderRadius.circular(5)),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                  child: CustomText(
+                                text: CustomWidgets.formattedStringDate2(
+                                        model.eventStart ?? "") +
+                                    " - " +
+                                    CustomWidgets.formattedStringDate2(
+                                        model.eventEnd ?? ""),
+                                textColor: whiteColor,
+                                fontWeight: FontWeight.w300,
+                                textSize: 10,
+                              )),
+                              Expanded(
+                                  child: CustomText(
+                                text: model.eventName ?? "",
+                                textAlign: TextAlign.center,
+                                textColor: whiteColor,
+                                fontWeight: FontWeight.w300,
+                                textSize: 10,
+                              )),
+                              Expanded(
+                                  child: CustomText(
+                                text: model.venue ?? "",
+                                textAlign: TextAlign.end,
+                                textColor: whiteColor,
+                                fontWeight: FontWeight.w300,
+                                textSize: 10,
+                              ))
+                            ],
+                          ),
                         ),
-                      ),
-                    );
-                  }),
+                      );
+                    });
+              }),
             ),
           ],
         ),

@@ -1,5 +1,4 @@
 class ApiUrls {
-
   // Dev url
   static String baseUrlV2 = 'http://3.99.73.60:8000/mobile/api/v2/';
 
@@ -17,13 +16,15 @@ class ApiUrls {
 
   static String fetchPositions = '${baseUrlV1}fetchPositions';
 
-  static String isTwoFactorAuthentication = '${baseUrlV2}Is2FAContractor/';
+  static String isTwoFactorAuthentication = '${baseUrlV2}Is2FAContractor';
 
   static String viewOpportunities = '${baseUrlV2}viewOpportunities';
 
-  static String updateOpportunityResponse = '${baseUrlV2}updateOpportunityResponse/';
+  static String updateOpportunityResponse =
+      '${baseUrlV2}updateOpportunityResponse';
 
-  static String generateOTPForgotPassword = '${baseUrlV2}generateOTPForgotPassword';
+  static String generateOTPForgotPassword =
+      '${baseUrlV2}generateOTPForgotPassword';
 
   static String otpVerification = '${baseUrlV2}OtpVerification';
 
@@ -33,12 +34,21 @@ class ApiUrls {
 
   static String getNotifications = '${baseUrlV2}getNotifications/';
 
-  static String updateNotificationStatus = '${baseUrlV2}updateNotificationStatus';
+  static String updateNotificationStatus =
+      '${baseUrlV2}updateNotificationStatus';
 
-  static String getPositionsOfAssignedContractor = '${baseUrlV2}getPositionsOfAssignedContractor';
+  static String getPositionsOfAssignedContractor =
+      '${baseUrlV2}getPositionsOfAssignedContractor';
 
   static String getSinglePositionData = '${baseUrlV2}getSinglePositionData';
 
-  static String getEventContractorDetailsForSow = '${baseUrlV2}getEventContractorDetailsForSow';
+  static String getEventContractorDetailsForSow =
+      '${baseUrlV2}getEventContractorDetailsForSow';
 
+  static String addIssues = '${baseUrlV2}addIssues';
+
+  static String getAllReportedIssueOfContractor =
+      '${baseUrlV2}getAllReportedIssueOfContractor';
+
+  static String getContractorEvents = '${baseUrlV2}getContractorEvents';
 }

@@ -412,8 +412,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     await DioClient()
         .patch(
-            ApiUrls.isTwoFactorAuthentication +
-                (onboardingController.userModel.value.id ?? ""),
+            ApiUrls.isTwoFactorAuthentication,
             map)
         .then((value) {
       Get.back();
