@@ -23,8 +23,8 @@ class CustomBottomNavigationBar extends StatelessWidget {
               child:
               _buildNavItem("assets/images/ic_home_admin.png", 'Home', 0)),
           Expanded(
-              child: _buildNavItem("assets/images/ic_notification_admin.png",
-                  'Notifications', 1)),
+              child: _buildNavItem("assets/images/ic_mail.png",
+                  'Messages', 1)),
           Expanded(
               child: _buildNavItem(
                   "assets/images/ic_profile_admin.png", 'Profile', 2)),

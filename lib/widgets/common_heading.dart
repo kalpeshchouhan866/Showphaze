@@ -73,12 +73,22 @@ CommonHeading() {
                     child: userModel.profileImageUrl != null
                         ? CustomWidgets.cachedNetworkImageCustom(
                             imageUrl: userModel.profileImageUrl ?? "")
-                        : Image(
+                        : const Image(
                             image: AssetImage(
                                 'assets/images/ic_user_placeholder.png')),
                   ),
                 ),
               ),
+              SizedBox(
+                width: 2.w,
+              ),
+              InkWell(
+                  onTap: () {
+                    Get.toNamed(Routes.adminNotificationScreen);
+                  },
+                  child: Image(
+                      image: const AssetImage("assets/images/ic_notification.png"),
+                      height: 3.5.h)),
             ],
           ),
         ),

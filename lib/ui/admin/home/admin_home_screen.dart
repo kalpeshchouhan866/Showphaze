@@ -259,7 +259,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen>
   commonList(int tabIndex) {
     return ListView.builder(
         shrinkWrap: true,
-        itemCount: 6,
+        itemCount: 5,
         itemBuilder: (context, index) {
           return InkWell(
             onTap: () {

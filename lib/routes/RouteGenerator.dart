@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:showphaze/ui/admin/admin_main_screen.dart';
+import 'package:showphaze/ui/admin/drawer/message_settings_screen.dart';
 import 'package:showphaze/ui/admin/home/estimate/estimate_detail_screen.dart';
 import 'package:showphaze/ui/admin/home/estimate/view_comments_screen.dart';
 import 'package:showphaze/ui/admin/home/new_request/admin_postion_screen.dart';
+import 'package:showphaze/ui/admin/message/admin_contractor_chat_screen.dart';
+import 'package:showphaze/ui/admin/notification/admin_notification_screen.dart';
 import 'package:showphaze/ui/authentication/change_passswod_screen.dart';
 import 'package:showphaze/ui/authentication/login_screen.dart';
 import 'package:showphaze/ui/client_side/client_main_screen.dart';
@@ -12,6 +15,8 @@ import 'package:showphaze/ui/create_event/thank_you_screen.dart';
 import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
 import 'package:showphaze/ui/profile/profile_screen.dart';
 import '../ui/admin/home/new_request/event_deatil_screen.dart';
+import '../ui/admin/message/admin_client_chat_screen.dart';
+import '../ui/admin/message/admin_event_chat_screen.dart';
 import '../ui/authentication/complete_forgot_password_screen.dart';
 import '../ui/authentication/forgot_password_screen.dart';
 import '../ui/authentication/login_option_screen.dart';
@@ -137,6 +142,21 @@ class RouteGenerator {
         break;
       case Routes.viewCommentsScreen:
         widgetScreen = ViewCommentsScreen();
+        break;
+      case Routes.adminNotificationScreen:
+        widgetScreen = AdminNotificationScreen();
+        break;
+      case Routes.adminEventChatScreen:
+        widgetScreen = const AdminEventChatScreen();
+        break;
+      case Routes.adminClientChatScreen:
+        widgetScreen = const AdminClientChatScreen();
+        break;
+      case Routes.adminContractorChatScreen:
+        widgetScreen = const AdminContractorChatScreen();
+        break;
+      case Routes.messageSettingsScreen:
+        widgetScreen = const MessageSettingsScreen();
         break;
       default:
         widgetScreen = _errorRoute();
