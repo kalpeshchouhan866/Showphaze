@@ -9,7 +9,6 @@ import 'package:showphaze/widgets/common_heading.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
-
 import '../../../widgets/colors.dart';
 import '../../../widgets/custom_text.dart';
 
