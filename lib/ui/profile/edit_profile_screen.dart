@@ -515,7 +515,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         "lastName": lastNameController.text.trim(),
         "email": emailController.text.trim(),
         "mailingAddress": addressController.text.trim(),
-        "mobile": numberController.text.trim(),
+        "mobile": numberController.text.trim().replaceAll("-", ""),
         "city": cityController.text.trim(),
         "state": stateController.text.trim(),
         "zipCode": postalCodeController.text.trim(),

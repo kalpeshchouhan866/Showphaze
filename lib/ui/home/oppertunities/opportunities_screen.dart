@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
@@ -9,6 +10,7 @@ import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
+import 'package:swipe_refresh/swipe_refresh.dart';
 
 class OpportunitiesScreen extends StatefulWidget {
   const OpportunitiesScreen({super.key});
@@ -35,6 +37,11 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
 
   @override
   Widget build(BuildContext context) {
+    bool isMobile = MediaQueryData.fromWindow(WidgetsBinding.instance.window)
+            .size
+            .shortestSide <
+        600;
+
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: Padding(
@@ -59,7 +66,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
               child: TabBar(
                   indicatorSize: TabBarIndicatorSize.tab,
                   labelStyle: TextStyle(
-                      fontSize: 12.sp,
+                      fontSize: isMobile ? 12.sp : 10.sp,
                       fontWeight: FontWeight.w500,
                       fontFamily: "Kanit"),
                   dividerColor: Colors.transparent,
@@ -69,7 +76,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                   labelColor: whiteColor,
                   unselectedLabelColor: whiteColor,
                   controller: tabController,
-                  onTap: (index){
+                  onTap: (index) {
                     homeController.hitGetOpportunitiesApi();
                   },
                   tabs: const [
@@ -103,59 +110,63 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
   }
 
   commonList(List<OpportunitiesModel> list) {
-    return ListView.builder(
-        shrinkWrap: true,
-        itemCount: list.length,
-        itemBuilder: (context, index) {
-          OpportunitiesModel model = list[index];
-          return InkWell(
-            onTap: () {
-              Get.toNamed(Routes.opportunitiesDetailScreen,
-                  arguments: model.toJson());
-            },
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-              margin: EdgeInsets.only(bottom: 10),
-              decoration: BoxDecoration(
-                  color: index.isEven
-                      ? whiteColor.withAlpha(30)
-                      : Colors.transparent,
-                  border:
-                      Border.all(color: whiteColor.withAlpha(30), width: 1.5),
-                  borderRadius: BorderRadius.circular(5)),
-              child: Row(
-                children: [
-                  Expanded(
-                      child: CustomText(
-                    text: CustomWidgets.formattedStringDate2(
-                            model.startDate ?? "") +
-                        " - " +
-                        CustomWidgets.formattedStringDate2(
-                            model.updatedDate ?? ""),
-                    textColor: whiteColor,
-                    fontWeight: FontWeight.w300,
-                    textSize: 10,
-                  )),
-                  Expanded(
-                      child: CustomText(
-                    text: "${model.firstName ?? ""} ${model.lastName ?? ""}",
-                    textAlign: TextAlign.center,
-                    textColor: whiteColor,
-                    fontWeight: FontWeight.w300,
-                    textSize: 10,
-                  )),
-                  Expanded(
-                      child: CustomText(
-                    text: model.location ?? "",
-                    textAlign: TextAlign.end,
-                    textColor: whiteColor,
-                    fontWeight: FontWeight.w300,
-                    textSize: 10,
-                  ))
-                ],
-              ),
-            ),
-          );
-        });
+    return list.isEmpty
+        ? CustomWidgets.noDataPlaceHolder()
+        : ListView.builder(
+            shrinkWrap: true,
+            itemCount: list.length,
+            itemBuilder: (context, index) {
+              OpportunitiesModel model = list[index];
+              return InkWell(
+                onTap: () {
+                  Get.toNamed(Routes.opportunitiesDetailScreen,
+                      arguments: model.toJson());
+                },
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                  margin: const EdgeInsets.only(bottom: 10),
+                  decoration: BoxDecoration(
+                      color: index.isEven
+                          ? whiteColor.withAlpha(30)
+                          : Colors.transparent,
+                      border: Border.all(
+                          color: whiteColor.withAlpha(30), width: 1.5),
+                      borderRadius: BorderRadius.circular(5)),
+                  child: Row(
+                    children: [
+                      Expanded(
+                          child: CustomText(
+                        text: CustomWidgets.formattedStringDate2(
+                                model.startDate ?? "") +
+                            " - " +
+                            CustomWidgets.formattedStringDate2(
+                                model.updatedDate ?? ""),
+                        textColor: whiteColor,
+                        fontWeight: FontWeight.w300,
+                        textSize: 10,
+                      )),
+                      Expanded(
+                          child: CustomText(
+                        text:
+                            "${model.firstName ?? ""} ${model.lastName ?? ""}",
+                        textAlign: TextAlign.center,
+                        textColor: whiteColor,
+                        fontWeight: FontWeight.w300,
+                        textSize: 10,
+                      )),
+                      Expanded(
+                          child: CustomText(
+                        text: model.location ?? "",
+                        textAlign: TextAlign.end,
+                        textColor: whiteColor,
+                        fontWeight: FontWeight.w300,
+                        textSize: 10,
+                      ))
+                    ],
+                  ),
+                ),
+              );
+            });
   }
 }

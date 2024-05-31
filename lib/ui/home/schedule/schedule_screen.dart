@@ -11,6 +11,7 @@ import 'package:showphaze/widgets/custom_dropdown.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
+import 'package:swipe_refresh/swipe_refresh.dart';
 
 class ScheduleScreen extends StatefulWidget {
   const ScheduleScreen({super.key});
@@ -54,10 +55,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
   ];
 
   final List<int> years =
-  List.generate(31, (index) =>
-  DateTime
-      .now()
-      .year - 10 + index);
+      List.generate(31, (index) => DateTime.now().year - 10 + index);
   final List<String> months = [
     'January',
     'February',
@@ -152,8 +150,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
       endOfWeek = DateTime(startOfWeek.year, startOfWeek.month + 1, 0);
     }
     scheduleController.weekDates.value =
-    '${DateFormat('dd').format(startOfWeek)} - ${DateFormat('dd').format(
-        endOfWeek)}';
+        '${DateFormat('dd').format(startOfWeek)} - ${DateFormat('dd').format(endOfWeek)}';
     return scheduleController.weekDates.value;
   }
 
@@ -169,6 +166,10 @@ class _ScheduleScreenState extends State<ScheduleScreen>
 
   @override
   Widget build(BuildContext context) {
+    bool isMobile = MediaQueryData.fromWindow(WidgetsBinding.instance.window)
+            .size
+            .shortestSide <
+        600;
     return Scaffold(
       appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
@@ -179,11 +180,11 @@ class _ScheduleScreenState extends State<ScheduleScreen>
             children: [
               Center(
                   child: CustomText(
-                    text: "Schedule".toUpperCase(),
-                    textColor: greenColor,
-                    fontWeight: FontWeight.w500,
-                    textSize: 20,
-                  )),
+                text: "Schedule".toUpperCase(),
+                textColor: greenColor,
+                fontWeight: FontWeight.w500,
+                textSize: 20,
+              )),
               SizedBox(
                 height: 1.5.h,
               ),
@@ -195,7 +196,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
                 child: TabBar(
                     indicatorSize: TabBarIndicatorSize.tab,
                     labelStyle: TextStyle(
-                        fontSize: 12.sp,
+                        fontSize: isMobile ? 12.sp : 10.sp,
                         fontWeight: FontWeight.w500,
                         fontFamily: "Kanit"),
                     dividerColor: Colors.transparent,
@@ -228,793 +229,776 @@ class _ScheduleScreenState extends State<ScheduleScreen>
                       physics: const NeverScrollableScrollPhysics(),
                       controller: tabController,
                       children: [
-                        Column(
-                          children: [
-                            Container(
-                              height: 6.h,
-                              decoration: BoxDecoration(
-                                  border: Border.all(color: whiteColor),
-                                  borderRadius: BorderRadius.circular(6)),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Expanded(
-                                      flex: 2,
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment
-                                            .center,
-                                        children: [
-                                          SizedBox(
-                                            width: 1.h,
-                                          ),
-                                          InkWell(
-                                            onTap: _previousMonth,
-                                            child: Image(
-                                              image: const AssetImage(
-                                                  "assets/images/ic_arrow_left.png"),
-                                              height: 3.5.h,
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Center(
-                                              child: CustomText(
-                                                text: months[scheduleController
+                    SwipeRefresh.material(
+                      indicatorColor: pinkColor,
+                      stateStream:
+                          scheduleController.isLoading.stream.map((isLoading) {
+                        return isLoading
+                            ? SwipeRefreshState.loading
+                            : SwipeRefreshState.hidden;
+                      }).asBroadcastStream(),
+                      onRefresh: () {
+                        scheduleController
+                            .hitGetScheduleApi(tabController.index);
+                      },
+                      children: [
+                        Container(
+                          height: 6.h,
+                          decoration: BoxDecoration(
+                              border: Border.all(color: whiteColor),
+                              borderRadius: BorderRadius.circular(6)),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                  flex: 2,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      SizedBox(
+                                        width: 1.h,
+                                      ),
+                                      InkWell(
+                                        onTap: _previousMonth,
+                                        child: Image(
+                                          image: const AssetImage(
+                                              "assets/images/ic_arrow_left.png"),
+                                          height: 3.5.h,
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Center(
+                                          child: CustomText(
+                                            text: months[scheduleController
                                                     .selectedDate.value.month -
-                                                    1],
-                                                textSize: 12,
-                                                textColor: whiteColor,
-                                              ),
-                                            ),
-                                          ),
-                                          InkWell(
-                                            onTap: _nextMonth,
-                                            child: Image(
-                                              image: const AssetImage(
-                                                  "assets/images/ic_arrow_right.png"),
-                                              height: 3.5.h,
-                                            ),
-                                          ),
-                                        ],
-                                      )),
-                                  SizedBox(
-                                    width: 2.h,
-                                  ),
-                                  Container(
-                                    width: 0.3.w,
-                                    height: double.infinity,
-                                    color: whiteColor,
-                                  ),
-                                  SizedBox(
-                                    width: 2.h,
-                                  ),
-                                  Expanded(
-                                    child: Stack(
-                                      children: [
-                                        Container(
-                                          height: double.infinity,
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                                5),
-                                          ),
-                                          child: DropdownButtonHideUnderline(
-                                            child: DropdownButton<int>(
-                                              iconEnabledColor: Colors
-                                                  .transparent,
-                                              isExpanded: true,
-                                              isDense: true,
-                                              dropdownColor: Colors.white,
-                                              borderRadius:
-                                              BorderRadius.circular(10),
-                                              hint: Text(
-                                                scheduleController
-                                                    .selectedDate.value.year
-                                                    .toString(),
-                                                style: TextStyle(
-                                                  fontSize: 12.sp,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                              items: years.map((int value) {
-                                                return DropdownMenuItem<int>(
-                                                  value: value,
-                                                  child: Text(
-                                                    value.toString(),
-                                                    style: const TextStyle(
-                                                      fontSize: 13,
-                                                    ),
-                                                  ),
-                                                );
-                                              }).toList(),
-                                              onChanged: _onYearChanged,
-                                            ),
+                                                1],
+                                            textSize: 12,
+                                            textColor: whiteColor,
                                           ),
                                         ),
-                                        const Positioned.fill(
-                                          child: Align(
-                                            alignment: Alignment.centerRight,
-                                            child: Padding(
-                                              padding: EdgeInsets.only(
-                                                  right: 15),
-                                              child: Icon(
-                                                Icons.keyboard_arrow_down_sharp,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                ],
+                                      ),
+                                      InkWell(
+                                        onTap: _nextMonth,
+                                        child: Image(
+                                          image: const AssetImage(
+                                              "assets/images/ic_arrow_right.png"),
+                                          height: 3.5.h,
+                                        ),
+                                      ),
+                                    ],
+                                  )),
+                              SizedBox(
+                                width: 2.h,
                               ),
-                            ),
-                            SizedBox(
-                              height: 2.h,
-                            ),
-                            Expanded(
-                              child: SingleChildScrollView(
-                                child: Column(
+                              Container(
+                                width: 0.3.w,
+                                height: double.infinity,
+                                color: whiteColor,
+                              ),
+                              SizedBox(
+                                width: 2.h,
+                              ),
+                              Expanded(
+                                child: Stack(
                                   children: [
                                     Container(
+                                      height: double.infinity,
                                       decoration: BoxDecoration(
-                                          border: Border.all(color: pinkColor),
-                                          borderRadius: BorderRadius.circular(6)),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Row(
-                                            children: [
-                                              Expanded(
-                                                child: Container(
-                                                  height: 5.h,
-                                                  decoration: BoxDecoration(
-                                                      border:
-                                                      Border.all(color: pinkColor),
-                                                      borderRadius:
-                                                      const BorderRadius.only(
-                                                          topLeft:
-                                                          Radius.circular(6))),
-                                                  child: Center(
-                                                    child: CustomText(
-                                                      text: "Mon".toUpperCase(),
-                                                      textColor: greenColor,
-                                                      textSize: 13,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: Container(
-                                                  height: 5.h,
-                                                  decoration: BoxDecoration(
-                                                      border:
-                                                      Border.all(color: pinkColor)),
-                                                  child: Center(
-                                                    child: CustomText(
-                                                      text: "Tue".toUpperCase(),
-                                                      textColor: greenColor,
-                                                      textSize: 13,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: Container(
-                                                  height: 5.h,
-                                                  decoration: BoxDecoration(
-                                                      border:
-                                                      Border.all(color: pinkColor)),
-                                                  child: Center(
-                                                    child: CustomText(
-                                                      text: "Wed".toUpperCase(),
-                                                      textColor: greenColor,
-                                                      textSize: 13,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: Container(
-                                                  height: 5.h,
-                                                  decoration: BoxDecoration(
-                                                      border:
-                                                      Border.all(color: pinkColor)),
-                                                  child: Center(
-                                                    child: CustomText(
-                                                      text: "Thu".toUpperCase(),
-                                                      textColor: greenColor,
-                                                      textSize: 13,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: Container(
-                                                  height: 5.h,
-                                                  decoration: BoxDecoration(
-                                                      border:
-                                                      Border.all(color: pinkColor)),
-                                                  child: Center(
-                                                    child: CustomText(
-                                                      text: "Fri".toUpperCase(),
-                                                      textColor: greenColor,
-                                                      textSize: 13,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: Container(
-                                                  height: 5.h,
-                                                  decoration: BoxDecoration(
-                                                      border:
-                                                      Border.all(color: pinkColor)),
-                                                  child: Center(
-                                                    child: CustomText(
-                                                      text: "Sat".toUpperCase(),
-                                                      textColor: greenColor,
-                                                      textSize: 13,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: Container(
-                                                  height: 5.h,
-                                                  decoration: BoxDecoration(
-                                                      border:
-                                                      Border.all(color: pinkColor),
-                                                      borderRadius:
-                                                      const BorderRadius.only(
-                                                          topRight:
-                                                          Radius.circular(6))),
-                                                  child: Center(
-                                                    child: CustomText(
-                                                      text: "Sun".toUpperCase(),
-                                                      textColor: greenColor,
-                                                      textSize: 13,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                      child: DropdownButtonHideUnderline(
+                                        child: DropdownButton<int>(
+                                          iconEnabledColor: Colors.transparent,
+                                          isExpanded: true,
+                                          isDense: true,
+                                          dropdownColor: Colors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          hint: Text(
+                                            scheduleController
+                                                .selectedDate.value.year
+                                                .toString(),
+                                            style: TextStyle(
+                                              fontSize: 12.sp,
+                                              fontWeight: FontWeight.w400,
+                                              color: Colors.white,
+                                            ),
                                           ),
-                                          _buildCalendar(),
-                                        ],
+                                          items: years.map((int value) {
+                                            return DropdownMenuItem<int>(
+                                              value: value,
+                                              child: Text(
+                                                value.toString(),
+                                                style: const TextStyle(
+                                                  fontSize: 13,
+                                                ),
+                                              ),
+                                            );
+                                          }).toList(),
+                                          onChanged: _onYearChanged,
+                                        ),
                                       ),
                                     ),
-                                    SizedBox(height: 4.h,),
+                                    const Positioned.fill(
+                                      child: Align(
+                                        alignment: Alignment.centerRight,
+                                        child: Padding(
+                                          padding: EdgeInsets.only(right: 15),
+                                          child: Icon(
+                                            Icons.keyboard_arrow_down_sharp,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    )
                                   ],
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                        Column(
-                          children: [
-                            Container(
-                              height: 6.h,
-                              decoration: BoxDecoration(
-                                  border: Border.all(color: whiteColor),
-                                  borderRadius: BorderRadius.circular(6)),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Expanded(
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment
-                                            .center,
+                        SizedBox(
+                          height: 2.h,
+                        ),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                Container(
+                                  decoration: BoxDecoration(
+                                      border: Border.all(color: pinkColor),
+                                      borderRadius: BorderRadius.circular(6)),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Row(
                                         children: [
-                                          SizedBox(
-                                            width: 1.h,
-                                          ),
-                                          InkWell(
-                                            onTap: _previousWeek,
-                                            child: Image(
-                                              image: const AssetImage(
-                                                  "assets/images/ic_arrow_left.png"),
-                                              height: 3.5.h,
+                                          Expanded(
+                                            child: Container(
+                                              height: 5.h,
+                                              decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color: pinkColor),
+                                                  borderRadius:
+                                                      const BorderRadius.only(
+                                                          topLeft:
+                                                              Radius.circular(
+                                                                  6))),
+                                              child: Center(
+                                                child: CustomText(
+                                                  text: "Mon".toUpperCase(),
+                                                  textColor: greenColor,
+                                                  textSize: 13,
+                                                ),
+                                              ),
                                             ),
                                           ),
                                           Expanded(
-                                            child: Center(
-                                              child: CustomText(
-                                                text: getWeekRange(
-                                                    scheduleController
-                                                        .selectedDate.value),
-                                                textSize: 12,
-                                                textColor: whiteColor,
+                                            child: Container(
+                                              height: 5.h,
+                                              decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color: pinkColor)),
+                                              child: Center(
+                                                child: CustomText(
+                                                  text: "Tue".toUpperCase(),
+                                                  textColor: greenColor,
+                                                  textSize: 13,
+                                                ),
                                               ),
                                             ),
                                           ),
-                                          InkWell(
-                                            onTap: _nextWeek,
-                                            child: Image(
-                                              image: const AssetImage(
-                                                  "assets/images/ic_arrow_right.png"),
-                                              height: 3.5.h,
+                                          Expanded(
+                                            child: Container(
+                                              height: 5.h,
+                                              decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color: pinkColor)),
+                                              child: Center(
+                                                child: CustomText(
+                                                  text: "Wed".toUpperCase(),
+                                                  textColor: greenColor,
+                                                  textSize: 13,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Container(
+                                              height: 5.h,
+                                              decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color: pinkColor)),
+                                              child: Center(
+                                                child: CustomText(
+                                                  text: "Thu".toUpperCase(),
+                                                  textColor: greenColor,
+                                                  textSize: 13,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Container(
+                                              height: 5.h,
+                                              decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color: pinkColor)),
+                                              child: Center(
+                                                child: CustomText(
+                                                  text: "Fri".toUpperCase(),
+                                                  textColor: greenColor,
+                                                  textSize: 13,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Container(
+                                              height: 5.h,
+                                              decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color: pinkColor)),
+                                              child: Center(
+                                                child: CustomText(
+                                                  text: "Sat".toUpperCase(),
+                                                  textColor: greenColor,
+                                                  textSize: 13,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Container(
+                                              height: 5.h,
+                                              decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color: pinkColor),
+                                                  borderRadius:
+                                                      const BorderRadius.only(
+                                                          topRight:
+                                                              Radius.circular(
+                                                                  6))),
+                                              child: Center(
+                                                child: CustomText(
+                                                  text: "Sun".toUpperCase(),
+                                                  textColor: greenColor,
+                                                  textSize: 13,
+                                                ),
+                                              ),
                                             ),
                                           ),
                                         ],
-                                      )),
+                                      ),
+                                      _buildCalendar(isMobile),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 4.h,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      children: [
+                        Container(
+                          height: 6.h,
+                          decoration: BoxDecoration(
+                              border: Border.all(color: whiteColor),
+                              borderRadius: BorderRadius.circular(6)),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                  child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
                                   SizedBox(
                                     width: 1.h,
                                   ),
-                                  Container(
-                                    width: 0.3.w,
-                                    height: double.infinity,
-                                    color: whiteColor,
-                                  ),
-                                  SizedBox(
-                                    width: 1.h,
-                                  ),
-                                  SizedBox(
-                                    width: 30.w,
-                                    child: Stack(
-                                      children: [
-                                        Container(
-                                          height: double.infinity,
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                                5),
-                                          ),
-                                          child: DropdownButtonHideUnderline(
-                                            child: DropdownButton<String>(
-                                              iconEnabledColor: Colors
-                                                  .transparent,
-                                              isExpanded: true,
-                                              isDense: true,
-                                              dropdownColor: Colors.white,
-                                              borderRadius:
-                                              BorderRadius.circular(10),
-                                              hint: Text(
-                                                months[scheduleController
-                                                    .selectedDate.value.month -
-                                                    1],
-                                                style: TextStyle(
-                                                  fontSize: 12.sp,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                              items: months.map((String value) {
-                                                return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(
-                                                    value.toString(),
-                                                    style: const TextStyle(
-                                                      fontSize: 13,
-                                                    ),
-                                                  ),
-                                                );
-                                              }).toList(),
-                                              onChanged: _onMonthChanged,
-                                            ),
-                                          ),
-                                        ),
-                                        const Positioned.fill(
-                                          child: Align(
-                                            alignment: Alignment.centerRight,
-                                            child: Padding(
-                                              padding: EdgeInsets.only(
-                                                  right: 15),
-                                              child: Icon(
-                                                Icons.keyboard_arrow_down_sharp,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ),
-                                        )
-                                      ],
+                                  InkWell(
+                                    onTap: _previousWeek,
+                                    child: Image(
+                                      image: const AssetImage(
+                                          "assets/images/ic_arrow_left.png"),
+                                      height: 3.5.h,
                                     ),
                                   ),
-                                  Container(
-                                    width: 0.3.w,
-                                    height: double.infinity,
-                                    color: whiteColor,
+                                  Expanded(
+                                    child: Center(
+                                      child: CustomText(
+                                        text: getWeekRange(scheduleController
+                                            .selectedDate.value),
+                                        textSize: 12,
+                                        textColor: whiteColor,
+                                      ),
+                                    ),
                                   ),
-                                  SizedBox(
-                                    width: 1.h,
-                                  ),
-                                  SizedBox(
-                                    width: 22.w,
-                                    child: Stack(
-                                      children: [
-                                        Container(
-                                          height: double.infinity,
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                                5),
-                                          ),
-                                          child: DropdownButtonHideUnderline(
-                                            child: DropdownButton<int>(
-                                              iconEnabledColor: Colors
-                                                  .transparent,
-                                              isExpanded: true,
-                                              isDense: true,
-                                              dropdownColor: Colors.white,
-                                              borderRadius:
-                                              BorderRadius.circular(10),
-                                              hint: Text(
-                                                scheduleController
-                                                    .selectedDate.value.year
-                                                    .toString(),
-                                                style: TextStyle(
-                                                  fontSize: 12.sp,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                              items: years.map((int value) {
-                                                return DropdownMenuItem<int>(
-                                                  value: value,
-                                                  child: Text(
-                                                    value.toString(),
-                                                    style: const TextStyle(
-                                                      fontSize: 13,
-                                                    ),
-                                                  ),
-                                                );
-                                              }).toList(),
-                                              onChanged: _onYearChanged,
-                                            ),
-                                          ),
-                                        ),
-                                        const Positioned.fill(
-                                          child: Align(
-                                            alignment: Alignment.centerRight,
-                                            child: Padding(
-                                              padding: EdgeInsets.only(
-                                                  right: 15),
-                                              child: Icon(
-                                                Icons.keyboard_arrow_down_sharp,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ),
-                                        )
-                                      ],
+                                  InkWell(
+                                    onTap: _nextWeek,
+                                    child: Image(
+                                      image: const AssetImage(
+                                          "assets/images/ic_arrow_right.png"),
+                                      height: 3.5.h,
                                     ),
                                   ),
                                 ],
+                              )),
+                              SizedBox(
+                                width: 1.h,
                               ),
-                            ),
-                            SizedBox(
-                              height: 2.h,
-                            ),
-                            Expanded(
-                              child: ListView.builder(
-                                  shrinkWrap: true,
-                                  itemCount: scheduleController
-                                      .weekDaysListWithData.length,
-                                  itemBuilder: (context, index) {
-                                    Map<String,
-                                        dynamic> map = scheduleController
-                                        .weekDaysListWithData[index];
-
-                                    return InkWell(
-                                      onTap: () {
-
-                                          scheduleController.dailyList2.clear();
-                                          scheduleController.selectedDate2
-                                              .value =
-                                              DateTime.parse(map["startDate"]);
-                                          Get.toNamed(
-                                              Routes.scheduleListScreen);
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 15, vertical: 15),
-                                        margin: const EdgeInsets.only(
-                                            bottom: 10),
-                                        decoration: BoxDecoration(
-                                            color: index.isEven
-                                                ? whiteColor.withAlpha(30)
-                                                : Colors.transparent,
-                                            border: Border.all(
-                                                color: whiteColor.withAlpha(30),
-                                                width: 1.5),
-                                            borderRadius: BorderRadius.circular(
-                                                5)),
-                                        child: Row(
-                                          children: [
-                                            Expanded(
-                                                child: CustomText(
-                                                  text: map["dayName"] ?? '',
-                                                  textColor: whiteColor,
-                                                  fontWeight: FontWeight.w500,
-                                                  textSize: 10,
-                                                )),
-                                            Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                  CrossAxisAlignment.end,
-                                                  children: [
-                                                    CustomText(
-                                                      text: 'Event Registered:',
-                                                      textAlign: TextAlign.end,
-                                                      textColor: whiteColor,
-                                                      fontWeight: FontWeight
-                                                          .w300,
-                                                      textSize: 10,
-                                                    ),
-                                                    CustomText(
-                                                      text: (map["eventCount"] ??
-                                                          0).toString(),
-                                                      textAlign: TextAlign.end,
-                                                      textColor: greenColor,
-                                                      fontWeight: FontWeight
-                                                          .w600,
-                                                      textSize: 14,
-                                                    ),
-                                                  ],
-                                                ))
-                                          ],
+                              Container(
+                                width: 0.3.w,
+                                height: double.infinity,
+                                color: whiteColor,
+                              ),
+                              SizedBox(
+                                width: 1.h,
+                              ),
+                              SizedBox(
+                                width: 30.w,
+                                child: Stack(
+                                  children: [
+                                    Container(
+                                      height: double.infinity,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                      child: DropdownButtonHideUnderline(
+                                        child: DropdownButton<String>(
+                                          iconEnabledColor: Colors.transparent,
+                                          isExpanded: true,
+                                          isDense: true,
+                                          dropdownColor: Colors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          hint: Text(
+                                            months[scheduleController
+                                                    .selectedDate.value.month -
+                                                1],
+                                            style: TextStyle(
+                                              fontSize: 12.sp,
+                                              fontWeight: FontWeight.w400,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                          items: months.map((String value) {
+                                            return DropdownMenuItem<String>(
+                                              value: value,
+                                              child: Text(
+                                                value.toString(),
+                                                style: const TextStyle(
+                                                  fontSize: 13,
+                                                ),
+                                              ),
+                                            );
+                                          }).toList(),
+                                          onChanged: _onMonthChanged,
                                         ),
                                       ),
-                                    );
-                                  }),
-                            ),
-                          ],
-                        ),
-                        Column(
-                          children: [
-                            Container(
-                              height: 6.h,
-                              decoration: BoxDecoration(
-                                  border: Border.all(color: whiteColor),
-                                  borderRadius: BorderRadius.circular(6)),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Expanded(
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment
-                                            .center,
-                                        children: [
-                                          SizedBox(
-                                            width: 1.h,
-                                          ),
-                                          InkWell(
-                                            onTap: _previousDate,
-                                            child: Image(
-                                              image: const AssetImage(
-                                                  "assets/images/ic_arrow_left.png"),
-                                              height: 3.5.h,
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Center(
-                                              child: CustomText(
-                                                text: getDateRange(
-                                                    scheduleController
-                                                        .selectedDate.value),
-                                                textSize: 12,
-                                                textColor: whiteColor,
-                                              ),
-                                            ),
-                                          ),
-                                          InkWell(
-                                            onTap: _nextDate,
-                                            child: Image(
-                                              image: const AssetImage(
-                                                  "assets/images/ic_arrow_right.png"),
-                                              height: 3.5.h,
-                                            ),
-                                          ),
-                                        ],
-                                      )),
-                                  SizedBox(
-                                    width: 1.h,
-                                  ),
-                                  Container(
-                                    width: 0.3.w,
-                                    height: double.infinity,
-                                    color: whiteColor,
-                                  ),
-                                  SizedBox(
-                                    width: 1.h,
-                                  ),
-                                  SizedBox(
-                                    width: 30.w,
-                                    child: Stack(
-                                      children: [
-                                        Container(
-                                          height: double.infinity,
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                                5),
-                                          ),
-                                          child: DropdownButtonHideUnderline(
-                                            child: DropdownButton<String>(
-                                              iconEnabledColor: Colors
-                                                  .transparent,
-                                              isExpanded: true,
-                                              isDense: true,
-                                              dropdownColor: Colors.white,
-                                              borderRadius:
-                                              BorderRadius.circular(10),
-                                              hint: Text(
-                                                months[scheduleController
-                                                    .selectedDate.value.month -
-                                                    1],
-                                                style: TextStyle(
-                                                  fontSize: 12.sp,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                              items: months.map((String value) {
-                                                return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(
-                                                    value.toString(),
-                                                    style: const TextStyle(
-                                                      fontSize: 13,
-                                                    ),
-                                                  ),
-                                                );
-                                              }).toList(),
-                                              onChanged: _onMonthChanged,
-                                            ),
+                                    ),
+                                    const Positioned.fill(
+                                      child: Align(
+                                        alignment: Alignment.centerRight,
+                                        child: Padding(
+                                          padding: EdgeInsets.only(right: 15),
+                                          child: Icon(
+                                            Icons.keyboard_arrow_down_sharp,
+                                            color: Colors.white,
                                           ),
                                         ),
-                                        const Positioned.fill(
-                                          child: Align(
-                                            alignment: Alignment.centerRight,
-                                            child: Padding(
-                                              padding: EdgeInsets.only(
-                                                  right: 15),
-                                              child: Icon(
-                                                Icons.keyboard_arrow_down_sharp,
-                                                color: Colors.white,
-                                              ),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ),
+                              Container(
+                                width: 0.3.w,
+                                height: double.infinity,
+                                color: whiteColor,
+                              ),
+                              SizedBox(
+                                width: 1.h,
+                              ),
+                              SizedBox(
+                                width: 22.w,
+                                child: Stack(
+                                  children: [
+                                    Container(
+                                      height: double.infinity,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                      child: DropdownButtonHideUnderline(
+                                        child: DropdownButton<int>(
+                                          iconEnabledColor: Colors.transparent,
+                                          isExpanded: true,
+                                          isDense: true,
+                                          dropdownColor: Colors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          hint: Text(
+                                            scheduleController
+                                                .selectedDate.value.year
+                                                .toString(),
+                                            style: TextStyle(
+                                              fontSize: 12.sp,
+                                              fontWeight: FontWeight.w400,
+                                              color: Colors.white,
                                             ),
                                           ),
-                                        )
+                                          items: years.map((int value) {
+                                            return DropdownMenuItem<int>(
+                                              value: value,
+                                              child: Text(
+                                                value.toString(),
+                                                style: const TextStyle(
+                                                  fontSize: 13,
+                                                ),
+                                              ),
+                                            );
+                                          }).toList(),
+                                          onChanged: _onYearChanged,
+                                        ),
+                                      ),
+                                    ),
+                                    const Positioned.fill(
+                                      child: Align(
+                                        alignment: Alignment.centerRight,
+                                        child: Padding(
+                                          padding: EdgeInsets.only(right: 15),
+                                          child: Icon(
+                                            Icons.keyboard_arrow_down_sharp,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 2.h,
+                        ),
+                        Expanded(
+                          child: ListView.builder(
+                              shrinkWrap: true,
+                              itemCount: scheduleController
+                                  .weekDaysListWithData.length,
+                              itemBuilder: (context, index) {
+                                Map<String, dynamic> map = scheduleController
+                                    .weekDaysListWithData[index];
+
+                                return InkWell(
+                                  onTap: () {
+                                    scheduleController.dailyList2.clear();
+                                    scheduleController.selectedDate2.value =
+                                        DateTime.parse(map["startDate"]);
+                                    Get.toNamed(Routes.scheduleListScreen);
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 15, vertical: 15),
+                                    margin: const EdgeInsets.only(bottom: 10),
+                                    decoration: BoxDecoration(
+                                        color: index.isEven
+                                            ? whiteColor.withAlpha(30)
+                                            : Colors.transparent,
+                                        border: Border.all(
+                                            color: whiteColor.withAlpha(30),
+                                            width: 1.5),
+                                        borderRadius: BorderRadius.circular(5)),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                            child: CustomText(
+                                          text: map["dayName"] ?? '',
+                                          textColor: whiteColor,
+                                          fontWeight: FontWeight.w500,
+                                          textSize: 10,
+                                        )),
+                                        Expanded(
+                                            child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: [
+                                            CustomText(
+                                              text: 'Event Registered:',
+                                              textAlign: TextAlign.end,
+                                              textColor: whiteColor,
+                                              fontWeight: FontWeight.w300,
+                                              textSize: 10,
+                                            ),
+                                            CustomText(
+                                              text: (map["eventCount"] ?? 0)
+                                                  .toString(),
+                                              textAlign: TextAlign.end,
+                                              textColor: greenColor,
+                                              fontWeight: FontWeight.w600,
+                                              textSize: 14,
+                                            ),
+                                          ],
+                                        ))
                                       ],
                                     ),
                                   ),
-                                  Container(
-                                    width: 0.3.w,
-                                    height: double.infinity,
-                                    color: whiteColor,
-                                  ),
+                                );
+                              }),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      children: [
+                        Container(
+                          height: 6.h,
+                          decoration: BoxDecoration(
+                              border: Border.all(color: whiteColor),
+                              borderRadius: BorderRadius.circular(6)),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                  child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
                                   SizedBox(
                                     width: 1.h,
                                   ),
-                                  SizedBox(
-                                    width: 22.w,
-                                    child: Stack(
-                                      children: [
-                                        Container(
-                                          height: double.infinity,
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                                5),
-                                          ),
-                                          child: DropdownButtonHideUnderline(
-                                            child: DropdownButton<int>(
-                                              iconEnabledColor: Colors
-                                                  .transparent,
-                                              isExpanded: true,
-                                              isDense: true,
-                                              dropdownColor: Colors.white,
-                                              borderRadius:
-                                              BorderRadius.circular(10),
-                                              hint: Text(
-                                                scheduleController
-                                                    .selectedDate.value.year
-                                                    .toString(),
-                                                style: TextStyle(
-                                                  fontSize: 12.sp,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                              items: years.map((int value) {
-                                                return DropdownMenuItem<int>(
-                                                  value: value,
-                                                  child: Text(
-                                                    value.toString(),
-                                                    style: const TextStyle(
-                                                      fontSize: 13,
-                                                    ),
-                                                  ),
-                                                );
-                                              }).toList(),
-                                              onChanged: _onYearChanged,
-                                            ),
-                                          ),
-                                        ),
-                                        const Positioned.fill(
-                                          child: Align(
-                                            alignment: Alignment.centerRight,
-                                            child: Padding(
-                                              padding: EdgeInsets.only(
-                                                  right: 15),
-                                              child: Icon(
-                                                Icons.keyboard_arrow_down_sharp,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ),
-                                        )
-                                      ],
+                                  InkWell(
+                                    onTap: _previousDate,
+                                    child: Image(
+                                      image: const AssetImage(
+                                          "assets/images/ic_arrow_left.png"),
+                                      height: 3.5.h,
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Center(
+                                      child: CustomText(
+                                        text: getDateRange(scheduleController
+                                            .selectedDate.value),
+                                        textSize: 12,
+                                        textColor: whiteColor,
+                                      ),
+                                    ),
+                                  ),
+                                  InkWell(
+                                    onTap: _nextDate,
+                                    child: Image(
+                                      image: const AssetImage(
+                                          "assets/images/ic_arrow_right.png"),
+                                      height: 3.5.h,
                                     ),
                                   ),
                                 ],
+                              )),
+                              SizedBox(
+                                width: 1.h,
                               ),
-                            ),
-                            SizedBox(
-                              height: 2.h,
-                            ),
-                            Expanded(
-                              child: ListView.builder(
-                                  shrinkWrap: true,
-                                  itemCount: scheduleController.dailyList
-                                      .length,
-                                  itemBuilder: (context, index) {
-                                    EventData eventData =
+                              Container(
+                                width: 0.3.w,
+                                height: double.infinity,
+                                color: whiteColor,
+                              ),
+                              SizedBox(
+                                width: 1.h,
+                              ),
+                              SizedBox(
+                                width: 30.w,
+                                child: Stack(
+                                  children: [
+                                    Container(
+                                      height: double.infinity,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                      child: DropdownButtonHideUnderline(
+                                        child: DropdownButton<String>(
+                                          iconEnabledColor: Colors.transparent,
+                                          isExpanded: true,
+                                          isDense: true,
+                                          dropdownColor: Colors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          hint: Text(
+                                            months[scheduleController
+                                                    .selectedDate.value.month -
+                                                1],
+                                            style: TextStyle(
+                                              fontSize: 12.sp,
+                                              fontWeight: FontWeight.w400,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                          items: months.map((String value) {
+                                            return DropdownMenuItem<String>(
+                                              value: value,
+                                              child: Text(
+                                                value.toString(),
+                                                style: const TextStyle(
+                                                  fontSize: 13,
+                                                ),
+                                              ),
+                                            );
+                                          }).toList(),
+                                          onChanged: _onMonthChanged,
+                                        ),
+                                      ),
+                                    ),
+                                    const Positioned.fill(
+                                      child: Align(
+                                        alignment: Alignment.centerRight,
+                                        child: Padding(
+                                          padding: EdgeInsets.only(right: 15),
+                                          child: Icon(
+                                            Icons.keyboard_arrow_down_sharp,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ),
+                              Container(
+                                width: 0.3.w,
+                                height: double.infinity,
+                                color: whiteColor,
+                              ),
+                              SizedBox(
+                                width: 1.h,
+                              ),
+                              SizedBox(
+                                width: 22.w,
+                                child: Stack(
+                                  children: [
+                                    Container(
+                                      height: double.infinity,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                      child: DropdownButtonHideUnderline(
+                                        child: DropdownButton<int>(
+                                          iconEnabledColor: Colors.transparent,
+                                          isExpanded: true,
+                                          isDense: true,
+                                          dropdownColor: Colors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          hint: Text(
+                                            scheduleController
+                                                .selectedDate.value.year
+                                                .toString(),
+                                            style: TextStyle(
+                                              fontSize: 12.sp,
+                                              fontWeight: FontWeight.w400,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                          items: years.map((int value) {
+                                            return DropdownMenuItem<int>(
+                                              value: value,
+                                              child: Text(
+                                                value.toString(),
+                                                style: const TextStyle(
+                                                  fontSize: 13,
+                                                ),
+                                              ),
+                                            );
+                                          }).toList(),
+                                          onChanged: _onYearChanged,
+                                        ),
+                                      ),
+                                    ),
+                                    const Positioned.fill(
+                                      child: Align(
+                                        alignment: Alignment.centerRight,
+                                        child: Padding(
+                                          padding: EdgeInsets.only(right: 15),
+                                          child: Icon(
+                                            Icons.keyboard_arrow_down_sharp,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 2.h,
+                        ),
+                        Expanded(
+                          child: ListView.builder(
+                              shrinkWrap: true,
+                              itemCount: scheduleController.dailyList.length,
+                              itemBuilder: (context, index) {
+                                EventData eventData =
                                     scheduleController.dailyList[index];
-                                    return InkWell(
-                                      onTap: () {
-                                        scheduleController.sessionId.value = eventData.sessionId??"";
-                                        scheduleController.positionId.value = eventData.id??"";
-                                        Get.toNamed(
-                                            Routes.scheduleDetailScreen);
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 15, vertical: 15),
-                                        margin: const EdgeInsets.only(
-                                            bottom: 10),
-                                        decoration: BoxDecoration(
-                                            color: index.isEven
-                                                ? whiteColor.withAlpha(30)
-                                                : Colors.transparent,
-                                            border: Border.all(
-                                                color: whiteColor.withAlpha(30),
-                                                width: 1.5),
-                                            borderRadius: BorderRadius.circular(
-                                                5)),
-                                        child: Row(
-                                          children: [
-                                            Expanded(
-                                                child: CustomText(
-                                                  text: "Time\n10am - 12pm",
-                                                  textColor: whiteColor,
-                                                  fontWeight: FontWeight.w500,
-                                                  textSize: 10,
-                                                )),
-                                            Expanded(
-                                                child: CustomText(
-                                                  text: eventData.eventName ??
-                                                      "",
-                                                  textColor: whiteColor,
-                                                  fontWeight: FontWeight.w500,
-                                                  textAlign: TextAlign.center,
-                                                  textSize: 10,
-                                                )),
-                                            Expanded(
-                                                child: CustomText(
-                                                  text: eventData.sessionName ??
-                                                      '',
-                                                  textAlign: TextAlign.end,
-                                                  textColor: whiteColor,
-                                                  fontWeight: FontWeight.w300,
-                                                  textSize: 10,
-                                                )),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  }),
-                            ),
-                          ],
-                        )
-                      ]))
+                                return InkWell(
+                                  onTap: () {
+                                    scheduleController.sessionId.value =
+                                        eventData.sessionId ?? "";
+                                    scheduleController.positionId.value =
+                                        eventData.id ?? "";
+                                    Get.toNamed(Routes.scheduleDetailScreen);
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 15, vertical: 15),
+                                    margin: const EdgeInsets.only(bottom: 10),
+                                    decoration: BoxDecoration(
+                                        color: index.isEven
+                                            ? whiteColor.withAlpha(30)
+                                            : Colors.transparent,
+                                        border: Border.all(
+                                            color: whiteColor.withAlpha(30),
+                                            width: 1.5),
+                                        borderRadius: BorderRadius.circular(5)),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                            child: CustomText(
+                                          text: "Time\n10am - 12pm",
+                                          textColor: whiteColor,
+                                          fontWeight: FontWeight.w500,
+                                          textSize: 10,
+                                        )),
+                                        Expanded(
+                                            child: CustomText(
+                                          text: eventData.eventName ?? "",
+                                          textColor: whiteColor,
+                                          fontWeight: FontWeight.w500,
+                                          textAlign: TextAlign.center,
+                                          textSize: 10,
+                                        )),
+                                        Expanded(
+                                            child: CustomText(
+                                          text: eventData.sessionName ?? '',
+                                          textAlign: TextAlign.end,
+                                          textColor: whiteColor,
+                                          fontWeight: FontWeight.w300,
+                                          textSize: 10,
+                                        )),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              }),
+                        ),
+                      ],
+                    )
+                  ]))
             ],
           ),
         );
@@ -1022,7 +1006,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
     );
   }
 
-  Widget _buildCalendar() {
+  Widget _buildCalendar(bool isMobile) {
     final DateTime now = scheduleController.selectedDate.value;
     final int daysInMonth = DateTime(now.year, now.month + 1, 0).day;
     final firstDayOfMonth = DateTime(now.year, now.month, 1);
@@ -1058,23 +1042,23 @@ class _ScheduleScreenState extends State<ScheduleScreen>
               Expanded(child: Container()),
               showEye
                   ? InkWell(
-                onTap: () {
-                  scheduleController.dailyList2.clear();
-                  scheduleController.selectedDate2.value = DateTime(
-                      scheduleController.selectedDate2.value.year,
-                      scheduleController.selectedDate2.value.month,
-                      day);
-                  Get.toNamed(Routes.scheduleListScreen);
-                },
-                child: Image(
-                  image:
-                  const AssetImage("assets/images/ic_green_eye.png"),
-                  height: 2.5.h,
-                ),
-              )
+                      onTap: () {
+                        scheduleController.dailyList2.clear();
+                        scheduleController.selectedDate2.value = DateTime(
+                            scheduleController.selectedDate2.value.year,
+                            scheduleController.selectedDate2.value.month,
+                            day);
+                        Get.toNamed(Routes.scheduleListScreen);
+                      },
+                      child: Image(
+                        image:
+                            const AssetImage("assets/images/ic_green_eye.png"),
+                        height: 2.5.h,
+                      ),
+                    )
                   : SizedBox(
-                height: 2.5.h,
-              ),
+                      height: 2.5.h,
+                    ),
               SizedBox(
                 height: 1.5.h,
               )
@@ -1089,7 +1073,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
       child: GridView.count(
         physics: const NeverScrollableScrollPhysics(),
         crossAxisCount: 7,
-        childAspectRatio: 1 / 1.89,
+        childAspectRatio:isMobile? 1 / 1.89:1 / 1,
         children: dayWidgets,
       ),
     );

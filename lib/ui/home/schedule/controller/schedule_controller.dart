@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:showphaze/network/model/common_models/single_model.dart';
+import 'package:showphaze/network/model/event_logs_model.dart';
 import 'package:showphaze/network/model/schedule_detail_model.dart';
 import 'package:showphaze/network/model/sow_detail_model.dart';
 
@@ -33,10 +34,14 @@ class ScheduleController extends GetxController {
 
   var positionDataList = <PositionDataModel>[].obs;
 
+  var eventLogsList = <EventLogsModel>[].obs;
+
   var sessionId = "".obs;
   var positionId = "".obs;
   var scheduleDetailModel = ScheduleDetailModel().obs;
   var sowDetailModel = SowDetailModel().obs;
+
+  var isFromSow = false.obs;
 
   hitGetScheduleApi(int isFrom) async {
     monthDates.clear();
@@ -163,12 +168,51 @@ class ScheduleController extends GetxController {
     });
   }
 
+  hitGetEventLogsApi() async {
+    await DioClient().get(ApiUrls.getTenLatestLogsContractor).then((value) {
+      isLoading.value = false;
+      if (value != null) {
+        var response = ListResponse<EventLogsModel>.fromJson(
+            value.data, (json) => EventLogsModel.fromJson(json));
+        eventLogsList.value = response.data ?? [];
+      }
+    });
+  }
+
   hitSowDetailApi() async {
+    isFromSow.value = true;
     UserModel userModel = Get.find<Storage>().restoreUserData();
     CustomWidgets.showLoader();
     await DioClient()
         .get(
             "${ApiUrls.getEventContractorDetailsForSow}?sessionId=${sessionId.value}&contractorId=${userModel.id ?? ""}")
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<SowDetailModel>.fromJson(
+            value.data, (json) => SowDetailModel.fromJson(json));
+        sowDetailModel.value = response.data ?? SowDetailModel();
+        positionDataList.clear();
+        for (PositionData positionData
+            in (sowDetailModel.value.positionData ?? [])) {
+          for (PositionDataModel positionDataModel
+              in (positionData.positionData ?? [])) {
+            positionDataList.add(positionDataModel);
+          }
+        }
+
+        Get.toNamed(Routes.scheduleSowScreen);
+      }
+    });
+  }
+
+  hitPoDetailApi() async {
+    isFromSow.value = false;
+    UserModel userModel = Get.find<Storage>().restoreUserData();
+    CustomWidgets.showLoader();
+    await DioClient()
+        .get(
+            "${ApiUrls.getEventContractorDetailsForPo}?sessionId=${sessionId.value}&contractorId=${userModel.id ?? ""}")
         .then((value) {
       Get.back();
       if (value != null) {

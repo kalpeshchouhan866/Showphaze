@@ -24,7 +24,7 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
 
   @override
   Widget build(BuildContext context) {
-    SowDetailModel model = scheduleController.sowDetailModel.value;
+    SowDetailModel sowDetailModel = scheduleController.sowDetailModel.value;
 
     return Scaffold(
         appBar: CustomWidgets.noAppBar(),
@@ -77,7 +77,9 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                         Column(
                           children: [
                             CustomText(
-                              text: "One Invoice Per-SOW".toUpperCase(),
+                              text: scheduleController.isFromSow.value
+                                  ? "One Invoice Per-SOW".toUpperCase()
+                                  : "One Invoice Per-PO".toUpperCase(),
                               textColor: whiteColor,
                               fontWeight: FontWeight.w400,
                             ),
@@ -104,7 +106,8 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                               )),
                               Expanded(
                                   child: CustomText(
-                                text: model.contractorDetails?.contractorName ??
+                                text: sowDetailModel
+                                        .contractorDetails?.contractorName ??
                                     '',
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w500,
@@ -131,7 +134,8 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                               )),
                               Expanded(
                                   child: CustomText(
-                                text: model.contractorDetails?.email ?? '',
+                                text: sowDetailModel.contractorDetails?.email ??
+                                    '',
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w500,
                                 textSize: 10,
@@ -157,7 +161,9 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                               )),
                               Expanded(
                                   child: CustomText(
-                                text: model.contractorDetails?.mobile ?? '',
+                                text:
+                                    sowDetailModel.contractorDetails?.mobile ??
+                                        '',
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w500,
                                 textSize: 10,
@@ -209,7 +215,8 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                               )),
                               Expanded(
                                   child: CustomText(
-                                text: model.eventDetails?.eventName ?? '',
+                                text: sowDetailModel.eventDetails?.eventName ??
+                                    '',
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w500,
                                 textSize: 10,
@@ -235,7 +242,8 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                               )),
                               Expanded(
                                   child: CustomText(
-                                text: model.eventDetails?.eventVenue ?? '',
+                                text: sowDetailModel.eventDetails?.eventVenue ??
+                                    '',
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w500,
                                 textSize: 10,
@@ -261,7 +269,9 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                               )),
                               Expanded(
                                   child: CustomText(
-                                text: model.eventDetails?.eventLocation ?? '',
+                                text: sowDetailModel
+                                        .eventDetails?.eventLocation ??
+                                    '',
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w500,
                                 textSize: 10,
@@ -287,7 +297,7 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                               )),
                               Expanded(
                                   child: CustomText(
-                                text: model.clientName ?? '',
+                                text: sowDetailModel.clientName ?? '',
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w500,
                                 textSize: 10,
@@ -321,163 +331,134 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                           height: 2.h,
                         ),
                         Obx(() {
-                          return scheduleController.positionDataList.isEmpty
-                              ? Container()
-                              : Center(
-                                  child: SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                          border: Border.all(color: pinkColor)),
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 5),
-                                      child: DataTable(
-                                        columns: const [
-                                          DataColumn(
-                                              label: Text('Event Date',
-                                                  style: TextStyle(
-                                                      color: Colors.white))),
-                                          DataColumn(
-                                              label: Text('In',
-                                                  style: TextStyle(
-                                                      color: Colors.white))),
-                                          DataColumn(
-                                              label: Text('Out',
-                                                  style: TextStyle(
-                                                      color: Colors.white))),
-                                          DataColumn(
-                                              label: Text('Role',
-                                                  style: TextStyle(
-                                                      color: Colors.white))),
-                                          DataColumn(
-                                              label: Text('Rate',
-                                                  style: TextStyle(
-                                                      color: Colors.white))),
-                                          DataColumn(
-                                              label: Text('Applied Rate',
-                                                  style: TextStyle(
-                                                      color: Colors.white))),
-                                          DataColumn(
-                                              label: Text('Check-In Location',
-                                                  style: TextStyle(
-                                                      color: Colors.white))),
-                                          DataColumn(
-                                              label: Text('Onsite Contact',
-                                                  style: TextStyle(
-                                                      color: Colors.white))),
-                                          DataColumn(
-                                              label: Text('Attire',
-                                                  style: TextStyle(
-                                                      color: Colors.white))),
-                                          DataColumn(
-                                              label: Text('Amount',
-                                                  style: TextStyle(
-                                                      color: Colors.white))),
-                                        ],
-                                        rows: scheduleController
-                                            .positionDataList
-                                            .map((model) => DataRow(
-                                                  cells: [
-                                                    DataCell(Text(
-                                                        model.startDate ?? "",
-                                                        style: const TextStyle(
-                                                            color:
-                                                                Colors.white))),
-                                                    DataCell(Text(
-                                                        model.timeIn != null
-                                                            ? CustomWidgets
-                                                                .formattedStringDateTimeWithFormatIOS(
-                                                                    model.timeIn ??
-                                                                        "",
-                                                                    "hh:mm a")
-                                                            : "-",
-                                                        style: const TextStyle(
-                                                            color:
-                                                                Colors.white))),
-                                                    DataCell(Text(
-                                                        model.timeIn != null
-                                                            ? CustomWidgets
-                                                                .formattedStringDateTimeWithFormatIOS(
-                                                                    model.timeOut ??
-                                                                        "",
-                                                                    "hh:mm a")
-                                                            : "-",
-                                                        style: const TextStyle(
-                                                            color:
-                                                                Colors.white))),
-                                                    const DataCell(Text('-',
-                                                        style: TextStyle(
-                                                            color:
-                                                                Colors.white))),
-                                                    DataCell(Text(
-                                                        (model.defaultRate ?? 0)
-                                                            .toString(),
-                                                        style: const TextStyle(
-                                                            color:
-                                                                Colors.white))),
-                                                    DataCell(Container(
-                                                      width: 20.w,
-                                                      height: 3.5.h,
-                                                      padding: const EdgeInsets
-                                                          .symmetric(
-                                                          horizontal: 8.0,
-                                                          vertical: 4.0),
-                                                      decoration: BoxDecoration(
-                                                        border: Border.all(
-                                                            color: pinkColor),
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(4.0),
-                                                      ),
-                                                      child: Center(
-                                                        child: Text(
-                                                            "\$${model.estimateAppliedRate ?? 0}",
-                                                            style:
-                                                                const TextStyle(
-                                                                    color: Colors
-                                                                        .white)),
-                                                      ),
-                                                    )),
-                                                    const DataCell(Text('-',
-                                                        style: TextStyle(
-                                                            color:
-                                                                Colors.white))),
-                                                    const DataCell(Text('-',
-                                                        style: TextStyle(
-                                                            color:
-                                                                Colors.white))),
-                                                    DataCell(Text(
-                                                        model.attire ?? "-",
-                                                        style: const TextStyle(
-                                                            color:
-                                                                Colors.white))),
-                                                    DataCell(Text(
-                                                        "\$${model.totalAmount ?? 0}",
-                                                        style: const TextStyle(
-                                                            color:
-                                                                Colors.white))),
-                                                  ],
-                                                ))
-                                            .toList(),
-                                        headingRowColor:
-                                            MaterialStateProperty.all(
-                                                Colors.black),
-                                        dataRowColor: MaterialStateProperty.all(
-                                            Colors.black),
-                                        headingRowHeight: 50.0,
-                                        dataRowHeight: 50.0,
-                                        border: TableBorder(
-                                            horizontalInside: const BorderSide(
-                                                color: pinkColor),
-                                            borderRadius:
-                                                BorderRadius.circular(10)),
-                                        columnSpacing: 24.0,
-                                      ),
-                                    ),
+                          if (scheduleController.positionDataList.isEmpty) {
+                            return Container();
+                          } else {
+                            return Center(
+                              child: SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(10),
+                                      border: Border.all(color: pinkColor)),
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 5),
+                                  child: DataTable(
+                                    columns: const [
+                                      DataColumn(
+                                          label: Text('Event Date',
+                                              style: TextStyle(
+                                                  color: Colors.white))),
+                                      DataColumn(
+                                          label: Text('In',
+                                              style: TextStyle(
+                                                  color: Colors.white))),
+                                      DataColumn(
+                                          label: Text('Out',
+                                              style: TextStyle(
+                                                  color: Colors.white))),
+                                      DataColumn(
+                                          label: Text('Role',
+                                              style: TextStyle(
+                                                  color: Colors.white))),
+                                      DataColumn(
+                                          label: Text('Rate',
+                                              style: TextStyle(
+                                                  color: Colors.white))),
+                                      DataColumn(
+                                          label: Text('Check-In Location',
+                                              style: TextStyle(
+                                                  color: Colors.white))),
+                                      DataColumn(
+                                          label: Text('Onsite Contact',
+                                              style: TextStyle(
+                                                  color: Colors.white))),
+                                      DataColumn(
+                                          label: Text('Attire',
+                                              style: TextStyle(
+                                                  color: Colors.white))),
+                                      DataColumn(
+                                          label: Text('Amount',
+                                              style: TextStyle(
+                                                  color: Colors.white))),
+                                    ],
+                                    rows: scheduleController.positionDataList
+                                        .map((model) => DataRow(
+                                              cells: [
+                                                DataCell(Text(
+                                                    model.startDate ?? "",
+                                                    style: const TextStyle(
+                                                        color: Colors.white))),
+                                                DataCell(Text(
+                                                    model.timeIn != null
+                                                        ? CustomWidgets
+                                                            .formattedStringDateTimeWithFormatIOS(
+                                                                model.timeIn ??
+                                                                    "",
+                                                                "hh:mm a")
+                                                        : "-",
+                                                    style: const TextStyle(
+                                                        color: Colors.white))),
+                                                DataCell(Text(
+                                                    model.timeIn != null
+                                                        ? CustomWidgets
+                                                            .formattedStringDateTimeWithFormatIOS(
+                                                                model.timeOut ??
+                                                                    "",
+                                                                "hh:mm a")
+                                                        : "-",
+                                                    style: const TextStyle(
+                                                        color: Colors.white))),
+                                                DataCell(Text(
+                                                    model.positionName ?? '-',
+                                                    style: const TextStyle(
+                                                        color: Colors.white))),
+                                                DataCell(Text(
+                                                    "\$${model.updatedContractorRate ?? 0}",
+                                                    style: const TextStyle(
+                                                        color: Colors.white))),
+                                                DataCell(Text(
+                                                    sowDetailModel
+                                                            .sessionDetails
+                                                            ?.sessionLocation ??
+                                                        '-',
+                                                    style: const TextStyle(
+                                                        color: Colors.white))),
+                                                DataCell(Text(
+                                                    sowDetailModel
+                                                            .sessionDetails
+                                                            ?.sessionContactPoint ??
+                                                        '-',
+                                                    style: const TextStyle(
+                                                        color: Colors.white))),
+                                                DataCell(Text(
+                                                    model.attire ?? "-",
+                                                    style: const TextStyle(
+                                                        color: Colors.white))),
+                                                DataCell(Text(
+                                                    "\$${model.totalAmount ?? 0}",
+                                                    style: const TextStyle(
+                                                        color: Colors.white))),
+                                              ],
+                                            ))
+                                        .toList(),
+                                    headingRowColor:
+                                        MaterialStateProperty.all(Colors.black),
+                                    dataRowColor:
+                                        MaterialStateProperty.all(Colors.black),
+                                    headingRowHeight: 50.0,
+                                    dataRowHeight: 50.0,
+                                    border: TableBorder(
+                                        horizontalInside:
+                                            const BorderSide(color: pinkColor),
+                                        borderRadius:
+                                            BorderRadius.circular(10)),
+                                    columnSpacing: 24.0,
                                   ),
-                                );
+                                ),
+                              ),
+                            );
+                          }
                         }),
                       ],
                     ),

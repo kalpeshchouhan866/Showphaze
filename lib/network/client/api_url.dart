@@ -6,6 +6,8 @@ class ApiUrls {
 
   static String signInContractor = '${baseUrlV2}signinContractor';
 
+  static String refreshTokenContractor = '${baseUrlV2}refreshTokenContractor';
+
   static String personalInfo = '${baseUrlV2}addPersonalInformation';
 
   static String addRoleInformation = '${baseUrlV2}addRoleInformation/';
@@ -42,8 +44,13 @@ class ApiUrls {
 
   static String getSinglePositionData = '${baseUrlV2}getSinglePositionData';
 
+  static String getTenLatestLogsContractor = '${baseUrlV2}getTenLatestLogsContractor';
+
   static String getEventContractorDetailsForSow =
       '${baseUrlV2}getEventContractorDetailsForSow';
+
+ static String getEventContractorDetailsForPo =
+      '${baseUrlV2}getEventContractorDetailsForPo';
 
   static String addIssues = '${baseUrlV2}addIssues';
 

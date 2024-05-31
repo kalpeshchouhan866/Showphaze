@@ -378,7 +378,9 @@ class CustomWidgets {
   }
 
   static noDataPlaceHolder() {
-    return Center(child: CustomText(text: "No data found"));
+    return Container(
+        height: Get.height/2,
+        child: Center(child: CustomText(text: "No data found",textColor: whiteColor,)));
   }
 
   static String removeStringNullValue(String value) {

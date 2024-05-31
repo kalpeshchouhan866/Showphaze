@@ -8,6 +8,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart' as Get;
 import 'package:showphaze/network/client/login_interceptor.dart';
+import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
 
 import '../../routes/Routes.dart';
 import '../../routes/constants_keys.dart';
@@ -27,7 +28,13 @@ class DioClient {
 
   String slash = "/";
 
-  Future<Response?> post(String apiUrl, dynamic params) async {
+  Future<Response?> post(String apiUrl, dynamic params,
+      {bool isFromRefreshToken = false}) async {
+    if (!isFromRefreshToken) {
+      OnboardingController userController = Get.Get.put(OnboardingController());
+      await userController.checkLoginTimeStamp();
+    }
+
     String token =
         Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
 
@@ -50,6 +57,10 @@ class DioClient {
   }
 
   Future<Response?> postMultipartApi(String apiUrl, dynamic params) async {
+
+    OnboardingController userController = Get.Get.put(OnboardingController());
+    await userController.checkLoginTimeStamp();
+
     String token =
         Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
 
@@ -78,6 +89,10 @@ class DioClient {
   }
 
   Future<Response?> get(String apiUrl) async {
+
+    OnboardingController userController = Get.Get.put(OnboardingController());
+    await userController.checkLoginTimeStamp();
+
     String token =
         Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
 
@@ -103,6 +118,10 @@ class DioClient {
 
   Future<Response?> put(String apiUrl, dynamic params,
       {String? loginToken}) async {
+
+    OnboardingController userController = Get.Get.put(OnboardingController());
+    await userController.checkLoginTimeStamp();
+
     String token = loginToken ??
         (Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "");
 
@@ -126,6 +145,10 @@ class DioClient {
 
   Future<Response?> patch(String apiUrl, dynamic params,
       {String? loginToken}) async {
+
+    OnboardingController userController = Get.Get.put(OnboardingController());
+    await userController.checkLoginTimeStamp();
+
     String token = loginToken ??
         (Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "");
 
@@ -212,7 +235,11 @@ class DioClient {
         WidgetsBinding.instance.addPostFrameCallback((_) async {
           String message =
               response?.data['message'] ?? response?.data['error'] ?? "";
-          CustomWidgets.errorSnackBar(content: message);
+
+          if (message == "jwt expired") {
+          } else {
+            CustomWidgets.errorSnackBar(content: message);
+          }
         });
 
         return null;

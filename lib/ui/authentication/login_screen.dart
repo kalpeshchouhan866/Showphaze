@@ -224,6 +224,8 @@ class _LoginScreenState extends State<LoginScreen> {
           UserModel userModel = response.data ?? UserModel();
           onboardingController.userModel.value = userModel;
           Get.find<Storage>().storeUserData(userModel);
+          Get.find<Storage>().storeValue(
+              ConstantKeys.loginTimeStamps, DateTime.now().toString());
           Get.find<Storage>()
               .storeValue(ConstantKeys.userToken, response.token ?? "");
           Get.find<Storage>().storeValue(

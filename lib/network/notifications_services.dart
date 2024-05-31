@@ -40,16 +40,15 @@ class NotificationServices {
 
   Future<void> checkPendingNotifications() async {
     final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-    FlutterLocalNotificationsPlugin();
+        FlutterLocalNotificationsPlugin();
     final List<PendingNotificationRequest> pendingNotifications =
-    await flutterLocalNotificationsPlugin.pendingNotificationRequests();
+        await flutterLocalNotificationsPlugin.pendingNotificationRequests();
 
     for (var pendingNotification in pendingNotifications) {
       print('Pending Notification: ${pendingNotification.id}');
       // You can access other details like title, body, scheduled time, etc.
     }
   }
-
 
   Future<void> firebasemessagingBackgroundHander(RemoteMessage message) async {
     print("backkkk");
@@ -82,8 +81,11 @@ class NotificationServices {
     NotificationDetails notificationDetails = NotificationDetails(
         android: androidNotificationDetails, iOS: darwinNotificationDetails);
     // Future.delayed(Duration.zero, () {
-    _flutterLocalNotificationsPlugin.show(notificationId, message.notification?.title ?? "",
-        message.notification?.body ?? "", notificationDetails);
+    _flutterLocalNotificationsPlugin.show(
+        notificationId,
+        message.notification?.title ?? "",
+        message.notification?.body ?? "",
+        notificationDetails);
 
     AndroidInitializationSettings androidInitializationSettings =
         const AndroidInitializationSettings('@mipmap/ic_launcher');
@@ -110,8 +112,18 @@ class NotificationServices {
   }
 
   Future<String> getDeviceToken() async {
-    String? token = await messaging.getToken();
-    return token!;
+
+    // String? apnsToken = await messaging.getAPNSToken();
+    // if (apnsToken == null) {
+    //   // APNs token is not yet set, handle this situation accordingly
+    //   print('APNs token not set');
+    //   return "";
+    // }
+
+    // Now get the FCM token
+    String? fcmToken = await messaging.getToken();
+    print('FCM Token: $fcmToken');
+    return fcmToken ?? "";
   }
 
   void isTokenRefresh() {

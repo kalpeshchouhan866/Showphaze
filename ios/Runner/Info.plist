@@ -63,5 +63,9 @@
     <array>
     	<string>location</string>
     </array>
+   <key>NSCameraUsageDescription</key>
+    <string>By allowing this permission you will be able to click photo using camera during changer profile picture.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>By allowing this permission you will be able to choose photo during changer profile picture.</string>
 </dict>
 </plist>

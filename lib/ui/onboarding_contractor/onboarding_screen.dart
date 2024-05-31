@@ -26,6 +26,7 @@ import '../../network/client/dio_client.dart';
 import '../../network/model/common_models/single_model.dart';
 import '../../network/model/user_model.dart';
 import '../../network/notifications_services.dart';
+import '../../routes/constants_keys.dart';
 import '../../widgets/image_utility.dart';
 import '../../widgets/phone_formatter.dart';
 
@@ -700,7 +701,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         "lastName": lastNameController.text.trim(),
         "email": emailController.text.trim(),
         "mailingAddress": addressController.text.trim(),
-        "mobile": numberController.text.trim(),
+        "mobile": numberController.text.trim().replaceAll("-", ""),
         "city": cityController.text.trim(),
         "state": stateController.text.trim(),
         "zipCode": postalCodeController.text.trim(),
@@ -720,7 +721,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         "lastName": lastNameController.text.trim(),
         "email": emailController.text.trim(),
         "mailingAddress": addressController.text.trim(),
-        "mobile": numberController.text.trim(),
+        "mobile": numberController.text.trim().replaceAll("-", ""),
         "city": cityController.text.trim(),
         "state": stateController.text.trim(),
         "zipCode": postalCodeController.text.trim(),
@@ -1472,6 +1473,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           child: CustomButton(
               onTap: () {
                 if (isFromLogin) {
+                  Get.find<Storage>().storeValue(
+                      ConstantKeys.loginTimeStamps, DateTime.now().toString());
                   Get.toNamed(Routes.homeScreen);
                 } else {
                   Get.back();

@@ -9,6 +9,7 @@ import 'package:showphaze/storage/get_storage.dart';
 import '../../../network/client/api_url.dart';
 import '../../../network/client/dio_client.dart';
 import '../../../network/model/common_models/single_model.dart';
+import '../../../routes/constants_keys.dart';
 import '../../../widgets/custom_widgets.dart';
 
 class OnboardingController extends GetxController {
@@ -34,12 +35,6 @@ class OnboardingController extends GetxController {
   var userModel = UserModel().obs;
 
   var isLoading = false.obs;
-
-  @override
-  void onInit() {
-    super.onInit();
-    hitGetPositionsApi();
-  }
 
   hitGetPositionsApi() async {
     await DioClient().get(ApiUrls.fetchPositions).then((value) {
@@ -77,5 +72,44 @@ class OnboardingController extends GetxController {
         }
       }
     });
+  }
+
+  Future<String> checkLoginTimeStamp() async {
+    String timeStamp =
+        Get.find<Storage>().getValue(ConstantKeys.loginTimeStamps) ?? "";
+    if (timeStamp.isNotEmpty) {
+      print("Saved time $timeStamp");
+
+      DateTime currentTime = DateTime.now();
+      Duration timeDifference =
+          currentTime.difference(DateTime.parse(timeStamp));
+      if (timeDifference.inMinutes >= 59) {
+        await hitRefreshTokenContractor();
+      }
+    }
+    return "";
+  }
+
+  Future<String> hitRefreshTokenContractor() async {
+    String refreshToken =
+        Get.find<Storage>().getValue(ConstantKeys.refreshToken) ?? "";
+    if (refreshToken.isNotEmpty) {
+      var params = {"refreshToken": refreshToken};
+
+      var result = await DioClient().post(
+          ApiUrls.refreshTokenContractor, params,
+          isFromRefreshToken: true);
+      if (result != null) {
+        if (result.statusCode == 200) {
+          Get.find<Storage>().storeValue(
+              ConstantKeys.userToken, result.data["data"]["accessToken"] ?? "");
+          Get.find<Storage>().storeValue(ConstantKeys.refreshToken,
+              result.data["data"]["refreshToken"] ?? "");
+          Get.find<Storage>().storeValue(
+              ConstantKeys.loginTimeStamps, DateTime.now().toString());
+        }
+      }
+    }
+    return "";
   }
 }

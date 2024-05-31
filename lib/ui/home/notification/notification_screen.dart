@@ -67,6 +67,10 @@ class _NotificationScreenState extends State<NotificationScreen>
 
   @override
   Widget build(BuildContext context) {
+    bool isMobile = MediaQueryData.fromWindow(WidgetsBinding.instance.window)
+        .size
+        .shortestSide <
+        600;
     return Scaffold(
       appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
@@ -93,7 +97,7 @@ class _NotificationScreenState extends State<NotificationScreen>
                 child: TabBar(
                     indicatorSize: TabBarIndicatorSize.tab,
                     labelStyle: TextStyle(
-                        fontSize: 12.sp,
+                        fontSize: isMobile?12.sp:10.sp,
                         fontWeight: FontWeight.w500,
                         fontFamily: "Kanit"),
                     dividerColor: Colors.transparent,

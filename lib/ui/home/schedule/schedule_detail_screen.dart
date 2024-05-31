@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/network/client/api_url.dart';
 import 'package:showphaze/network/client/dio_client.dart';
+import 'package:showphaze/network/model/event_logs_model.dart';
 import 'package:showphaze/network/model/schedule_detail_model.dart';
 import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/routes/Routes.dart';
@@ -39,6 +40,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
       // scheduleController.hitGetScheduleApi(tabController.index);
     });
     scheduleController.hitGetScheduleDetailApi();
+    scheduleController.hitGetEventLogsApi();
     super.initState();
   }
 
@@ -108,7 +110,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                               ),
                               Expanded(
                                   child: TabBarView(
-                                      physics: NeverScrollableScrollPhysics(),
+                                      physics: const NeverScrollableScrollPhysics(),
                                       controller: tabController,
                                       children: [
                                     SingleChildScrollView(
@@ -116,9 +118,9 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                         children: [
                                           Container(
                                             width: double.infinity,
-                                            padding: EdgeInsets.symmetric(
+                                            padding: const EdgeInsets.symmetric(
                                                 horizontal: 15, vertical: 15),
-                                            margin: EdgeInsets.only(bottom: 10),
+                                            margin: const EdgeInsets.only(bottom: 10),
                                             decoration: BoxDecoration(
                                                 border: Border.all(
                                                     color: whiteColor
@@ -172,7 +174,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                     color: pinkColor),
                                                 borderRadius:
                                                     BorderRadius.circular(6)),
-                                            padding: EdgeInsets.all(15),
+                                            padding: const EdgeInsets.all(15),
                                             child: Column(
                                               children: [
                                                 CustomText(
@@ -598,7 +600,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                           ),
                                           Container(
                                             width: double.infinity,
-                                            padding: EdgeInsets.all(15),
+                                            padding: const EdgeInsets.all(15),
                                             decoration: BoxDecoration(
                                               color: pinkColor.withAlpha(100),
                                               borderRadius:
@@ -640,7 +642,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                       height: 10.h,
                                                       width: 18.h,
                                                       fit: BoxFit.cover,
-                                                      image: AssetImage(
+                                                      image: const AssetImage(
                                                           "assets/images/ic_map.png")),
                                                 ))
                                               ],
@@ -675,7 +677,10 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                             height: 1.h,
                                           ),
                                           CustomButton(
-                                              onTap: () {},
+                                              onTap: () {
+                                                scheduleController
+                                                    .hitPoDetailApi();
+                                              },
                                               color: nameColor,
                                               title: "View PO")
                                         ],
@@ -683,18 +688,23 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                     ),
                                     ListView.builder(
                                         shrinkWrap: true,
-                                        itemCount: 8,
+                                        itemCount: scheduleController
+                                            .eventLogsList.length,
                                         itemBuilder: (context, index) {
+                                          EventLogsModel model =
+                                              scheduleController
+                                                  .eventLogsList[index];
+
                                           return InkWell(
                                             onTap: () {
-                                              Get.toNamed(
-                                                  Routes.reportIssueScreen);
+                                              // Get.toNamed(
+                                              //     Routes.reportIssueScreen);
                                             },
                                             child: Container(
-                                              padding: EdgeInsets.symmetric(
+                                              padding: const EdgeInsets.symmetric(
                                                   horizontal: 15, vertical: 15),
                                               margin:
-                                                  EdgeInsets.only(bottom: 10),
+                                                  const EdgeInsets.only(bottom: 10),
                                               decoration: BoxDecoration(
                                                   color: index.isEven
                                                       ? whiteColor.withAlpha(30)
@@ -710,14 +720,14 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                     CrossAxisAlignment.start,
                                                 children: [
                                                   CustomText(
-                                                    text: 'Log Title Here',
+                                                    text: model.eventName ?? '',
                                                     textColor: whiteColor,
                                                     fontWeight: FontWeight.w300,
                                                     textSize: 10,
                                                   ),
                                                   CustomText(
                                                     text:
-                                                        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sed libero sit amet urna hendrerit sollicitudin.",
+                                                        model.description??"",
                                                     textColor: whiteColor,
                                                     fontWeight: FontWeight.w300,
                                                     textSize: 9,
@@ -728,7 +738,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                   Row(
                                                     children: [
                                                       CustomText(
-                                                        text: 'Muhammad Asad',
+                                                        text: model.userName??'',
                                                         textColor: greenColor,
                                                         fontWeight:
                                                             FontWeight.w300,
@@ -757,6 +767,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                             ),
                                                             CustomText(
                                                               text:
+                                                                  model.activityTime!=null?CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                                      model.activityTime??"", "hh:mm a MMM dd, yyyy"):
                                                                   '10:12 am jan 20, 2024',
                                                               textAlign:
                                                                   TextAlign.end,
@@ -800,12 +812,12 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
         content: Container(
           width: double.infinity,
           height: 38.h,
-          margin: EdgeInsets.all(15),
+          margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Column(
             children: [
               CustomText(
