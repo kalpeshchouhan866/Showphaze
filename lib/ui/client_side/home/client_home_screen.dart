@@ -157,14 +157,14 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                       textColor: whiteColor,
                                                       fontWeight:
                                                           FontWeight.w300,
-                                                      textSize: 10,
+                                                      textSize: 12,
                                                     ),
                                                     CustomText(
                                                       text: "Venue Name Here",
                                                       textColor: whiteColor,
                                                       fontWeight:
                                                           FontWeight.w300,
-                                                      textSize: 9,
+                                                      textSize: 10,
                                                     ),
                                                   ],
                                                 )),
@@ -305,14 +305,14 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                               textColor: whiteColor,
                                                               fontWeight:
                                                               FontWeight.w300,
-                                                              textSize: 10,
+                                                              textSize: 12,
                                                             ),
                                                             CustomText(
                                                               text: "Venue Name Here",
                                                               textColor: whiteColor,
                                                               fontWeight:
                                                               FontWeight.w300,
-                                                              textSize: 9,
+                                                              textSize: 10,
                                                             ),
                                                           ],
                                                         )),
@@ -336,14 +336,14 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                                   textColor: whiteColor,
                                                                   fontWeight:
                                                                   FontWeight.w300,
-                                                                  textSize: 8,
+                                                                  textSize: 9,
                                                                 ),
                                                                 CustomText(
                                                                   text: "End Date:",
                                                                   textColor: whiteColor,
                                                                   fontWeight:
                                                                   FontWeight.w300,
-                                                                  textSize: 8,
+                                                                  textSize: 9,
                                                                 ),
                                                               ],
                                                             ),
@@ -362,14 +362,14 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                                   textColor: whiteColor,
                                                                   fontWeight:
                                                                   FontWeight.w500,
-                                                                  textSize: 9,
+                                                                  textSize: 10,
                                                                 ),
                                                                 CustomText(
                                                                   text: "Jan 12, 2024",
                                                                   textColor: whiteColor,
                                                                   fontWeight:
                                                                   FontWeight.w500,
-                                                                  textSize: 9,
+                                                                  textSize: 10,
                                                                 ),
                                                               ],
                                                             ),
@@ -424,14 +424,14 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                       CustomText(
                         text: "Event Name Here",
                         textColor: whiteColor,
-                        fontWeight: FontWeight.w300,
-                        textSize: 10,
+                        fontWeight: FontWeight.w400,
+                        textSize: 12,
                       ),
                       CustomText(
                         text: "Venue Name Here",
                         textColor: whiteColor,
                         fontWeight: FontWeight.w300,
-                        textSize: 9,
+                        textSize: 10,
                       ),
                     ],
                   )),
@@ -448,13 +448,13 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                             text: "Start Date:",
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,
-                            textSize: 8,
+                            textSize: 9,
                           ),
                           CustomText(
                             text: "End Date:",
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,
-                            textSize: 8,
+                            textSize: 9,
                           ),
                         ],
                       ),
@@ -469,13 +469,13 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                             text: "Jan 12, 2024",
                             textColor: whiteColor,
                             fontWeight: FontWeight.w500,
-                            textSize: 9,
+                            textSize: 10,
                           ),
                           CustomText(
                             text: "Jan 12, 2024",
                             textColor: whiteColor,
                             fontWeight: FontWeight.w500,
-                            textSize: 9,
+                            textSize: 10,
                           ),
                         ],
                       ),

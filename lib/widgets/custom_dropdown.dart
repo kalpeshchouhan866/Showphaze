@@ -12,7 +12,8 @@ class CustomDropdownButton extends StatelessWidget {
     Key? key,
     required this.items,
     this.selectedValue,
-    required this.onChanged, this.heading,
+    required this.onChanged,
+    this.heading,
   }) : super(key: key);
 
   @override
@@ -25,7 +26,7 @@ class CustomDropdownButton extends StatelessWidget {
           child: Text(
             heading ?? "",
             style: TextStyle(
-              color:  Colors.white ,
+              color: Colors.white,
               fontWeight: FontWeight.w300,
               fontSize: 12.sp,
             ),
@@ -35,7 +36,8 @@ class CustomDropdownButton extends StatelessWidget {
         Stack(
           children: [
             Container(
-              height: 6.h, // or adjust it according to your needs
+              height: 6.h,
+              // or adjust it according to your needs
               width: MediaQuery.of(context).orientation == Orientation.portrait
                   ? MediaQuery.of(context).size.width
                   : MediaQuery.of(context).size.width * 0.8,
@@ -46,7 +48,12 @@ class CustomDropdownButton extends StatelessWidget {
               ),
               child: DropdownButtonHideUnderline(
                 child: DropdownButton<String>(
+                  icon: Icon(Icons.keyboard_arrow_down,
+                      color: Colors.transparent),
+                  // Add this line
                   iconEnabledColor: Colors.transparent,
+                  // This is no longer necessary
+
                   isExpanded: true,
                   isDense: true,
                   dropdownColor: Colors.white,
@@ -64,7 +71,7 @@ class CustomDropdownButton extends StatelessWidget {
                       value: value,
                       child: Text(
                         value,
-                        style:  TextStyle(
+                        style: TextStyle(
                           fontSize: 11.sp,
                         ),
                       ),
@@ -79,7 +86,10 @@ class CustomDropdownButton extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: Padding(
                   padding: EdgeInsets.only(right: 10),
-                  child: Icon(Icons.keyboard_arrow_down_sharp,color: Colors.white,),
+                  child: Icon(
+                    Icons.keyboard_arrow_down_sharp,
+                    color: Colors.white,
+                  ),
                 ),
               ),
             )
