@@ -37,30 +37,24 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
 
   late GoogleMapController mapController;
 
-  final LatLng _currentPosition = const LatLng(37.7749, -122.4194);
-
   final Set<Marker> _markers = {};
 
   void _onMapCreated(GoogleMapController controller) {
     mapController = controller;
-
-    // Add a marker at the initial position
-    setState(() {
-      _markers.add(
-        Marker(
-          markerId: const MarkerId('initial_marker'),
-          position: _currentPosition,
-          infoWindow: const InfoWindow(
-            title: 'San Francisco',
-            snippet: 'An interesting city',
-          ),
-        ),
-      );
-    });
   }
 
   @override
   Widget build(BuildContext context) {
+    LatLng _currentPosition = LatLng(double.parse(opportunitiesModel.lat ?? "37.7749"),
+        double.parse(opportunitiesModel.long ?? "-122.4194"));
+    _markers.add(Marker(
+      markerId: const MarkerId('initial_marker'),
+      position: _currentPosition,
+      infoWindow: InfoWindow(
+        title: opportunitiesModel.location ?? "",
+        snippet: '',
+      ),
+    ));
     return Scaffold(
         appBar: CustomWidgets.noAppBar(),
         backgroundColor: blackColor,
@@ -109,7 +103,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
-                        (opportunitiesModel.response?.applied ?? false)
+                        (opportunitiesModel.applied ?? false)
                             ? SizedBox(
                                 height: 7.h,
                                 child: CustomButton(
@@ -119,7 +113,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                   textSize: 16,
                                 ),
                               )
-                            : (opportunitiesModel.response?.declined ?? false)
+                            : (opportunitiesModel.declined ?? false)
                                 ? SizedBox(
                                     height: 7.h,
                                     child: CustomButton(
@@ -135,28 +129,32 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                         ),
                         Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 15, vertical: 15),
+                          padding:
+                          const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                           margin: const EdgeInsets.only(bottom: 10),
                           decoration: BoxDecoration(
-                              border: Border.all(
-                                  color: whiteColor.withAlpha(30), width: 1.5),
+                              border:
+                              Border.all(color: whiteColor.withAlpha(30), width: 1.5),
                               borderRadius: BorderRadius.circular(5)),
                           child: Column(
                             children: [
                               CustomText(
-                                text: "Kentucky Derby",
+                                text:
+                                opportunitiesModel.eventName ??
+                                    "",
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w400,
                               ),
                               CustomText(
-                                text: "Client: Inspire",
+                                text:
+                                "Client: ${opportunitiesModel.clientName ?? ""}",
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w400,
                                 textSize: 11,
                               ),
                               CustomText(
-                                text: "Crew Lead : AK Lamoza - 504.717.8252",
+                                text:
+                                "Crew Lead : ${opportunitiesModel.coordinatorName?? ""}",
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w400,
                                 textSize: 11,
@@ -385,16 +383,10 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                           child: Column(
                             children: [
                               CustomText(
-                                text: 'Churchill Downs',
+                                text: opportunitiesModel.location??'',
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w300,
                                 textSize: 11,
-                              ),
-                              CustomText(
-                                text: '700 Central Ave, Louisvilla, KY 40208',
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w300,
-                                textSize: 10,
                               ),
                               SizedBox(
                                 height: 2.h,
@@ -421,8 +413,8 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                         SizedBox(
                           height: 2.h,
                         ),
-                        (opportunitiesModel.response?.applied ?? false) ||
-                                (opportunitiesModel.response?.declined ?? false)
+                        (opportunitiesModel.applied ?? false) ||
+                                (opportunitiesModel.declined ?? false)
                             ? Container()
                             : Container(
                                 width: double.infinity,
@@ -500,9 +492,9 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
       if (value != null) {
         if (value.data["status"] == 200) {
           if (isApproved) {
-            opportunitiesModel.response?.applied = isApproved;
+            opportunitiesModel.applied = isApproved;
           } else {
-            opportunitiesModel.response?.declined = isApproved;
+            opportunitiesModel.declined = isApproved;
           }
           setState(() {});
           homeController.hitGetOpportunitiesApi();

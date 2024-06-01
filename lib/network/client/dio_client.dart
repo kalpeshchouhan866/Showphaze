@@ -170,6 +170,38 @@ class DioClient {
     return null;
   }
 
+  Future<Response?> patchMultipartApi(String apiUrl, dynamic params) async {
+
+    OnboardingController userController = Get.Get.put(OnboardingController());
+    await userController.checkLoginTimeStamp();
+
+    String token =
+        Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
+
+    var headerOptions = Options(
+      headers: {
+        'Accept': "application/json",
+        'Authorization': token,
+        'Content-Type': 'multipart/form-data'
+      },
+    );
+    // Response response =
+    //     await _dio.post(apiUrl, data: params, options: headerOptions);
+
+    try {
+      Response response =
+      await _dio.patch(apiUrl, data: params, options: headerOptions);
+
+      return response;
+    } on DioError catch (e) {
+      handleError(e.response);
+    } catch (error, stacktrace) {
+      debugPrint("Exception occured: $error stackTrace: $stacktrace");
+      CustomWidgets.errorSnackBar(content: _handleError(error));
+    }
+    return null;
+  }
+
   Future<Response?> putMultipart(String apiUrl, dynamic params) async {
     String token =
         Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";

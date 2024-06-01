@@ -50,6 +50,7 @@ dependencies:
   flutter_local_notifications:
   google_maps_flutter:
   swipe_refresh: ^1.1.2
+  url_launcher: ^6.0.20
 
 
 dev_dependencies:

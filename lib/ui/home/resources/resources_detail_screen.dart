@@ -1,12 +1,22 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart' as Dio;
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:showphaze/network/model/content_model.dart';
 import 'package:showphaze/routes/Routes.dart';
+import 'package:showphaze/ui/home/resources/controller/resorcues_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
+
+import '../../../network/client/api_url.dart';
+import '../../../network/client/dio_client.dart';
+import '../../../network/model/common_models/single_model.dart';
 
 class ResourceDetailScreen extends StatefulWidget {
   const ResourceDetailScreen({super.key});
@@ -19,12 +29,16 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
 
+  final resourcesController = Get.put(ResourcesController());
+
   @override
   void initState() {
     tabController = TabController(length: 2, vsync: this);
     tabController.addListener(() {
       setState(() {});
     });
+
+    resourcesController.hitGetScheduleApi();
     super.initState();
   }
 
@@ -55,28 +69,32 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
               ),
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.symmetric(
-                    horizontal: 15, vertical: 15),
-                margin: EdgeInsets.only(bottom: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                margin: const EdgeInsets.only(bottom: 10),
                 decoration: BoxDecoration(
-                    border: Border.all(
-                        color: whiteColor.withAlpha(30), width: 1.5),
+                    border:
+                        Border.all(color: whiteColor.withAlpha(30), width: 1.5),
                     borderRadius: BorderRadius.circular(5)),
                 child: Column(
                   children: [
                     CustomText(
-                      text: "Kentucky Derby",
+                      text:
+                          resourcesController.resourcesModel.value.eventName ??
+                              "",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                     ),
                     CustomText(
-                      text: "Client: Inspire",
+                      text:
+                          "Client: ${resourcesController.resourcesModel.value.positionName ?? ""}",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                       textSize: 11,
                     ),
                     CustomText(
-                      text: "Crew Lead : AK Lamoza - 504.717.8252",
+                      text:
+                          "Crew Lead : ${resourcesController.resourcesModel.value.venue ?? ""}",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                       textSize: 11,
@@ -105,6 +123,13 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
                     labelColor: whiteColor,
                     unselectedLabelColor: whiteColor,
                     controller: tabController,
+                    onTap: (index) {
+                      if (index == 0) {
+                        resourcesController.hitGetScheduleApi();
+                      } else {
+                        resourcesController.hitGetContentApi();
+                      }
+                    },
                     tabs: const [
                       Tab(
                         text: 'Schedule/Run of Show',
@@ -117,22 +142,70 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
               SizedBox(
                 height: 2.h,
               ),
-              Expanded(
-                  child: TabBarView(
-                      physics: NeverScrollableScrollPhysics(),
-                      controller: tabController, children: [
-                    commonList(),
-                    commonList1()
-                  ])),
-              CustomButton(
-                  onTap: (){
-                  },
-                  color: greenColor,
-                  title: 'Upload Document'
-              ),
-              SizedBox(
-                height: 2.h,
-              )
+              Expanded(child: Obx(() {
+                return TabBarView(
+                    physics: const NeverScrollableScrollPhysics(),
+                    controller: tabController,
+                    children: [
+                      Column(
+                        children: [
+                          Expanded(child: commonList()),
+                          CustomButton(
+                              onTap: () async {
+                                FilePickerResult? result =
+                                    await FilePicker.platform.pickFiles(
+                                  type: FileType.custom,
+                                  allowMultiple: false,
+                                  allowedExtensions: [
+                                    "xlsx",
+                                    "pdf",
+                                    "xls",
+                                  ],
+                                );
+
+                                if (result != null) {
+                                  File file =
+                                      File(result.files.single.path ?? "");
+                                  Dio.FormData formData = Dio.FormData.fromMap({
+                                    "files": Dio.MultipartFile.fromFileSync(
+                                        file.path,
+                                        filename: file.path.split('/').last),
+                                  });
+                                  CustomWidgets.showLoader();
+                                  await DioClient()
+                                      .patchMultipartApi(
+                                          ApiUrls.uploadScheduleFiles +
+                                              "/${resourcesController.resourcesId.value}",
+                                          formData)
+                                      .then((value) {
+                                    Get.back();
+                                    if (value != null) {
+                                      var response =
+                                          SingleResponse<ContentModel>.fromJson(
+                                        value.data,
+                                        (json) => ContentModel.fromJson(json),
+                                      );
+                                      if (response.success ?? false) {
+                                        resourcesController.hitGetScheduleApi();
+                                      } else {
+                                        CustomWidgets.errorSnackBar(
+                                            content:
+                                                response.message.toString());
+                                      }
+                                    }
+                                  });
+                                }
+                              },
+                              color: greenColor,
+                              title: 'Upload Document'),
+                          SizedBox(
+                            height: 2.h,
+                          )
+                        ],
+                      ),
+                      commonList1()
+                    ]);
+              })),
             ],
           ),
         ),
@@ -140,83 +213,30 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
     );
   }
 
-  commonList(){
+  commonList() {
     return ListView.builder(
         shrinkWrap: true,
-        itemCount: 2,
+        itemCount: resourcesController.scheduleList.length,
         itemBuilder: (context, index) {
+          ContentModel contentModel = resourcesController.scheduleList[index];
           return InkWell(
-            onTap: (){
-              Get.toNamed(Routes.opportunitiesDetailScreen);
+            onTap: () {
+              resourcesController.showDownloadDialog(contentModel);
             },
             child: Container(
-              padding:
-              EdgeInsets.symmetric(horizontal: 8, vertical:8),
-              margin: EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              margin: const EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(
                   color: index.isEven
                       ? whiteColor.withAlpha(30)
                       : Colors.transparent,
-                  border: Border.all(
-                      color: whiteColor.withAlpha(30), width: 1.5),
-                  borderRadius: BorderRadius.circular(5)),
-              child: Row(
-                children: [
-                Image(
-                    image: AssetImage("assets/images/ic_excel.png"),
-                  height: 4.h,
-                ),
-                  SizedBox(
-                    width: 4.w,
-                  ),
-                  Expanded(
-                      child: CustomText(
-                        text: 'Run Of Show',
-                        textAlign: TextAlign.start,
-                        textColor: whiteColor,
-                        fontWeight: FontWeight.w500,
-                        textSize: 10,
-                      )),
-                  Expanded(
-                      child: CustomText(
-                        text: 'Added: 12 May, 2024',
-                        textAlign: TextAlign.end,
-                        textColor: whiteColor,
-                        fontWeight: FontWeight.w500,
-                        textSize: 10,
-                      ))
-                ],
-              ),
-            ),
-          );
-        });
-  }
-
-
-  commonList1(){
-    return ListView.builder(
-        shrinkWrap: true,
-        itemCount: 3,
-        itemBuilder: (context, index) {
-          return InkWell(
-            onTap: (){
-              Get.toNamed(Routes.contentDetailScreen);
-            },
-            child: Container(
-              padding:
-              EdgeInsets.symmetric(horizontal: 8, vertical:8),
-              margin: EdgeInsets.only(bottom: 10),
-              decoration: BoxDecoration(
-                  color: index.isEven
-                      ? whiteColor.withAlpha(30)
-                      : Colors.transparent,
-                  border: Border.all(
-                      color: whiteColor.withAlpha(30), width: 1.5),
+                  border:
+                      Border.all(color: whiteColor.withAlpha(30), width: 1.5),
                   borderRadius: BorderRadius.circular(5)),
               child: Row(
                 children: [
                   Image(
-                    image: index==0?AssetImage("assets/images/ic_powerpoint.png"):index==1?AssetImage("assets/images/ic_video.png"):AssetImage("assets/images/ic_music.png"),
+                    image: const AssetImage("assets/images/ic_excel.png"),
                     height: 4.h,
                   ),
                   SizedBox(
@@ -224,12 +244,81 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
                   ),
                   Expanded(
                       child: CustomText(
-                        text: index==0?'Power Point Presentations':index==1?'Video Files':'Audio Files',
-                        textAlign: TextAlign.start,
-                        textColor: whiteColor,
-                        fontWeight: FontWeight.w500,
-                        textSize: 10,
-                      )),
+                    text: contentModel.fileName ?? '',
+                    textAlign: TextAlign.start,
+                    textColor: whiteColor,
+                    fontWeight: FontWeight.w500,
+                    textSize: 10,
+                  )),
+                  Expanded(
+                      child: CustomText(
+                    text: contentModel.uploadDate != null
+                        ? "Added: " +
+                            CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                contentModel.uploadDate ?? "", "dd MMM, yyyy")
+                        : '',
+                    textAlign: TextAlign.end,
+                    textColor: whiteColor,
+                    fontWeight: FontWeight.w500,
+                    textSize: 10,
+                  ))
+                ],
+              ),
+            ),
+          );
+        });
+  }
+
+  commonList1() {
+    return ListView.builder(
+        shrinkWrap: true,
+        itemCount: 4,
+        itemBuilder: (context, index) {
+          return InkWell(
+            onTap: () {
+              resourcesController.index.value = index;
+              Get.toNamed(Routes.contentDetailScreen);
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              margin: const EdgeInsets.only(bottom: 10),
+              decoration: BoxDecoration(
+                  color: index.isEven
+                      ? whiteColor.withAlpha(30)
+                      : Colors.transparent,
+                  border:
+                      Border.all(color: whiteColor.withAlpha(30), width: 1.5),
+                  borderRadius: BorderRadius.circular(5)),
+              child: Row(
+                children: [
+                  Image(
+                    image: index == 0
+                        ? const AssetImage("assets/images/ic_powerpoint.png")
+                        : index == 1
+                            ? const AssetImage("assets/images/ic_video.png")
+                            : index == 2
+                                ? const AssetImage("assets/images/ic_music.png")
+                                : const AssetImage(
+                                    "assets/images/ic_folder.png"),
+                    height: 4.h,
+                  ),
+                  SizedBox(
+                    width: 4.w,
+                  ),
+                  Expanded(
+                      child: CustomText(
+                    text: index == 0
+                        ? 'Power Point Presentations'
+                        : index == 1
+                            ? 'Video Files'
+                            : index == 2
+                                ? 'Audio Files'
+                                : "Other",
+                    textAlign: TextAlign.start,
+                    textColor: whiteColor,
+                    fontWeight: FontWeight.w500,
+                    textSize: 10,
+                  )),
                 ],
               ),
             ),

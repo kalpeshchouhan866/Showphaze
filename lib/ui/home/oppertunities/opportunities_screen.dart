@@ -45,7 +45,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
         child: Column(
           children: [
             Center(
@@ -119,8 +119,11 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
               OpportunitiesModel model = list[index];
               return InkWell(
                 onTap: () {
-                  Get.toNamed(Routes.opportunitiesDetailScreen,
-                      arguments: model.toJson());
+                  homeController.opportunitiesId.value =
+                      model.opportunityId ?? "";
+                  homeController.sessionId.value = model.sessionId ?? "";
+                  homeController.id.value = model.id ?? "";
+                  homeController.hitGetOpportunitiesByIdApi();
                 },
                 child: Container(
                   padding:
@@ -136,20 +139,34 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                   child: Row(
                     children: [
                       Expanded(
-                          child: CustomText(
-                        text: CustomWidgets.formattedStringDate2(
-                                model.startDate ?? "") +
-                            " - " +
-                            CustomWidgets.formattedStringDate2(
-                                model.updatedDate ?? ""),
-                        textColor: whiteColor,
-                        fontWeight: FontWeight.w300,
-                        textSize: 10,
+                          child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomText(
+                            text: CustomWidgets
+                                .formattedStringDateTimeWithFormatIOS(
+                                    model.startDate ?? "", "MMM dd, yyyy"),
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w300,
+                            textSize: 10,
+                          ),
+                          SizedBox(height: 0.5.h,),
+                          CustomText(
+                            text: CustomWidgets
+                                    .formattedStringDateTimeWithFormatIOS(
+                                        model.timeIn ?? "", "hh:mm a") +" - "+
+                                CustomWidgets
+                                    .formattedStringDateTimeWithFormatIOS(
+                                        model.timeEnd ?? "", "hh:mm a"),
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w300,
+                            textSize: 10,
+                          ),
+                        ],
                       )),
                       Expanded(
                           child: CustomText(
-                        text:
-                            "${model.firstName ?? ""} ${model.lastName ?? ""}",
+                        text: model.positionName ?? "",
                         textAlign: TextAlign.center,
                         textColor: whiteColor,
                         fontWeight: FontWeight.w300,

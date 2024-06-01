@@ -90,16 +90,16 @@ CommonHeading() {
                     ),
                   ),
                 ),
-                SizedBox(
-                  width: 2.w,
-                ),
-                InkWell(
-                    onTap: () {
-                      Get.toNamed(Routes.adminNotificationScreen);
-                    },
-                    child: Image(
-                        image: const AssetImage("assets/images/ic_notification.png"),
-                        height: 3.5.h)),
+                // SizedBox(
+                //   width: 2.w,
+                // ),
+                // InkWell(
+                //     onTap: () {
+                //       Get.toNamed(Routes.adminNotificationScreen);
+                //     },
+                //     child: Image(
+                //         image: const AssetImage("assets/images/ic_notification.png"),
+                //         height: 3.5.h)),
               ],
             ),
           ),

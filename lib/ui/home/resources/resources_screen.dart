@@ -69,6 +69,8 @@ class _ResourceScreenState extends State<ResourceScreen>
                           resourcesController.resourcesList[index];
                       return InkWell(
                         onTap: () {
+                          resourcesController.resourcesModel.value = model;
+                          resourcesController.resourcesId.value = model.eventId??"";
                           Get.toNamed(Routes.resourceDetailScreen);
                         },
                         child: Container(

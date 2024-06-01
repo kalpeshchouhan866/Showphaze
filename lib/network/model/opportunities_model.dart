@@ -19,6 +19,17 @@ class OpportunitiesModel {
   String? comments;
   String? location;
   String? opportunityId;
+  String? eventName;
+  String? clientName;
+  String? coordinatorName;
+  String? timeOut;
+  String? sessionId;
+  String? id;
+  String? lat;
+  String? long;
+  bool? pending;
+  bool? applied;
+  bool? declined;
 
   OpportunitiesModel(
       {this.sId,
@@ -40,7 +51,18 @@ class OpportunitiesModel {
       this.info,
       this.comments,
       this.location,
-      this.opportunityId});
+      this.opportunityId,
+      this.eventName,
+      this.clientName,
+      this.coordinatorName,
+      this.timeOut,
+      this.sessionId,
+      this.id,
+      this.lat,
+      this.long,
+      this.pending,
+      this.applied,
+      this.declined});
 
   OpportunitiesModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -64,6 +86,17 @@ class OpportunitiesModel {
     comments = json['comments'];
     location = json['location'];
     opportunityId = json['opportunityId'];
+    eventName = json['eventName'];
+    clientName = json['clientName'];
+    coordinatorName = json['coordinatorName'];
+    timeOut = json['timeOut'];
+    sessionId = json['sessionId'];
+    id = json['id'];
+    lat = json['lat'];
+    long = json['long'];
+    pending = json['pending'];
+    applied = json['applied'];
+    declined = json['declined'];
   }
 
   Map<String, dynamic> toJson() {
@@ -90,6 +123,17 @@ class OpportunitiesModel {
     data['comments'] = comments;
     data['location'] = location;
     data['opportunityId'] = opportunityId;
+    data['eventName'] = eventName;
+    data['clientName'] = clientName;
+    data['coordinatorName'] = coordinatorName;
+    data['timeOut'] = timeOut;
+    data['sessionId'] = sessionId;
+    data['id'] = id;
+    data['lat'] = lat;
+    data['long'] = long;
+    data['pending'] = pending;
+    data['applied'] = applied;
+    data['declined'] = declined;
     return data;
   }
 }

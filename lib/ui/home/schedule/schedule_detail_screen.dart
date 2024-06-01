@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:showphaze/network/client/api_url.dart';
 import 'package:showphaze/network/client/dio_client.dart';
 import 'package:showphaze/network/model/event_logs_model.dart';
@@ -44,6 +45,14 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
     super.initState();
   }
 
+  late GoogleMapController mapController;
+
+  final Set<Marker> _markers = {};
+
+  void _onMapCreated(GoogleMapController controller) {
+    mapController = controller;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -64,6 +73,16 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
         child: Obx(() {
           ScheduleDetailModel model =
               scheduleController.scheduleDetailModel.value;
+          LatLng _currentPosition = LatLng(double.parse(model.lat ?? "37.7749"),
+              double.parse(model.long ?? "-122.4194"));
+          _markers.add(Marker(
+            markerId: const MarkerId('initial_marker'),
+            position: _currentPosition,
+            infoWindow: InfoWindow(
+              title: model.location ?? "",
+              snippet: '',
+            ),
+          ));
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
             child: Column(
@@ -110,7 +129,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                               ),
                               Expanded(
                                   child: TabBarView(
-                                      physics: const NeverScrollableScrollPhysics(),
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
                                       controller: tabController,
                                       children: [
                                     SingleChildScrollView(
@@ -120,7 +140,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                             width: double.infinity,
                                             padding: const EdgeInsets.symmetric(
                                                 horizontal: 15, vertical: 15),
-                                            margin: const EdgeInsets.only(bottom: 10),
+                                            margin: const EdgeInsets.only(
+                                                bottom: 10),
                                             decoration: BoxDecoration(
                                                 border: Border.all(
                                                     color: whiteColor
@@ -150,14 +171,15 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                   ],
                                                 ),
                                                 CustomText(
-                                                  text: "Client: Axis AV",
+                                                  text:
+                                                      "Client: ${model.clientName ?? ""}",
                                                   textColor: whiteColor,
                                                   fontWeight: FontWeight.w400,
                                                   textSize: 11,
                                                 ),
                                                 CustomText(
                                                   text:
-                                                      "ShowPhaze Lead : Ed Love - 954.758.0219",
+                                                      "ShowPhaze Lead : ${model.coordinatorName ?? ""}",
                                                   textColor: whiteColor,
                                                   fontWeight: FontWeight.w400,
                                                   textSize: 11,
@@ -638,12 +660,24 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                     child: ClipRRect(
                                                   borderRadius:
                                                       BorderRadius.circular(6),
-                                                  child: Image(
-                                                      height: 10.h,
-                                                      width: 18.h,
-                                                      fit: BoxFit.cover,
-                                                      image: const AssetImage(
-                                                          "assets/images/ic_map.png")),
+                                                  child: SizedBox(
+                                                    height: 12.h,
+                                                    child: GoogleMap(
+                                                      zoomControlsEnabled:
+                                                          false,
+                                                      scrollGesturesEnabled:
+                                                          false,
+                                                      markers: _markers,
+                                                      onMapCreated:
+                                                          _onMapCreated,
+                                                      initialCameraPosition:
+                                                          CameraPosition(
+                                                        target:
+                                                            _currentPosition,
+                                                        zoom: 16.0,
+                                                      ),
+                                                    ),
+                                                  ),
                                                 ))
                                               ],
                                             ),
@@ -701,10 +735,12 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                               //     Routes.reportIssueScreen);
                                             },
                                             child: Container(
-                                              padding: const EdgeInsets.symmetric(
-                                                  horizontal: 15, vertical: 15),
-                                              margin:
-                                                  const EdgeInsets.only(bottom: 10),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 15,
+                                                      vertical: 15),
+                                              margin: const EdgeInsets.only(
+                                                  bottom: 10),
                                               decoration: BoxDecoration(
                                                   color: index.isEven
                                                       ? whiteColor.withAlpha(30)
@@ -727,7 +763,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                   ),
                                                   CustomText(
                                                     text:
-                                                        model.description??"",
+                                                        model.description ?? "",
                                                     textColor: whiteColor,
                                                     fontWeight: FontWeight.w300,
                                                     textSize: 9,
@@ -738,7 +774,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                   Row(
                                                     children: [
                                                       CustomText(
-                                                        text: model.userName??'',
+                                                        text: model.userName ??
+                                                            '',
                                                         textColor: greenColor,
                                                         fontWeight:
                                                             FontWeight.w300,
@@ -766,10 +803,14 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                               textSize: 9,
                                                             ),
                                                             CustomText(
-                                                              text:
-                                                                  model.activityTime!=null?CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                                                      model.activityTime??"", "hh:mm a MMM dd, yyyy"):
-                                                                  '10:12 am jan 20, 2024',
+                                                              text: model.activityTime !=
+                                                                      null
+                                                                  ? CustomWidgets
+                                                                      .formattedStringDateTimeWithFormatIOS(
+                                                                          model.activityTime ??
+                                                                              "",
+                                                                          "hh:mm a MMM dd, yyyy")
+                                                                  : '10:12 am jan 20, 2024',
                                                               textAlign:
                                                                   TextAlign.end,
                                                               textColor:

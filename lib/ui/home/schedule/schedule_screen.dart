@@ -1009,8 +1009,8 @@ class _ScheduleScreenState extends State<ScheduleScreen>
     for (int day = 1; day <= daysInMonth; day++) {
       bool showEye = false;
 
-      for (String date in scheduleController.monthDates.value) {
-        if (day.toString() == date) {
+      for (String date in scheduleController.monthDates) {
+        if ((day<=9?("0$day"):day.toString() )== date) {
           showEye = true;
         }
       }

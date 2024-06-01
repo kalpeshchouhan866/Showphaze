@@ -22,6 +22,8 @@ class ApiUrls {
 
   static String viewOpportunities = '${baseUrlV2}viewOpportunities';
 
+  static String getOpportunityById = '${baseUrlV2}getOpportunityById';
+
   static String updateOpportunityResponse =
       '${baseUrlV2}updateOpportunityResponse';
 
@@ -44,12 +46,13 @@ class ApiUrls {
 
   static String getSinglePositionData = '${baseUrlV2}getSinglePositionData';
 
-  static String getTenLatestLogsContractor = '${baseUrlV2}getTenLatestLogsContractor';
+  static String getTenLatestLogsContractor =
+      '${baseUrlV2}getTenLatestLogsContractor';
 
   static String getEventContractorDetailsForSow =
       '${baseUrlV2}getEventContractorDetailsForSow';
 
- static String getEventContractorDetailsForPo =
+  static String getEventContractorDetailsForPo =
       '${baseUrlV2}getEventContractorDetailsForPo';
 
   static String addIssues = '${baseUrlV2}addIssues';
@@ -58,4 +61,12 @@ class ApiUrls {
       '${baseUrlV2}getAllReportedIssueOfContractor';
 
   static String getContractorEvents = '${baseUrlV2}getContractorEvents';
+
+  static String contentFiles = '${baseUrlV2}contentFiles';
+
+  static String scheduleFiles = '${baseUrlV2}scheduleFiles';
+
+  static String uploadScheduleFiles = '${baseUrlV2}uploadScheduleFiles';
+
+  static String uploadContentFiles = '${baseUrlV2}uploadContentFiles';
 }

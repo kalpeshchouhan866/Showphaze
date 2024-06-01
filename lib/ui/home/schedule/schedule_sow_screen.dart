@@ -189,7 +189,12 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                               )),
                               Expanded(
                                   child: CustomText(
-                                text: '',
+                                text: (sowDetailModel.contractorDetails
+                                            ?.coordinatorName ??
+                                        [])
+                                    .toString()
+                                    .replaceAll("[", "")
+                                    .replaceAll("]", ""),
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w500,
                                 textSize: 10,

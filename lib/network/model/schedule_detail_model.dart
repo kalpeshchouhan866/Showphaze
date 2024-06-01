@@ -19,28 +19,36 @@ class ScheduleDetailModel {
   String? mealPenalty;
   String? notes;
   String? location;
+  String? clientName;
+  String? coordinatorName;
+  String? lat;
+  String? long;
 
   ScheduleDetailModel(
       {this.eventName,
-        this.positionName,
-        this.startDate,
-        this.timeIn,
-        this.timeOut,
-        this.complexity,
-        this.info,
-        this.attire,
-        this.comments,
-        this.actualStart,
-        this.actualEnd,
-        this.firstBreak,
-        this.afterFirstBreakIn,
-        this.secondBreak,
-        this.afterSecondBreakIn,
-        this.oT,
-        this.dT,
-        this.mealPenalty,
-        this.notes,
-        this.location});
+      this.positionName,
+      this.startDate,
+      this.timeIn,
+      this.timeOut,
+      this.complexity,
+      this.info,
+      this.attire,
+      this.comments,
+      this.actualStart,
+      this.actualEnd,
+      this.firstBreak,
+      this.afterFirstBreakIn,
+      this.secondBreak,
+      this.afterSecondBreakIn,
+      this.oT,
+      this.dT,
+      this.mealPenalty,
+      this.notes,
+      this.location,
+      this.clientName,
+      this.coordinatorName,
+      this.lat,
+      this.long});
 
   ScheduleDetailModel.fromJson(Map<String, dynamic> json) {
     eventName = json['eventName'];
@@ -63,6 +71,10 @@ class ScheduleDetailModel {
     mealPenalty = json['mealPenalty'];
     notes = json['notes'];
     location = json['location'];
+    clientName = json['clientName'];
+    coordinatorName = json['coordinatorName'];
+    lat = json['lat'];
+    long = json['long'];
   }
 
   Map<String, dynamic> toJson() {
@@ -87,6 +99,10 @@ class ScheduleDetailModel {
     data['mealPenalty'] = mealPenalty;
     data['notes'] = notes;
     data['location'] = location;
+    data['clientName'] = clientName;
+    data['coordinatorName'] = coordinatorName;
+    data['lat'] = lat;
+    data['long'] = long;
     return data;
   }
 }

@@ -54,7 +54,7 @@ class ContractorDetails {
   String? contractorName;
   String? email;
   String? mobile;
-  // List<Null>? coordinatorName;
+  List<String>? coordinatorName;
 
   ContractorDetails(
       {this.contractorName, this.email, this.mobile});
@@ -63,12 +63,7 @@ class ContractorDetails {
     contractorName = json['contractorName'];
     email = json['email'];
     mobile = json['mobile'];
-    if (json['coordinatorName'] != null) {
-      // coordinatorName = <Null>[];
-      // json['coordinatorName'].forEach((v) {
-      //   coordinatorName!.add(new Null.fromJson(v));
-      // });
-    }
+    coordinatorName = json['coordinatorName'].cast<String>();
   }
 
   Map<String, dynamic> toJson() {
@@ -76,10 +71,7 @@ class ContractorDetails {
     data['contractorName'] = contractorName;
     data['email'] = email;
     data['mobile'] = mobile;
-    // if (this.coordinatorName != null) {
-    //   data['coordinatorName'] =
-    //       this.coordinatorName!.map((v) => v.toJson()).toList();
-    // }
+    data['coordinatorName'] = coordinatorName;
     return data;
   }
 }
