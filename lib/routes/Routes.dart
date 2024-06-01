@@ -24,6 +24,7 @@ class Routes {
 
   static const String changePasswordScreen = "/changePasswordScreen";
 
+
   ///Admin Side Screens
   static const String adminHomeScreen = "/adminHomeScreen";
   static const String eventDetailScreen = "/eventDetailScreen";
@@ -32,9 +33,20 @@ class Routes {
   static const String viewCommentsScreen = "/viewCommentsScreen";
   static const String contactInformationScreen = "/contactInformationScreen";
   static const String thankYouScreen = "/thankYouScreen";
+  static const String adminNotificationScreen = "/adminNotificationScreen";
+  static const String adminEventChatScreen = "/adminEventChatScreen";
+  static const String adminClientChatScreen = "/adminClientChatScreen";
+  static const String adminContractorChatScreen = "/adminContractorChatScreen";
+  static const String messageSettingsScreen = "/messageSettingsScreen";
 
+
+///Client Side
   static const String clientMainScreen = "/clientMainScreen";
   static const String submittedEventDetailScreen = "/submittedEventDetailScreen";
   static const String actionRequireDetailScreen = "/actionRequireDetailScreen";
+  static const String clientEventDetailScreen = "/clientEventDetailScreen";
+  static const String clientSessionInfoScreen = "/clientSessionInfoScreen";
+  static const String eventChatScreen = "/eventChatScreen";
+  static const String adminChatScreen = "/adminChatScreen";
 
 }

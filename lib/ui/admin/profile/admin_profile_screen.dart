@@ -1,0 +1,422 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:showphaze/network/model/user_model.dart';
+import 'package:showphaze/routes/Routes.dart';
+import 'package:showphaze/widgets/custom_button.dart';
+import 'package:showphaze/widgets/custom_button_icon.dart';
+import 'package:showphaze/widgets/custom_storke_btn.dart';
+import 'package:sizer/sizer.dart';
+
+import '../../../../widgets/colors.dart';
+import '../../../../widgets/custom_text.dart';
+import '../../../../widgets/custom_widgets.dart';
+
+class AdminProfileScreen extends StatefulWidget {
+  const AdminProfileScreen({super.key});
+
+  @override
+  State<AdminProfileScreen> createState() => _AdminProfileScreenState();
+}
+
+class _AdminProfileScreenState extends State<AdminProfileScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomWidgets.noAppBar(),
+      backgroundColor: Colors.transparent,
+      body: Container(
+        height: double.infinity,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: const AssetImage("assets/images/ic_loginbg.png"),
+            fit: BoxFit.cover,
+            colorFilter: ColorFilter.mode(
+              Colors.black.withOpacity(0.7),
+              BlendMode.darken,
+            ),
+          ),
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 3.h,
+              ),
+              Center(
+                child: Image(
+                  image: AssetImage(
+                    'assets/images/ic_splash_logo.png',
+                  ),
+                  width: 70.w,
+                ),
+              ),
+              SizedBox(
+                height: 3.h,
+              ),
+              Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(100),
+                  child: Container(
+                    height: 13.h,
+                    width: 13.h,
+                    decoration: BoxDecoration(
+                        color: whiteColor,
+                        borderRadius: BorderRadius.circular(100)),
+                    child: Image(
+                        image:
+                            AssetImage('assets/images/ic_user_placeholder.png')),
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              Center(
+                child: CustomText(
+                  text: "Name Here",
+                  textColor: whiteColor,
+                  textSize: 18,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+              Center(
+                child: CustomText(
+                  text: "Company Name",
+                  textColor: whiteColor,
+                  textSize: 13,
+                  fontWeight: FontWeight.w300,
+                ),
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                      child: InkWell(
+                    onTap: () {
+                      Get.toNamed(Routes.changePasswordScreen);
+                    },
+                    child: Container(
+                      height: 5.h,
+                      decoration: BoxDecoration(
+                        color: whiteColor,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Image(
+                            image: AssetImage("assets/images/ic_lock_pink.png"),
+                            height: 2.5.h,
+                          ),
+                          CustomText(
+                            text: "  Change Password",
+                            textColor: pinkColor,
+                            textSize: 10,
+                          )
+                        ],
+                      ),
+                    ),
+                  )),
+                  SizedBox(
+                    width: 3.w,
+                  ),
+                  Expanded(
+                      child: Container(
+                    height: 5.h,
+                    decoration: BoxDecoration(
+                      color: pinkColor,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image(
+                          image: AssetImage("assets/images/ic_edit.png"),
+                          height: 2.5.h,
+                        ),
+                        CustomText(
+                          text: "  Edit Profile",
+                          textColor: whiteColor,
+                          textSize: 10,
+                        )
+                      ],
+                    ),
+                  )),
+                ],
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              Center(
+                child: CustomText(
+                  text: "Personal Information",
+                  textColor: whiteColor,
+                ),
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              Center(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      height: 2.5.h,
+                      width: 2.5.h,
+                      decoration: BoxDecoration(
+                          border: Border.all(color: pinkColor),
+                          borderRadius: BorderRadius.circular(4)),
+                    ),
+                    SizedBox(
+                      width: 2.w,
+                    ),
+                    CustomText(
+                      text: "2FA Login?",
+                      textColor: whiteColor,
+                      textSize: 14,
+                      fontWeight: FontWeight.w300,
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                    border: Border.all(color: pinkColor),
+                    borderRadius: BorderRadius.circular(6)),
+                padding: EdgeInsets.all(15),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomText(
+                            text: "Email Address:",
+                            textColor: pinkColor,
+                            textSize: 11,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                        Expanded(
+                          child: CustomText(
+                            text: "abc@xyz.com",
+                            textColor: whiteColor,
+                            textSize: 11,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 1.h,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomText(
+                            text: "Date Joined",
+                            textColor: pinkColor,
+                            textSize: 11,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                        Expanded(
+                          child: CustomText(
+                            text: "12 Jan, 2023",
+                            textColor: whiteColor,
+                            textSize: 11,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 1.h,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomText(
+                            text: "Phone Number: ",
+                            textColor: pinkColor,
+                            textSize: 11,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                        Expanded(
+                          child: CustomText(
+                            text: "+123 456 7890",
+                            textColor: whiteColor,
+                            textSize: 11,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 1.h,
+              ),
+              CustomText(
+                text: "Email Notification Preference",
+                textColor: whiteColor,
+                textSize: 14,
+              ),
+              SizedBox(
+                height: 1.h,
+              ),
+              Container(
+                  padding:
+                      EdgeInsets.only(left: 15, top: 3, bottom: 3, right: 5),
+                  decoration: BoxDecoration(
+                    color: whiteColor.withAlpha(25),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: CustomText(
+                          text: "Profile Login",
+                          textColor: whiteColor,
+                          textSize: 13,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      Transform.scale(
+                        scale: 0.70,
+                        child: Switch(
+                          value: false,
+                          onChanged: (value) {
+                            setState(() {});
+                          },
+                          activeColor: pinkColor,
+                          activeTrackColor: whiteColor,
+                          inactiveThumbColor: Colors.grey,
+                          inactiveTrackColor: Colors.white,
+                        ),
+                      ),
+                    ],
+                  )),
+              SizedBox(
+                height: 1.h,
+              ),
+              Container(
+                  padding:
+                      EdgeInsets.only(left: 15, top: 3, bottom: 3, right: 5),
+                  decoration: BoxDecoration(
+                    color: whiteColor.withAlpha(25),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: CustomText(
+                          text: "Event Add",
+                          textColor: whiteColor,
+                          textSize: 13,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      Transform.scale(
+                        scale: 0.70,
+                        child: Switch(
+                          value: true,
+                          onChanged: (value) {
+                            setState(() {});
+                          },
+                          activeColor: pinkColor,
+                          activeTrackColor: whiteColor,
+                          inactiveThumbColor: Colors.grey,
+                          inactiveTrackColor: Colors.white,
+                        ),
+                      ),
+                    ],
+                  )),
+              SizedBox(
+                height: 1.h,
+              ),
+              Container(
+                  padding:
+                      EdgeInsets.only(left: 15, top: 3, bottom: 3, right: 5),
+                  decoration: BoxDecoration(
+                    color: whiteColor.withAlpha(25),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: CustomText(
+                          text: "Event Update",
+                          textColor: whiteColor,
+                          textSize: 13,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      Transform.scale(
+                        scale: 0.70,
+                        child: Switch(
+                          value: true,
+                          onChanged: (value) {
+                            setState(() {});
+                          },
+                          activeColor: pinkColor,
+                          activeTrackColor: whiteColor,
+                          inactiveThumbColor: Colors.grey,
+                          inactiveTrackColor: Colors.white,
+                        ),
+                      ),
+                    ],
+                  )),
+              SizedBox(
+                height: 1.h,
+              ),
+              Container(
+                  padding:
+                      EdgeInsets.only(left: 15, top: 3, bottom: 3, right: 5),
+                  decoration: BoxDecoration(
+                    color: whiteColor.withAlpha(25),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: CustomText(
+                          text: "Generate Estimate",
+                          textColor: whiteColor,
+                          textSize: 13,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      Transform.scale(
+                        scale: 0.70,
+                        child: Switch(
+                          value: true,
+                          onChanged: (value) {
+                            setState(() {});
+                          },
+                          activeColor: pinkColor,
+                          activeTrackColor: whiteColor,
+                          inactiveThumbColor: Colors.grey,
+                          inactiveTrackColor: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ))
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:showphaze/ui/client_side/home/client_home_screen.dart';
+import 'package:showphaze/ui/client_side/message/message_screen.dart';
 import 'package:showphaze/ui/client_side/profile/client_profile_screen.dart';
 import 'package:showphaze/ui/client_side/request_logs/request_logs_screens.dart';
 import 'package:sizer/sizer.dart';
@@ -19,6 +20,7 @@ class _ClientMainScreenState extends State<ClientMainScreen> {
   static List<Widget> _widgetOptions = <Widget>[
     ClientHomeScreen(),
     RequestLogsScreen(),
+    MessageScreen(),
     ClientProfileScreen(),
   ];
 
@@ -77,7 +79,10 @@ class CustomBottomNavigationBar extends StatelessWidget {
                   'Request Logs', 1)),
           Expanded(
               child: _buildNavItem(
-                  "assets/images/ic_profile.png", 'Profile', 2)),
+                  "assets/images/ic_mail.png", 'Message', 2)),
+          Expanded(
+              child: _buildNavItem(
+                  "assets/images/ic_profile.png", 'Profile', 3)),
         ],
       ),
     );
