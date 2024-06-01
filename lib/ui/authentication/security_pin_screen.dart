@@ -429,7 +429,11 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
               .storeValue(ConstantKeys.userToken, response.token ?? "");
           Get.find<Storage>().storeValue(
               ConstantKeys.refreshToken, response.refreshToken ?? "");
-          Get.offAllNamed(Routes.homeScreen);
+          if((userModel.userRole??"") == "client"){
+            Get.offAllNamed(Routes.clientMainScreen);
+          }else {
+            Get.offAllNamed(Routes.homeScreen);
+          }
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }

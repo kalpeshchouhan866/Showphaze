@@ -70,7 +70,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                             text: 'New Requests',
                           ),
                           Tab(
-                            text: 'Action Require',
+                            text: 'Action Required',
                           ),
                           Tab(
                             text: 'Event',

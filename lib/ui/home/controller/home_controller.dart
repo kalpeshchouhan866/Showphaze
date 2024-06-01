@@ -26,7 +26,8 @@ class HomeController extends GetxController {
 
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
-    await DioClient().get("${ApiUrls.viewOpportunities}/${userModel.id}").then((value) {
+    await
+    DioClient().get("${ApiUrls.viewOpportunities}/${userModel.id}").then((value) {
       isLoading.value = false;
       Get.back();
       if (value != null) {

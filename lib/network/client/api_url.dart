@@ -58,4 +58,8 @@ class ApiUrls {
       '${baseUrlV2}getAllReportedIssueOfContractor';
 
   static String getContractorEvents = '${baseUrlV2}getContractorEvents';
+
+  ///client urls Api
+  static String login = '${baseUrlV1}login';
+  static String getNewEventsForClients = '${baseUrlV1}getNewEventsForClients';
 }

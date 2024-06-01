@@ -37,9 +37,11 @@ class _LoginScreenState extends State<LoginScreen> {
   var isPasswordOn = false.obs;
 
   OnboardingController onboardingController = Get.put(OnboardingController());
+  bool isFromClient = false;
 
   @override
   Widget build(BuildContext context) {
+    isFromClient = Get.arguments["isFromClient"] ?? false;
     return Scaffold(
       appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
@@ -154,32 +156,34 @@ class _LoginScreenState extends State<LoginScreen> {
               SizedBox(
                 height: 2.h,
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CustomText(
-                    text: "Don’t have an account? ",
-                    fontWeight: FontWeight.w400,
-                    textAlign: TextAlign.center,
-                    textColor: whiteColor,
-                    textSize: 11,
-                  ),
-                  InkWell(
-                    onTap: () {
-                      Get.toNamed(Routes.onboardingScreen,
-                          arguments: {"isFromLogin": false, "page": 0});
-                    },
-                    child: CustomText(
-                      text: "Register As Contractor",
-                      fontWeight: FontWeight.w400,
-                      textAlign: TextAlign.center,
-                      underline: true,
-                      textColor: whiteColor,
-                      textSize: 11,
+              isFromClient
+                  ? Container()
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CustomText(
+                          text: "Don’t have an account? ",
+                          fontWeight: FontWeight.w400,
+                          textAlign: TextAlign.center,
+                          textColor: whiteColor,
+                          textSize: 11,
+                        ),
+                        InkWell(
+                          onTap: () {
+                            Get.toNamed(Routes.onboardingScreen,
+                                arguments: {"isFromLogin": false, "page": 0});
+                          },
+                          child: CustomText(
+                            text: "Register As Contractor",
+                            fontWeight: FontWeight.w400,
+                            textAlign: TextAlign.center,
+                            underline: true,
+                            textColor: whiteColor,
+                            textSize: 11,
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ],
-              ),
               SizedBox(
                 height: 6.h,
               ),
@@ -213,7 +217,7 @@ class _LoginScreenState extends State<LoginScreen> {
       "deviceToken": deviceToken
     };
     CustomWidgets.showLoader();
-    await DioClient().post(ApiUrls.signInContractor, map).then((value) {
+    await DioClient().post(isFromClient?ApiUrls.login:ApiUrls.signInContractor, map).then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<UserModel>.fromJson(
@@ -230,21 +234,27 @@ class _LoginScreenState extends State<LoginScreen> {
               .storeValue(ConstantKeys.userToken, response.token ?? "");
           Get.find<Storage>().storeValue(
               ConstantKeys.refreshToken, response.refreshToken ?? "");
-          if (userModel.isTwoFactorAuthentication ?? false) {
-            Get.toNamed(Routes.securityPinScreen,
-                arguments: {"userId": userModel.id, "email": userModel.email});
+          if ((userModel.userRole ?? "") == "client") {
+            Get.offAllNamed(Routes.clientMainScreen);
           } else {
-            if (!(userModel.isRoleInformationAdded ?? false)) {
-              Get.offAllNamed(Routes.onboardingScreen,
-                  arguments: {"isFromLogin": true, "page": 1});
-            } else if (!(userModel.isCareerGoalsAdded ?? false)) {
-              Get.offAllNamed(Routes.onboardingScreen,
-                  arguments: {"isFromLogin": true, "page": 2});
-            } else if (((userModel.roleExperience ?? []).isEmpty)) {
-              Get.offAllNamed(Routes.onboardingScreen,
-                  arguments: {"isFromLogin": true, "page": 3});
+            if (userModel.isTwoFactorAuthentication ?? false) {
+              Get.toNamed(Routes.securityPinScreen, arguments: {
+                "userId": userModel.id,
+                "email": userModel.email
+              });
             } else {
-              Get.offAllNamed(Routes.homeScreen);
+              if (!(userModel.isRoleInformationAdded ?? false)) {
+                Get.offAllNamed(Routes.onboardingScreen,
+                    arguments: {"isFromLogin": true, "page": 1});
+              } else if (!(userModel.isCareerGoalsAdded ?? false)) {
+                Get.offAllNamed(Routes.onboardingScreen,
+                    arguments: {"isFromLogin": true, "page": 2});
+              } else if (((userModel.roleExperience ?? []).isEmpty)) {
+                Get.offAllNamed(Routes.onboardingScreen,
+                    arguments: {"isFromLogin": true, "page": 3});
+              } else {
+                Get.offAllNamed(Routes.homeScreen);
+              }
             }
           }
         } else {
