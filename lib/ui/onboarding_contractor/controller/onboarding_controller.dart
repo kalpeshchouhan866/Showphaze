@@ -102,9 +102,9 @@ class OnboardingController extends GetxController {
       if (result != null) {
         if (result.statusCode == 200) {
           Get.find<Storage>().storeValue(
-              ConstantKeys.userToken, result.data["data"]["accessToken"] ?? "");
-          Get.find<Storage>().storeValue(ConstantKeys.refreshToken,
-              result.data["data"]["refreshToken"] ?? "");
+              ConstantKeys.userToken, result.data["token"]?? "");
+          // Get.find<Storage>().storeValue(ConstantKeys.refreshToken,
+          //     result.data["data"]["refreshToken"] ?? "");
           Get.find<Storage>().storeValue(
               ConstantKeys.loginTimeStamps, DateTime.now().toString());
         }

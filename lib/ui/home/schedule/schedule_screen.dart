@@ -229,18 +229,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
                       physics: const NeverScrollableScrollPhysics(),
                       controller: tabController,
                       children: [
-                    SwipeRefresh.material(
-                      indicatorColor: pinkColor,
-                      stateStream:
-                          scheduleController.isLoading.stream.map((isLoading) {
-                        return isLoading
-                            ? SwipeRefreshState.loading
-                            : SwipeRefreshState.hidden;
-                      }).asBroadcastStream(),
-                      onRefresh: () {
-                        scheduleController
-                            .hitGetScheduleApi(tabController.index);
-                      },
+                    Column(
                       children: [
                         Container(
                           height: 6.h,
@@ -1073,7 +1062,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
       child: GridView.count(
         physics: const NeverScrollableScrollPhysics(),
         crossAxisCount: 7,
-        childAspectRatio:isMobile? 1 / 1.89:1 / 1,
+        childAspectRatio: isMobile ? 1 / 1.89 : 1 / 1,
         children: dayWidgets,
       ),
     );
