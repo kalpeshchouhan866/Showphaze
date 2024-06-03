@@ -14,6 +14,7 @@ import '../../../../widgets/colors.dart';
 import '../../../../widgets/custom_button.dart';
 import '../../../../widgets/custom_storke_btn.dart';
 import '../../../../widgets/custom_text_field.dart';
+import '../../../network/model/event_logs_model.dart';
 
 class SubmittedEventDetailScreen extends StatefulWidget {
   const SubmittedEventDetailScreen({super.key});
@@ -26,8 +27,8 @@ class SubmittedEventDetailScreen extends StatefulWidget {
 class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
-
   final submittedEventsController = Get.put(SubmittedEventsController());
+
 
   @override
   void initState() {
@@ -35,6 +36,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
     tabController.addListener(() {
       setState(() {});
     });
+    submittedEventsController.hitGetEventLogsApi();
     super.initState();
   }
 
@@ -1003,45 +1005,98 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                               ],
                             ),
                           ),
-                          ListView.builder(
-                              shrinkWrap: true,
-                              itemCount: 4,
-                              itemBuilder: (context, index) {
-                                return Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 10, vertical: 5),
-                                    margin: EdgeInsets.only(bottom: 10),
-                                    decoration: BoxDecoration(
-                                        color: index.isEven
-                                            ? whiteColor.withAlpha(30)
-                                            : Colors.transparent,
-                                        border: Border.all(
-                                            color: whiteColor.withAlpha(30),
-                                            width: 1.5),
-                                        borderRadius: BorderRadius.circular(5)),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        CustomText(
-                                          text: 'Log Title Here',
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w300,
-                                          textSize: 12,
-                                        ),
-                                        CustomText(
-                                          text:
-                                              "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sed libero sit amet urna hendrerit sollicitudin.",
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w300,
-                                          textSize: 10,
-                                        ),
-                                        SizedBox(
-                                          height: 1.h,
-                                        ),
-                                      ],
-                                    ));
-                              }),
+                          Obx(
+                            () {
+                              return ListView.builder(
+                                  shrinkWrap: true,
+                                  itemCount:submittedEventsController.eventLogsList.length,
+                                  itemBuilder: (context, index) {
+                                    EventLogsModel model = submittedEventsController.eventLogsList[index];
+                                    return Container(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 10, vertical: 5),
+                                        margin: EdgeInsets.only(bottom: 10),
+                                        decoration: BoxDecoration(
+                                            color: index.isEven
+                                                ? whiteColor.withAlpha(30)
+                                                : Colors.transparent,
+                                            border: Border.all(
+                                                color: whiteColor.withAlpha(30),
+                                                width: 1.5),
+                                            borderRadius: BorderRadius.circular(5)),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            CustomText(
+                                              text: model.eventName??"",
+                                              textColor: whiteColor,
+                                              fontWeight: FontWeight.w300,
+                                              textSize: 12,
+                                            ),
+                                            CustomText(
+                                              text:model.description??"",
+                                              textColor: whiteColor,
+                                              fontWeight: FontWeight.w300,
+                                              textSize: 10,
+                                            ),
+                                            SizedBox(
+                                              height: 1.h,
+                                            ),
+                                            Row(
+                                              children: [
+                                                CustomText(
+                                                  text: model.userName??'',
+                                                  textColor: greenColor,
+                                                  fontWeight:
+                                                  FontWeight.w300,
+                                                  textSize: 8,
+                                                ),
+                                                Expanded(
+                                                  child: Row(
+                                                    crossAxisAlignment:
+                                                    CrossAxisAlignment
+                                                        .start,
+                                                    mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .end,
+                                                    children: [
+                                                      CustomText(
+                                                        text:
+                                                        'Activity Time:  ',
+                                                        textColor:
+                                                        whiteColor
+                                                            .withAlpha(
+                                                            90),
+                                                        fontWeight:
+                                                        FontWeight
+                                                            .w300,
+                                                        textSize: 9,
+                                                      ),
+                                                      CustomText(
+                                                        text:
+                                                        model.activityTime!=null?CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                            model.activityTime??"", "hh:mm a MMM dd, yyyy"):
+                                                        '10:12 am jan 20, 2024',
+                                                        textAlign:
+                                                        TextAlign.end,
+                                                        textColor:
+                                                        whiteColor,
+                                                        fontWeight:
+                                                        FontWeight
+                                                            .w300,
+                                                        textSize: 9,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          ],
+                                        ));
+                                  });
+                            }
+                          ),
                         ]))
                   ],
                 ),

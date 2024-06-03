@@ -62,4 +62,7 @@ class ApiUrls {
   ///client urls Api
   static String login = '${baseUrlV1}login';
   static String getNewEventsForClients = '${baseUrlV1}getNewEventsForClients';
+  static String getAllEventsEstimate = '${baseUrlV1}getAllEventsEstimate';
+  static String getApprovedEventsOfSpecificClient = '${baseUrlV1}getApprovedEventsOfSpecificClient';
+  static String getTenLogsOfSpecificUser = '${baseUrlV1}getTenLogsOfSpecificUser';
 }
