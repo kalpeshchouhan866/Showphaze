@@ -31,7 +31,7 @@ class Routes {
   static const String adminPositionScreen = "/adminPositionScreen";
   static const String estimateDetailScreen = "/estimateDetailScreen";
   static const String viewCommentsScreen = "/viewCommentsScreen";
-  static const String contactInformationScreen = "/contactInformationScreen";
+  static const String buildYourEventScreen = "/buildYourEventScreen";
   static const String thankYouScreen = "/thankYouScreen";
   static const String adminNotificationScreen = "/adminNotificationScreen";
   static const String adminEventChatScreen = "/adminEventChatScreen";
@@ -48,5 +48,6 @@ class Routes {
   static const String clientSessionInfoScreen = "/clientSessionInfoScreen";
   static const String eventChatScreen = "/eventChatScreen";
   static const String adminChatScreen = "/adminChatScreen";
+  static const String mapScreen = "/mapScreen";
 
 }

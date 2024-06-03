@@ -18,7 +18,7 @@ class ThankYouScreen extends StatefulWidget {
 class _ThankYouScreenState extends State<ThankYouScreen> {
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
+    return Scaffold(
       appBar: CustomWidgets.noAppBar(),
       body: Container(
         height: double.infinity,
@@ -32,7 +32,6 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
           padding: const EdgeInsets.all(15),
           child: Column(
             children: [
-
               Image(
                 image: const AssetImage(
                   "assets/images/ic_splash_logo.png",
@@ -75,7 +74,7 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                         decoration: BoxDecoration(
                             color: whiteColor,
                             borderRadius: BorderRadius.circular(100)),
-                        child:  Image(
+                        child: Image(
                             image: AssetImage(
                                 'assets/images/ic_user_placeholder.png')),
                       ),
@@ -84,20 +83,18 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                 ],
               ),
               SizedBox(
-                height:3.h,
+                height: 3.h,
               ),
-
               Expanded(
                 child: Container(
-                  decoration: BoxDecoration(border: Border.all(color: pinkColor),
-                  borderRadius: BorderRadius.circular(6)),
+                  decoration: BoxDecoration(
+                      border: Border.all(color: pinkColor),
+                      borderRadius: BorderRadius.circular(6)),
                   padding: EdgeInsets.all(15),
-
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-
                       CustomText(
                         text: "Your event details has been submitted.",
                         fontWeight: FontWeight.w400,
@@ -106,7 +103,7 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                         textSize: 12,
                       ),
                       SizedBox(
-                        height:8.h,
+                        height: 8.h,
                       ),
                       CustomText(
                         text: "Thank You!",
@@ -119,7 +116,8 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                         height: 7.h,
                       ),
                       CustomText(
-                        text: "A summary has been sent to your email address. We will be in touch shortly with further details and next steps.",
+                        text:
+                            "A summary has been sent to your email address. We will be in touch shortly with further details and next steps.",
                         fontWeight: FontWeight.w400,
                         textAlign: TextAlign.center,
                         textColor: whiteColor,
@@ -150,7 +148,7 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                     Expanded(
                       child: CustomButton(
                         onTap: () {
-
+                          Get.back();
                         },
                         color: whiteColor,
                         title: 'Back Home',
@@ -161,17 +159,18 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                       width: 4.w,
                     ),
                     Expanded(
-                      child:
-                      InkWell(
-                        onTap: (){
-
+                      child: InkWell(
+                        onTap: () {
+                          Get.back();
+                          Get.toNamed(Routes.buildYourEventScreen);
                         },
                         child: SizedBox(
                           height: 5.5.h,
                           child: Stack(
                             children: [
                               const Image(
-                                image: AssetImage("assets/images/ic_gredient_btn.png"),
+                                image: AssetImage(
+                                    "assets/images/ic_gredient_btn.png"),
                                 height: double.infinity,
                                 fit: BoxFit.fill,
                               ),

@@ -1,0 +1,55 @@
+import 'package:get/get.dart';
+import 'package:showphaze/network/model/common_models/list_response.dart';
+import 'package:showphaze/network/model/contact_info_model.dart';
+import 'package:showphaze/network/model/position_info_model.dart';
+import 'package:showphaze/network/model/positions_model.dart';
+
+import '../../../network/client/api_url.dart';
+import '../../../network/client/dio_client.dart';
+import '../../../network/model/event_info_model.dart';
+import '../../../network/model/position_info_data_model.dart';
+import '../../../network/model/session_info_model.dart';
+import '../../../widgets/custom_widgets.dart';
+
+class BuildYourEventController extends GetxController {
+  var pageIndex = 0.obs;
+
+  var sessionIndex = 0.obs;
+
+  var radioOption = 0.obs;
+  var complexity = "None".obs;
+  var attire = "AV Black".obs;
+
+  var contactInfoModel = ContactInfoModel().obs;
+
+  var eventInfoModel = EventInfoModel().obs;
+
+  var sessionInfoModel = SessionInfoModel().obs;
+
+  var sessionsList = <SessionInfoModel>[].obs;
+
+  var positionDataList = <PositionInfoDataModel>[].obs;
+
+  var lat = "0.0".obs;
+  var long = "0.0".obs;
+
+  var positionData = Positions().obs;
+
+  Future hitGetSessionsApi() async {
+    CustomWidgets.showLoader();
+    await DioClient().get("${ApiUrls.getSessionsOfSpecificEvent}/${eventInfoModel.value.sId}").then((value) {
+      Get.back();
+      if (value != null) {
+        var response = ListResponse<SessionInfoModel>.fromJson(
+          value.data,
+          (json) => SessionInfoModel.fromJson(json),
+        );
+        if (response.success ?? false) {
+          sessionsList.value = response.data ?? [];
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
+  }
+}

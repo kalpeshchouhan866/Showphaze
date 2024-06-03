@@ -29,7 +29,7 @@ class _ReportedIssueScreenState extends State<ReportedIssueScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomWidgets.noAppBar(),
+      // appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
       body: Container(
         height: double.infinity,
@@ -43,203 +43,205 @@ class _ReportedIssueScreenState extends State<ReportedIssueScreen> {
             ),
           ),
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(10),
-          child: Obx(() {
-            return Column(
-              children: [
-                CommonToolBar(),
-                SizedBox(
-                  height: 1.5.h,
-                ),
-                Center(
-                    child: CustomText(
-                  text: "Reported Issues".toUpperCase(),
-                  textColor: greenColor,
-                  fontWeight: FontWeight.w500,
-                  textSize: 20,
-                )),
-                SizedBox(
-                  height: 1.5.h,
-                ),
-                Expanded(
-                    child: onboardingController.isLoading.value
-                        ? CustomWidgets.showScreenLoader()
-                        : ListView.builder(
-                            shrinkWrap: true,
-                            itemCount:
-                                onboardingController.reportedIssuesList.length,
-                            itemBuilder: (context, index) {
-                              ReportedIssues model = onboardingController
-                                  .reportedIssuesList[index];
-
-                              ResponseMessages clientResponse =
-                                  (model.contractorMessages ?? []).isNotEmpty
-                                      ? (model.contractorMessages ?? [])[0]
-                                      : ResponseMessages();
-                              ResponseMessages adminResponse =
-                                  (model.adminResponse ?? []).isNotEmpty
-                                      ? (model.adminResponse ?? [])[0]
-                                      : ResponseMessages();
-
-                              return Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 15, vertical: 15),
-                                margin: const EdgeInsets.only(top: 10),
-                                decoration: BoxDecoration(
-                                    border: Border.all(
-                                        color: (model.isIssueResolved ?? false)
-                                            ? greenColor
-                                            : whiteColor),
-                                    borderRadius: BorderRadius.circular(5)),
-                                child: Column(
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: CustomText(
-                                            text: model.eventName ?? "",
-                                            textColor: whiteColor,
-                                            textSize: 13,
-                                          ),
-                                        ),
-                                        Expanded(
-                                            child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.end,
-                                          children: [
-                                            Container(
-                                              decoration: BoxDecoration(
-                                                  color:
-                                                      (model.isIssueResolved ??
-                                                              false)
-                                                          ? greenColor
-                                                              .withOpacity(.3)
-                                                          : whiteColor
-                                                              .withAlpha(30),
-                                                  borderRadius:
-                                                      BorderRadius.circular(6)),
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 15,
-                                                      vertical: 5),
-                                              child: CustomText(
-                                                text: (model.isIssueResolved ??
-                                                        false)
-                                                    ? "Resolved"
-                                                    : "Not Responded",
-                                                textColor:
-                                                    (model.isIssueResolved ??
-                                                            false)
-                                                        ? greenColor
-                                                        : whiteColor,
-                                                fontWeight: FontWeight.w500,
-                                                textSize: 10,
-                                              ),
-                                            ),
-                                            SizedBox(
-                                              height: 0.5.h,
-                                            ),
-                                            CustomText(
-                                              text: clientResponse.raisedAt !=
-                                                      null
-                                                  ? "Raised ${CustomWidgets.timeAgo(DateTime.parse(clientResponse.raisedAt ?? ''))}"
-                                                  : "",
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Obx(() {
+              return Column(
+                children: [
+                  CommonToolBar(),
+                  SizedBox(
+                    height: 1.5.h,
+                  ),
+                  Center(
+                      child: CustomText(
+                    text: "Reported Issues".toUpperCase(),
+                    textColor: greenColor,
+                    fontWeight: FontWeight.w500,
+                    textSize: 20,
+                  )),
+                  SizedBox(
+                    height: 1.5.h,
+                  ),
+                  Expanded(
+                      child: onboardingController.isLoading.value
+                          ? CustomWidgets.showScreenLoader()
+                          : ListView.builder(
+                              shrinkWrap: true,
+                              itemCount:
+                                  onboardingController.reportedIssuesList.length,
+                              itemBuilder: (context, index) {
+                                ReportedIssues model = onboardingController
+                                    .reportedIssuesList[index];
+          
+                                ResponseMessages clientResponse =
+                                    (model.contractorMessages ?? []).isNotEmpty
+                                        ? (model.contractorMessages ?? [])[0]
+                                        : ResponseMessages();
+                                ResponseMessages adminResponse =
+                                    (model.adminResponse ?? []).isNotEmpty
+                                        ? (model.adminResponse ?? [])[0]
+                                        : ResponseMessages();
+          
+                                return Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 15, vertical: 15),
+                                  margin: const EdgeInsets.only(top: 10),
+                                  decoration: BoxDecoration(
+                                      border: Border.all(
+                                          color: (model.isIssueResolved ?? false)
+                                              ? greenColor
+                                              : whiteColor),
+                                      borderRadius: BorderRadius.circular(5)),
+                                  child: Column(
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: CustomText(
+                                              text: model.eventName ?? "",
                                               textColor: whiteColor,
-                                              fontWeight: FontWeight.w300,
-                                              textSize: 11,
+                                              textSize: 13,
                                             ),
-                                          ],
-                                        ))
-                                      ],
-                                    ),
-                                    SizedBox(
-                                      height: 1.5.h,
-                                    ),
-                                    SizedBox(
-                                      height: 2.h,
-                                      child: Center(
-                                        child: Flex(
-                                          direction: Axis.vertical,
-                                          children: [
-                                            const MySeparator(
-                                                color: whiteColor),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                    CustomText(
-                                      text: "My Request".toUpperCase(),
-                                      textColor: whiteColor,
-                                      textSize: 11,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                    SizedBox(
-                                      height: 1.5.h,
-                                    ),
-                                    Container(
-                                      decoration: BoxDecoration(
-                                          color: whiteColor.withAlpha(30),
-                                          borderRadius:
-                                              BorderRadius.circular(6)),
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 15, vertical: 5),
-                                      width: double.infinity,
-                                      child: CustomText(
-                                        text: clientResponse.message ?? "",
-                                        textColor: whiteColor,
-                                        fontWeight: FontWeight.w400,
-                                        textAlign: TextAlign.center,
-                                        textSize: 10,
-                                      ),
-                                    ),
-                                    (model.isIssueResolved ?? false)
-                                        ? Column(
+                                          ),
+                                          Expanded(
+                                              child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.end,
                                             children: [
-                                              SizedBox(
-                                                height: 2.h,
-                                              ),
-                                              CustomText(
-                                                text:
-                                                    "Resolution".toUpperCase(),
-                                                textColor: greenColor,
-                                                textSize: 11,
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                              SizedBox(
-                                                height: 1.5.h,
-                                              ),
                                               Container(
                                                 decoration: BoxDecoration(
-                                                    color: greenColor
-                                                        .withOpacity(.30),
+                                                    color:
+                                                        (model.isIssueResolved ??
+                                                                false)
+                                                            ? greenColor
+                                                                .withOpacity(.3)
+                                                            : whiteColor
+                                                                .withAlpha(30),
                                                     borderRadius:
-                                                        BorderRadius.circular(
-                                                            6)),
+                                                        BorderRadius.circular(6)),
                                                 padding:
                                                     const EdgeInsets.symmetric(
                                                         horizontal: 15,
                                                         vertical: 5),
-                                                width: double.infinity,
                                                 child: CustomText(
-                                                  text: adminResponse.message ??
-                                                      "",
-                                                  textColor: greenColor,
-                                                  fontWeight: FontWeight.w400,
-                                                  textAlign: TextAlign.center,
+                                                  text: (model.isIssueResolved ??
+                                                          false)
+                                                      ? "Resolved"
+                                                      : "Not Responded",
+                                                  textColor:
+                                                      (model.isIssueResolved ??
+                                                              false)
+                                                          ? greenColor
+                                                          : whiteColor,
+                                                  fontWeight: FontWeight.w500,
                                                   textSize: 10,
                                                 ),
                                               ),
+                                              SizedBox(
+                                                height: 0.5.h,
+                                              ),
+                                              CustomText(
+                                                text: clientResponse.raisedAt !=
+                                                        null
+                                                    ? "Raised ${CustomWidgets.timeAgo(DateTime.parse(clientResponse.raisedAt ?? ''))}"
+                                                    : "",
+                                                textColor: whiteColor,
+                                                fontWeight: FontWeight.w300,
+                                                textSize: 11,
+                                              ),
                                             ],
-                                          )
-                                        : Container()
-                                  ],
-                                ),
-                              );
-                            }))
-              ],
-            );
-          }),
+                                          ))
+                                        ],
+                                      ),
+                                      SizedBox(
+                                        height: 1.5.h,
+                                      ),
+                                      SizedBox(
+                                        height: 2.h,
+                                        child: Center(
+                                          child: Flex(
+                                            direction: Axis.vertical,
+                                            children: [
+                                              const MySeparator(
+                                                  color: whiteColor),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      CustomText(
+                                        text: "My Request".toUpperCase(),
+                                        textColor: whiteColor,
+                                        textSize: 11,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                      SizedBox(
+                                        height: 1.5.h,
+                                      ),
+                                      Container(
+                                        decoration: BoxDecoration(
+                                            color: whiteColor.withAlpha(30),
+                                            borderRadius:
+                                                BorderRadius.circular(6)),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 15, vertical: 5),
+                                        width: double.infinity,
+                                        child: CustomText(
+                                          text: clientResponse.message ?? "",
+                                          textColor: whiteColor,
+                                          fontWeight: FontWeight.w400,
+                                          textAlign: TextAlign.center,
+                                          textSize: 10,
+                                        ),
+                                      ),
+                                      (model.isIssueResolved ?? false)
+                                          ? Column(
+                                              children: [
+                                                SizedBox(
+                                                  height: 2.h,
+                                                ),
+                                                CustomText(
+                                                  text:
+                                                      "Resolution".toUpperCase(),
+                                                  textColor: greenColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                                SizedBox(
+                                                  height: 1.5.h,
+                                                ),
+                                                Container(
+                                                  decoration: BoxDecoration(
+                                                      color: greenColor
+                                                          .withOpacity(.30),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              6)),
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                          horizontal: 15,
+                                                          vertical: 5),
+                                                  width: double.infinity,
+                                                  child: CustomText(
+                                                    text: adminResponse.message ??
+                                                        "",
+                                                    textColor: greenColor,
+                                                    fontWeight: FontWeight.w400,
+                                                    textAlign: TextAlign.center,
+                                                    textSize: 10,
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          : Container()
+                                    ],
+                                  ),
+                                );
+                              }))
+                ],
+              );
+            }),
+          ),
         ),
       ),
     );

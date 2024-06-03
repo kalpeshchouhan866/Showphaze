@@ -41,7 +41,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomWidgets.noAppBar(),
+      // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
       body: Container(
         height: double.infinity,
@@ -55,147 +55,149 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
         ),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(15),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Image(
-                image: const AssetImage(
-                  "assets/images/ic_splash_logo.png",
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(15),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Image(
+                  image: const AssetImage(
+                    "assets/images/ic_splash_logo.png",
+                  ),
+                  height: 15.h,
                 ),
-                height: 15.h,
-              ),
-              CustomText(
-                text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
-                fontWeight: FontWeight.w400,
-                textAlign: TextAlign.center,
-                textColor: whiteColor,
-                textSize: 16,
-              ),
-              SizedBox(
-                height: 3.h,
-              ),
-              CustomText(
-                text: "LOGIN",
-                fontWeight: FontWeight.w500,
-                textAlign: TextAlign.center,
-                textColor: whiteColor,
-                textSize: 30,
-              ),
-              SizedBox(
-                height: 3.h,
-              ),
-              CustomText(
-                text: "Enter your credentials to continue.",
-                fontWeight: FontWeight.w400,
-                textAlign: TextAlign.center,
-                textColor: whiteColor,
-                textSize: 12,
-              ),
-              SizedBox(
-                height: 4.h,
-              ),
-              CustomTextField(
-                  controller: emailController,
-                  heading: "Email",
-                  hintText: "Enter your email",
-                  textInputType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                  prefixIcon: "assets/images/ic_mail.png"),
-              SizedBox(
-                height: 1.5.h,
-              ),
-              Obx(() {
-                return CustomTextField(
-                    controller: passwordController,
-                    heading: "Password:",
-                    hintText: "Enter password here",
-                    password: !isPasswordOn.value,
-                    maxLines: 1,
-                    textInputAction: TextInputAction.done,
-                    surfixIconColor: whiteColor,
-                    onTapSurfix: () {
-                      isPasswordOn.value = !isPasswordOn.value;
+                CustomText(
+                  text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                  fontWeight: FontWeight.w400,
+                  textAlign: TextAlign.center,
+                  textColor: whiteColor,
+                  textSize: 16,
+                ),
+                SizedBox(
+                  height: 3.h,
+                ),
+                CustomText(
+                  text: "LOGIN",
+                  fontWeight: FontWeight.w500,
+                  textAlign: TextAlign.center,
+                  textColor: whiteColor,
+                  textSize: 30,
+                ),
+                SizedBox(
+                  height: 3.h,
+                ),
+                CustomText(
+                  text: "Enter your credentials to continue.",
+                  fontWeight: FontWeight.w400,
+                  textAlign: TextAlign.center,
+                  textColor: whiteColor,
+                  textSize: 12,
+                ),
+                SizedBox(
+                  height: 4.h,
+                ),
+                CustomTextField(
+                    controller: emailController,
+                    heading: "Email",
+                    hintText: "Enter your email",
+                    textInputType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    prefixIcon: "assets/images/ic_mail.png"),
+                SizedBox(
+                  height: 1.5.h,
+                ),
+                Obx(() {
+                  return CustomTextField(
+                      controller: passwordController,
+                      heading: "Password:",
+                      hintText: "Enter password here",
+                      password: !isPasswordOn.value,
+                      maxLines: 1,
+                      textInputAction: TextInputAction.done,
+                      surfixIconColor: whiteColor,
+                      onTapSurfix: () {
+                        isPasswordOn.value = !isPasswordOn.value;
+                      },
+                      suffixIcon: isPasswordOn.value
+                          ? "assets/images/ic_password_off.png"
+                          : "assets/images/ic_password_on.png",
+                      prefixIcon: "assets/images/ic_password.png");
+                }),
+                SizedBox(
+                  height: 1.h,
+                ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: InkWell(
+                    onTap: () {
+                      Get.toNamed(Routes.forgotPasswordScreen);
                     },
-                    suffixIcon: isPasswordOn.value
-                        ? "assets/images/ic_password_off.png"
-                        : "assets/images/ic_password_on.png",
-                    prefixIcon: "assets/images/ic_password.png");
-              }),
-              SizedBox(
-                height: 1.h,
-              ),
-              Align(
-                alignment: Alignment.centerRight,
-                child: InkWell(
+                    child: CustomText(
+                      text: "Forgot Password?",
+                      underline: true,
+                      fontWeight: FontWeight.w400,
+                      textColor: whiteColor,
+                      textSize: 12,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: 3.h,
+                ),
+                CustomButton(
+                    onTap: () {
+                      hitLoginApi();
+                      // Get.toNamed(Routes.securityPinScreen);
+                    },
+                    color: const Color(0xffD175B6),
+                    title: "Contractor Login".toUpperCase()),
+                SizedBox(
+                  height: 2.h,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CustomText(
+                      text: "Don’t have an account? ",
+                      fontWeight: FontWeight.w400,
+                      textAlign: TextAlign.center,
+                      textColor: whiteColor,
+                      textSize: 11,
+                    ),
+                    InkWell(
+                      onTap: () {
+                        Get.toNamed(Routes.onboardingScreen,
+                            arguments: {"isFromLogin": false, "page": 0});
+                      },
+                      child: CustomText(
+                        text: "Register As Contractor",
+                        fontWeight: FontWeight.w400,
+                        textAlign: TextAlign.center,
+                        underline: true,
+                        textColor: whiteColor,
+                        textSize: 11,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 6.h,
+                ),
+                InkWell(
                   onTap: () {
-                    Get.toNamed(Routes.forgotPasswordScreen);
+                    Get.back();
                   },
                   child: CustomText(
-                    text: "Forgot Password?",
+                    text: "Go Back",
                     underline: true,
                     fontWeight: FontWeight.w400,
                     textColor: whiteColor,
                     textSize: 12,
                   ),
-                ),
-              ),
-              SizedBox(
-                height: 3.h,
-              ),
-              CustomButton(
-                  onTap: () {
-                    hitLoginApi();
-                    // Get.toNamed(Routes.securityPinScreen);
-                  },
-                  color: const Color(0xffD175B6),
-                  title: "Contractor Login".toUpperCase()),
-              SizedBox(
-                height: 2.h,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CustomText(
-                    text: "Don’t have an account? ",
-                    fontWeight: FontWeight.w400,
-                    textAlign: TextAlign.center,
-                    textColor: whiteColor,
-                    textSize: 11,
-                  ),
-                  InkWell(
-                    onTap: () {
-                      Get.toNamed(Routes.onboardingScreen,
-                          arguments: {"isFromLogin": false, "page": 0});
-                    },
-                    child: CustomText(
-                      text: "Register As Contractor",
-                      fontWeight: FontWeight.w400,
-                      textAlign: TextAlign.center,
-                      underline: true,
-                      textColor: whiteColor,
-                      textSize: 11,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 6.h,
-              ),
-              InkWell(
-                onTap: () {
-                  Get.back();
-                },
-                child: CustomText(
-                  text: "Go Back",
-                  underline: true,
-                  fontWeight: FontWeight.w400,
-                  textColor: whiteColor,
-                  textSize: 12,
-                ),
-              )
-            ],
+                )
+              ],
+            ),
           ),
         ),
       ),

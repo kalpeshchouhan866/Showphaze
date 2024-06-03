@@ -1,6 +1,7 @@
 import UIKit
 import Flutter
 import Firebase // Add this import
+import GoogleMaps
 @UIApplicationMain
 @objc class AppDelegate: FlutterAppDelegate, MessagingDelegate  {
     override func application(
@@ -9,6 +10,7 @@ import Firebase // Add this import
     ) -> Bool {
         FirebaseApp.configure()
         Messaging.messaging().delegate = self
+        GMSServices.provideAPIKey("AIzaSyDcp9HdFHDzO3w2Ds1iwAa8ZldUOrrmURI")
         GeneratedPluginRegistrant.register(with: self)
         if #available(iOS 10.0, *) {
             // For iOS 10 display notification (sent via APNS)

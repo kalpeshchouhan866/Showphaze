@@ -29,7 +29,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomWidgets.noAppBar(),
+      // appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
       body: Container(
         height: double.infinity,
@@ -43,361 +43,363 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
         ),
-        child: Obx(() {
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15),
-            child: Column(
-              children: [
-                CommonToolBar(),
-                SizedBox(
-                  height: 5.h,
-                ),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(100),
-                  child: Container(
-                    height: 13.h,
-                    width: 13.h,
-                    decoration: BoxDecoration(
-                        color: whiteColor,
-                        borderRadius: BorderRadius.circular(100)),
-                    child:
-                        onboardingController.userModel.value.profileImageUrl !=
-                                null
-                            ? CustomWidgets.cachedNetworkImageCustom(
-                                imageUrl: onboardingController
-                                        .userModel.value.profileImageUrl ??
-                                    "")
-                            : Container(),
+        child: SafeArea(
+          child: Obx(() {
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Column(
+                children: [
+                  CommonToolBar(),
+                  SizedBox(
+                    height: 5.h,
                   ),
-                ),
-                SizedBox(
-                  height: 3.h,
-                ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    CustomText(
-                      text: "Hi, ",
-                      textColor: whiteColor,
-                      textSize: 18,
-                      fontWeight: FontWeight.w600,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(100),
+                    child: Container(
+                      height: 13.h,
+                      width: 13.h,
+                      decoration: BoxDecoration(
+                          color: whiteColor,
+                          borderRadius: BorderRadius.circular(100)),
+                      child:
+                          onboardingController.userModel.value.profileImageUrl !=
+                                  null
+                              ? CustomWidgets.cachedNetworkImageCustom(
+                                  imageUrl: onboardingController
+                                          .userModel.value.profileImageUrl ??
+                                      "")
+                              : Container(),
                     ),
-                    CustomText(
-                      text: "${onboardingController.userModel.value.firstName ??
-                              ""} ${onboardingController.userModel.value.lastName ?? ""}",
-                      textColor: nameColor,
-                      textSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 2.h,
-                ),
-                InkWell(
-                  onTap: () {
-                    bool isTwoFactor = onboardingController
-                            .userModel.value.isTwoFactorAuthentication ??
-                        false;
-                    hitTwoFactorApi(isTwoFactor ? false : true);
-                  },
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                  ),
+                  SizedBox(
+                    height: 3.h,
+                  ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      (onboardingController
-                                  .userModel.value.isTwoFactorAuthentication ??
-                              false)
-                          ? Image(
-                              image: const AssetImage(
-                                  "assets/images/ic_pink_check_box.png"),
-                              height: 2.5.h,
-                            )
-                          : Container(
-                              height: 2.5.h,
-                              width: 2.5.h,
-                              decoration: BoxDecoration(
-                                  border: Border.all(color: pinkColor),
-                                  borderRadius: BorderRadius.circular(4)),
-                            ),
-                      SizedBox(
-                        width: 2.w,
+                      CustomText(
+                        text: "Hi, ",
+                        textColor: whiteColor,
+                        textSize: 18,
+                        fontWeight: FontWeight.w600,
                       ),
                       CustomText(
-                        text: "2FA Login?",
-                        textColor: whiteColor,
-                        textSize: 14,
-                        fontWeight: FontWeight.w300,
+                        text: "${onboardingController.userModel.value.firstName ??
+                                ""} ${onboardingController.userModel.value.lastName ?? ""}",
+                        textColor: nameColor,
+                        textSize: 18,
+                        fontWeight: FontWeight.w600,
                       ),
                     ],
                   ),
-                ),
-                SizedBox(
-                  height: 2.h,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                        child: InkWell(
-                      onTap: () {
-                        Get.toNamed(Routes.changePasswordScreen)!
-                            .then((value) => {setState(() {})});
-                      },
-                      child: Container(
-                        height: 5.h,
-                        decoration: BoxDecoration(
-                          color: whiteColor,
-                          borderRadius: BorderRadius.circular(6),
+                  SizedBox(
+                    height: 2.h,
+                  ),
+                  InkWell(
+                    onTap: () {
+                      bool isTwoFactor = onboardingController
+                              .userModel.value.isTwoFactorAuthentication ??
+                          false;
+                      hitTwoFactorApi(isTwoFactor ? false : true);
+                    },
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        (onboardingController
+                                    .userModel.value.isTwoFactorAuthentication ??
+                                false)
+                            ? Image(
+                                image: const AssetImage(
+                                    "assets/images/ic_pink_check_box.png"),
+                                height: 2.5.h,
+                              )
+                            : Container(
+                                height: 2.5.h,
+                                width: 2.5.h,
+                                decoration: BoxDecoration(
+                                    border: Border.all(color: pinkColor),
+                                    borderRadius: BorderRadius.circular(4)),
+                              ),
+                        SizedBox(
+                          width: 2.w,
                         ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Image(
-                              image:
-                                  AssetImage("assets/images/ic_lock_pink.png"),
-                              height: 2.5.h,
-                            ),
-                            CustomText(
-                              text: "  Change Password",
-                              textColor: pinkColor,
-                              textSize: 10,
-                            )
-                          ],
+                        CustomText(
+                          text: "2FA Login?",
+                          textColor: whiteColor,
+                          textSize: 14,
+                          fontWeight: FontWeight.w300,
                         ),
-                      ),
-                    )),
-                    SizedBox(
-                      width: 3.w,
+                      ],
                     ),
-                    Expanded(
-                        child: InkWell(
-                      onTap: () {
-                        Get.toNamed(Routes.editProfileScreen);
-                      },
-                      child: Container(
-                        height: 5.h,
-                        decoration: BoxDecoration(
-                          color: pinkColor,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Image(
-                              image: AssetImage("assets/images/ic_edit.png"),
-                              height: 2.5.h,
-                            ),
-                            CustomText(
-                              text: "  Edit Profile",
-                              textColor: whiteColor,
-                              textSize: 10,
-                            )
-                          ],
-                        ),
-                      ),
-                    )),
-                  ],
-                ),
-                SizedBox(
-                  height: 2.h,
-                ),
-                CustomText(
-                  text: "Personal Information",
-                  textColor: whiteColor,
-                ),
-                SizedBox(
-                  height: 2.h,
-                ),
-                Container(
-                  decoration: BoxDecoration(
-                      border: Border.all(color: pinkColor),
-                      borderRadius: BorderRadius.circular(6)),
-                  padding: EdgeInsets.all(15),
-                  child: Column(
+                  ),
+                  SizedBox(
+                    height: 2.h,
+                  ),
+                  Row(
                     children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: CustomText(
-                              text: "Mailing Address:",
-                              textColor: pinkColor,
-                              textSize: 11,
-                              fontWeight: FontWeight.w300,
-                            ),
+                      Expanded(
+                          child: InkWell(
+                        onTap: () {
+                          Get.toNamed(Routes.changePasswordScreen)!
+                              .then((value) => {setState(() {})});
+                        },
+                        child: Container(
+                          height: 5.h,
+                          decoration: BoxDecoration(
+                            color: whiteColor,
+                            borderRadius: BorderRadius.circular(6),
                           ),
-                          Expanded(
-                            child: CustomText(
-                              text: onboardingController
-                                      .userModel.value.mailingAddress ??
-                                  "",
-                              textColor: whiteColor,
-                              textSize: 11,
-                              fontWeight: FontWeight.w300,
-                            ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image(
+                                image:
+                                    AssetImage("assets/images/ic_lock_pink.png"),
+                                height: 2.5.h,
+                              ),
+                              CustomText(
+                                text: "  Change Password",
+                                textColor: pinkColor,
+                                textSize: 10,
+                              )
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                      )),
                       SizedBox(
-                        height: 1.h,
+                        width: 3.w,
                       ),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: CustomText(
-                              text: "Company Name:",
-                              textColor: pinkColor,
-                              textSize: 11,
-                              fontWeight: FontWeight.w300,
-                            ),
+                      Expanded(
+                          child: InkWell(
+                        onTap: () {
+                          Get.toNamed(Routes.editProfileScreen);
+                        },
+                        child: Container(
+                          height: 5.h,
+                          decoration: BoxDecoration(
+                            color: pinkColor,
+                            borderRadius: BorderRadius.circular(6),
                           ),
-                          Expanded(
-                            child: CustomText(
-                              text: onboardingController
-                                      .userModel.value.companyName ??
-                                  "",
-                              textColor: whiteColor,
-                              textSize: 11,
-                              fontWeight: FontWeight.w300,
-                            ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image(
+                                image: AssetImage("assets/images/ic_edit.png"),
+                                height: 2.5.h,
+                              ),
+                              CustomText(
+                                text: "  Edit Profile",
+                                textColor: whiteColor,
+                                textSize: 10,
+                              )
+                            ],
                           ),
-                        ],
-                      ),
-                      SizedBox(
-                        height: 1.h,
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: CustomText(
-                              text: "EID Number:",
-                              textColor: pinkColor,
-                              textSize: 11,
-                              fontWeight: FontWeight.w300,
-                            ),
-                          ),
-                          Expanded(
-                            child: CustomText(
-                              text: onboardingController
-                                          .userModel.value.einNumber !=
-                                      0
-                                  ? onboardingController
-                                      .userModel.value.einNumber
-                                      .toString()
-                                  : "",
-                              textColor: whiteColor,
-                              textSize: 11,
-                              fontWeight: FontWeight.w300,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(
-                        height: 1.h,
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: CustomText(
-                              text: "Email Address:",
-                              textColor: pinkColor,
-                              textSize: 11,
-                              fontWeight: FontWeight.w300,
-                            ),
-                          ),
-                          Expanded(
-                            child: CustomText(
-                              text:
-                                  onboardingController.userModel.value.email ??
-                                      "",
-                              textColor: whiteColor,
-                              textSize: 11,
-                              fontWeight: FontWeight.w300,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(
-                        height: 1.h,
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: CustomText(
-                              text: "Date Joined:",
-                              textColor: pinkColor,
-                              textSize: 11,
-                              fontWeight: FontWeight.w300,
-                            ),
-                          ),
-                          Expanded(
-                            child: CustomText(
-                              text: onboardingController
-                                          .userModel.value.createdAt !=
-                                      null
-                                  ? CustomWidgets.formattedStringDate(
-                                      onboardingController
-                                              .userModel.value.createdAt ??
-                                          "")
-                                  : "",
-                              textColor: whiteColor,
-                              textSize: 11,
-                              fontWeight: FontWeight.w300,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(
-                        height: 1.h,
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: CustomText(
-                              text: "Phone Number: ",
-                              textColor: pinkColor,
-                              textSize: 11,
-                              fontWeight: FontWeight.w300,
-                            ),
-                          ),
-                          Expanded(
-                            child: CustomText(
-                              text:
-                                  onboardingController.userModel.value.mobile ??
-                                      "",
-                              textColor: whiteColor,
-                              textSize: 11,
-                              fontWeight: FontWeight.w300,
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      )),
                     ],
                   ),
-                ),
-                Spacer(),
-                CustomButton(
-                    onTap: () {
-                      Get.toNamed(Routes.reportedIssueScreen);
-                    },
-                    color: nameColor,
-                    title: "Track Issues"),
-                SizedBox(
-                  height: 2.h,
-                ),
-                CustomStrokeBtn(
-                    onTap: () {
-                      Get.find<Storage>().clearData();
-                      Get.offAllNamed(Routes.loginOptionScreen);
-                    },
-                    title: "LOGOUT"),
-                SizedBox(
-                  height: 2.h,
-                ),
-              ],
-            ),
-          );
-        }),
+                  SizedBox(
+                    height: 2.h,
+                  ),
+                  CustomText(
+                    text: "Personal Information",
+                    textColor: whiteColor,
+                  ),
+                  SizedBox(
+                    height: 2.h,
+                  ),
+                  Container(
+                    decoration: BoxDecoration(
+                        border: Border.all(color: pinkColor),
+                        borderRadius: BorderRadius.circular(6)),
+                    padding: EdgeInsets.all(15),
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: CustomText(
+                                text: "Mailing Address:",
+                                textColor: pinkColor,
+                                textSize: 11,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                            Expanded(
+                              child: CustomText(
+                                text: onboardingController
+                                        .userModel.value.mailingAddress ??
+                                    "",
+                                textColor: whiteColor,
+                                textSize: 11,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 1.h,
+                        ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: CustomText(
+                                text: "Company Name:",
+                                textColor: pinkColor,
+                                textSize: 11,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                            Expanded(
+                              child: CustomText(
+                                text: onboardingController
+                                        .userModel.value.companyName ??
+                                    "",
+                                textColor: whiteColor,
+                                textSize: 11,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 1.h,
+                        ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: CustomText(
+                                text: "EID Number:",
+                                textColor: pinkColor,
+                                textSize: 11,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                            Expanded(
+                              child: CustomText(
+                                text: onboardingController
+                                            .userModel.value.einNumber !=
+                                        0
+                                    ? onboardingController
+                                        .userModel.value.einNumber
+                                        .toString()
+                                    : "",
+                                textColor: whiteColor,
+                                textSize: 11,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 1.h,
+                        ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: CustomText(
+                                text: "Email Address:",
+                                textColor: pinkColor,
+                                textSize: 11,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                            Expanded(
+                              child: CustomText(
+                                text:
+                                    onboardingController.userModel.value.email ??
+                                        "",
+                                textColor: whiteColor,
+                                textSize: 11,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 1.h,
+                        ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: CustomText(
+                                text: "Date Joined:",
+                                textColor: pinkColor,
+                                textSize: 11,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                            Expanded(
+                              child: CustomText(
+                                text: onboardingController
+                                            .userModel.value.createdAt !=
+                                        null
+                                    ? CustomWidgets.formattedStringDate(
+                                        onboardingController
+                                                .userModel.value.createdAt ??
+                                            "")
+                                    : "",
+                                textColor: whiteColor,
+                                textSize: 11,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 1.h,
+                        ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: CustomText(
+                                text: "Phone Number: ",
+                                textColor: pinkColor,
+                                textSize: 11,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                            Expanded(
+                              child: CustomText(
+                                text:
+                                    onboardingController.userModel.value.mobile ??
+                                        "",
+                                textColor: whiteColor,
+                                textSize: 11,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  Spacer(),
+                  CustomButton(
+                      onTap: () {
+                        Get.toNamed(Routes.reportedIssueScreen);
+                      },
+                      color: nameColor,
+                      title: "Track Issues"),
+                  SizedBox(
+                    height: 2.h,
+                  ),
+                  CustomStrokeBtn(
+                      onTap: () {
+                        Get.find<Storage>().clearData();
+                        Get.offAllNamed(Routes.loginOptionScreen);
+                      },
+                      title: "LOGOUT"),
+                  SizedBox(
+                    height: 2.h,
+                  ),
+                ],
+              ),
+            );
+          }),
+        ),
       ),
     );
   }

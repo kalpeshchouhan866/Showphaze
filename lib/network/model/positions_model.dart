@@ -112,6 +112,14 @@ class Positions {
     data['__v'] = iV;
     return data;
   }
+
+  bool userFilterByCreationDate(String filter) {
+    return createdAt.toString().contains(filter);
+  }
+
+  String userAsString() {
+    return '${positionName}';
+  }
 }
 
 class UpdatedPositionData {
@@ -149,4 +157,5 @@ class UpdatedPositionData {
     data['contractorId'] = contractorId;
     return data;
   }
+
 }

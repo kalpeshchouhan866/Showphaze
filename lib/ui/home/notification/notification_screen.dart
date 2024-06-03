@@ -72,7 +72,6 @@ class _NotificationScreenState extends State<NotificationScreen>
         .shortestSide <
         600;
     return Scaffold(
-      appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
       body: Obx(() {
         return Padding(

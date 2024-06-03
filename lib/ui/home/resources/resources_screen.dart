@@ -35,7 +35,6 @@ class _ResourceScreenState extends State<ResourceScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 15),

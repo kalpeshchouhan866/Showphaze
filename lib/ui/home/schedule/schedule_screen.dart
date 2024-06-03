@@ -171,7 +171,6 @@ class _ScheduleScreenState extends State<ScheduleScreen>
             .shortestSide <
         600;
     return Scaffold(
-      appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
       body: Obx(() {
         return Padding(

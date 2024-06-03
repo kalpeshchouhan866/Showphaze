@@ -32,7 +32,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomWidgets.noAppBar(),
+      // appBar: CustomWidgets.noAppBar(),
       body: Container(
         height: double.infinity,
         decoration: BoxDecoration(
@@ -45,104 +45,106 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             ),
           ),
         ),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: Column(
-            children: [
-              CommonToolBar(),
-              SizedBox(
-                height: 5.h,
-              ),
-              Padding(
-                padding: const EdgeInsets.all(20.0),
-                child: CustomText(
-                  text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
-                  fontWeight: FontWeight.w400,
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            child: Column(
+              children: [
+                CommonToolBar(),
+                SizedBox(
+                  height: 5.h,
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: CustomText(
+                    text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                    fontWeight: FontWeight.w400,
+                    textAlign: TextAlign.center,
+                    textColor: whiteColor,
+                    textSize: 16,
+                  ),
+                ),
+                SizedBox(
+                  height: 4.h,
+                ),
+                CustomText(
+                  text: "Change Password",
+                  fontWeight: FontWeight.w500,
                   textAlign: TextAlign.center,
                   textColor: whiteColor,
-                  textSize: 16,
+                  textSize: 30,
                 ),
-              ),
-              SizedBox(
-                height: 4.h,
-              ),
-              CustomText(
-                text: "Change Password",
-                fontWeight: FontWeight.w500,
-                textAlign: TextAlign.center,
-                textColor: whiteColor,
-                textSize: 30,
-              ),
-              SizedBox(
-                height: 3.h,
-              ),
-              Obx(() {
-                return CustomTextField(
-                    controller: oldPasswordController,
-                    heading: "Old password:",
-                    hintText: "Enter old password here",
-                    password: !isOldPasswordOn.value,
-                    maxLines: 1,
-                    textInputAction: TextInputAction.done,
-                    surfixIconColor: whiteColor,
-                    onTapSurfix: () {
-                      isOldPasswordOn.value = !isOldPasswordOn.value;
+                SizedBox(
+                  height: 3.h,
+                ),
+                Obx(() {
+                  return CustomTextField(
+                      controller: oldPasswordController,
+                      heading: "Old password:",
+                      hintText: "Enter old password here",
+                      password: !isOldPasswordOn.value,
+                      maxLines: 1,
+                      textInputAction: TextInputAction.done,
+                      surfixIconColor: whiteColor,
+                      onTapSurfix: () {
+                        isOldPasswordOn.value = !isOldPasswordOn.value;
+                      },
+                      suffixIcon: isOldPasswordOn.value
+                          ? "assets/images/ic_password_off.png"
+                          : "assets/images/ic_password_on.png",
+                      prefixIcon: "assets/images/ic_password.png");
+                }),
+                SizedBox(
+                  height: 1.5.h,
+                ),
+                Obx(() {
+                  return CustomTextField(
+                      controller: newPasswordController,
+                      heading: "New password:",
+                      hintText: "Enter new password here",
+                      password: !isNewPasswordOn.value,
+                      maxLines: 1,
+                      textInputAction: TextInputAction.done,
+                      surfixIconColor: whiteColor,
+                      onTapSurfix: () {
+                        isNewPasswordOn.value = !isNewPasswordOn.value;
+                      },
+                      suffixIcon: isNewPasswordOn.value
+                          ? "assets/images/ic_password_off.png"
+                          : "assets/images/ic_password_on.png",
+                      prefixIcon: "assets/images/ic_password.png");
+                }),
+                SizedBox(
+                  height: 1.5.h,
+                ),
+                Obx(() {
+                  return CustomTextField(
+                      controller: confirmPasswordController,
+                      heading: "Confirm password:",
+                      hintText: "Enter confirm password here",
+                      password: !isConfirmPasswordOn.value,
+                      maxLines: 1,
+                      textInputAction: TextInputAction.done,
+                      surfixIconColor: whiteColor,
+                      onTapSurfix: () {
+                        isConfirmPasswordOn.value = !isConfirmPasswordOn.value;
+                      },
+                      suffixIcon: isConfirmPasswordOn.value
+                          ? "assets/images/ic_password_off.png"
+                          : "assets/images/ic_password_on.png",
+                      prefixIcon: "assets/images/ic_password.png");
+                }),
+                SizedBox(
+                  height: 6.h,
+                ),
+                CustomButton(
+                    onTap: () {
+                      hitApi();
                     },
-                    suffixIcon: isOldPasswordOn.value
-                        ? "assets/images/ic_password_off.png"
-                        : "assets/images/ic_password_on.png",
-                    prefixIcon: "assets/images/ic_password.png");
-              }),
-              SizedBox(
-                height: 1.5.h,
-              ),
-              Obx(() {
-                return CustomTextField(
-                    controller: newPasswordController,
-                    heading: "New password:",
-                    hintText: "Enter new password here",
-                    password: !isNewPasswordOn.value,
-                    maxLines: 1,
-                    textInputAction: TextInputAction.done,
-                    surfixIconColor: whiteColor,
-                    onTapSurfix: () {
-                      isNewPasswordOn.value = !isNewPasswordOn.value;
-                    },
-                    suffixIcon: isNewPasswordOn.value
-                        ? "assets/images/ic_password_off.png"
-                        : "assets/images/ic_password_on.png",
-                    prefixIcon: "assets/images/ic_password.png");
-              }),
-              SizedBox(
-                height: 1.5.h,
-              ),
-              Obx(() {
-                return CustomTextField(
-                    controller: confirmPasswordController,
-                    heading: "Confirm password:",
-                    hintText: "Enter confirm password here",
-                    password: !isConfirmPasswordOn.value,
-                    maxLines: 1,
-                    textInputAction: TextInputAction.done,
-                    surfixIconColor: whiteColor,
-                    onTapSurfix: () {
-                      isConfirmPasswordOn.value = !isConfirmPasswordOn.value;
-                    },
-                    suffixIcon: isConfirmPasswordOn.value
-                        ? "assets/images/ic_password_off.png"
-                        : "assets/images/ic_password_on.png",
-                    prefixIcon: "assets/images/ic_password.png");
-              }),
-              SizedBox(
-                height: 6.h,
-              ),
-              CustomButton(
-                  onTap: () {
-                    hitApi();
-                  },
-                  color: const Color(0xffD175B6),
-                  title: "Submit".toUpperCase()),
-            ],
+                    color: const Color(0xffD175B6),
+                    title: "Submit".toUpperCase()),
+              ],
+            ),
           ),
         ),
       ),

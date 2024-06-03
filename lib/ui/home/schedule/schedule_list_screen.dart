@@ -84,7 +84,7 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomWidgets.noAppBar(),
+      // appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
       body: Container(
         height: double.infinity,
@@ -98,259 +98,265 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
             ),
           ),
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-          child: Column(
-            children: [
-              CommonToolBar(),
-              SizedBox(
-                height: 2.h,
-              ),
-              Obx(() {
-                return Expanded(
-                  child: Column(
-                    children: [
-                      Container(
-                        height: 6.h,
-                        decoration: BoxDecoration(
-                            border: Border.all(color: whiteColor),
-                            borderRadius: BorderRadius.circular(6)),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Expanded(
-                                child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                SizedBox(
-                                  width: 1.h,
-                                ),
-                                InkWell(
-                                  onTap: _previousDate,
-                                  child: Image(
-                                    image: const AssetImage(
-                                        "assets/images/ic_arrow_left.png"),
-                                    height: 3.5.h,
-                                  ),
-                                ),
-                                Expanded(
-                                  child: Center(
-                                    child: CustomText(
-                                      text: getDateRange(scheduleController
-                                          .selectedDate2.value),
-                                      textSize: 12,
-                                      textColor: whiteColor,
-                                    ),
-                                  ),
-                                ),
-                                InkWell(
-                                  onTap: _nextDate,
-                                  child: Image(
-                                    image: const AssetImage(
-                                        "assets/images/ic_arrow_right.png"),
-                                    height: 3.5.h,
-                                  ),
-                                ),
-                              ],
-                            )),
-                            SizedBox(
-                              width: 1.h,
-                            ),
-                            Container(
-                              width: 0.3.w,
-                              height: double.infinity,
-                              color: whiteColor,
-                            ),
-                            SizedBox(
-                              width: 1.h,
-                            ),
-                            SizedBox(
-                              width: 30.w,
-                              child: Stack(
-                                children: [
-                                  Container(
-                                    height: double.infinity,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(5),
-                                    ),
-                                    child: DropdownButtonHideUnderline(
-                                      child: DropdownButton<String>(
-                                        iconEnabledColor: Colors.transparent,
-                                        isExpanded: true,
-                                        isDense: true,
-                                        dropdownColor: Colors.white,
-                                        borderRadius: BorderRadius.circular(10),
-                                        hint: Text(
-                                          months[scheduleController
-                                                  .selectedDate2.value.month -
-                                              1],
-                                          style: TextStyle(
-                                            fontSize: 12.sp,
-                                            fontWeight: FontWeight.w400,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                        items: months.map((String value) {
-                                          return DropdownMenuItem<String>(
-                                            value: value,
-                                            child: Text(
-                                              value.toString(),
-                                              style: const TextStyle(
-                                                fontSize: 13,
-                                              ),
-                                            ),
-                                          );
-                                        }).toList(),
-                                        onChanged: _onMonthChanged,
-                                      ),
-                                    ),
-                                  ),
-                                  const Positioned.fill(
-                                    child: Align(
-                                      alignment: Alignment.centerRight,
-                                      child: Padding(
-                                        padding: EdgeInsets.only(right: 15),
-                                        child: Icon(
-                                          Icons.keyboard_arrow_down_sharp,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                            ),
-                            Container(
-                              width: 0.3.w,
-                              height: double.infinity,
-                              color: whiteColor,
-                            ),
-                            SizedBox(
-                              width: 1.h,
-                            ),
-                            SizedBox(
-                              width: 22.w,
-                              child: Stack(
-                                children: [
-                                  Container(
-                                    height: double.infinity,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(5),
-                                    ),
-                                    child: DropdownButtonHideUnderline(
-                                      child: DropdownButton<int>(
-                                        iconEnabledColor: Colors.transparent,
-                                        isExpanded: true,
-                                        isDense: true,
-                                        dropdownColor: Colors.white,
-                                        borderRadius: BorderRadius.circular(10),
-                                        hint: Text(
-                                          scheduleController
-                                              .selectedDate2.value.year
-                                              .toString(),
-                                          style: TextStyle(
-                                            fontSize: 12.sp,
-                                            fontWeight: FontWeight.w400,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                        items: years.map((int value) {
-                                          return DropdownMenuItem<int>(
-                                            value: value,
-                                            child: Text(
-                                              value.toString(),
-                                              style: const TextStyle(
-                                                fontSize: 13,
-                                              ),
-                                            ),
-                                          );
-                                        }).toList(),
-                                        onChanged: _onYearChanged,
-                                      ),
-                                    ),
-                                  ),
-                                  const Positioned.fill(
-                                    child: Align(
-                                      alignment: Alignment.centerRight,
-                                      child: Padding(
-                                        padding: EdgeInsets.only(right: 15),
-                                        child: Icon(
-                                          Icons.keyboard_arrow_down_sharp,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(
-                        height: 2.h,
-                      ),
-                      Expanded(
-                        child: ListView.builder(
-                            shrinkWrap: true,
-                            itemCount: scheduleController.dailyList2.length,
-                            itemBuilder: (context, index) {
-                              EventData eventData =
-                                  scheduleController.dailyList2[index];
-                              return InkWell(
-                                onTap: () {
-                                  scheduleController.sessionId.value = eventData.sessionId??"";
-                                  scheduleController.positionId.value = eventData.id??"";
-                                  Get.toNamed(Routes.scheduleDetailScreen);
-                                },
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 15, vertical: 15),
-                                  margin: const EdgeInsets.only(bottom: 10),
-                                  decoration: BoxDecoration(
-                                      color: index.isEven
-                                          ? whiteColor.withAlpha(30)
-                                          : Colors.transparent,
-                                      border: Border.all(
-                                          color: whiteColor.withAlpha(30),
-                                          width: 1.5),
-                                      borderRadius: BorderRadius.circular(5)),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+            child: Column(
+              children: [
+                CommonToolBar(),
+                SizedBox(
+                  height: 2.h,
+                ),
+                Obx(() {
+                  return Expanded(
+                    child: Column(
+                      children: [
+                        Container(
+                          height: 6.h,
+                          decoration: BoxDecoration(
+                              border: Border.all(color: whiteColor),
+                              borderRadius: BorderRadius.circular(6)),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
                                   child: Row(
-                                    children: [
-                                      Expanded(
-                                          child: CustomText(
-                                        text: "Time\n10am - 12pm",
-                                        textColor: whiteColor,
-                                        fontWeight: FontWeight.w500,
-                                        textSize: 10,
-                                      )),
-                                      Expanded(
-                                          child: CustomText(
-                                        text: eventData.eventName ?? "",
-                                        textColor: whiteColor,
-                                        fontWeight: FontWeight.w500,
-                                        textAlign: TextAlign.center,
-                                        textSize: 10,
-                                      )),
-                                      Expanded(
-                                          child: CustomText(
-                                        text: eventData.sessionName ?? '',
-                                        textAlign: TextAlign.end,
-                                        textColor: whiteColor,
-                                        fontWeight: FontWeight.w300,
-                                        textSize: 10,
-                                      )),
-                                    ],
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SizedBox(
+                                    width: 1.h,
                                   ),
+                                  InkWell(
+                                    onTap: _previousDate,
+                                    child: Image(
+                                      image: const AssetImage(
+                                          "assets/images/ic_arrow_left.png"),
+                                      height: 3.5.h,
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Center(
+                                      child: CustomText(
+                                        text: getDateRange(scheduleController
+                                            .selectedDate2.value),
+                                        textSize: 12,
+                                        textColor: whiteColor,
+                                      ),
+                                    ),
+                                  ),
+                                  InkWell(
+                                    onTap: _nextDate,
+                                    child: Image(
+                                      image: const AssetImage(
+                                          "assets/images/ic_arrow_right.png"),
+                                      height: 3.5.h,
+                                    ),
+                                  ),
+                                ],
+                              )),
+                              SizedBox(
+                                width: 1.h,
+                              ),
+                              Container(
+                                width: 0.3.w,
+                                height: double.infinity,
+                                color: whiteColor,
+                              ),
+                              SizedBox(
+                                width: 1.h,
+                              ),
+                              SizedBox(
+                                width: 30.w,
+                                child: Stack(
+                                  children: [
+                                    Container(
+                                      height: double.infinity,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                      child: DropdownButtonHideUnderline(
+                                        child: DropdownButton<String>(
+                                          iconEnabledColor: Colors.transparent,
+                                          isExpanded: true,
+                                          isDense: true,
+                                          dropdownColor: Colors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          hint: Text(
+                                            months[scheduleController
+                                                    .selectedDate2.value.month -
+                                                1],
+                                            style: TextStyle(
+                                              fontSize: 12.sp,
+                                              fontWeight: FontWeight.w400,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                          items: months.map((String value) {
+                                            return DropdownMenuItem<String>(
+                                              value: value,
+                                              child: Text(
+                                                value.toString(),
+                                                style: const TextStyle(
+                                                  fontSize: 13,
+                                                ),
+                                              ),
+                                            );
+                                          }).toList(),
+                                          onChanged: _onMonthChanged,
+                                        ),
+                                      ),
+                                    ),
+                                    const Positioned.fill(
+                                      child: Align(
+                                        alignment: Alignment.centerRight,
+                                        child: Padding(
+                                          padding: EdgeInsets.only(right: 15),
+                                          child: Icon(
+                                            Icons.keyboard_arrow_down_sharp,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  ],
                                 ),
-                              );
-                            }),
-                      ),
-                    ],
-                  ),
-                );
-              }),
-            ],
+                              ),
+                              Container(
+                                width: 0.3.w,
+                                height: double.infinity,
+                                color: whiteColor,
+                              ),
+                              SizedBox(
+                                width: 1.h,
+                              ),
+                              SizedBox(
+                                width: 22.w,
+                                child: Stack(
+                                  children: [
+                                    Container(
+                                      height: double.infinity,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                      child: DropdownButtonHideUnderline(
+                                        child: DropdownButton<int>(
+                                          iconEnabledColor: Colors.transparent,
+                                          isExpanded: true,
+                                          isDense: true,
+                                          dropdownColor: Colors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          hint: Text(
+                                            scheduleController
+                                                .selectedDate2.value.year
+                                                .toString(),
+                                            style: TextStyle(
+                                              fontSize: 12.sp,
+                                              fontWeight: FontWeight.w400,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                          items: years.map((int value) {
+                                            return DropdownMenuItem<int>(
+                                              value: value,
+                                              child: Text(
+                                                value.toString(),
+                                                style: const TextStyle(
+                                                  fontSize: 13,
+                                                ),
+                                              ),
+                                            );
+                                          }).toList(),
+                                          onChanged: _onYearChanged,
+                                        ),
+                                      ),
+                                    ),
+                                    const Positioned.fill(
+                                      child: Align(
+                                        alignment: Alignment.centerRight,
+                                        child: Padding(
+                                          padding: EdgeInsets.only(right: 15),
+                                          child: Icon(
+                                            Icons.keyboard_arrow_down_sharp,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 2.h,
+                        ),
+                        Expanded(
+                          child: ListView.builder(
+                              shrinkWrap: true,
+                              itemCount: scheduleController.dailyList2.length,
+                              itemBuilder: (context, index) {
+                                EventData eventData =
+                                    scheduleController.dailyList2[index];
+                                return InkWell(
+                                  onTap: () {
+                                    scheduleController.sessionId.value =
+                                        eventData.sessionId ?? "";
+                                    scheduleController.positionId.value =
+                                        eventData.id ?? "";
+                                    Get.toNamed(Routes.scheduleDetailScreen);
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 15, vertical: 15),
+                                    margin: const EdgeInsets.only(bottom: 10),
+                                    decoration: BoxDecoration(
+                                        color: index.isEven
+                                            ? whiteColor.withAlpha(30)
+                                            : Colors.transparent,
+                                        border: Border.all(
+                                            color: whiteColor.withAlpha(30),
+                                            width: 1.5),
+                                        borderRadius: BorderRadius.circular(5)),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                            child: CustomText(
+                                          text: "Time\n10am - 12pm",
+                                          textColor: whiteColor,
+                                          fontWeight: FontWeight.w500,
+                                          textSize: 10,
+                                        )),
+                                        Expanded(
+                                            child: CustomText(
+                                          text: eventData.eventName ?? "",
+                                          textColor: whiteColor,
+                                          fontWeight: FontWeight.w500,
+                                          textAlign: TextAlign.center,
+                                          textSize: 10,
+                                        )),
+                                        Expanded(
+                                            child: CustomText(
+                                          text: eventData.sessionName ?? '',
+                                          textAlign: TextAlign.end,
+                                          textColor: whiteColor,
+                                          fontWeight: FontWeight.w300,
+                                          textSize: 10,
+                                        )),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              }),
+                        ),
+                      ],
+                    ),
+                  );
+                }),
+              ],
+            ),
           ),
         ),
       ),

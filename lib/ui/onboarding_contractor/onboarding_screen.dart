@@ -126,7 +126,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomWidgets.noAppBar(),
+      // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
       body: Container(
           height: double.infinity,
@@ -142,149 +142,151 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
           ),
-          child: SingleChildScrollView(
-            controller: controller,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Image(
-                    image: const AssetImage(
-                      "assets/images/ic_splash_logo.png",
+          child: SafeArea(
+            child: SingleChildScrollView(
+              controller: controller,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Image(
+                      image: const AssetImage(
+                        "assets/images/ic_splash_logo.png",
+                      ),
+                      height: 15.h,
                     ),
-                    height: 15.h,
                   ),
-                ),
-                Obx(() {
-                  String title = "";
-                  String subTitle = "";
-
-                  switch (onboardingController.pageIndex.value) {
-                    case 0:
-                      title = "Welcome Aboard to showphaze!";
-                      subTitle =
-                          "Our app is your all-in-one solution for scheduling and staying informed. Use it to share your experience, certifications, goals, former roles, references, and career highlights. Plus, showcase your gear knowledge to shine bright.";
-                      break;
-                    case 1:
-                      title = "Contractor Profile";
-                      subTitle =
-                          "Let’s build your professional story together. Your expertise deserves recognition!\n\nHere, you have the opportunity to outline the roles you’re familiar with, certifications, references and gear knowledge,";
-                      break;
-                    case 2:
-                      title = "Contractor Profile";
-                      subTitle =
-                          "Ready to showcase your experience and aspirations?\n\nFill out these sections for career highlights and your goals to craft a comprehensive profile. Your input here will help paint a vivid picture of your professional journey and ambitions.";
-                      break;
-                    case 3:
-                      title = "Contractor Profile";
-                      subTitle =
-                          "Tell us about your depth of experience and range of capabilities.";
-                      break;
-                  }
-
-                  return onboardingController.pageIndex.value == 4
-                      ? Container()
-                      : Column(
-                          children: [
-                            CustomText(
-                              text: title.toUpperCase(),
-                              fontWeight: FontWeight.w400,
-                              textAlign: TextAlign.center,
-                              textColor: whiteColor,
-                              textSize: 14,
-                            ),
-                            SizedBox(
-                              height: 1.h,
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(20),
-                              child: CustomText(
-                                text: subTitle,
-                                fontWeight: FontWeight.w300,
+                  Obx(() {
+                    String title = "";
+                    String subTitle = "";
+            
+                    switch (onboardingController.pageIndex.value) {
+                      case 0:
+                        title = "Welcome Aboard to showphaze!";
+                        subTitle =
+                            "Our app is your all-in-one solution for scheduling and staying informed. Use it to share your experience, certifications, goals, former roles, references, and career highlights. Plus, showcase your gear knowledge to shine bright.";
+                        break;
+                      case 1:
+                        title = "Contractor Profile";
+                        subTitle =
+                            "Let’s build your professional story together. Your expertise deserves recognition!\n\nHere, you have the opportunity to outline the roles you’re familiar with, certifications, references and gear knowledge,";
+                        break;
+                      case 2:
+                        title = "Contractor Profile";
+                        subTitle =
+                            "Ready to showcase your experience and aspirations?\n\nFill out these sections for career highlights and your goals to craft a comprehensive profile. Your input here will help paint a vivid picture of your professional journey and ambitions.";
+                        break;
+                      case 3:
+                        title = "Contractor Profile";
+                        subTitle =
+                            "Tell us about your depth of experience and range of capabilities.";
+                        break;
+                    }
+            
+                    return onboardingController.pageIndex.value == 4
+                        ? Container()
+                        : Column(
+                            children: [
+                              CustomText(
+                                text: title.toUpperCase(),
+                                fontWeight: FontWeight.w400,
                                 textAlign: TextAlign.center,
                                 textColor: whiteColor,
-                                textSize: 12,
+                                textSize: 14,
                               ),
-                            ),
-                          ],
-                        );
-                }),
-                Obx(() {
-                  return onboardingController.pageIndex.value == 4
-                      ? Container()
-                      : Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                              SizedBox(
+                                height: 1.h,
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(20),
+                                child: CustomText(
+                                  text: subTitle,
+                                  fontWeight: FontWeight.w300,
+                                  textAlign: TextAlign.center,
+                                  textColor: whiteColor,
+                                  textSize: 12,
+                                ),
+                              ),
+                            ],
+                          );
+                  }),
+                  Obx(() {
+                    return onboardingController.pageIndex.value == 4
+                        ? Container()
+                        : Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image(
+                                image: const AssetImage(
+                                    "assets/images/ic_one_selected.png"),
+                                height: 2.5.h,
+                              ),
+                              SizedBox(
+                                width: 2.w,
+                              ),
+                              Image(
+                                image: AssetImage(
+                                    onboardingController.pageIndex.value >= 1
+                                        ? "assets/images/ic_two_selected.png"
+                                        : "assets/images/ic_two_unselected.png"),
+                                height: 2.5.h,
+                              ),
+                              SizedBox(
+                                width: 2.w,
+                              ),
+                              Image(
+                                image: AssetImage(onboardingController
+                                            .pageIndex.value >=
+                                        2
+                                    ? "assets/images/ic_three_selected.png"
+                                    : "assets/images/ic_three_unselected.png"),
+                                height: 2.5.h,
+                              ),
+                              SizedBox(
+                                width: 2.w,
+                              ),
+                              Image(
+                                image: AssetImage(
+                                    onboardingController.pageIndex.value >= 3
+                                        ? "assets/images/ic_four_selected.png"
+                                        : "assets/images/ic_four_unselected.png"),
+                                height: 2.5.h,
+                              ),
+                              SizedBox(
+                                width: 2.w,
+                              ),
+                              Image(
+                                image: const AssetImage(
+                                    "assets/images/ic_five_unselected.png"),
+                                height: 2.5.h,
+                              ),
+                            ],
+                          );
+                  }),
+                  SizedBox(
+                    height: 1.h,
+                  ),
+                  Obx(() {
+                    return SizedBox(
+                      height: 100.h,
+                      child: PageView(
+                          controller: onboardingController.pageController.value,
+                          physics: const NeverScrollableScrollPhysics(),
+                          onPageChanged: (index) {
+                            onboardingController.pageIndex.value = index;
+                          },
                           children: [
-                            Image(
-                              image: const AssetImage(
-                                  "assets/images/ic_one_selected.png"),
-                              height: 2.5.h,
-                            ),
-                            SizedBox(
-                              width: 2.w,
-                            ),
-                            Image(
-                              image: AssetImage(
-                                  onboardingController.pageIndex.value >= 1
-                                      ? "assets/images/ic_two_selected.png"
-                                      : "assets/images/ic_two_unselected.png"),
-                              height: 2.5.h,
-                            ),
-                            SizedBox(
-                              width: 2.w,
-                            ),
-                            Image(
-                              image: AssetImage(onboardingController
-                                          .pageIndex.value >=
-                                      2
-                                  ? "assets/images/ic_three_selected.png"
-                                  : "assets/images/ic_three_unselected.png"),
-                              height: 2.5.h,
-                            ),
-                            SizedBox(
-                              width: 2.w,
-                            ),
-                            Image(
-                              image: AssetImage(
-                                  onboardingController.pageIndex.value >= 3
-                                      ? "assets/images/ic_four_selected.png"
-                                      : "assets/images/ic_four_unselected.png"),
-                              height: 2.5.h,
-                            ),
-                            SizedBox(
-                              width: 2.w,
-                            ),
-                            Image(
-                              image: const AssetImage(
-                                  "assets/images/ic_five_unselected.png"),
-                              height: 2.5.h,
-                            ),
-                          ],
-                        );
-                }),
-                SizedBox(
-                  height: 1.h,
-                ),
-                Obx(() {
-                  return SizedBox(
-                    height: 100.h,
-                    child: PageView(
-                        controller: onboardingController.pageController.value,
-                        physics: const NeverScrollableScrollPhysics(),
-                        onPageChanged: (index) {
-                          onboardingController.pageIndex.value = index;
-                        },
-                        children: [
-                          pageOne(),
-                          pageTwo(),
-                          pageThree(),
-                          pageFourth(),
-                          pageFifth()
-                        ]),
-                  );
-                }),
-              ],
+                            pageOne(),
+                            pageTwo(),
+                            pageThree(),
+                            pageFourth(),
+                            pageFifth()
+                          ]),
+                    );
+                  }),
+                ],
+              ),
             ),
           )),
     );

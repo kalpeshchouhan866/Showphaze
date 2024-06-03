@@ -11,6 +11,7 @@ import 'package:showphaze/ui/authentication/login_screen.dart';
 import 'package:showphaze/ui/client_side/client_main_screen.dart';
 import 'package:showphaze/ui/client_side/message/admin_chat_screen.dart';
 import 'package:showphaze/ui/client_side/message/event_chat_screen.dart';
+import 'package:showphaze/ui/create_event/map_screen.dart';
 import 'package:showphaze/ui/create_event/thank_you_screen.dart';
 import 'package:showphaze/ui/home/schedule/schedule_list_screen.dart';
 import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
@@ -28,7 +29,7 @@ import '../ui/client_side/home/action_require_detail_screen.dart';
 import '../ui/client_side/home/client_event_detail_screen.dart';
 import '../ui/client_side/home/client_session_information_screen.dart';
 import '../ui/client_side/home/submitted_event_detail_screen.dart';
-import '../ui/create_event/contact_information_screen.dart';
+import '../ui/create_event/build_your_event_screen.dart';
 import '../ui/home/home_screen.dart';
 import '../ui/home/oppertunities/opportunities_detail_screen.dart';
 import '../ui/home/resources/content_detail_screen.dart';
@@ -107,8 +108,8 @@ class RouteGenerator {
       case Routes.loginOptionScreen:
         widgetScreen = const LoginOptionScreen();
         break;
-      case Routes.contactInformationScreen:
-        widgetScreen = const ContactInformationScreen();
+      case Routes.buildYourEventScreen:
+        widgetScreen = const BuildYourEventScreen();
         break;
       case Routes.thankYouScreen:
         widgetScreen = const ThankYouScreen();
@@ -165,6 +166,9 @@ class RouteGenerator {
         break;
       case Routes.messageSettingsScreen:
         widgetScreen = const MessageSettingsScreen();
+        break;
+      case Routes.mapScreen:
+        widgetScreen =  MapScreen();
         break;
       default:
         widgetScreen = _errorRoute();

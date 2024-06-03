@@ -79,7 +79,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomWidgets.noAppBar(),
+      // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
       body: Container(
         height: double.infinity,
@@ -93,279 +93,281 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
             ),
           ),
         ),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(15),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Image(
-                image: const AssetImage(
-                  "assets/images/ic_splash_logo.png",
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(15),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Image(
+                  image: const AssetImage(
+                    "assets/images/ic_splash_logo.png",
+                  ),
+                  height: 15.h,
                 ),
-                height: 15.h,
-              ),
-              Center(
-                child: CustomText(
-                  text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
-                  fontWeight: FontWeight.w400,
-                  textAlign: TextAlign.center,
-                  textColor: whiteColor,
-                  textSize: 16,
+                Center(
+                  child: CustomText(
+                    text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                    fontWeight: FontWeight.w400,
+                    textAlign: TextAlign.center,
+                    textColor: whiteColor,
+                    textSize: 16,
+                  ),
                 ),
-              ),
-              SizedBox(
-                height: 12.h,
-              ),
-              Center(
-                child: CustomText(
-                  text: "Forget Password",
-                  fontWeight: FontWeight.w500,
-                  textAlign: TextAlign.center,
-                  textColor: whiteColor,
-                  textSize: 30,
+                SizedBox(
+                  height: 12.h,
                 ),
-              ),
-              SizedBox(
-                height: 3.h,
-              ),
-              Center(
-                child: CustomText(
-                  text: "We have send an OTP to your\nemail address: $email.",
-                  fontWeight: FontWeight.w400,
-                  textAlign: TextAlign.center,
-                  textColor: whiteColor,
+                Center(
+                  child: CustomText(
+                    text: "Forget Password",
+                    fontWeight: FontWeight.w500,
+                    textAlign: TextAlign.center,
+                    textColor: whiteColor,
+                    textSize: 30,
+                  ),
+                ),
+                SizedBox(
+                  height: 3.h,
+                ),
+                Center(
+                  child: CustomText(
+                    text: "We have send an OTP to your\nemail address: $email.",
+                    fontWeight: FontWeight.w400,
+                    textAlign: TextAlign.center,
+                    textColor: whiteColor,
+                    textSize: 12,
+                  ),
+                ),
+                SizedBox(
+                  height: 4.h,
+                ),
+                CustomText(
+                  text: "Enter the OTP to continue.",
+                  textColor: Colors.white,
+                  fontWeight: FontWeight.w300,
                   textSize: 12,
                 ),
-              ),
-              SizedBox(
-                height: 4.h,
-              ),
-              CustomText(
-                text: "Enter the OTP to continue.",
-                textColor: Colors.white,
-                fontWeight: FontWeight.w300,
-                textSize: 12,
-              ),
-              SizedBox(
-                height: 1.h,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: CustomTextField(
-                      maxLength: 1,
-                      height: 7.h,
-                      controller: otp1Controller,
-                      textInputType: TextInputType.number,
-                      textInputAction: TextInputAction.next,
-                      textAlign: TextAlign.center,
-                      borderRadius: 15,
-                      focusNode: focusNode1,
-                      expands: true,
-                      onChanged: (value) {
-                        if ((value ?? "").isNotEmpty) {
-                          focusNode2.requestFocus();
-                        }
-                      },
+                SizedBox(
+                  height: 1.h,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: CustomTextField(
+                        maxLength: 1,
+                        height: 7.h,
+                        controller: otp1Controller,
+                        textInputType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        textAlign: TextAlign.center,
+                        borderRadius: 15,
+                        focusNode: focusNode1,
+                        expands: true,
+                        onChanged: (value) {
+                          if ((value ?? "").isNotEmpty) {
+                            focusNode2.requestFocus();
+                          }
+                        },
+                      ),
                     ),
-                  ),
-                  Center(
+                    Center(
+                      child: CustomText(
+                        text: " - ",
+                        textColor: whiteColor,
+                      ),
+                    ),
+                    Expanded(
+                      child: CustomTextField(
+                        maxLength: 1,
+                        height: 7.h,
+                        controller: otp2Controller,
+                        textInputType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        textAlign: TextAlign.center,
+                        borderRadius: 15,
+                        focusNode: focusNode2,
+                        expands: true,
+                        onChanged: (value) {
+                          if ((value ?? "").isNotEmpty) {
+                            focusNode3.requestFocus();
+                          } else {
+                            focusNode1.requestFocus();
+                          }
+                        },
+                      ),
+                    ),
+                    Center(
+                      child: CustomText(
+                        text: " - ",
+                        textColor: whiteColor,
+                      ),
+                    ),
+                    Expanded(
+                      child: CustomTextField(
+                        maxLength: 1,
+                        height: 7.h,
+                        controller: otp3Controller,
+                        textInputType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        textAlign: TextAlign.center,
+                        borderRadius: 15,
+                        focusNode: focusNode3,
+                        expands: true,
+                        onChanged: (value) {
+                          if ((value ?? "").isNotEmpty) {
+                            focusNode4.requestFocus();
+                          } else {
+                            focusNode2.requestFocus();
+                          }
+                        },
+                      ),
+                    ),
+                    Center(
+                      child: CustomText(
+                        text: " - ",
+                        textColor: whiteColor,
+                      ),
+                    ),
+                    Expanded(
+                      child: CustomTextField(
+                        maxLength: 1,
+                        height: 7.h,
+                        controller: otp4Controller,
+                        textInputType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        textAlign: TextAlign.center,
+                        borderRadius: 15,
+                        focusNode: focusNode4,
+                        expands: true,
+                        onChanged: (value) {
+                          if ((value ?? "").isNotEmpty) {
+                            focusNode5.requestFocus();
+                          } else {
+                            focusNode3.requestFocus();
+                          }
+                        },
+                      ),
+                    ),
+                    Center(
+                      child: CustomText(
+                        text: " - ",
+                        textColor: whiteColor,
+                      ),
+                    ),
+                    Expanded(
+                      child: CustomTextField(
+                        maxLength: 1,
+                        height: 7.h,
+                        controller: otp5Controller,
+                        textInputType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        textAlign: TextAlign.center,
+                        borderRadius: 15,
+                        focusNode: focusNode5,
+                        expands: true,
+                        onChanged: (value) {
+                          if ((value ?? "").isNotEmpty) {
+                            focusNode6.requestFocus();
+                          } else {
+                            focusNode4.requestFocus();
+                          }
+                        },
+                      ),
+                    ),
+                    Center(
+                      child: CustomText(
+                        text: " - ",
+                        textColor: whiteColor,
+                      ),
+                    ),
+                    Expanded(
+                      child: CustomTextField(
+                        maxLength: 1,
+                        height: 7.h,
+                        controller: otp6Controller,
+                        textInputType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        textAlign: TextAlign.center,
+                        borderRadius: 15,
+                        focusNode: focusNode6,
+                        expands: true,
+                        onChanged: (value) {
+                          if ((value ?? "").isNotEmpty) {
+                          } else {
+                            focusNode5.requestFocus();
+                          }
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 3.h,
+                ),
+                Center(
                     child: CustomText(
-                      text: " - ",
+                  text: timerText,
+                  textColor: pinkColor,
+                )),
+                SizedBox(
+                  height: 1.h,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CustomText(
+                      text: "Didn’t receive the OTP? ",
                       textColor: whiteColor,
+                      textSize: 12,
+                      fontWeight: FontWeight.w300,
                     ),
-                  ),
-                  Expanded(
-                    child: CustomTextField(
-                      maxLength: 1,
-                      height: 7.h,
-                      controller: otp2Controller,
-                      textInputType: TextInputType.number,
-                      textInputAction: TextInputAction.next,
-                      textAlign: TextAlign.center,
-                      borderRadius: 15,
-                      focusNode: focusNode2,
-                      expands: true,
-                      onChanged: (value) {
-                        if ((value ?? "").isNotEmpty) {
-                          focusNode3.requestFocus();
-                        } else {
-                          focusNode1.requestFocus();
+                    InkWell(
+                      onTap: (){
+                        if(currentSeconds==90){
+          callResendCodeApi();
                         }
                       },
+                      child: CustomText(
+                        text: "Resend Code",
+                        textColor: currentSeconds!=90
+                            ? whiteColor.withAlpha(90)
+                            : pinkColor,
+                        textSize: 12,
+                        fontWeight: FontWeight.w500,
+                        underline: true,
+                      ),
                     ),
-                  ),
-                  Center(
-                    child: CustomText(
-                      text: " - ",
-                      textColor: whiteColor,
-                    ),
-                  ),
-                  Expanded(
-                    child: CustomTextField(
-                      maxLength: 1,
-                      height: 7.h,
-                      controller: otp3Controller,
-                      textInputType: TextInputType.number,
-                      textInputAction: TextInputAction.next,
-                      textAlign: TextAlign.center,
-                      borderRadius: 15,
-                      focusNode: focusNode3,
-                      expands: true,
-                      onChanged: (value) {
-                        if ((value ?? "").isNotEmpty) {
-                          focusNode4.requestFocus();
-                        } else {
-                          focusNode2.requestFocus();
-                        }
-                      },
-                    ),
-                  ),
-                  Center(
-                    child: CustomText(
-                      text: " - ",
-                      textColor: whiteColor,
-                    ),
-                  ),
-                  Expanded(
-                    child: CustomTextField(
-                      maxLength: 1,
-                      height: 7.h,
-                      controller: otp4Controller,
-                      textInputType: TextInputType.number,
-                      textInputAction: TextInputAction.next,
-                      textAlign: TextAlign.center,
-                      borderRadius: 15,
-                      focusNode: focusNode4,
-                      expands: true,
-                      onChanged: (value) {
-                        if ((value ?? "").isNotEmpty) {
-                          focusNode5.requestFocus();
-                        } else {
-                          focusNode3.requestFocus();
-                        }
-                      },
-                    ),
-                  ),
-                  Center(
-                    child: CustomText(
-                      text: " - ",
-                      textColor: whiteColor,
-                    ),
-                  ),
-                  Expanded(
-                    child: CustomTextField(
-                      maxLength: 1,
-                      height: 7.h,
-                      controller: otp5Controller,
-                      textInputType: TextInputType.number,
-                      textInputAction: TextInputAction.next,
-                      textAlign: TextAlign.center,
-                      borderRadius: 15,
-                      focusNode: focusNode5,
-                      expands: true,
-                      onChanged: (value) {
-                        if ((value ?? "").isNotEmpty) {
-                          focusNode6.requestFocus();
-                        } else {
-                          focusNode4.requestFocus();
-                        }
-                      },
-                    ),
-                  ),
-                  Center(
-                    child: CustomText(
-                      text: " - ",
-                      textColor: whiteColor,
-                    ),
-                  ),
-                  Expanded(
-                    child: CustomTextField(
-                      maxLength: 1,
-                      height: 7.h,
-                      controller: otp6Controller,
-                      textInputType: TextInputType.number,
-                      textInputAction: TextInputAction.next,
-                      textAlign: TextAlign.center,
-                      borderRadius: 15,
-                      focusNode: focusNode6,
-                      expands: true,
-                      onChanged: (value) {
-                        if ((value ?? "").isNotEmpty) {
-                        } else {
-                          focusNode5.requestFocus();
-                        }
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 3.h,
-              ),
-              Center(
-                  child: CustomText(
-                text: timerText,
-                textColor: pinkColor,
-              )),
-              SizedBox(
-                height: 1.h,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CustomText(
-                    text: "Didn’t receive the OTP? ",
-                    textColor: whiteColor,
-                    textSize: 12,
-                    fontWeight: FontWeight.w300,
-                  ),
-                  InkWell(
-                    onTap: (){
-                      if(currentSeconds==90){
-callResendCodeApi();
-                      }
+                  ],
+                ),
+                SizedBox(
+                  height: 3.h,
+                ),
+                CustomButton(
+                    onTap: () {
+                      callVerifyApi();
+                    },
+                    color: const Color(0xffD175B6),
+                    title: "Verify".toUpperCase()),
+                SizedBox(
+                  height: 2.h,
+                ),
+                Center(
+                  child: InkWell(
+                    onTap: () {
+                      Get.back();
                     },
                     child: CustomText(
-                      text: "Resend Code",
-                      textColor: currentSeconds!=90
-                          ? whiteColor.withAlpha(90)
-                          : pinkColor,
+                      text: "Go Back",
                       textSize: 12,
-                      fontWeight: FontWeight.w500,
                       underline: true,
+                      textColor: whiteColor,
                     ),
                   ),
-                ],
-              ),
-              SizedBox(
-                height: 3.h,
-              ),
-              CustomButton(
-                  onTap: () {
-                    callVerifyApi();
-                  },
-                  color: const Color(0xffD175B6),
-                  title: "Verify".toUpperCase()),
-              SizedBox(
-                height: 2.h,
-              ),
-              Center(
-                child: InkWell(
-                  onTap: () {
-                    Get.back();
-                  },
-                  child: CustomText(
-                    text: "Go Back",
-                    textSize: 12,
-                    underline: true,
-                    textColor: whiteColor,
-                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

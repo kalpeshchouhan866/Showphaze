@@ -36,6 +36,10 @@ class OnboardingController extends GetxController {
 
   var isLoading = false.obs;
 
+  Future<List<Positions>> getData(filter) async {
+    return positionsList;
+  }
+
   hitGetPositionsApi() async {
     await DioClient().get(ApiUrls.fetchPositions).then((value) {
       if (value != null) {
@@ -101,8 +105,8 @@ class OnboardingController extends GetxController {
           isFromRefreshToken: true);
       if (result != null) {
         if (result.statusCode == 200) {
-          Get.find<Storage>().storeValue(
-              ConstantKeys.userToken, result.data["token"]?? "");
+          Get.find<Storage>()
+              .storeValue(ConstantKeys.userToken, result.data["token"] ?? "");
           // Get.find<Storage>().storeValue(ConstantKeys.refreshToken,
           //     result.data["data"]["refreshToken"] ?? "");
           Get.find<Storage>().storeValue(

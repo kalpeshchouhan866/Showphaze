@@ -50,6 +50,7 @@ class CustomWidgets {
         systemOverlayStyle: SystemUiOverlayStyle.light);
   }
 
+
   static noAppBar({bool isDark = false}) {
     return AppBar(
         toolbarHeight: 0,

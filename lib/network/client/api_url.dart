@@ -69,4 +69,17 @@ class ApiUrls {
   static String uploadScheduleFiles = '${baseUrlV2}uploadScheduleFiles';
 
   static String uploadContentFiles = '${baseUrlV2}uploadContentFiles';
+
+  ///Create Event
+  static String addContactInformation = '${baseUrlV1}addContactInformation';
+
+  static String addEvent = '${baseUrlV1}addEvent';
+
+  static String addSession = '${baseUrlV1}addSession';
+
+  static String getSessionsOfSpecificEvent = '${baseUrlV1}getSessionsOfSpecificEvent';
+
+  static String addPosition = '${baseUrlV1}addPosition';
+
+  static String updateSubmittedKey = '${baseUrlV1}updateSubmittedKey';
 }

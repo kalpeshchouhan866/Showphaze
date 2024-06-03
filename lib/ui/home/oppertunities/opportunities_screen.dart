@@ -143,18 +143,23 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CustomText(
-                            text: CustomWidgets
-                                .formattedStringDateTimeWithFormatIOS(
-                                    model.startDate ?? "", "MMM dd, yyyy"),
+                            text: model.startDate != null
+                                ? CustomWidgets
+                                    .formattedStringDateTimeWithFormatIOS(
+                                        model.startDate ?? "", "MMM dd, yyyy")
+                                : "",
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,
                             textSize: 10,
                           ),
-                          SizedBox(height: 0.5.h,),
+                          SizedBox(
+                            height: 0.5.h,
+                          ),
                           CustomText(
                             text: CustomWidgets
                                     .formattedStringDateTimeWithFormatIOS(
-                                        model.timeIn ?? "", "hh:mm a") +" - "+
+                                        model.timeIn ?? "", "hh:mm a") +
+                                " - " +
                                 CustomWidgets
                                     .formattedStringDateTimeWithFormatIOS(
                                         model.timeEnd ?? "", "hh:mm a"),

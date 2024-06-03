@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomWidgets.noAppBar(),
+      // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
       body: Container(
         height: double.infinity,
@@ -47,9 +47,8 @@ class _HomeScreenState extends State<HomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.max,
           children: [
-            CommonHeading(
-
-            ),
+            SizedBox(height: 4.h,),
+            CommonHeading(),
             Expanded(
                 child: PageView(
                     controller: pageController,
@@ -57,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     onPageChanged: (index) {
                       homeController.pageIndex.value = index;
                     },
-                    children: [
+                    children: const [
                   OpportunitiesScreen(),
                   ScheduleScreen(),
                   NotificationScreen(),

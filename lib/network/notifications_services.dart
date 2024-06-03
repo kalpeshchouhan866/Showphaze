@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:get/get.dart';
 
 class NotificationServices {
   String navigationActionId = 'id_1';
@@ -112,18 +113,15 @@ class NotificationServices {
   }
 
   Future<String> getDeviceToken() async {
-
-    // String? apnsToken = await messaging.getAPNSToken();
-    // if (apnsToken == null) {
-    //   // APNs token is not yet set, handle this situation accordingly
-    //   print('APNs token not set');
-    //   return "";
-    // }
-
-    // Now get the FCM token
-    String? fcmToken = await messaging.getToken();
-    print('FCM Token: $fcmToken');
-    return fcmToken ?? "";
+    if (GetPlatform.isIOS) {
+      String? apnsToken = await messaging.getAPNSToken();
+      return apnsToken ?? "";
+    } else {
+      // Now get the FCM token
+      String? fcmToken = await messaging.getToken();
+      print('FCM Token: $fcmToken');
+      return fcmToken ?? "";
+    }
   }
 
   void isTokenRefresh() {
