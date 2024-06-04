@@ -7,6 +7,7 @@ import '../../../../network/model/event_estimate_model.dart';
 import '../../../../network/model/common_models/list_response.dart';
 import '../../../../network/model/common_models/single_model.dart';
 import '../../../../network/model/event_logs_model.dart';
+import '../../../../network/model/new_request_detail_model.dart';
 import '../../../../network/model/opportunities_model.dart';
 import '../../../../network/model/user_model.dart';
 import '../../../../storage/get_storage.dart';
@@ -21,9 +22,16 @@ class SubmittedEventsController extends GetxController {
   var eventsList = <EventsEstimate>[].obs;
   var newRequestSearchList = <Events>[].obs;
   var actionRequiredSearchList = <EventsEstimate>[].obs;
+  var eventsSearchList = <EventsEstimate>[].obs;
   var eventLogsList = <EventLogsModel>[].obs;
   var newRequestSearchEnable = false.obs;
   var actionRequiredSearchEnable = false.obs;
+  var eventsSearchEnable = false.obs;
+
+
+  var eventId = "".obs;
+  var newRequestDetailModel = NewRequestDetailModel().obs;
+  var isLoading = false.obs;
 
   hitGetNewRequestApi() async {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
@@ -144,6 +152,113 @@ class SubmittedEventsController extends GetxController {
         if (response.success ?? false) {
           EventEstimateModel model = response.data ?? EventEstimateModel();
           actionRequiredSearchList.value = model.events ?? [];
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
+  }
+
+  hitGetEventsSearchApi(String search) async {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      CustomWidgets.showLoader();
+    });
+
+    UserModel userModel = Get.find<Storage>().restoreUserData();
+
+    await DioClient()
+        .get("${ApiUrls.getApprovedEventsOfSpecificClient}/${userModel.id}?eventName=$search")
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<EventEstimateModel>.fromJson(
+          value.data,
+              (json) => EventEstimateModel.fromJson(json),
+        );
+        if (response.success ?? false) {
+          EventEstimateModel model = response.data ?? EventEstimateModel();
+          eventsSearchList.value = model.events ?? [];
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
+  }
+
+  hitGetNewRequestDetailApi() async {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+
+      isLoading.value = true;
+    });
+
+    UserModel userModel = Get.find<Storage>().restoreUserData();
+
+    await DioClient()
+        .get("${ApiUrls.getEventInformation}/${eventId.value}")
+        .then((value) {
+      isLoading.value = false;
+      if (value != null) {
+        var response = SingleResponse<NewRequestDetailModel>.fromJson(
+          value.data,
+              (json) => NewRequestDetailModel.fromJson(json),
+        );
+        if (response.success ?? false) {
+          newRequestDetailModel.value = response.data ?? NewRequestDetailModel();
+
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
+  }
+
+  hitGetActionRequiredDetailApi() async {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+
+      isLoading.value = true;
+    });
+
+    UserModel userModel = Get.find<Storage>().restoreUserData();
+
+    await DioClient()
+        .get("${ApiUrls.getEventInformation}/${eventId.value}")
+        .then((value) {
+      isLoading.value = false;
+      if (value != null) {
+        var response = SingleResponse<NewRequestDetailModel>.fromJson(
+          value.data,
+              (json) => NewRequestDetailModel.fromJson(json),
+        );
+        if (response.success ?? false) {
+          newRequestDetailModel.value = response.data ?? NewRequestDetailModel();
+
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
+  }
+
+  hitGetEventDetailApi() async {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+
+      isLoading.value = true;
+    });
+
+    UserModel userModel = Get.find<Storage>().restoreUserData();
+
+    await DioClient()
+        .get("${ApiUrls.getEventInformation}/${eventId.value}")
+        .then((value) {
+      isLoading.value = false;
+      if (value != null) {
+        var response = SingleResponse<NewRequestDetailModel>.fromJson(
+          value.data,
+              (json) => NewRequestDetailModel.fromJson(json),
+        );
+        if (response.success ?? false) {
+          newRequestDetailModel.value = response.data ?? NewRequestDetailModel();
+
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }

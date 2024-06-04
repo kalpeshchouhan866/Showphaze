@@ -143,6 +143,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                           Events model = newRequestList[index];
                                           return InkWell(
                                             onTap: () {
+                                              submittedEventsController.eventId.value = model.sId??"";
                                               Get.toNamed(Routes.submittedEventDetailScreen);
                                             },
                                             child: Container(
@@ -278,8 +279,8 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                     EventsEstimate model = actionRequiredList[index];
                                         return InkWell(
                                           onTap: () {
-                                            Get.toNamed(
-                                                Routes.actionRequireDetailScreen);
+                                            submittedEventsController.eventId.value = model.sId??"";
+                                            Get.toNamed(Routes.actionRequireDetailScreen);
                                           },
                                           child: Container(
                                             padding: const EdgeInsets.symmetric(
@@ -417,6 +418,21 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                 ),
                                 CustomTextField(
                                   controller: TextEditingController(),
+                                  onSumbit: (value){
+                                    if((value??"").isNotEmpty){
+                                      submittedEventsController.eventsSearchEnable.value = true;
+                                      submittedEventsController.hitGetEventsSearchApi(value??"");
+                                    }else{
+                                      submittedEventsController.eventsSearchEnable.value = false;
+                                    }
+                                  },
+                                  onChanged: (value){
+                                    if((value??"").isNotEmpty){
+                                    }else{
+                                      submittedEventsController.eventsSearchEnable.value = false;
+                                    }
+                                  },
+                                  textInputAction: TextInputAction.search,
                                   hintText: "Type here to search an event...",
                                   prefixIcon: "assets/images/ic_search.png",
                                 ),
@@ -426,15 +442,18 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                 Expanded(
                                   child: Obx(
                                     () {
+                                      List<EventsEstimate> eventsList = submittedEventsController.eventsSearchEnable.value
+                                          ?submittedEventsController.eventsSearchList
+                                          :submittedEventsController.eventsList;
                                       return ListView.builder(
                                           shrinkWrap: true,
-                                          itemCount: submittedEventsController.eventsList.length,
+                                          itemCount: eventsList.length,
                                           itemBuilder: (context, index) {
                                             EventsEstimate model = submittedEventsController.eventsList[index];
                                             return InkWell(
                                               onTap: () {
-                                                Get.toNamed(
-                                                    Routes.clientEventDetailScreen);
+                                                submittedEventsController.eventId.value = model.sId??"";
+                                                Get.toNamed(Routes.clientEventDetailScreen);
                                               },
                                               child: Container(
                                                 padding: const EdgeInsets.symmetric(

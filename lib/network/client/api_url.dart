@@ -65,4 +65,5 @@ class ApiUrls {
   static String getAllEventsEstimate = '${baseUrlV1}getAllEventsEstimate';
   static String getApprovedEventsOfSpecificClient = '${baseUrlV1}getApprovedEventsOfSpecificClient';
   static String getTenLogsOfSpecificUser = '${baseUrlV1}getTenLogsOfSpecificUser';
+  static String getEventInformation = '${baseUrlV1}getEventInformation';
 }
