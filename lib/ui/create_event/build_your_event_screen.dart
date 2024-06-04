@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
+import 'package:intl/intl.dart';
 import 'package:showphaze/network/model/event_info_model.dart';
 import 'package:showphaze/network/model/opportunities_model.dart';
 import 'package:showphaze/network/model/positions_model.dart';
@@ -34,8 +35,10 @@ import '../../network/model/contact_info_model.dart';
 import '../../network/model/common_models/single_model.dart';
 import '../../network/model/position_info_data_model.dart';
 import '../../network/model/position_info_model.dart';
+import '../../widgets/common_heading_client_login.dart';
 import '../../widgets/custom_text_field.dart';
 import '../../widgets/phone_formatter.dart';
+import 'dart:math' as math;
 
 class BuildYourEventScreen extends StatefulWidget {
   const BuildYourEventScreen({super.key});
@@ -69,12 +72,26 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
   final sessionContactPhoneController = TextEditingController();
   final sessionCheckInLocation = TextEditingController();
 
+  final sessionNameEditController = TextEditingController();
+  final sessionStartDateEditController = TextEditingController();
+  final sessionEndDateEditController = TextEditingController();
+  final sessionPointOfContactEditController = TextEditingController();
+  final sessionContactPhoneEditController = TextEditingController();
+  final sessionCheckInLocationEditController = TextEditingController();
+
   final positionStartDateController = TextEditingController();
   final timeInController = TextEditingController();
   final timeEndController = TextEditingController();
   final quantityController = TextEditingController();
   final attireController = TextEditingController();
   final additionalCommentController = TextEditingController();
+
+  final positionStartDateEditController = TextEditingController();
+  final timeInEditController = TextEditingController();
+  final timeEndEditController = TextEditingController();
+  final quantityEditController = TextEditingController();
+  final attireEditController = TextEditingController();
+  final additionalEditCommentController = TextEditingController();
 
   final pageController = PageController();
 
@@ -87,6 +104,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
     super.initState();
     buildYourEventController.sessionsList.clear();
     buildYourEventController.positionDataList.clear();
+    buildYourEventController.sessionIndex.value = 0;
+    buildYourEventController.pageIndex.value = 0;
     onboardingController.hitGetPositionsApi();
   }
 
@@ -106,7 +125,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 15),
                   child: Column(children: [
-                    CommonHeading(),
+                    CommonHeadingClientLogin(),
                     SizedBox(
                       height: 2.h,
                     ),
@@ -696,12 +715,17 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
 
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
+    String startDate = DateFormat('yyyy-MM-dd').format(
+        DateFormat('MMM dd, yyyy').parse(startDateController.text.trim()));
+    String endDate = DateFormat('yyyy-MM-dd').format(
+        DateFormat('MMM dd, yyyy').parse(endDateController.text.trim()));
+
     var map = {
       "contactInformationId":
           buildYourEventController.contactInfoModel.value.sId ?? "",
       "eventName": eventNameController.text.trim(),
-      "eventStart": startDateController.text.trim(),
-      "eventEnd": endDateController.text.trim(),
+      "eventStart": startDate,
+      "eventEnd": endDate,
       "venue": venueController.text.trim(),
       "poNumber": poNumberController.text.trim(),
       "venueAddressLine1": venueAddress1Controller.text.trim(),
@@ -751,7 +775,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         ? addPositionWidget()
                         : buildYourEventController.sessionIndex.value == 3
                             ? viewAllPositionsWidget()
-                            : Container(),
+                            : buildYourEventController.sessionIndex.value == 4
+                                ? viewAllPositionsForSessionWidget()
+                                : Container(),
             SizedBox(
               height: 1.h,
             ),
@@ -856,7 +882,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                   ),
                   Expanded(
                       child: CustomStrokeBtn(
-                    onTap: () {},
+                    onTap: () {
+                      hitSkipSessionApi();
+                    },
                     textSize: 10,
                     title: 'Skip Sessions',
                   ))
@@ -980,6 +1008,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
   }
 
   DateTime selectedDateSession = DateTime.now();
+  DateTime selectedDateSessionEnd = DateTime.now();
 
   Future<void> _selectDateSession(BuildContext context, bool fromDate) async {
     final DateTime? picked = await showDatePicker(
@@ -989,11 +1018,12 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         lastDate: endDate);
     if (picked != null && picked != selectedDateSession) {
       setState(() {
-        selectedDateSession = picked;
         if (fromDate) {
+          selectedDateSession = picked;
           sessionStartDateController.text = CustomWidgets.formattedStringDate(
               selectedDateSession.toIso8601String());
         } else {
+          selectedDateSessionEnd = picked;
           sessionEndDateController.text = CustomWidgets.formattedStringDate(
               selectedDateSession.toIso8601String());
         }
@@ -1033,11 +1063,17 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
       return;
     }
 
+    String startDate = DateFormat('yyyy-MM-dd').format(
+        DateFormat('MMM dd, yyyy')
+            .parse(sessionStartDateController.text.trim()));
+    String endDate = DateFormat('yyyy-MM-dd').format(
+        DateFormat('MMM dd, yyyy').parse(sessionEndDateController.text.trim()));
+
     var map = {
       "eventId": buildYourEventController.eventInfoModel.value.sId ?? "",
       "sessionName": sessionNameController.text.trim(),
-      "sessionStart": sessionStartDateController.text.trim(),
-      "sessionEnd": sessionEndDateController.text.trim(),
+      "sessionStart": startDate,
+      "sessionEnd": endDate,
       "sessionContactPoint": sessionPointOfContact.text.trim(),
       "mobile": sessionContactPhoneController.text.trim(),
       "sessionLocation": sessionCheckInLocation.text.trim()
@@ -1052,6 +1088,44 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
           (json) => SessionInfoModel.fromJson(json),
         );
         if (response.success ?? false) {
+          buildYourEventController.hitGetSessionsApi();
+          SessionInfoModel sessionInfoModel =
+              response.data ?? SessionInfoModel();
+          buildYourEventController.sessionInfoModel.value = sessionInfoModel;
+          buildYourEventController.sessionIndex.value = 2;
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
+  }
+
+  hitSkipSessionApi() async {
+    var map = {
+      "eventId": buildYourEventController.eventInfoModel.value.sId ?? "",
+      "eventName":
+          buildYourEventController.eventInfoModel.value.eventName ?? "",
+      "eventStart":
+          buildYourEventController.eventInfoModel.value.eventStart ?? "",
+      "eventEnd": buildYourEventController.eventInfoModel.value.eventEnd ?? "",
+      "venue": buildYourEventController.eventInfoModel.value.venue ?? "",
+      "firstName":
+          buildYourEventController.contactInfoModel.value.firstName ?? "",
+      "lastName":
+          buildYourEventController.contactInfoModel.value.lastName ?? "",
+      "mobile": buildYourEventController.contactInfoModel.value.mobile ?? "",
+    };
+
+    CustomWidgets.showLoader();
+    await DioClient().post(ApiUrls.addSkippedSession, map).then((value) async {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<SessionInfoModel>.fromJson(
+          value.data,
+          (json) => SessionInfoModel.fromJson(json),
+        );
+        if (response.success ?? false) {
+          buildYourEventController.hitGetSessionsApi();
           SessionInfoModel sessionInfoModel =
               response.data ?? SessionInfoModel();
           buildYourEventController.sessionInfoModel.value = sessionInfoModel;
@@ -1111,74 +1185,97 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                     itemBuilder: (context, index) {
                       SessionInfoModel model =
                           buildYourEventController.sessionsList[index];
-                      return Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(15),
-                        margin: const EdgeInsets.only(bottom: 15),
-                        decoration: BoxDecoration(
-                            border: Border.all(color: pinkColor),
-                            borderRadius: BorderRadius.circular(5)),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                CustomText(
-                                  text: model.sessionName ?? "",
-                                  textColor: whiteColor,
-                                  textSize: 13,
-                                ),
-                                SizedBox(
-                                  width: 2.w,
-                                ),
-                                Image(
-                                  image: const AssetImage(
-                                      "assets/images/ic_star.png"),
-                                  height: 2.h,
-                                ),
-                                SizedBox(
-                                  width: 2.w,
-                                ),
-                                CustomText(
-                                  text:
-                                      "${(model.position ?? []).length} Positions",
-                                  textColor: pinkColor,
-                                  fontWeight: FontWeight.w300,
-                                  textSize: 12,
-                                ),
-                              ],
-                            ),
-                            SizedBox(
-                              height: 1.h,
-                            ),
-                            CustomText(
-                              text:
-                                  "Start from ${model.sessionStart ?? ""} - Ends at ${model.sessionEnd ?? ""}",
-                              textColor: whiteColor,
-                              fontWeight: FontWeight.w300,
-                              textSize: 10,
-                            ),
-                            SizedBox(
-                              height: 1.5.h,
-                            ),
-                            Row(
-                              children: [
-                                Image(
-                                  image: const AssetImage(
-                                      "assets/images/ic_edit_admin.png"),
-                                  height: 4.25.h,
-                                ),
-                                SizedBox(
-                                  width: 4.w,
-                                ),
-                                Image(
-                                  image: const AssetImage(
-                                      "assets/images/ic_delete_admin.png"),
-                                  height: 4.2.h,
-                                ),
-                              ],
-                            ),
-                          ],
+                      return InkWell(
+                        onTap: () {
+                          buildYourEventController.sessionInfoModel.value =
+                              model;
+                          buildYourEventController.positionDataList.clear();
+                          for (SessionPosition position
+                              in model.position ?? []) {
+                            buildYourEventController.positionDataList
+                                .addAll(position.positionData ?? []);
+                          }
+                          buildYourEventController.sessionIndex.value = 4;
+                        },
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(15),
+                          margin: const EdgeInsets.only(bottom: 15),
+                          decoration: BoxDecoration(
+                              border: Border.all(color: pinkColor),
+                              borderRadius: BorderRadius.circular(5)),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  CustomText(
+                                    text: model.sessionName ?? "",
+                                    textColor: whiteColor,
+                                    textSize: 13,
+                                  ),
+                                  SizedBox(
+                                    width: 2.w,
+                                  ),
+                                  Image(
+                                    image: const AssetImage(
+                                        "assets/images/ic_star.png"),
+                                    height: 2.h,
+                                  ),
+                                  SizedBox(
+                                    width: 2.w,
+                                  ),
+                                  CustomText(
+                                    text:
+                                        "${(model.position ?? []).length} Positions",
+                                    textColor: pinkColor,
+                                    fontWeight: FontWeight.w300,
+                                    textSize: 12,
+                                  ),
+                                ],
+                              ),
+                              SizedBox(
+                                height: 1.h,
+                              ),
+                              CustomText(
+                                text:
+                                    "Start from ${model.sessionStart ?? ""} - Ends at ${model.sessionEnd ?? ""}",
+                                textColor: whiteColor,
+                                fontWeight: FontWeight.w300,
+                                textSize: 10,
+                              ),
+                              SizedBox(
+                                height: 1.5.h,
+                              ),
+                              Row(
+                                children: [
+                                  InkWell(
+                                    onTap: () {
+                                      _showEditSessionDialog(model);
+                                    },
+                                    child: Image(
+                                      image: const AssetImage(
+                                          "assets/images/ic_edit_admin.png"),
+                                      height: 4.25.h,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: 4.w,
+                                  ),
+                                  InkWell(
+                                    onTap: () {
+                                      _showDeleteSessionDialog(model, index);
+                                    },
+                                    child: Image(
+                                      image: const AssetImage(
+                                          "assets/images/ic_delete_admin.png"),
+                                      height: 4.2.h,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       );
                     }),
@@ -1213,6 +1310,1212 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         ),
       ],
     );
+  }
+
+  void _showEditSessionDialog(SessionInfoModel model) {
+    sessionNameEditController.text = model.sessionName ?? "";
+    sessionStartDateEditController.text = model.sessionStart ?? "";
+    sessionEndDateEditController.text = model.sessionEnd ?? "";
+    sessionPointOfContactEditController.text = model.sessionContactPoint ?? "";
+    sessionContactPhoneEditController.text = model.mobile ?? "";
+    sessionCheckInLocationEditController.text = model.sessionLocation ?? "";
+
+    showDialog(
+      context: Get.context!,
+      builder: (_) => AlertDialog(
+        contentPadding: EdgeInsets.zero,
+        insetPadding: EdgeInsets.zero,
+        backgroundColor: Colors.black,
+        content: Container(
+          width: double.infinity,
+          height: 66.h,
+          margin: EdgeInsets.all(15),
+          decoration: BoxDecoration(
+              color: blackColor,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: pinkColor, width: 1)),
+          padding: EdgeInsets.all(15),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: CustomText(
+                    text: "Edit Session",
+                    textColor: whiteColor,
+                    textSize: 15,
+                  ),
+                ),
+                SizedBox(
+                  height: 1.h,
+                ),
+                CustomTextField(
+                  controller: sessionNameEditController,
+                  hintText: "Type here",
+                  heading: "Session name",
+                ),
+                SizedBox(
+                  height: 0.5.h,
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                        child: InkWell(
+                      onTap: () {
+                        _selectDateEditSession(context, true);
+                      },
+                      child: CustomTextField(
+                          enabled: false,
+                          controller: sessionStartDateEditController,
+                          heading: "Session Start",
+                          hintText: "Select Date",
+                          suffixIcon: "assets/images/ic_calender.png"),
+                    )),
+                    SizedBox(
+                      width: 3.w,
+                    ),
+                    Expanded(
+                        child: InkWell(
+                      onTap: () {
+                        _selectDateEditSession(context, false);
+                      },
+                      child: CustomTextField(
+                          enabled: false,
+                          controller: sessionEndDateEditController,
+                          heading: "Session End",
+                          hintText: "Select Date",
+                          suffixIcon: "assets/images/ic_calender.png"),
+                    )),
+                  ],
+                ),
+                SizedBox(
+                  height: 0.5.h,
+                ),
+                CustomTextField(
+                  controller: sessionPointOfContactEditController,
+                  heading: "Session Point Of Contact",
+                  hintText: "Type here",
+                  textInputAction: TextInputAction.next,
+                ),
+                SizedBox(
+                  height: 0.5.h,
+                ),
+                CustomTextField(
+                  controller: sessionContactPhoneEditController,
+                  heading: "Contact Phone",
+                  hintText: "Type here",
+                  textInputAction: TextInputAction.next,
+                  maxLength: 12,
+                ),
+                SizedBox(
+                  height: 0.5.h,
+                ),
+                CustomTextField(
+                  controller: sessionCheckInLocationEditController,
+                  heading: "Session Check-In Location",
+                  hintText: "Type here",
+                  textInputAction: TextInputAction.done,
+                ),
+                SizedBox(
+                  height: 2.h,
+                ),
+                SizedBox(
+                  height: 5.h,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: CustomButton(
+                          onTap: () {
+                            hitUpdateSessionApi(model);
+                          },
+                          color: pinkColor,
+                          title: 'Edit',
+                        ),
+                      ),
+                      SizedBox(
+                        width: 2.w,
+                      ),
+                      Expanded(
+                          child: CustomStrokeBtn(
+                        onTap: () {
+                          Get.back();
+                        },
+                        title: 'Cancel',
+                      ))
+                    ],
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showDeleteSessionDialog(SessionInfoModel model, int index) {
+    showDialog(
+      context: Get.context!,
+      builder: (_) => AlertDialog(
+        contentPadding: EdgeInsets.zero,
+        insetPadding: EdgeInsets.zero,
+        backgroundColor: Colors.black,
+        content: Container(
+          width: double.infinity,
+          height: 23.h,
+          margin: EdgeInsets.all(15),
+          decoration: BoxDecoration(
+              color: blackColor,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: pinkColor, width: 1)),
+          padding: EdgeInsets.all(15),
+          child: Column(
+            children: [
+              CustomText(
+                text: "Delete",
+                textColor: whiteColor,
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              CustomText(
+                text: "Are you sure you want to delete this session?",
+                textColor: whiteColor,
+                textAlign: TextAlign.center,
+                textSize: 12,
+              ),
+              SizedBox(
+                height: 2.5.h,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                      child: CustomButton(
+                          onTap: () async {
+                            Get.back();
+                            CustomWidgets.showLoader();
+                            await DioClient().patch(
+                                "${ApiUrls.deleteSession}/${model.sId ?? ""}",
+                                {}).then((value) async {
+                              Get.back();
+                              if (value != null) {
+                                buildYourEventController.sessionsList
+                                    .removeAt(index);
+                                buildYourEventController.sessionsList.refresh();
+                                buildYourEventController.hitGetSessionsApi(
+                                    hideLoader: true);
+                              }
+                            });
+                          },
+                          color: redColor,
+                          title: "Delete")),
+                  SizedBox(
+                    width: 4.w,
+                  ),
+                  Expanded(
+                      child: CustomStrokeBtn(
+                          onTap: () {
+                            Get.back();
+                          },
+                          title: "Cancel"))
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showUpdatePositionDialog(PositionInfoDataModel model, int index) {
+    positionStartDateEditController.text = model.startDate ?? "";
+    timeInEditController.text = model.timeIn ?? "";
+    timeEndEditController.text = model.timeOut ?? "";
+    quantityEditController.text = (model.quantity ?? 0).toString();
+    buildYourEventController.complexityEdit.value = model.complexity ?? "";
+
+    print(model.selectOption ?? "");
+
+    if ((model.selectOption ?? "").contains("lunch") ||
+        (model.selectOption ?? "").contains("Lunch")) {
+      buildYourEventController.radioOptionEdit.value = 0;
+    } else {
+      buildYourEventController.radioOptionEdit.value = 1;
+    }
+    buildYourEventController.attireEdit.value = model.attire ?? "";
+    additionalEditCommentController.text = model.additionalComments ?? "";
+
+    showDialog(
+      context: Get.context!,
+      builder: (_) => AlertDialog(
+        contentPadding: EdgeInsets.zero,
+        insetPadding: EdgeInsets.zero,
+        backgroundColor: Colors.black,
+        content: Obx(() {
+          return Container(
+            width: double.infinity,
+            height: 80.h,
+            margin: EdgeInsets.all(15),
+            decoration: BoxDecoration(
+                color: blackColor,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: pinkColor, width: 1)),
+            padding: const EdgeInsets.all(15),
+            child: Center(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 0.5.h,
+                    ),
+                    Center(
+                      child: CustomText(
+                        text: "Update Position",
+                        fontWeight: FontWeight.w400,
+                        textAlign: TextAlign.center,
+                        textColor: whiteColor,
+                        textSize: 14,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 1.5.h,
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(
+                          border: Border.all(color: pinkColor),
+                          borderRadius: BorderRadius.circular(5)),
+                      child: Row(
+                        children: [
+                          Image(
+                            image: const AssetImage(
+                              "assets/images/ic_search.png",
+                            ),
+                            color: pinkColor,
+                            height: 2.5.h,
+                          ),
+                          SizedBox(
+                            width: 2.w,
+                          ),
+                          Expanded(
+                            child: DropdownSearch<Positions>(
+                              filterFn: (user, filter) =>
+                                  user.userFilterByCreationDate(filter),
+                              asyncItems: (String filter) =>
+                                  onboardingController.getData(filter),
+                              itemAsString: (Positions u) => u.userAsString(),
+                              onChanged: (Positions? data) {
+                                buildYourEventController.positionData.value =
+                                    data ?? Positions();
+                              },
+                              selectedItem:
+                                  buildYourEventController.positionData.value,
+                              dropdownDecoratorProps: DropDownDecoratorProps(
+                                baseStyle: TextStyle(
+                                  color: whiteColor,
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 12.sp,
+                                ),
+                                dropdownSearchDecoration: InputDecoration(
+                                  border: InputBorder.none,
+                                  hintText: "Type here to search position...",
+                                  hintStyle: TextStyle(
+                                    color: whiteColor.withAlpha(90),
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 12.sp,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      height: 0.5.h,
+                    ),
+                    InkWell(
+                      onTap: () {
+                        _selectDatePositionEdit(context, true);
+                      },
+                      child: CustomTextField(
+                        heading: "Start Date  ",
+                        controller: positionStartDateEditController,
+                        hintText: "Type here...",
+                        suffixIcon: 'assets/images/ic_calender.png',
+                        textInputType: TextInputType.text,
+                        textInputAction: TextInputAction.next,
+                        enabled: false,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 0.5.h,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                            child: InkWell(
+                          onTap: () {
+                            _selectTimeEdit(context, true);
+                          },
+                          child: CustomTextField(
+                              controller: timeInEditController,
+                              enabled: false,
+                              heading: "Time In ",
+                              hintText: "Select Time",
+                              suffixIcon: "assets/images/ic_white_clock.png"),
+                        )),
+                        SizedBox(
+                          width: 3.w,
+                        ),
+                        Expanded(
+                            child: InkWell(
+                          onTap: () {
+                            _selectTimeEdit(context, false);
+                          },
+                          child: CustomTextField(
+                              controller: timeEndEditController,
+                              heading: "Time End ",
+                              enabled: false,
+                              hintText: "Select Time",
+                              suffixIcon: "assets/images/ic_white_clock.png"),
+                        )),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 0.5.h,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                            child: CustomTextField(
+                          controller: quantityEditController,
+                          heading: "Quantity",
+                          textInputType: TextInputType.number,
+                          hintText: "0",
+                        )),
+                        SizedBox(
+                          width: 3.w,
+                        ),
+                        Expanded(
+                            child: CustomDropdownButton(
+                          items: const ["None", "Low", "Medium", "High"],
+                          onChanged: (value) {
+                            buildYourEventController.complexityEdit.value =
+                                value ?? "";
+                          },
+                          heading: "Complexity",
+                          selectedValue:
+                              buildYourEventController.complexityEdit.value,
+                        )),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 0.5.h,
+                    ),
+                    CustomText(
+                      text: "Select An Option",
+                      textSize: 12,
+                      fontWeight: FontWeight.w300,
+                      textColor: whiteColor,
+                    ),
+                    SizedBox(
+                      height: 1.h,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: InkWell(
+                            onTap: () {
+                              buildYourEventController.radioOptionEdit.value =
+                                  0;
+                            },
+                            child: Row(
+                              children: [
+                                Container(
+                                    height: 2.2.h,
+                                    width: 2.2.h,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                            color: whiteColor, width: 1.5)),
+                                    child: Container(
+                                      height: 2.h,
+                                      width: 2.h,
+                                      decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: buildYourEventController
+                                                      .radioOptionEdit.value ==
+                                                  0
+                                              ? pinkColor
+                                              : Colors.transparent),
+                                    )),
+                                CustomText(
+                                  text: "  Launch Provided",
+                                  textSize: 12,
+                                  fontWeight: FontWeight.w300,
+                                  textColor: buildYourEventController
+                                              .radioOptionEdit.value ==
+                                          0
+                                      ? pinkColor
+                                      : whiteColor,
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 1.h,
+                        ),
+                        Expanded(
+                          child: InkWell(
+                            onTap: () {
+                              buildYourEventController.radioOptionEdit.value =
+                                  1;
+                            },
+                            child: Row(
+                              children: [
+                                Container(
+                                    height: 2.2.h,
+                                    width: 2.2.h,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                            color: whiteColor, width: 1.5)),
+                                    child: Container(
+                                      height: 2.h,
+                                      width: 2.h,
+                                      decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: buildYourEventController
+                                                      .radioOptionEdit.value ==
+                                                  1
+                                              ? pinkColor
+                                              : Colors.transparent),
+                                    )),
+                                CustomText(
+                                  text: "  1 Hour Walkaway",
+                                  textSize: 12,
+                                  fontWeight: FontWeight.w300,
+                                  textColor: buildYourEventController
+                                              .radioOptionEdit.value ==
+                                          1
+                                      ? pinkColor
+                                      : whiteColor,
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 0.5.h,
+                    ),
+                    CustomDropdownButton(
+                      items: const [
+                        "AV Black",
+                        "AV White",
+                      ],
+                      onChanged: (value) {
+                        buildYourEventController.attireEdit.value = value ?? "";
+                      },
+                      heading: "Attire",
+                      selectedValue: buildYourEventController.attireEdit.value,
+                    ),
+                    SizedBox(
+                      height: 0.5.h,
+                    ),
+                    CustomTextField(
+                      controller: additionalEditCommentController,
+                      heading: "Additional Comment",
+                      hintText: "Type here...",
+                      textInputAction: TextInputAction.next,
+                      maxLength: 10,
+                    ),
+                    SizedBox(
+                      height: 1.5.h,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomButton(
+                              onTap: () {
+                                Get.back();
+                                hitUpdatePositionApi(model, index);
+                              },
+                              color: pinkColor,
+                              title: "Update Position"),
+                        ),
+                        SizedBox(
+                          width: 2.w,
+                        ),
+                        Expanded(
+                          child: CustomStrokeBtn(
+                              onTap: () {
+                                Get.back();
+                              },
+                              title: "Cancel"),
+                        ),
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+
+  hitUpdatePositionApi(PositionInfoDataModel model, int index) async {
+    if ((buildYourEventController.positionData.value.sId ?? "").isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please select position");
+      return;
+    }
+    if (positionStartDateEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please select start date");
+      return;
+    }
+    if (timeInEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please select time in");
+      return;
+    }
+    if (timeEndEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please select time end");
+      return;
+    }
+    if (quantityEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter quantity");
+      return;
+    }
+    if (additionalEditCommentController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter additional comment");
+      return;
+    }
+
+    String startDate = DateFormat('yyyy-MM-dd').format(
+        DateFormat('MMM dd, yyyy')
+            .parse(positionStartDateEditController.text.trim()));
+    String timeIn = CustomWidgets.combineDateAndTime(
+        startDate, timeInEditController.text.toString());
+    String timeOut = CustomWidgets.combineDateAndTime(
+        startDate, timeEndEditController.text.toString());
+
+    var map = {
+      "id": model.sId ?? "",
+      "positionId": buildYourEventController.positionData.value.sId ?? "",
+      "positionName":
+          buildYourEventController.positionData.value.positionName ?? "",
+      "startDate": startDate,
+      "timeIn": timeIn,
+      "timeOut": timeOut,
+      "quantity": int.parse(quantityEditController.text.trim()),
+      "complexity": buildYourEventController.complexityEdit.value.toLowerCase(),
+      "selectOption": buildYourEventController.radioOptionEdit.value == 0
+          ? "lunch provided"
+          : "1 hour walk away",
+      "additionalComments": additionalEditCommentController.text.trim(),
+      "attire": buildYourEventController.attireEdit.value
+    };
+
+    CustomWidgets.showLoader();
+    await DioClient()
+        .put(
+            "${ApiUrls.updatePosition}/${buildYourEventController.sessionInfoModel.value.sId}",
+            map)
+        .then((value) async {
+      Get.back();
+      if (value != null) {
+        CustomWidgets.successSnackBar(content: "Position updated");
+        model.positionName =
+            buildYourEventController.positionData.value.positionName ?? "";
+        model.startDate = positionStartDateEditController.text.trim();
+        model.timeIn = timeInEditController.text.trim();
+        model.timeOut = timeEndEditController.text.trim();
+        model.quantity = int.parse(quantityEditController.text.trim());
+        model.complexity = buildYourEventController.complexityEdit.value;
+        model.selectOption = buildYourEventController.radioOptionEdit.value == 0
+            ? "Lunch Provided"
+            : "1 Hour Walkaway";
+        model.additionalComments = additionalEditCommentController.text.trim();
+        model.attire = buildYourEventController.attireEdit.value;
+        buildYourEventController.positionDataList[index] = model;
+        buildYourEventController.positionDataList.refresh();
+        buildYourEventController.hitGetSessionsApi(hideLoader: true);
+      }
+    });
+  }
+
+  void _showDeletePositionDialog(PositionInfoDataModel model, int index) {
+    showDialog(
+      context: Get.context!,
+      builder: (_) => AlertDialog(
+        contentPadding: EdgeInsets.zero,
+        insetPadding: EdgeInsets.zero,
+        backgroundColor: Colors.black,
+        content: Container(
+          width: double.infinity,
+          height: 24.h,
+          margin: EdgeInsets.all(15),
+          decoration: BoxDecoration(
+              color: blackColor,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: pinkColor, width: 1)),
+          padding: EdgeInsets.all(15),
+          child: Column(
+            children: [
+              CustomText(
+                text: "Delete",
+                textColor: whiteColor,
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              CustomText(
+                text: "Are you sure you want to delete this position?",
+                textColor: whiteColor,
+                textAlign: TextAlign.center,
+                textSize: 12,
+              ),
+              SizedBox(
+                height: 2.5.h,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                      child: CustomButton(
+                          onTap: () async {
+                            Get.back();
+                            CustomWidgets.showLoader();
+                            await DioClient().patch(
+                                "${ApiUrls.deletePosition}/${buildYourEventController.sessionInfoModel.value.sId ?? ""}",
+                                {
+                                  "positionId": model.positionId ?? "",
+                                  "id": model.sId ?? ""
+                                }).then((value) async {
+                              Get.back();
+                              if (value != null) {
+                                buildYourEventController.positionDataList
+                                    .removeAt(index);
+                                buildYourEventController.positionDataList
+                                    .refresh();
+                                buildYourEventController.hitGetSessionsApi(
+                                    hideLoader: true);
+                              }
+                            });
+                          },
+                          color: redColor,
+                          title: "Delete")),
+                  SizedBox(
+                    width: 4.w,
+                  ),
+                  Expanded(
+                      child: CustomStrokeBtn(
+                          onTap: () {
+                            Get.back();
+                          },
+                          title: "Cancel"))
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  DateTime selectedDateEditSession = DateTime.now();
+
+  Future<void> _selectDateEditSession(
+      BuildContext context, bool fromDate) async {
+    final DateTime? picked = await showDatePicker(
+        context: context,
+        initialDate: DateTime.now(),
+        firstDate: selectedDate,
+        lastDate: endDate);
+    if (picked != null && picked != selectedDateEditSession) {
+      setState(() {
+        selectedDateEditSession = picked;
+        if (fromDate) {
+          sessionStartDateEditController.text =
+              CustomWidgets.formattedStringDate(
+                  selectedDateEditSession.toIso8601String());
+        } else {
+          sessionEndDateEditController.text = CustomWidgets.formattedStringDate(
+              selectedDateEditSession.toIso8601String());
+        }
+      });
+    }
+  }
+
+  viewAllPositionsForSessionWidget() {
+    return Column(
+      children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(15),
+          decoration: BoxDecoration(
+              border: Border.all(color: const Color(0xffD175B6)),
+              borderRadius: BorderRadius.circular(5)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 0.5.h,
+              ),
+              Stack(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Center(
+                        child: CustomText(
+                          text: buildYourEventController
+                                  .sessionInfoModel.value.sessionName ??
+                              "",
+                          fontWeight: FontWeight.w400,
+                          textAlign: TextAlign.center,
+                          textColor: whiteColor,
+                          textSize: 14,
+                        ),
+                      ),
+                    ],
+                  ),
+                  InkWell(
+                    onTap: () {
+                      buildYourEventController.sessionIndex.value = 1;
+                    },
+                    child: Image(
+                      image: const AssetImage("assets/images/ic_back.png"),
+                      height: 4.h,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 1.5.h,
+              ),
+              CustomText(
+                text: "Positions",
+                fontWeight: FontWeight.w400,
+                textAlign: TextAlign.center,
+                textColor: whiteColor,
+                textSize: 14,
+              ),
+              SizedBox(
+                height: 0.5.h,
+              ),
+              ListView.builder(
+                  physics: const NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  itemCount: buildYourEventController.positionDataList.length,
+                  itemBuilder: (context, index) {
+                    PositionInfoDataModel model =
+                        buildYourEventController.positionDataList[index];
+                    return Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(10),
+                      margin: const EdgeInsets.only(bottom: 8),
+                      decoration: BoxDecoration(
+                          border: Border.all(color: whiteColor),
+                          borderRadius: BorderRadius.circular(5)),
+                      child: Column(
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              bool isExpand = model.isExpand ?? false;
+                              isExpand = !isExpand;
+                              model.isExpand = isExpand;
+                              buildYourEventController.positionDataList
+                                  .refresh();
+                            },
+                            child: Row(
+                              children: [
+                                Expanded(
+                                    child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    CustomText(
+                                      text: model.positionName ?? "",
+                                      textColor: whiteColor,
+                                      textSize: 10,
+                                    ),
+                                    CustomText(
+                                      text:
+                                          "${model.startDate ?? ""} ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeIn ?? ""), "hh:mm a")} - ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeOut ?? ""), "hh:mm a")}",
+                                      textColor: whiteColor,
+                                      textSize: 8,
+                                    )
+                                  ],
+                                )),
+                                Expanded(
+                                    child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    Column(
+                                      children: [
+                                        Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Info: ",
+                                              textColor:
+                                                  whiteColor.withAlpha(90),
+                                              textSize: 8,
+                                            ),
+                                            CustomText(
+                                              text: model.selectOption ?? "",
+                                              textColor: whiteColor,
+                                              textSize: 8,
+                                            )
+                                          ],
+                                        ),
+                                        Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Quantity: ",
+                                              textColor:
+                                                  whiteColor.withAlpha(90),
+                                              textSize: 8,
+                                            ),
+                                            CustomText(
+                                              text:
+                                                  "${model.quantity ?? 0} Seats",
+                                              textColor: whiteColor,
+                                              textSize: 8,
+                                            )
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(
+                                      width: 2.w,
+                                    ),
+                                    Transform.rotate(
+                                      angle: (model.isExpand ?? false)
+                                          ? -80 * math.pi / 80
+                                          : 0,
+                                      child: Image(
+                                        image: const AssetImage(
+                                            'assets/images/ic_arrow_down.png'),
+                                        height: 3.h,
+                                      ),
+                                    )
+                                  ],
+                                )),
+                              ],
+                            ),
+                          ),
+                          Visibility(
+                              visible: model.isExpand ?? false,
+                              child: Column(
+                                children: [
+                                  Divider(
+                                    color: pinkColor,
+                                    height: 2.h,
+                                  ),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Date Start: ",
+                                              textColor: pinkColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                            CustomText(
+                                              text: model.startDate ?? "",
+                                              textColor: whiteColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.end,
+                                          children: [
+                                            InkWell(
+                                              onTap: () {
+                                                for (Positions position
+                                                    in onboardingController
+                                                        .positionsList) {
+                                                  if (position.sId ==
+                                                      model.positionId) {
+                                                    buildYourEventController
+                                                        .positionData
+                                                        .value = position;
+                                                  }
+                                                }
+                                                _showUpdatePositionDialog(
+                                                    model, index);
+                                              },
+                                              child: Image(
+                                                image: const AssetImage(
+                                                    "assets/images/ic_edit_admin.png"),
+                                                height: 3.h,
+                                              ),
+                                            ),
+                                            SizedBox(
+                                              width: 2.w,
+                                            ),
+                                            InkWell(
+                                              onTap: () {
+                                                _showDeletePositionDialog(
+                                                    model, index);
+                                              },
+                                              child: Image(
+                                                image: const AssetImage(
+                                                    "assets/images/ic_delete_admin.png"),
+                                                height: 3.h,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Divider(
+                                    color: pinkColor,
+                                    height: 2.h,
+                                  ),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Time In: ",
+                                              textColor: pinkColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                            CustomText(
+                                              text: CustomWidgets
+                                                  .formattedStringDateTimeWithFormatIOS(
+                                                      (model.timeIn ?? ""),
+                                                      "hh:mm a"),
+                                              textColor: whiteColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Time Out: ",
+                                              textColor: pinkColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                            CustomText(
+                                              text: CustomWidgets
+                                                  .formattedStringDateTimeWithFormatIOS(
+                                                      (model.timeOut ?? ""),
+                                                      "hh:mm a"),
+                                              textColor: whiteColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Divider(
+                                    color: pinkColor,
+                                    height: 2.h,
+                                  ),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Complexity: ",
+                                              textColor: pinkColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                            CustomText(
+                                              text: model.complexity ?? "",
+                                              textColor: whiteColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Attire: ",
+                                              textColor: pinkColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                            CustomText(
+                                              text: model.attire ?? "",
+                                              textColor: whiteColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Divider(
+                                    color: pinkColor,
+                                    height: 2.h,
+                                  ),
+                                  Row(
+                                    children: [
+                                      CustomText(
+                                        text: "Info: ",
+                                        textColor: pinkColor,
+                                        textSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      CustomText(
+                                        text: model.selectOption ?? "",
+                                        textColor: whiteColor,
+                                        textSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ],
+                                  ),
+                                  Divider(
+                                    color: pinkColor,
+                                    height: 2.h,
+                                  ),
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      CustomText(
+                                        text: "Comment: ",
+                                        textColor: pinkColor,
+                                        textSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      Expanded(
+                                        child: CustomText(
+                                          text: model.additionalComments ?? "",
+                                          textColor: whiteColor,
+                                          textSize: 10,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ))
+                        ],
+                      ),
+                    );
+                  }),
+              SizedBox(
+                height: 2.h,
+              ),
+              Center(
+                child: SizedBox(
+                  width: 25.h,
+                  child: CustomButton(
+                      onTap: () {
+                        buildYourEventController.sessionIndex.value = 2;
+                      },
+                      color: pinkColor,
+                      title: "Add Position"),
+                ),
+              )
+            ],
+          ),
+        ),
+        SizedBox(
+          height: 3.h,
+        ),
+      ],
+    );
+  }
+
+  hitUpdateSessionApi(SessionInfoModel model) async {
+    if (sessionNameEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter session name");
+      return;
+    }
+    if (sessionStartDateEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please select start date");
+      return;
+    }
+    if (sessionEndDateEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please select end date");
+      return;
+    }
+    if (sessionPointOfContactEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(
+          content: "Please enter session point of contact");
+      return;
+    }
+    if (sessionContactPhoneEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter contact phone");
+      return;
+    }
+    if (sessionContactPhoneEditController.text.length < 10) {
+      CustomWidgets.errorSnackBar(content: "Please enter valid contact phone");
+      return false;
+    }
+    if (sessionCheckInLocationEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(
+          content: "Please enter session check in location");
+      return;
+    }
+
+    String startDate = DateFormat('yyyy-MM-dd').format(
+        DateFormat('MMM dd, yyyy')
+            .parse(sessionStartDateEditController.text.trim()));
+    String endDate = DateFormat('yyyy-MM-dd').format(DateFormat('MMM dd, yyyy')
+        .parse(sessionEndDateEditController.text.trim()));
+
+    var map = {
+      "sessionName": sessionNameEditController.text.trim(),
+      "sessionStart": startDate,
+      "sessionEnd": endDate,
+      "sessionContactPoint": sessionPointOfContactEditController.text.trim(),
+      "mobile": sessionContactPhoneEditController.text.trim(),
+      "sessionLocation": sessionCheckInLocationEditController.text.trim()
+    };
+
+    CustomWidgets.showLoader();
+    await DioClient()
+        .put("${ApiUrls.updateSessionData}/${model.sId ?? ""}", map)
+        .then((value) async {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<SessionInfoModel>.fromJson(
+          value.data,
+          (json) => SessionInfoModel.fromJson(json),
+        );
+        if (response.success ?? false) {
+          Get.back();
+          buildYourEventController.hitGetSessionsApi();
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
   }
 
   addPositionWidget() {
@@ -1286,7 +2589,6 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               SizedBox(
                 height: 1.5.h,
               ),
-
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 decoration: BoxDecoration(
@@ -1315,6 +2617,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                           buildYourEventController.positionData.value =
                               data ?? Positions();
                         },
+                        selectedItem:
+                            buildYourEventController.positionData.value,
                         dropdownDecoratorProps: DropDownDecoratorProps(
                           baseStyle: TextStyle(
                             color: whiteColor,
@@ -1618,8 +2922,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
     final DateTime? picked = await showDatePicker(
         context: context,
         initialDate: DateTime.now(),
-        firstDate: selectedDate,
-        lastDate: endDate);
+        firstDate: selectedDateSession,
+        lastDate: selectedDateSessionEnd);
     if (picked != null && picked != selectedDatePosition) {
       setState(() {
         selectedDatePosition = picked;
@@ -1629,6 +2933,31 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         } else {
           positionStartDateController.text = CustomWidgets.formattedStringDate(
               selectedDatePosition.toIso8601String());
+        }
+      });
+    }
+  }
+
+  DateTime selectedDatePositionEdit = DateTime.now();
+
+  Future<void> _selectDatePositionEdit(
+      BuildContext context, bool fromDate) async {
+    final DateTime? picked = await showDatePicker(
+        context: context,
+        initialDate: DateTime.now(),
+        firstDate: selectedDate,
+        lastDate: endDate);
+    if (picked != null && picked != selectedDatePositionEdit) {
+      setState(() {
+        selectedDatePositionEdit = picked;
+        if (fromDate) {
+          positionStartDateEditController.text =
+              CustomWidgets.formattedStringDate(
+                  selectedDatePositionEdit.toIso8601String());
+        } else {
+          positionStartDateEditController.text =
+              CustomWidgets.formattedStringDate(
+                  selectedDatePositionEdit.toIso8601String());
         }
       });
     }
@@ -1656,6 +2985,32 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
           timeInController.text = _formatTimeOfDay(selectedTime);
         } else {
           timeEndController.text = _formatTimeOfDay(selectedTime);
+        }
+      });
+    }
+  }
+
+  TimeOfDay selectedTimeEdit = TimeOfDay.now();
+
+  Future<void> _selectTimeEdit(BuildContext context, bool isFromIn) async {
+    final TimeOfDay? pickedTime = await showTimePicker(
+        context: context,
+        initialTime: selectedTime,
+        builder: (BuildContext? context, Widget? child) {
+          return MediaQuery(
+            data:
+                MediaQuery.of(context!).copyWith(alwaysUse24HourFormat: false),
+            child: child!,
+          );
+        });
+    if (pickedTime != null && pickedTime != selectedTimeEdit) {
+      setState(() {
+        selectedTimeEdit = pickedTime;
+
+        if (isFromIn) {
+          timeInEditController.text = _formatTimeOfDay(selectedTimeEdit);
+        } else {
+          timeEndEditController.text = _formatTimeOfDay(selectedTimeEdit);
         }
       });
     }
@@ -1690,22 +3045,29 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
       return;
     }
     if (additionalCommentController.text.trim().isEmpty) {
-      CustomWidgets.errorSnackBar(content: "Please enter addition comment");
+      CustomWidgets.errorSnackBar(content: "Please enter additional comment");
       return;
     }
+    String startDate = DateFormat('yyyy-MM-dd').format(
+        DateFormat('MMM dd, yyyy')
+            .parse(positionStartDateController.text.trim()));
+    String timeIn = CustomWidgets.combineDateAndTime(
+        startDate, timeInController.text.toString());
+    String timeOut = CustomWidgets.combineDateAndTime(
+        startDate, timeEndController.text.toString());
 
     var map = {
       "positionId": buildYourEventController.positionData.value.sId ?? "",
       "positionName":
           buildYourEventController.positionData.value.positionName ?? "",
-      "startDate": positionStartDateController.text.trim(),
-      "timeIn": timeInController.text.trim(),
-      "timeOut": timeEndController.text.trim(),
+      "startDate": startDate,
+      "timeIn": timeIn,
+      "timeOut": timeOut,
       "quantity": int.parse(quantityController.text.trim()),
       "complexity": buildYourEventController.complexity.value.toLowerCase(),
       "selectOption": buildYourEventController.radioOption.value == 0
           ? "lunch provided"
-          : "1 hour walkaway",
+          : "1 hour walk away",
       "additionalComments": additionalCommentController.text.trim(),
       "attire": buildYourEventController.attire.value
     };
@@ -1732,6 +3094,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
           }
 
           buildYourEventController.sessionIndex.value = 3;
+          buildYourEventController.hitGetSessionsApi(hideLoader: true);
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -1812,264 +3175,321 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                           borderRadius: BorderRadius.circular(5)),
                       child: Column(
                         children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                  child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  CustomText(
-                                    text: model.positionName ?? "",
-                                    textColor: whiteColor,
-                                    textSize: 10,
-                                  ),
-                                  CustomText(
-                                    text:
-                                        "${model.startDate ?? ""} ${model.timeIn ?? ""} - ${model.timeOut ?? ""}",
-                                    textColor: whiteColor,
-                                    textSize: 8,
-                                  )
-                                ],
-                              )),
-                              Expanded(
-                                  child: Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Column(
-                                    children: [
-                                      Row(
-                                        children: [
-                                          CustomText(
-                                            text: "Info: ",
-                                            textColor: whiteColor.withAlpha(90),
-                                            textSize: 8,
-                                          ),
-                                          CustomText(
-                                            text: model.selectOption ?? "",
-                                            textColor: whiteColor,
-                                            textSize: 8,
-                                          )
-                                        ],
-                                      ),
-                                      Row(
-                                        children: [
-                                          CustomText(
-                                            text: "Quantity: ",
-                                            textColor: whiteColor.withAlpha(90),
-                                            textSize: 8,
-                                          ),
-                                          CustomText(
-                                            text:
-                                                "${model.quantity ?? 0} Seats",
-                                            textColor: whiteColor,
-                                            textSize: 8,
-                                          )
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(
-                                    width: 2.w,
-                                  ),
-                                  Image(
-                                    image: const AssetImage(
-                                        'assets/images/ic_arrow_down.png'),
-                                    height: 3.h,
-                                  )
-                                ],
-                              )),
-                            ],
-                          ),
-                          index != 0
-                              ? Container()
-                              : Column(
+                          InkWell(
+                            onTap: () {
+                              bool isExpand = model.isExpand ?? false;
+                              isExpand = !isExpand;
+                              model.isExpand = isExpand;
+                              buildYourEventController.positionDataList
+                                  .refresh();
+                            },
+                            child: Row(
+                              children: [
+                                Expanded(
+                                    child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Divider(
-                                      color: pinkColor,
-                                      height: 2.h,
+                                    CustomText(
+                                      text: model.positionName ?? "",
+                                      textColor: whiteColor,
+                                      textSize: 10,
                                     ),
-                                    Row(
+                                    CustomText(
+                                      text:
+                                          "${model.startDate ?? ""} ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeIn ?? ""), "hh:mm a")} - ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeOut ?? ""), "hh:mm a")}",
+                                      textColor: whiteColor,
+                                      textSize: 8,
+                                    )
+                                  ],
+                                )),
+                                Expanded(
+                                    child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    Column(
                                       children: [
-                                        Expanded(
-                                          child: Row(
-                                            children: [
-                                              CustomText(
-                                                text: "Date Start: ",
-                                                textColor: pinkColor,
-                                                textSize: 10,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                              CustomText(
-                                                text: model.startDate ?? "",
-                                                textColor: whiteColor,
-                                                textSize: 10,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                            ],
-                                          ),
+                                        Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Info: ",
+                                              textColor:
+                                                  whiteColor.withAlpha(90),
+                                              textSize: 8,
+                                            ),
+                                            CustomText(
+                                              text: model.selectOption ?? "",
+                                              textColor: whiteColor,
+                                              textSize: 8,
+                                            )
+                                          ],
                                         ),
-                                        Expanded(
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.end,
-                                            children: [
-                                              Image(
+                                        Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Quantity: ",
+                                              textColor:
+                                                  whiteColor.withAlpha(90),
+                                              textSize: 8,
+                                            ),
+                                            CustomText(
+                                              text:
+                                                  "${model.quantity ?? 0} Seats",
+                                              textColor: whiteColor,
+                                              textSize: 8,
+                                            )
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(
+                                      width: 2.w,
+                                    ),
+                                    Transform.rotate(
+                                      angle: (model.isExpand ?? false)
+                                          ? -80 * math.pi / 80
+                                          : 0,
+                                      child: Image(
+                                        image: const AssetImage(
+                                            'assets/images/ic_arrow_down.png'),
+                                        height: 3.h,
+                                      ),
+                                    )
+                                  ],
+                                )),
+                              ],
+                            ),
+                          ),
+                          Visibility(
+                              visible: model.isExpand ?? false,
+                              child: Column(
+                                children: [
+                                  Divider(
+                                    color: pinkColor,
+                                    height: 2.h,
+                                  ),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Date Start: ",
+                                              textColor: pinkColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                            CustomText(
+                                              text: model.startDate ?? "",
+                                              textColor: whiteColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.end,
+                                          children: [
+                                            InkWell(
+                                              onTap: () {
+                                                for (Positions position
+                                                    in onboardingController
+                                                        .positionsList) {
+                                                  if (position.sId ==
+                                                      model.positionId) {
+                                                    buildYourEventController
+                                                        .positionData
+                                                        .value = position;
+                                                  }
+                                                }
+                                                _showUpdatePositionDialog(
+                                                    model, index);
+                                              },
+                                              child: Image(
                                                 image: const AssetImage(
                                                     "assets/images/ic_edit_admin.png"),
                                                 height: 3.h,
                                               ),
-                                              SizedBox(
-                                                width: 2.w,
-                                              ),
-                                              Image(
+                                            ),
+                                            SizedBox(
+                                              width: 2.w,
+                                            ),
+                                            InkWell(
+                                              onTap: () {
+                                                _showDeletePositionDialog(
+                                                    model, index);
+                                              },
+                                              child: Image(
                                                 image: const AssetImage(
                                                     "assets/images/ic_delete_admin.png"),
                                                 height: 3.h,
                                               ),
-                                            ],
-                                          ),
+                                            ),
+                                          ],
                                         ),
-                                      ],
-                                    ),
-                                    Divider(
-                                      color: pinkColor,
-                                      height: 2.h,
-                                    ),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Row(
-                                            children: [
-                                              CustomText(
-                                                text: "Time In: ",
-                                                textColor: pinkColor,
-                                                textSize: 10,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                              CustomText(
-                                                text: model.timeIn ?? "",
-                                                textColor: whiteColor,
-                                                textSize: 10,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                            ],
-                                          ),
+                                      ),
+                                    ],
+                                  ),
+                                  Divider(
+                                    color: pinkColor,
+                                    height: 2.h,
+                                  ),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Time In: ",
+                                              textColor: pinkColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                            CustomText(
+                                              text: CustomWidgets
+                                                  .formattedStringDateTimeWithFormatIOS(
+                                                      (model.timeIn ?? ""),
+                                                      "hh:mm a"),
+                                              textColor: whiteColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ],
                                         ),
-                                        Expanded(
-                                          child: Row(
-                                            children: [
-                                              CustomText(
-                                                text: "Time Out: ",
-                                                textColor: pinkColor,
-                                                textSize: 10,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                              CustomText(
-                                                text: model.timeOut ?? "",
-                                                textColor: whiteColor,
-                                                textSize: 10,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                            ],
-                                          ),
+                                      ),
+                                      Expanded(
+                                        child: Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Time Out: ",
+                                              textColor: pinkColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                            CustomText(
+                                              text: CustomWidgets
+                                                  .formattedStringDateTimeWithFormatIOS(
+                                                      (model.timeOut ?? ""),
+                                                      "hh:mm a"),
+                                              textColor: whiteColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ],
                                         ),
-                                      ],
-                                    ),
-                                    Divider(
-                                      color: pinkColor,
-                                      height: 2.h,
-                                    ),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Row(
-                                            children: [
-                                              CustomText(
-                                                text: "Complexity: ",
-                                                textColor: pinkColor,
-                                                textSize: 10,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                              CustomText(
-                                                text: model.complexity ?? "",
-                                                textColor: whiteColor,
-                                                textSize: 10,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                            ],
-                                          ),
+                                      ),
+                                    ],
+                                  ),
+                                  Divider(
+                                    color: pinkColor,
+                                    height: 2.h,
+                                  ),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Complexity: ",
+                                              textColor: pinkColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                            CustomText(
+                                              text: model.complexity ?? "",
+                                              textColor: whiteColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ],
                                         ),
-                                        Expanded(
-                                          child: Row(
-                                            children: [
-                                              CustomText(
-                                                text: "Attire: ",
-                                                textColor: pinkColor,
-                                                textSize: 10,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                              CustomText(
-                                                text: model.attire ?? "",
-                                                textColor: whiteColor,
-                                                textSize: 10,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                            ],
-                                          ),
+                                      ),
+                                      Expanded(
+                                        child: Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Attire: ",
+                                              textColor: pinkColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                            CustomText(
+                                              text: model.attire ?? "",
+                                              textColor: whiteColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ],
                                         ),
-                                      ],
-                                    ),
-                                    Divider(
-                                      color: pinkColor,
-                                      height: 2.h,
-                                    ),
-                                    Row(
-                                      children: [
-                                        CustomText(
-                                          text: "Info: ",
-                                          textColor: pinkColor,
-                                          textSize: 10,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                        CustomText(
-                                          text: model.selectOption ?? "",
+                                      ),
+                                    ],
+                                  ),
+                                  Divider(
+                                    color: pinkColor,
+                                    height: 2.h,
+                                  ),
+                                  Row(
+                                    children: [
+                                      CustomText(
+                                        text: "Info: ",
+                                        textColor: pinkColor,
+                                        textSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      CustomText(
+                                        text: model.selectOption ?? "",
+                                        textColor: whiteColor,
+                                        textSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ],
+                                  ),
+                                  Divider(
+                                    color: pinkColor,
+                                    height: 2.h,
+                                  ),
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      CustomText(
+                                        text: "Comment: ",
+                                        textColor: pinkColor,
+                                        textSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      Expanded(
+                                        child: CustomText(
+                                          text: model.additionalComments ?? "",
                                           textColor: whiteColor,
                                           textSize: 10,
                                           fontWeight: FontWeight.w400,
                                         ),
-                                      ],
-                                    ),
-                                    Divider(
-                                      color: pinkColor,
-                                      height: 2.h,
-                                    ),
-                                    Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        CustomText(
-                                          text: "Comment: ",
-                                          textColor: pinkColor,
-                                          textSize: 10,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                        Expanded(
-                                          child: CustomText(
-                                            text:
-                                                model.additionalComments ?? "",
-                                            textColor: whiteColor,
-                                            textSize: 10,
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                )
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ))
                         ],
                       ),
                     );
-                  })
+                  }),
+              SizedBox(
+                height: 2.h,
+              ),
+              Center(
+                child: SizedBox(
+                  width: 25.h,
+                  child: CustomButton(
+                      onTap: () {
+                        buildYourEventController.sessionIndex.value = 2;
+                      },
+                      color: pinkColor,
+                      title: "Add Position"),
+                ),
+              )
             ],
           ),
         ),
@@ -2083,126 +3503,151 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
   page4() {
     return Obx(() {
       return buildYourEventController.sessionIndex.value == 4
-          ? Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(15),
-              decoration: BoxDecoration(
-                  border: Border.all(color: const Color(0xffD175B6)),
-                  borderRadius: BorderRadius.circular(5)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Stack(
-                    children: [
-                      InkWell(
-                        onTap: () {
-                          buildYourEventController.sessionIndex.value = 3;
-                        },
-                        child: Image(
-                          image: const AssetImage("assets/images/ic_back.png"),
-                          height: 4.h,
+          ? SingleChildScrollView(
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(15),
+                decoration: BoxDecoration(
+                    border: Border.all(color: const Color(0xffD175B6)),
+                    borderRadius: BorderRadius.circular(5)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Stack(
+                      children: [
+                        InkWell(
+                          onTap: () {
+                            buildYourEventController.sessionIndex.value = 3;
+                          },
+                          child: Image(
+                            image:
+                                const AssetImage("assets/images/ic_back.png"),
+                            height: 4.h,
+                          ),
                         ),
-                      ),
-                      Center(
-                        child: CustomText(
-                          text: "Session Name",
-                          fontWeight: FontWeight.w300,
-                          textAlign: TextAlign.center,
-                          textColor: whiteColor,
-                          textSize: 14,
+                        Center(
+                          child: CustomText(
+                            text: buildYourEventController
+                                    .sessionInfoModel.value.sessionName ??
+                                "",
+                            fontWeight: FontWeight.w300,
+                            textAlign: TextAlign.center,
+                            textColor: whiteColor,
+                            textSize: 14,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 2.h,
-                  ),
-                  ListView.builder(
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemCount: 3,
-                      itemBuilder: (context, index) {
-                        return Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(10),
-                          margin: const EdgeInsets.only(bottom: 8),
-                          decoration: BoxDecoration(
-                              border: Border.all(color: whiteColor),
-                              borderRadius: BorderRadius.circular(5)),
-                          child: Column(
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                      child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                      ],
+                    ),
+                    SizedBox(
+                      height: 2.h,
+                    ),
+                    ListView.builder(
+                        physics: const NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        itemCount:
+                            buildYourEventController.positionDataList.length,
+                        itemBuilder: (context, index) {
+                          PositionInfoDataModel model =
+                              buildYourEventController.positionDataList[index];
+                          return Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(10),
+                            margin: const EdgeInsets.only(bottom: 8),
+                            decoration: BoxDecoration(
+                                border: Border.all(color: whiteColor),
+                                borderRadius: BorderRadius.circular(5)),
+                            child: Column(
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    bool isExpand = model.isExpand ?? false;
+                                    isExpand = !isExpand;
+                                    model.isExpand = isExpand;
+                                    buildYourEventController.positionDataList
+                                        .refresh();
+                                  },
+                                  child: Row(
                                     children: [
-                                      CustomText(
-                                        text: "Position Name",
-                                        textColor: whiteColor,
-                                        textSize: 10,
-                                      ),
-                                      CustomText(
-                                        text: "Jan 14, 2024 12:00 pm - 2:30 pm",
-                                        textColor: whiteColor,
-                                        textSize: 8,
-                                      )
-                                    ],
-                                  )),
-                                  Expanded(
-                                      child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      Column(
+                                      Expanded(
+                                          child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
-                                          Row(
-                                            children: [
-                                              CustomText(
-                                                text: "Info: ",
-                                                textColor:
-                                                    whiteColor.withAlpha(90),
-                                                textSize: 8,
-                                              ),
-                                              CustomText(
-                                                text: "LP default",
-                                                textColor: whiteColor,
-                                                textSize: 8,
-                                              )
-                                            ],
+                                          CustomText(
+                                            text: model.positionName ?? "",
+                                            textColor: whiteColor,
+                                            textSize: 10,
                                           ),
-                                          Row(
-                                            children: [
-                                              CustomText(
-                                                text: "Quantity: ",
-                                                textColor:
-                                                    whiteColor.withAlpha(90),
-                                                textSize: 8,
-                                              ),
-                                              CustomText(
-                                                text: "20 Seats",
-                                                textColor: whiteColor,
-                                                textSize: 8,
-                                              )
-                                            ],
-                                          ),
+                                          CustomText(
+                                            text:
+                                                "${model.startDate ?? ""} ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeIn ?? ""), "hh:mm a")} - ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeOut ?? ""), "hh:mm a")}",
+                                            textColor: whiteColor,
+                                            textSize: 8,
+                                          )
                                         ],
-                                      ),
-                                      SizedBox(
-                                        width: 2.w,
-                                      ),
-                                      Image(
-                                        image: const AssetImage(
-                                            'assets/images/ic_arrow_down.png'),
-                                        height: 3.h,
-                                      )
+                                      )),
+                                      Expanded(
+                                          child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.end,
+                                        children: [
+                                          Column(
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  CustomText(
+                                                    text: "Info: ",
+                                                    textColor: whiteColor
+                                                        .withAlpha(90),
+                                                    textSize: 8,
+                                                  ),
+                                                  CustomText(
+                                                    text: model.selectOption ??
+                                                        "",
+                                                    textColor: whiteColor,
+                                                    textSize: 8,
+                                                  )
+                                                ],
+                                              ),
+                                              Row(
+                                                children: [
+                                                  CustomText(
+                                                    text: "Quantity: ",
+                                                    textColor: whiteColor
+                                                        .withAlpha(90),
+                                                    textSize: 8,
+                                                  ),
+                                                  CustomText(
+                                                    text:
+                                                        "${model.quantity ?? 0} Seats",
+                                                    textColor: whiteColor,
+                                                    textSize: 8,
+                                                  )
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                          SizedBox(
+                                            width: 2.w,
+                                          ),
+                                          Transform.rotate(
+                                            angle: (model.isExpand ?? false)
+                                                ? -80 * math.pi / 80
+                                                : 0,
+                                            child: Image(
+                                              image: const AssetImage(
+                                                  'assets/images/ic_arrow_down.png'),
+                                              height: 3.h,
+                                            ),
+                                          )
+                                        ],
+                                      )),
                                     ],
-                                  )),
-                                ],
-                              ),
-                              index != 0
-                                  ? Container()
-                                  : Column(
+                                  ),
+                                ),
+                                Visibility(
+                                    visible: model.isExpand ?? false,
+                                    child: Column(
                                       children: [
                                         Divider(
                                           color: pinkColor,
@@ -2220,7 +3665,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                     fontWeight: FontWeight.w400,
                                                   ),
                                                   CustomText(
-                                                    text: "Jan 14, 2024",
+                                                    text: model.startDate ?? "",
                                                     textColor: whiteColor,
                                                     textSize: 10,
                                                     fontWeight: FontWeight.w400,
@@ -2235,7 +3680,18 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                 children: [
                                                   InkWell(
                                                     onTap: () {
-                                                      // _showEditDialog();
+                                                      for (Positions position
+                                                          in onboardingController
+                                                              .positionsList) {
+                                                        if (position.sId ==
+                                                            model.positionId) {
+                                                          buildYourEventController
+                                                              .positionData
+                                                              .value = position;
+                                                        }
+                                                      }
+                                                      _showUpdatePositionDialog(
+                                                          model, index);
                                                     },
                                                     child: Image(
                                                       image: const AssetImage(
@@ -2248,7 +3704,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                   ),
                                                   InkWell(
                                                     onTap: () {
-                                                      // _showDialog();
+                                                      _showDeletePositionDialog(
+                                                          model, index);
                                                     },
                                                     child: Image(
                                                       image: const AssetImage(
@@ -2277,7 +3734,11 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                     fontWeight: FontWeight.w400,
                                                   ),
                                                   CustomText(
-                                                    text: "12:00 pm",
+                                                    text: CustomWidgets
+                                                        .formattedStringDateTimeWithFormatIOS(
+                                                            (model.timeIn ??
+                                                                ""),
+                                                            "hh:mm a"),
                                                     textColor: whiteColor,
                                                     textSize: 10,
                                                     fontWeight: FontWeight.w400,
@@ -2289,13 +3750,17 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                               child: Row(
                                                 children: [
                                                   CustomText(
-                                                    text: "Time End: ",
+                                                    text: "Time Out: ",
                                                     textColor: pinkColor,
                                                     textSize: 10,
                                                     fontWeight: FontWeight.w400,
                                                   ),
                                                   CustomText(
-                                                    text: "12:00 pm",
+                                                    text: CustomWidgets
+                                                        .formattedStringDateTimeWithFormatIOS(
+                                                            (model.timeOut ??
+                                                                ""),
+                                                            "hh:mm a"),
                                                     textColor: whiteColor,
                                                     textSize: 10,
                                                     fontWeight: FontWeight.w400,
@@ -2321,7 +3786,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                     fontWeight: FontWeight.w400,
                                                   ),
                                                   CustomText(
-                                                    text: "Medium",
+                                                    text:
+                                                        model.complexity ?? "",
                                                     textColor: whiteColor,
                                                     textSize: 10,
                                                     fontWeight: FontWeight.w400,
@@ -2339,13 +3805,33 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                     fontWeight: FontWeight.w400,
                                                   ),
                                                   CustomText(
-                                                    text: "AV Black",
+                                                    text: model.attire ?? "",
                                                     textColor: whiteColor,
                                                     textSize: 10,
                                                     fontWeight: FontWeight.w400,
                                                   ),
                                                 ],
                                               ),
+                                            ),
+                                          ],
+                                        ),
+                                        Divider(
+                                          color: pinkColor,
+                                          height: 2.h,
+                                        ),
+                                        Row(
+                                          children: [
+                                            CustomText(
+                                              text: "Info: ",
+                                              textColor: pinkColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                            CustomText(
+                                              text: model.selectOption ?? "",
+                                              textColor: whiteColor,
+                                              textSize: 10,
+                                              fontWeight: FontWeight.w400,
                                             ),
                                           ],
                                         ),
@@ -2366,7 +3852,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                             Expanded(
                                               child: CustomText(
                                                 text:
-                                                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sed libero sit amet urna hendrerit sollicitudin.",
+                                                    model.additionalComments ??
+                                                        "",
                                                 textColor: whiteColor,
                                                 textSize: 10,
                                                 fontWeight: FontWeight.w400,
@@ -2374,16 +3861,14 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                             ),
                                           ],
                                         ),
-                                        SizedBox(
-                                          height: 1.h,
-                                        ),
                                       ],
-                                    )
-                            ],
-                          ),
-                        );
-                      }),
-                ],
+                                    ))
+                              ],
+                            ),
+                          );
+                        }),
+                  ],
+                ),
               ),
             )
           : SingleChildScrollView(
@@ -2517,46 +4002,26 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: CustomText(
-                                    text: "Name: ",
-                                    textColor: pinkColor,
-                                    textSize: 10,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                Expanded(
-                                  child: Row(
+                                  child: Column(
                                     children: [
-                                      CustomText(
-                                        text: "Phone: ",
-                                        textColor: pinkColor,
-                                        textSize: 10,
-                                        fontWeight: FontWeight.w400,
-                                      ),
-                                      CustomText(
-                                        text: buildYourEventController
-                                                .contactInfoModel
-                                                .value
-                                                .mobile ??
-                                            "",
-                                        textColor: whiteColor,
-                                        textSize: 10,
-                                        fontWeight: FontWeight.w400,
+                                      Row(
+                                        children: [
+                                          CustomText(
+                                            text: "Name: ",
+                                            textColor: pinkColor,
+                                            textSize: 10,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                          CustomText(
+                                            text:
+                                                "${buildYourEventController.contactInfoModel.value.firstName ?? ""} ${buildYourEventController.contactInfoModel.value.lastName ?? ""}",
+                                            textColor: whiteColor,
+                                            textSize: 10,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ],
                                       ),
                                     ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: CustomText(
-                                    text:
-                                        "${buildYourEventController.contactInfoModel.value.firstName ?? ""} ${buildYourEventController.contactInfoModel.value.lastName ?? ""}",
-                                    textColor: whiteColor,
-                                    textSize: 10,
-                                    fontWeight: FontWeight.w400,
                                   ),
                                 ),
                                 Expanded(
@@ -2592,7 +4057,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       CustomText(
-                                        text: "Location: ",
+                                        text: "Phone: ",
                                         textColor: pinkColor,
                                         textSize: 10,
                                         fontWeight: FontWeight.w400,
@@ -2601,7 +4066,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                         text: buildYourEventController
                                                 .contactInfoModel
                                                 .value
-                                                .company ??
+                                                .mobile ??
                                             "",
                                         textColor: whiteColor,
                                         textSize: 10,
@@ -2715,18 +4180,28 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                 ),
                                 Row(
                                   children: [
-                                    Image(
-                                      image: const AssetImage(
-                                          "assets/images/ic_edit_admin.png"),
-                                      height: 3.5.h,
+                                    InkWell(
+                                      onTap: () {
+                                        _showEditSessionDialog(model);
+                                      },
+                                      child: Image(
+                                        image: const AssetImage(
+                                            "assets/images/ic_edit_admin.png"),
+                                        height: 3.5.h,
+                                      ),
                                     ),
                                     SizedBox(
                                       width: 2.w,
                                     ),
-                                    Image(
-                                      image: const AssetImage(
-                                          "assets/images/ic_delete_admin.png"),
-                                      height: 3.5.h,
+                                    InkWell(
+                                      onTap: () {
+                                        _showDeleteSessionDialog(model, index);
+                                      },
+                                      child: Image(
+                                        image: const AssetImage(
+                                            "assets/images/ic_delete_admin.png"),
+                                        height: 3.5.h,
+                                      ),
                                     ),
                                   ],
                                 ),

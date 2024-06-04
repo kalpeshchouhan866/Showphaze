@@ -22,9 +22,9 @@ class _LoginOptionScreenState extends State<LoginOptionScreen> {
         // appBar: CustomWidgets.noAppBar(),
         body: Container(
           height: double.infinity,
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             image: DecorationImage(
-              image: const AssetImage("assets/images/bg_login_options.png"),
+              image: AssetImage("assets/images/bg_login_options.png"),
               fit: BoxFit.cover,
             ),
           ),
@@ -33,7 +33,7 @@ class _LoginOptionScreenState extends State<LoginOptionScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 30),
               child: Column(
                 children: [
-                  Image(image: AssetImage("assets/images/ic_splash_logo.png")),
+                  const Image(image: AssetImage("assets/images/ic_splash_logo.png")),
                   SizedBox(
                     height: 4.h,
                   ),
@@ -41,21 +41,21 @@ class _LoginOptionScreenState extends State<LoginOptionScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Image(
-                        image: AssetImage("assets/images/ic_fb.png"),
+                        image: const AssetImage("assets/images/ic_fb.png"),
                         height: 4.h,
                       ),
                       SizedBox(
                         width: 8.w,
                       ),
                       Image(
-                        image: AssetImage("assets/images/ic_twitter.png"),
+                        image: const AssetImage("assets/images/ic_twitter.png"),
                         height: 4.h,
                       ),
                       SizedBox(
                         width: 8.w,
                       ),
                       Image(
-                        image: AssetImage("assets/images/ic_instagram.png"),
+                        image: const AssetImage("assets/images/ic_instagram.png"),
                         height: 4.h,
                       ),
                     ],
@@ -93,7 +93,7 @@ class _LoginOptionScreenState extends State<LoginOptionScreen> {
                       child: Stack(
                         children: [
                           Image(
-                            image: AssetImage("assets/images/bg_build_btn.png"),
+                            image: const AssetImage("assets/images/bg_build_btn.png"),
                             width: 70.w,
                           ),
                           Positioned.fill(
@@ -111,35 +111,41 @@ class _LoginOptionScreenState extends State<LoginOptionScreen> {
                       ),
                     ),
                   ),
-                  Spacer(),
-                  // CustomButton(
-                  //     onTap: () {
-                  //       Get.toNamed(Routes.clientMainScreen);
-                  //     },
-                  //     color: Color(0xff6C61B0),
-                  //     title: "Client Login"),
-                  // SizedBox(
-                  //   height: 1.5.h,
-                  // ),
+                  const Spacer(),
+                  CustomButton(
+                      onTap: () {
+                        Get.toNamed(Routes.loginScreen, arguments: {
+                          "isFromClient": true,
+                          "isFromBuildEvent": false
+                        });
+                      },
+                      color: const Color(0xff6C61B0),
+                      title: "Client Login"),
+                  SizedBox(
+                    height: 1.5.h,
+                  ),
                   Row(
                     children: [
                       Expanded(
                           child: CustomButton(
                               onTap: () {
-                                Get.toNamed(Routes.loginScreen);
+                                Get.toNamed(Routes.loginScreen, arguments: {
+                                  "isFromClient": false,
+                                  "isFromBuildEvent": false
+                                });
                               },
-                              color: Color(0xff2C5BAE),
+                              color: const Color(0xff2C5BAE),
                               title: "Contractor Login")),
-                      // SizedBox(
-                      //   width: 2.w,
-                      // ),
-                      // Expanded(
-                      //     child: CustomButton(
-                      //         onTap: () {
-                      //           Get.toNamed(Routes.adminHomeScreen);
-                      //         },
-                      //         color: Color(0xff00A4CC),
-                      //         title: "Admin Login"))
+                      SizedBox(
+                        width: 2.w,
+                      ),
+                      Expanded(
+                          child: CustomButton(
+                              onTap: () {
+                                Get.toNamed(Routes.adminHomeScreen);
+                              },
+                              color: const Color(0xff00A4CC),
+                              title: "Admin Login"))
                     ],
                   )
                 ],

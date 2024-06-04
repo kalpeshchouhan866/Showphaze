@@ -31,6 +31,39 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
+      bottomNavigationBar: Obx(() {
+        return Container(
+          padding: const EdgeInsets.all(15),
+          height: 12.h,
+          color: pinkColor,
+          child: Center(
+            child: Row(
+              children: [
+                commonBottomBarItem(
+                    'Opportunities',
+                    "assets/images/ic_opportunties.png",
+                    homeController.pageIndex.value == 0,
+                    0),
+                commonBottomBarItem(
+                    'Schedule',
+                    "assets/images/ic_schedule.png",
+                    homeController.pageIndex.value == 1,
+                    1),
+                commonBottomBarItem(
+                    'Notifications',
+                    "assets/images/ic_notification.png",
+                    homeController.pageIndex.value == 2,
+                    2),
+                commonBottomBarItem(
+                    'Resources',
+                    "assets/images/ic_resources.png",
+                    homeController.pageIndex.value == 3,
+                    3),
+              ],
+            ),
+          ),
+        );
+      }),
       body: Container(
         height: double.infinity,
         decoration: BoxDecoration(
@@ -43,6 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
+
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.max,
@@ -62,36 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   NotificationScreen(),
                   ResourceScreen()
                 ])),
-            Obx(() {
-              return Container(
-                padding: const EdgeInsets.all(15),
-                color: pinkColor,
-                child: Row(
-                  children: [
-                    commonBottomBarItem(
-                        'Opportunities',
-                        "assets/images/ic_opportunties.png",
-                        homeController.pageIndex.value == 0,
-                        0),
-                    commonBottomBarItem(
-                        'Schedule',
-                        "assets/images/ic_schedule.png",
-                        homeController.pageIndex.value == 1,
-                        1),
-                    commonBottomBarItem(
-                        'Notifications',
-                        "assets/images/ic_notification.png",
-                        homeController.pageIndex.value == 2,
-                        2),
-                    commonBottomBarItem(
-                        'Resources',
-                        "assets/images/ic_resources.png",
-                        homeController.pageIndex.value == 3,
-                        3),
-                  ],
-                ),
-              );
-            })
+
           ],
         ),
       ),
@@ -110,6 +115,8 @@ class _HomeScreenState extends State<HomeScreen> {
               borderRadius: BorderRadius.circular(5)),
           padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Image(
                 image: AssetImage(image),

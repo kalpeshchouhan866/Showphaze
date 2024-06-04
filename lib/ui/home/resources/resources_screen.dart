@@ -53,29 +53,45 @@ class _ResourceScreenState extends State<ResourceScreen>
             CustomTextField(
                 controller: searchController,
                 hintText: 'Search here',
+                textInputAction: TextInputAction.search,
+                onSumbit: (value) {
+                  if ((value ?? "").isNotEmpty) {
+                    resourcesController.isSearchEnable.value = true;
+                    resourcesController.hitGetResourcesApi(search: value ?? "");
+                  } else {
+                    resourcesController.isSearchEnable.value = false;
+                  }
+                },
+                onChanged: (value) {
+                  if ((value ?? "").isNotEmpty) {
+                  } else {
+                    resourcesController.isSearchEnable.value = false;
+                  }
+                },
                 prefixIcon: "assets/images/ic_search.png"),
-            SizedBox(
-              height: 1.5.h,
-            ),
             Expanded(
               child: Obx(() {
+                List<ResourcesModel> resourcesList =
+                    resourcesController.isSearchEnable.value
+                        ? resourcesController.resourcesSearchList
+                        : resourcesController.resourcesList;
                 return ListView.builder(
                     shrinkWrap: true,
-                    itemCount: resourcesController.resourcesList.length,
+                    itemCount: resourcesList.length,
                     scrollDirection: Axis.vertical,
                     itemBuilder: (context, index) {
-                      ResourcesModel model =
-                          resourcesController.resourcesList[index];
+                      ResourcesModel model = resourcesList[index];
                       return InkWell(
                         onTap: () {
                           resourcesController.resourcesModel.value = model;
-                          resourcesController.resourcesId.value = model.eventId??"";
+                          resourcesController.resourcesId.value =
+                              model.eventId ?? "";
                           Get.toNamed(Routes.resourceDetailScreen);
                         },
                         child: Container(
-                          padding: EdgeInsets.symmetric(
+                          padding: const EdgeInsets.symmetric(
                               horizontal: 15, vertical: 15),
-                          margin: EdgeInsets.only(bottom: 10),
+                          margin: const EdgeInsets.only(bottom: 10),
                           decoration: BoxDecoration(
                               color: index.isEven
                                   ? whiteColor.withAlpha(30)
@@ -98,11 +114,13 @@ class _ResourceScreenState extends State<ResourceScreen>
                               )),
                               Expanded(
                                   child: CustomText(
-                                text: model.eventName ?? "",
+                                text: "${model.eventName ?? ""} (${model.positionName??""})",
                                 textAlign: TextAlign.center,
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w300,
                                 textSize: 10,
+                                    maxlines: 2,
+                                    overflow: TextOverflow.ellipsis,
                               )),
                               Expanded(
                                   child: CustomText(
@@ -110,6 +128,8 @@ class _ResourceScreenState extends State<ResourceScreen>
                                 textAlign: TextAlign.end,
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w300,
+                                maxlines: 2,
+                                overflow: TextOverflow.ellipsis,
                                 textSize: 10,
                               ))
                             ],

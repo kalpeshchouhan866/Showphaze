@@ -79,7 +79,7 @@ class OpportunitiesModel {
     positionName = json['positionName'];
     startDate = json['startDate'];
     timeIn = json['timeIn'];
-    timeEnd = json['timeEnd'];
+    timeEnd = json['timeEnd'] ?? json['timeOut'];
     complexity = json['complexity'];
     attire = json['attire'];
     info = json['info'];

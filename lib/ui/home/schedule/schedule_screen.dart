@@ -672,9 +672,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
                             ],
                           ),
                         ),
-                        SizedBox(
-                          height: 2.h,
-                        ),
+
                         Expanded(
                           child: ListView.builder(
                               shrinkWrap: true,
@@ -923,9 +921,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
                             ],
                           ),
                         ),
-                        SizedBox(
-                          height: 2.h,
-                        ),
+
                         Expanded(
                           child: ListView.builder(
                               shrinkWrap: true,
@@ -957,27 +953,28 @@ class _ScheduleScreenState extends State<ScheduleScreen>
                                       children: [
                                         Expanded(
                                             child: CustomText(
-                                          text: "Time\n10am - 12pm",
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w500,
-                                          textSize: 10,
-                                        )),
+                                              text:
+                                              "${eventData.eventName ?? ""}\n${eventData.startTime != null ? CustomWidgets.formattedStringDateTimeWithFormatIOS(eventData.startTime ?? "", "hha") : ""} - ${eventData.endTime != null ? CustomWidgets.formattedStringDateTimeWithFormatIOS(eventData.endTime ?? "", "hha") : ""}",
+                                              textColor: whiteColor,
+                                              fontWeight: FontWeight.w500,
+                                              textSize: 10,
+                                            )),
                                         Expanded(
                                             child: CustomText(
-                                          text: eventData.eventName ?? "",
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w500,
-                                          textAlign: TextAlign.center,
-                                          textSize: 10,
-                                        )),
+                                              text: eventData.positionName ?? "",
+                                              textColor: whiteColor,
+                                              fontWeight: FontWeight.w500,
+                                              textAlign: TextAlign.center,
+                                              textSize: 10,
+                                            )),
                                         Expanded(
                                             child: CustomText(
-                                          text: eventData.sessionName ?? '',
-                                          textAlign: TextAlign.end,
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w300,
-                                          textSize: 10,
-                                        )),
+                                              text: eventData.eventVenue ?? '',
+                                              textAlign: TextAlign.end,
+                                              textColor: whiteColor,
+                                              fontWeight: FontWeight.w300,
+                                              textSize: 10,
+                                            )),
                                       ],
                                     ),
                                   ),

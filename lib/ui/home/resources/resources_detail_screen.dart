@@ -160,12 +160,34 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
                                     "xlsx",
                                     "pdf",
                                     "xls",
+                                    "doc",
+                                    "docx",
+                                    "txt",
+                                    "word"
                                   ],
                                 );
 
                                 if (result != null) {
                                   File file =
                                       File(result.files.single.path ?? "");
+
+                                  String fileType = file.path.split('.').last;
+
+                                  print(fileType);
+
+                                  if (fileType != "xlsx" &&
+                                      fileType != "pdf" &&
+                                      fileType != "xls" &&
+                                      fileType != "doc" &&
+                                      fileType != "docx" &&
+                                      fileType != "txt" &&
+                                      fileType != "word") {
+                                    CustomWidgets.errorSnackBar(
+                                        content:
+                                            "Please upload only excel, word, text and pdf files");
+                                    return;
+                                  }
+
                                   Dio.FormData formData = Dio.FormData.fromMap({
                                     "files": Dio.MultipartFile.fromFileSync(
                                         file.path,
@@ -219,6 +241,9 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
         itemCount: resourcesController.scheduleList.length,
         itemBuilder: (context, index) {
           ContentModel contentModel = resourcesController.scheduleList[index];
+
+          String fileName = contentModel.fileName ?? "";
+
           return InkWell(
             onTap: () {
               resourcesController.showDownloadDialog(contentModel);
@@ -236,7 +261,13 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
               child: Row(
                 children: [
                   Image(
-                    image: const AssetImage("assets/images/ic_excel.png"),
+                    image: AssetImage(fileName.contains(".doc")||fileName.contains(".docx")
+                        ? "assets/images/ic_doc.png":
+                    fileName.contains(".pdf")
+                        ?"assets/images/ic_pdf.png":
+                    fileName.contains(".txt")
+                        ?"assets/images/ic_txt.png"
+                        : "assets/images/ic_excel.png"),
                     height: 4.h,
                   ),
                   SizedBox(

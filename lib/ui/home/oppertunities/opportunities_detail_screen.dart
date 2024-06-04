@@ -29,15 +29,19 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
 
   HomeController homeController = Get.put(HomeController());
 
+
   @override
   void initState() {
     super.initState();
     opportunitiesModel = OpportunitiesModel.fromJson(Get.arguments ?? {});
+
+    setState(() {
+
+    });
   }
 
   late GoogleMapController mapController;
 
-  final Set<Marker> _markers = {};
 
   void _onMapCreated(GoogleMapController controller) {
     mapController = controller;
@@ -45,16 +49,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    LatLng _currentPosition = LatLng(double.parse(opportunitiesModel.lat ?? "37.7749"),
-        double.parse(opportunitiesModel.long ?? "-122.4194"));
-    _markers.add(Marker(
-      markerId: const MarkerId('initial_marker'),
-      position: _currentPosition,
-      infoWindow: InfoWindow(
-        title: opportunitiesModel.location ?? "",
-        snippet: '',
-      ),
-    ));
+
     return Scaffold(
         appBar: CustomWidgets.noAppBar(),
         backgroundColor: blackColor,
@@ -391,22 +386,31 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                               SizedBox(
                                 height: 2.h,
                               ),
-                              ClipRRect(
+                              opportunitiesModel.lat!=null?  ClipRRect(
                                 borderRadius: BorderRadius.circular(6),
                                 child: SizedBox(
                                   height: 16.h,
                                   child: GoogleMap(
                                     zoomControlsEnabled: false,
                                     scrollGesturesEnabled: false,
-                                    markers: _markers,
+                                    markers: {Marker(
+                                      markerId: const MarkerId('initial_marker'),
+                                      position: LatLng(double.parse(opportunitiesModel.lat ?? "37.7749"),
+                                          double.parse(opportunitiesModel.long ?? "-122.4194")),
+                                      infoWindow: InfoWindow(
+                                        title: opportunitiesModel.location ?? "",
+                                        snippet: '',
+                                      ),
+                                    )},
                                     onMapCreated: _onMapCreated,
                                     initialCameraPosition: CameraPosition(
-                                      target: _currentPosition,
-                                      zoom: 16.0,
+                                      target: LatLng(double.parse(opportunitiesModel.lat ?? "37.7749"),
+                                          double.parse(opportunitiesModel.long ?? "-122.4194")),
+                                      zoom: 14.0,
                                     ),
                                   ),
                                 ),
-                              ),
+                              ):Container(),
                             ],
                           ),
                         ),

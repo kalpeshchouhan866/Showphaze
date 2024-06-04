@@ -17,8 +17,13 @@ class BuildYourEventController extends GetxController {
   var sessionIndex = 0.obs;
 
   var radioOption = 0.obs;
+  var radioOptionEdit = 0.obs;
+
   var complexity = "None".obs;
+  var complexityEdit = "None".obs;
+
   var attire = "AV Black".obs;
+  var attireEdit = "AV Black".obs;
 
   var contactInfoModel = ContactInfoModel().obs;
 
@@ -33,12 +38,19 @@ class BuildYourEventController extends GetxController {
   var lat = "0.0".obs;
   var long = "0.0".obs;
 
-  var positionData = Positions().obs;
+  var positionData = Positions(positionName: "").obs;
 
-  Future hitGetSessionsApi() async {
-    CustomWidgets.showLoader();
-    await DioClient().get("${ApiUrls.getSessionsOfSpecificEvent}/${eventInfoModel.value.sId}").then((value) {
-      Get.back();
+  Future hitGetSessionsApi({hideLoader = false}) async {
+    if (!hideLoader) {
+      CustomWidgets.showLoader();
+    }
+    await DioClient()
+        .get(
+            "${ApiUrls.getSessionsOfSpecificEvent}/${eventInfoModel.value.sId}")
+        .then((value) {
+      if (!hideLoader) {
+        Get.back();
+      }
       if (value != null) {
         var response = ListResponse<SessionInfoModel>.fromJson(
           value.data,

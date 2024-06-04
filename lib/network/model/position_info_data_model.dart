@@ -13,28 +13,31 @@ class PositionInfoDataModel {
   bool? isGeneratedSow;
   bool? isGeneratedPo;
   String? sId;
+
   // List<Null>? reportedIssues;
   String? createdAt;
   String? updatedAt;
+  bool? isExpand;
 
   PositionInfoDataModel(
       {this.positionId,
-        this.positionName,
-        this.startDate,
-        this.timeIn,
-        this.timeOut,
-        this.quantity,
-        this.complexity,
-        this.selectOption,
-        this.additionalComments,
-        this.attire,
-        this.isDeleted,
-        this.isGeneratedSow,
-        this.isGeneratedPo,
-        this.sId,
-        // this.reportedIssues,
-        this.createdAt,
-        this.updatedAt});
+      this.positionName,
+      this.startDate,
+      this.timeIn,
+      this.timeOut,
+      this.quantity,
+      this.complexity,
+      this.selectOption,
+      this.additionalComments,
+      this.attire,
+      this.isDeleted,
+      this.isGeneratedSow,
+      this.isGeneratedPo,
+      this.sId,
+      // this.reportedIssues,
+      this.createdAt,
+      this.updatedAt,
+      this.isExpand});
 
   PositionInfoDataModel.fromJson(Map<String, dynamic> json) {
     positionId = json['positionId'];

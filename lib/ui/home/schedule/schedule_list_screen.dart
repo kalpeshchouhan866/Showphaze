@@ -324,14 +324,15 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
                                       children: [
                                         Expanded(
                                             child: CustomText(
-                                          text: "Time\n10am - 12pm",
+                                          text:
+                                              "${eventData.eventName ?? ""}\n${eventData.startTime != null ? CustomWidgets.formattedStringDateTimeWithFormatIOS(eventData.startTime ?? "", "hha") : ""} - ${eventData.endTime != null ? CustomWidgets.formattedStringDateTimeWithFormatIOS(eventData.endTime ?? "", "hha") : ""}",
                                           textColor: whiteColor,
                                           fontWeight: FontWeight.w500,
                                           textSize: 10,
                                         )),
                                         Expanded(
                                             child: CustomText(
-                                          text: eventData.eventName ?? "",
+                                          text: eventData.positionName ?? "",
                                           textColor: whiteColor,
                                           fontWeight: FontWeight.w500,
                                           textAlign: TextAlign.center,
@@ -339,7 +340,7 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
                                         )),
                                         Expanded(
                                             child: CustomText(
-                                          text: eventData.sessionName ?? '',
+                                          text: eventData.eventVenue ?? '',
                                           textAlign: TextAlign.end,
                                           textColor: whiteColor,
                                           fontWeight: FontWeight.w300,

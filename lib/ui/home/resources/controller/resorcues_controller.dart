@@ -24,7 +24,10 @@ import '../../../../widgets/custom_text.dart';
 class ResourcesController extends GetxController {
   var isLoading = false.obs;
 
+  var isSearchEnable = false.obs;
+
   var resourcesList = <ResourcesModel>[].obs;
+  var resourcesSearchList = <ResourcesModel>[].obs;
   var scheduleList = <ContentModel>[].obs;
   var contentList = <ContentModel>[].obs;
 
@@ -43,18 +46,31 @@ class ResourcesController extends GetxController {
 
   var downloadPercentage = 0.0.obs;
 
-  hitGetResourcesApi() async {
+  hitGetResourcesApi({String search = ''}) async {
     isLoading.value = true;
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       CustomWidgets.showLoader();
     });
-    await DioClient().get(ApiUrls.getContractorEvents).then((value) {
+
+    String url = "";
+
+    if (search.isEmpty) {
+      url = ApiUrls.getContractorEvents;
+    } else {
+      url = "${ApiUrls.getContractorEvents}?search=$search";
+    }
+    resourcesSearchList.clear();
+    await DioClient().get(url).then((value) {
       Get.back();
       isLoading.value = false;
       if (value != null) {
         var response = ListResponse<ResourcesModel>.fromJson(
             value.data, (json) => ResourcesModel.fromJson(json));
-        resourcesList.value = response.data ?? [];
+        if (search.isEmpty) {
+          resourcesList.value = response.data ?? [];
+        } else {
+          resourcesSearchList.value = response.data ?? [];
+        }
       }
     });
   }
@@ -124,7 +140,7 @@ class ResourcesController extends GetxController {
       // Download the file
       await dio.download(url, savePath, onReceiveProgress: (received, total) {
         if (total != -1) {
-          print((received / total * 100).toStringAsFixed(0) + "%");
+          print("${(received / total * 100).toStringAsFixed(0)}%");
         }
       });
 

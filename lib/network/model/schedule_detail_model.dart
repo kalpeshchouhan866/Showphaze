@@ -1,5 +1,6 @@
 class ScheduleDetailModel {
   String? eventName;
+  String? eventVenue;
   String? positionName;
   String? startDate;
   String? timeIn;
@@ -26,6 +27,7 @@ class ScheduleDetailModel {
 
   ScheduleDetailModel(
       {this.eventName,
+      this.eventVenue,
       this.positionName,
       this.startDate,
       this.timeIn,
@@ -52,6 +54,7 @@ class ScheduleDetailModel {
 
   ScheduleDetailModel.fromJson(Map<String, dynamic> json) {
     eventName = json['eventName'];
+    eventVenue = json['eventVenue'];
     positionName = json['positionName'];
     startDate = json['startDate'];
     timeIn = json['timeIn'];
@@ -80,6 +83,7 @@ class ScheduleDetailModel {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['eventName'] = eventName;
+    data['eventVenue'] = eventVenue;
     data['positionName'] = positionName;
     data['startDate'] = startDate;
     data['timeIn'] = timeIn;

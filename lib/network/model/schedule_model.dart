@@ -26,37 +26,54 @@ class ScheduleModel {
 
 class EventData {
   String? eventName;
+  String? eventVenue;
   String? sessionName;
   String? sessionId;
   String? id;
   String? positionName;
   String? startDate;
+  String? startTime;
+  String? endTime;
+  String? location;
 
   EventData(
       {this.eventName,
+        this.eventVenue,
         this.sessionName,
         this.sessionId,
         this.id,
         this.positionName,
-        this.startDate});
+        this.startDate,
+        this.startTime,
+        this.endTime,
+        this.location,
+      });
 
   EventData.fromJson(Map<String, dynamic> json) {
     eventName = json['eventName'];
+    eventVenue = json['eventVenue'];
     sessionName = json['sessionName'];
     sessionId = json['sessionId'];
     id = json['id'];
     positionName = json['positionName'];
     startDate = json['startDate'];
+    startTime = json['startTime'];
+    endTime = json['endTime'];
+    location = json['location']??json["sessionLocation"];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['eventName'] = eventName;
+    data['eventVenue'] = eventVenue;
     data['sessionName'] = sessionName;
     data['sessionId'] = sessionId;
     data['id'] = id;
     data['positionName'] = positionName;
     data['startDate'] = startDate;
+    data['startTime'] = startTime;
+    data['endTime'] = endTime;
+    data['location'] = location;
     return data;
   }
 }

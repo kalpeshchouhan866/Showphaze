@@ -77,9 +77,21 @@ class ApiUrls {
 
   static String addSession = '${baseUrlV1}addSession';
 
+  static String addSkippedSession = '${baseUrlV2}addSkippedSession';
+
+  static String deleteSession = '${baseUrlV1}deleteSession';
+
+  static String updateSessionData = '${baseUrlV1}updateSessionData';
+
   static String getSessionsOfSpecificEvent = '${baseUrlV1}getSessionsOfSpecificEvent';
 
   static String addPosition = '${baseUrlV1}addPosition';
 
+  static String updatePosition = '${baseUrlV1}updatePosition';
+
+  static String deletePosition = '${baseUrlV1}deletePosition';
+
   static String updateSubmittedKey = '${baseUrlV1}updateSubmittedKey';
+
+  static String login = '${baseUrlV1}login';
 }

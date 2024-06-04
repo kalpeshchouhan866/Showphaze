@@ -74,16 +74,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
           child: Obx(() {
             ScheduleDetailModel model =
                 scheduleController.scheduleDetailModel.value;
-            LatLng _currentPosition = LatLng(double.parse(model.lat ?? "37.7749"),
-                double.parse(model.long ?? "-122.4194"));
-            _markers.add(Marker(
-              markerId: const MarkerId('initial_marker'),
-              position: _currentPosition,
-              infoWindow: InfoWindow(
-                title: model.location ?? "",
-                snippet: '',
-              ),
-            ));
+
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Column(
@@ -100,8 +91,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                 Container(
                                   height: 5.5.h,
                                   decoration: BoxDecoration(
-                                      border:
-                                          Border.all(color: pinkColor, width: 2),
+                                      border: Border.all(
+                                          color: pinkColor, width: 2),
                                       borderRadius: BorderRadius.circular(5)),
                                   child: TabBar(
                                       indicatorSize: TabBarIndicatorSize.tab,
@@ -139,8 +130,10 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                           children: [
                                             Container(
                                               width: double.infinity,
-                                              padding: const EdgeInsets.symmetric(
-                                                  horizontal: 15, vertical: 15),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 15,
+                                                      vertical: 15),
                                               margin: const EdgeInsets.only(
                                                   bottom: 10),
                                               decoration: BoxDecoration(
@@ -152,24 +145,39 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                       BorderRadius.circular(5)),
                                               child: Column(
                                                 children: [
-                                                  Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment.center,
-                                                    children: [
-                                                      CustomText(
-                                                        text: "Position Name ",
-                                                        textColor: whiteColor,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                      CustomText(
-                                                        text:
-                                                            "(${model.positionName ?? ""})",
-                                                        textColor: greenColor,
-                                                        fontWeight:
-                                                            FontWeight.w300,
-                                                      ),
-                                                    ],
+                                                  Center(
+                                                    child: Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .center,
+                                                      mainAxisSize:
+                                                          MainAxisSize.min,
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .center,
+                                                      children: [
+                                                        CustomText(
+                                                          text:
+                                                              "${model.positionName ?? ""} ",
+                                                          textColor: whiteColor,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                        ),
+                                                        Flexible(
+                                                          child: CustomText(
+                                                            text:
+                                                                "(${model.eventName ?? ""})",
+                                                            textColor:
+                                                                greenColor,
+                                                            textAlign: TextAlign
+                                                                .center,
+                                                            fontWeight:
+                                                                FontWeight.w300,
+                                                            textSize: 12,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
                                                   ),
                                                   CustomText(
                                                     text:
@@ -201,18 +209,30 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                               child: Column(
                                                 children: [
                                                   CustomText(
-                                                    text: model.startDate != null
-                                                        ? (CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                                                model.startDate ??
-                                                                    "",
-                                                                "MMM dd, yyyy hh:mm a") +
-                                                            " - " +
-                                                            CustomWidgets
+                                                    text: ((model.startDate !=
+                                                                null
+                                                            ? CustomWidgets
+                                                                .formattedStringDateTimeWithFormatIOS(
+                                                                    model.startDate ??
+                                                                        "",
+                                                                    "MMM dd, yyyy")
+                                                            : "") +
+                                                        " " +
+                                                        (model.timeIn != null
+                                                            ? CustomWidgets
+                                                                .formattedStringDateTimeWithFormatIOS(
+                                                                    model.timeIn ??
+                                                                        "",
+                                                                    "hh:mm a")
+                                                            : "") +
+                                                        " - " +
+                                                        (model.timeOut != null
+                                                            ? CustomWidgets
                                                                 .formattedStringDateTimeWithFormatIOS(
                                                                     model.timeOut ??
                                                                         "",
-                                                                    "hh:mm a"))
-                                                        : '',
+                                                                    "hh:mm a")
+                                                            : "")),
                                                     textAlign: TextAlign.end,
                                                     textColor: whiteColor,
                                                     fontWeight: FontWeight.w400,
@@ -235,7 +255,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                   pinkColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                             CustomText(
                                                               text: model
@@ -245,26 +266,31 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                   whiteColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                           ],
                                                         ),
                                                       ),
                                                       Row(
                                                         mainAxisAlignment:
-                                                            MainAxisAlignment.end,
+                                                            MainAxisAlignment
+                                                                .end,
                                                         children: [
                                                           CustomText(
                                                             text: "Attire: ",
-                                                            textColor: pinkColor,
+                                                            textColor:
+                                                                pinkColor,
                                                             textSize: 11,
                                                             fontWeight:
                                                                 FontWeight.w400,
                                                           ),
                                                           CustomText(
-                                                            text: model.attire ??
-                                                                "",
-                                                            textColor: whiteColor,
+                                                            text:
+                                                                model.attire ??
+                                                                    "",
+                                                            textColor:
+                                                                whiteColor,
                                                             textSize: 11,
                                                             fontWeight:
                                                                 FontWeight.w400,
@@ -290,7 +316,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                       ),
                                                       Expanded(
                                                         child: CustomText(
-                                                          text: model.info ?? "",
+                                                          text:
+                                                              model.info ?? "",
                                                           textColor: whiteColor,
                                                           textSize: 11,
                                                           fontWeight:
@@ -305,7 +332,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                   ),
                                                   Row(
                                                     crossAxisAlignment:
-                                                        CrossAxisAlignment.start,
+                                                        CrossAxisAlignment
+                                                            .start,
                                                     children: [
                                                       CustomText(
                                                         text: "Comments: ",
@@ -316,8 +344,9 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                       ),
                                                       Expanded(
                                                         child: CustomText(
-                                                          text: model.comments ??
-                                                              "",
+                                                          text:
+                                                              model.comments ??
+                                                                  "",
                                                           textColor: whiteColor,
                                                           textSize: 11,
                                                           fontWeight:
@@ -342,14 +371,15 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                   greenColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                             CustomText(
-                                                              text: model.timeIn !=
+                                                              text: model.actualStart !=
                                                                       null
                                                                   ? CustomWidgets
                                                                       .formattedStringDateTimeWithFormatIOS(
-                                                                          model.timeIn ??
+                                                                          model.actualStart ??
                                                                               "",
                                                                           "hh:mm a")
                                                                   : "",
@@ -357,7 +387,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                   whiteColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                           ],
                                                         ),
@@ -372,14 +403,15 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                   greenColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                             CustomText(
-                                                              text: model.timeOut !=
+                                                              text: model.actualEnd !=
                                                                       null
                                                                   ? CustomWidgets
                                                                       .formattedStringDateTimeWithFormatIOS(
-                                                                          model.timeOut ??
+                                                                          model.actualEnd ??
                                                                               "",
                                                                           "hh:mm a")
                                                                   : "",
@@ -387,7 +419,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                   whiteColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                           ],
                                                         ),
@@ -409,16 +442,18 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                   pinkColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                             CustomText(
-                                                              text:
-                                                                  model.oT ?? "",
+                                                              text: model.oT ??
+                                                                  "",
                                                               textColor:
                                                                   whiteColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                           ],
                                                         ),
@@ -435,16 +470,18 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                   pinkColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                             CustomText(
-                                                              text:
-                                                                  model.dT ?? "",
+                                                              text: model.dT ??
+                                                                  "",
                                                               textColor:
                                                                   whiteColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                           ],
                                                         ),
@@ -463,7 +500,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                   pinkColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                             CustomText(
                                                               text: model
@@ -473,7 +511,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                   whiteColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                           ],
                                                         ),
@@ -599,16 +638,19 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                   greenColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                             CustomText(
-                                                              text: model.notes ??
-                                                                  "",
+                                                              text:
+                                                                  model.notes ??
+                                                                      "",
                                                               textColor:
                                                                   whiteColor,
                                                               textSize: 11,
                                                               fontWeight:
-                                                                  FontWeight.w400,
+                                                                  FontWeight
+                                                                      .w400,
                                                             ),
                                                           ],
                                                         ),
@@ -635,15 +677,9 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                     child: Column(
                                                       children: [
                                                         CustomText(
-                                                          text: 'Churchill Downs',
-                                                          textColor: whiteColor,
-                                                          fontWeight:
-                                                              FontWeight.w300,
-                                                          textSize: 9,
-                                                        ),
-                                                        CustomText(
-                                                          text: model.location ??
-                                                              '',
+                                                          text:
+                                                              model.eventVenue ??
+                                                                  '',
                                                           textColor: whiteColor,
                                                           textAlign:
                                                               TextAlign.center,
@@ -660,25 +696,50 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                   Expanded(
                                                       child: ClipRRect(
                                                     borderRadius:
-                                                        BorderRadius.circular(6),
+                                                        BorderRadius.circular(
+                                                            6),
                                                     child: SizedBox(
-                                                      height: 12.h,
-                                                      child: GoogleMap(
-                                                        zoomControlsEnabled:
-                                                            false,
-                                                        scrollGesturesEnabled:
-                                                            false,
-                                                        markers: _markers,
-                                                        onMapCreated:
-                                                            _onMapCreated,
-                                                        initialCameraPosition:
-                                                            CameraPosition(
-                                                          target:
-                                                              _currentPosition,
-                                                          zoom: 16.0,
-                                                        ),
-                                                      ),
-                                                    ),
+                                                        height: 12.h,
+                                                        child: GoogleMap(
+                                                          zoomControlsEnabled:
+                                                              false,
+                                                          scrollGesturesEnabled:
+                                                              false,
+                                                          markers: {
+                                                            Marker(
+                                                              markerId:
+                                                                  const MarkerId(
+                                                                      'initial_marker'),
+                                                              position: LatLng(
+                                                                  double.parse(model
+                                                                          .lat ??
+                                                                      "37.7749"),
+                                                                  double.parse(model
+                                                                          .long ??
+                                                                      "-122.4194")),
+                                                              infoWindow:
+                                                                  InfoWindow(
+                                                                title: model
+                                                                        .location ??
+                                                                    "",
+                                                                snippet: '',
+                                                              ),
+                                                            )
+                                                          },
+                                                          onMapCreated:
+                                                              _onMapCreated,
+                                                          initialCameraPosition:
+                                                              CameraPosition(
+                                                            target: LatLng(
+                                                                double.parse(model
+                                                                        .lat ??
+                                                                    "37.7749"),
+                                                                double.parse(model
+                                                                        .long ??
+                                                                    "-122.4194")),
+                                                            zoom: 14.0,
+                                                          ),
+                                                        )),
                                                   ))
                                                 ],
                                               ),
@@ -729,7 +790,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                             EventLogsModel model =
                                                 scheduleController
                                                     .eventLogsList[index];
-          
+
                                             return InkWell(
                                               onTap: () {
                                                 // Get.toNamed(
@@ -744,29 +805,34 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                     bottom: 10),
                                                 decoration: BoxDecoration(
                                                     color: index.isEven
-                                                        ? whiteColor.withAlpha(30)
+                                                        ? whiteColor
+                                                            .withAlpha(30)
                                                         : Colors.transparent,
                                                     border: Border.all(
                                                         color: whiteColor
                                                             .withAlpha(30),
                                                         width: 1.5),
                                                     borderRadius:
-                                                        BorderRadius.circular(5)),
+                                                        BorderRadius.circular(
+                                                            5)),
                                                 child: Column(
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.start,
                                                   children: [
                                                     CustomText(
-                                                      text: model.eventName ?? '',
+                                                      text:
+                                                          model.eventName ?? '',
                                                       textColor: whiteColor,
-                                                      fontWeight: FontWeight.w300,
+                                                      fontWeight:
+                                                          FontWeight.w300,
                                                       textSize: 10,
                                                     ),
                                                     CustomText(
-                                                      text:
-                                                          model.description ?? "",
+                                                      text: model.description ??
+                                                          "",
                                                       textColor: whiteColor,
-                                                      fontWeight: FontWeight.w300,
+                                                      fontWeight:
+                                                          FontWeight.w300,
                                                       textSize: 9,
                                                     ),
                                                     SizedBox(
@@ -775,8 +841,9 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                     Row(
                                                       children: [
                                                         CustomText(
-                                                          text: model.userName ??
-                                                              '',
+                                                          text:
+                                                              model.userName ??
+                                                                  '',
                                                           textColor: greenColor,
                                                           fontWeight:
                                                               FontWeight.w300,
@@ -806,14 +873,14 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                               CustomText(
                                                                 text: model.activityTime !=
                                                                         null
-                                                                    ? CustomWidgets
-                                                                        .formattedStringDateTimeWithFormatIOS(
-                                                                            model.activityTime ??
-                                                                                "",
-                                                                            "hh:mm a MMM dd, yyyy")
+                                                                    ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                                        model.activityTime ??
+                                                                            "",
+                                                                        "hh:mm a MMM dd, yyyy")
                                                                     : '10:12 am jan 20, 2024',
                                                                 textAlign:
-                                                                    TextAlign.end,
+                                                                    TextAlign
+                                                                        .end,
                                                                 textColor:
                                                                     whiteColor,
                                                                 fontWeight:

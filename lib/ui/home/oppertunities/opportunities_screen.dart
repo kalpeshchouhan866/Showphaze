@@ -88,9 +88,6 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                     ),
                   ]),
             ),
-            SizedBox(
-              height: 2.h,
-            ),
             Expanded(
                 child: TabBarView(
                     physics: NeverScrollableScrollPhysics(),
@@ -156,13 +153,17 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                             height: 0.5.h,
                           ),
                           CustomText(
-                            text: CustomWidgets
-                                    .formattedStringDateTimeWithFormatIOS(
-                                        model.timeIn ?? "", "hh:mm a") +
+                            text: (model.timeIn != null
+                                    ? CustomWidgets
+                                        .formattedStringDateTimeWithFormatIOS(
+                                            model.timeIn ?? "", "hh:mm a")
+                                    : "") +
                                 " - " +
-                                CustomWidgets
-                                    .formattedStringDateTimeWithFormatIOS(
-                                        model.timeEnd ?? "", "hh:mm a"),
+                                (model.timeEnd != null
+                                    ? CustomWidgets
+                                        .formattedStringDateTimeWithFormatIOS(
+                                            model.timeEnd ?? "", "hh:mm a")
+                                    : ""),
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,
                             textSize: 10,

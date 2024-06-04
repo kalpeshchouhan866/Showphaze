@@ -349,13 +349,34 @@ class CustomWidgets {
       int.parse(timeParts[2].split('.')[0]),
       int.parse(timeParts[2].split('.')[1]),
     );
-
     // Convert to local time
     DateTime localTime = utcTime.toLocal();
     var outputFormat = DateFormat(format);
     var outputDate = outputFormat.format(localTime);
     return outputDate;
   }
+
+  static String combineDateAndTime(String date, String timeString) {
+// Parse date
+    DateTime parsedDate = DateTime.parse(date);
+
+    // Parse time
+    TimeOfDay parsedTime = TimeOfDay(
+      hour: int.parse(timeString.split(":")[0]) + (timeString.contains("PM") ? 12 : 0),
+      minute: int.parse(timeString.split(":")[1].split(" ")[0]),
+    );
+
+    // Combine date and time into a DateTime object
+    DateTime combinedDateTime = DateTime(
+      parsedDate.year,
+      parsedDate.month,
+      parsedDate.day,
+      parsedTime.hour,
+      parsedTime.minute,
+    );
+    return combinedDateTime.toUtc().toIso8601String();
+  }
+
 
   static double roundOfValue(double val, int places) {
     num mod = pow(10.0, places);

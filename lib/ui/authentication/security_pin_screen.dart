@@ -46,6 +46,8 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
 
   String userId = '';
   String email = '';
+  bool isFromClient = false;
+  bool isFromBuildEvent = false;
 
   final interval = const Duration(seconds: 1);
 
@@ -56,11 +58,11 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
   String get timerText =>
       '${((timerMaxSeconds - currentSeconds) ~/ 60).toString().padLeft(2, '0')}: ${((timerMaxSeconds - currentSeconds) % 60).toString().padLeft(2, '0')}';
 
-  Timer?timer;
+  Timer? timer;
 
   startTimeout([int? milliseconds]) {
     var duration = interval;
-    timer=  Timer.periodic(duration, (timer) {
+    timer = Timer.periodic(duration, (timer) {
       setState(() {
         print(timer.tick);
         currentSeconds = timer.tick;
@@ -76,6 +78,8 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
     startTimeout();
     userId = Get.arguments["userId"] ?? "";
     email = Get.arguments["email"] ?? "";
+    isFromClient = Get.arguments["isFromClient"] ?? false;
+    isFromBuildEvent = Get.arguments["isFromBuildEvent"] ?? false;
     super.initState();
   }
 
@@ -317,9 +321,9 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                 ),
                 Center(
                     child: CustomText(
-                      text: timerText,
-                      textColor: pinkColor,
-                    )),
+                  text: timerText,
+                  textColor: pinkColor,
+                )),
                 SizedBox(
                   height: 1.h,
                 ),
@@ -333,14 +337,14 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                       fontWeight: FontWeight.w300,
                     ),
                     InkWell(
-                      onTap: (){
-                        if(currentSeconds==90){
+                      onTap: () {
+                        if (currentSeconds == 90) {
                           callResendCodeApi();
                         }
                       },
                       child: CustomText(
                         text: "Resend Code",
-                        textColor: currentSeconds!=90
+                        textColor: currentSeconds != 90
                             ? whiteColor.withAlpha(90)
                             : pinkColor,
                         textSize: 12,
@@ -399,29 +403,29 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
   }
 
   callVerifyApi() async {
-    String otp =otp1Controller.text.trim()+
-        otp2Controller.text.trim()+
-        otp3Controller.text.trim()+
-        otp4Controller.text.trim()+
-        otp5Controller.text.trim()+
+    String otp = otp1Controller.text.trim() +
+        otp2Controller.text.trim() +
+        otp3Controller.text.trim() +
+        otp4Controller.text.trim() +
+        otp5Controller.text.trim() +
         otp6Controller.text.trim();
 
-    if(otp.length<6){
+    if (otp.length < 6) {
       CustomWidgets.errorSnackBar(content: "Please enter valid OTP");
       return;
     }
 
-    var formData = {"otp": otp,
-    "email":email,};
+    var formData = {
+      "otp": otp,
+      "email": email,
+    };
     CustomWidgets.showLoader();
-    await DioClient()
-        .post(ApiUrls.verifyOtp, formData)
-        .then((value) {
+    await DioClient().post(ApiUrls.verifyOtp, formData).then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<UserModel>.fromJson(
           value.data,
-              (json) => UserModel.fromJson(json),
+          (json) => UserModel.fromJson(json),
         );
         if (response.success ?? false) {
           UserModel userModel = response.data ?? UserModel();
@@ -431,7 +435,16 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
               .storeValue(ConstantKeys.userToken, response.token ?? "");
           Get.find<Storage>().storeValue(
               ConstantKeys.refreshToken, response.refreshToken ?? "");
-          Get.offAllNamed(Routes.homeScreen);
+          if ((userModel.userRole ?? "") == "client") {
+            if (isFromBuildEvent) {
+              Get.back();
+              Get.back();
+            } else {
+              Get.offAllNamed(Routes.clientMainScreen);
+            }
+          } else {
+            Get.offAllNamed(Routes.homeScreen);
+          }
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
