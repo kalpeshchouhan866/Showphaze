@@ -33,17 +33,21 @@ class _SplashScreenState extends State<SplashScreen> {
 
     Timer(const Duration(seconds: 3), () {
       if (token.isNotEmpty) {
-        if (!(userModel.isRoleInformationAdded ?? false)) {
-          Get.offAllNamed(Routes.onboardingScreen,
-              arguments: {"isFromLogin": true, "page": 1});
-        } else if (!(userModel.isCareerGoalsAdded ?? false)) {
-          Get.offAllNamed(Routes.onboardingScreen,
-              arguments: {"isFromLogin": true, "page": 2});
-        } else if (((userModel.roleExperience??[]).isEmpty)) {
-          Get.offAllNamed(Routes.onboardingScreen,
-              arguments: {"isFromLogin": true, "page": 3});
-        } else {
-          Get.offAllNamed(Routes.homeScreen);
+        if((userModel.userRole??"") == "client"){
+          Get.offAllNamed(Routes.clientMainScreen);
+        }else {
+          if (!(userModel.isRoleInformationAdded ?? false)) {
+            Get.offAllNamed(Routes.onboardingScreen,
+                arguments: {"isFromLogin": true, "page": 1});
+          } else if (!(userModel.isCareerGoalsAdded ?? false)) {
+            Get.offAllNamed(Routes.onboardingScreen,
+                arguments: {"isFromLogin": true, "page": 2});
+          } else if (((userModel.roleExperience ?? []).isEmpty)) {
+            Get.offAllNamed(Routes.onboardingScreen,
+                arguments: {"isFromLogin": true, "page": 3});
+          } else {
+            Get.offAllNamed(Routes.homeScreen);
+          }
         }
       } else {
         Get.offNamed(Routes.loginOptionScreen);
