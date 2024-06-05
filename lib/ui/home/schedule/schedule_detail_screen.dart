@@ -215,7 +215,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                 .formattedStringDateTimeWithFormatIOS(
                                                                     model.startDate ??
                                                                         "",
-                                                                    "MMM dd, yyyy")
+                                                                    "MM/dd/yyyy")
                                                             : "") +
                                                         " " +
                                                         (model.timeIn != null
@@ -876,7 +876,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                                     ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
                                                                         model.activityTime ??
                                                                             "",
-                                                                        "hh:mm a MMM dd, yyyy")
+                                                                        "hh:mm a MM/dd/yyyy")
                                                                     : '10:12 am jan 20, 2024',
                                                                 textAlign:
                                                                     TextAlign

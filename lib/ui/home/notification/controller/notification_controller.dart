@@ -11,7 +11,7 @@ import '../../../../storage/get_storage.dart';
 import '../../../../widgets/custom_widgets.dart';
 
 class NotificationController extends GetxController {
-  final dateFormat = DateFormat('MMM dd, yyyy - hh:mm a');
+  final dateFormat = DateFormat('MM/dd/yyyy - hh:mm a');
   final notificationList = <dynamic>[].obs;
   final unreadNotificationList = <dynamic>[].obs;
 

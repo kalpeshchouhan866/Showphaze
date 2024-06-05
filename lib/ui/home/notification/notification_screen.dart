@@ -198,7 +198,7 @@ class _NotificationScreenState extends State<NotificationScreen>
                             text: notificationModel.toString().isNotEmpty
                                 ? CustomWidgets
                                     .formattedStringDateTimeWithFormatIOS(
-                                        notificationModel, "MMM dd, yyyy")
+                                        notificationModel, "MM/dd/yyyy")
                                 : "",
                             textAlign: TextAlign.end,
                             textColor: whiteColor,
@@ -252,7 +252,7 @@ class _NotificationScreenState extends State<NotificationScreen>
                                       ? CustomWidgets
                                           .formattedStringDateTimeWithFormatIOS(
                                               notificationModel.createdAt ?? "",
-                                              "MMM dd, yyyy - hh:mm a")
+                                              "MM/dd/yyyy - hh:mm a")
                                       : '',
                                   textAlign: TextAlign.end,
                                   textColor: whiteColor,

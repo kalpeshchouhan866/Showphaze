@@ -208,14 +208,14 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                             children: [
                                                               CustomText(
                                                                 text: CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                                                    model.eventStart ?? "","MMM dd, yyyy"),
+                                                                    model.eventStart ?? "","MM/dd/yyyy"),
                                                                 textColor: whiteColor,
                                                                 fontWeight: FontWeight.w500,
                                                                 textSize: 10,
                                                               ),
                                                               CustomText(
                                                                 text: CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                                                    model.eventEnd ?? "","MMM dd, yyyy"),
+                                                                    model.eventEnd ?? "","MM/dd/yyyy"),
                                                                 textColor: whiteColor,
                                                                 fontWeight: FontWeight.w500,
                                                                 textSize: 10,
@@ -364,7 +364,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                           children: [
                                                             CustomText(
                                                               text:  CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                                                  model.eventStart ?? "","MMM dd, yyyy"),
+                                                                  model.eventStart ?? "","MM/dd/yyyy"),
                                                               textColor: whiteColor,
                                                               fontWeight:
                                                                   FontWeight.w500,
@@ -372,7 +372,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                             ),
                                                             CustomText(
                                                               text: CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                                                  model.eventEnd ?? "","MMM dd, yyyy"),
+                                                                  model.eventEnd ?? "","MM/dd/yyyy"),
                                                               textColor: whiteColor,
                                                               fontWeight:
                                                                   FontWeight.w500,
@@ -537,7 +537,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                                   children: [
                                                                     CustomText(
                                                                       text: CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                                                          model.eventStart ?? "","MMM dd, yyyy"),
+                                                                          model.eventStart ?? "","MM/dd/yyyy"),
                                                                       textColor: whiteColor,
                                                                       fontWeight:
                                                                       FontWeight.w500,
@@ -545,7 +545,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                                     ),
                                                                     CustomText(
                                                                       text: CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                                                          model.eventEnd ?? "","MMM dd, yyyy"),
+                                                                          model.eventEnd ?? "","MM/dd/yyyy"),
                                                                       textColor: whiteColor,
                                                                       fontWeight:
                                                                       FontWeight.w500,

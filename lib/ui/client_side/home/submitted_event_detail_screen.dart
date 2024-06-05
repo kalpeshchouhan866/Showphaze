@@ -1083,7 +1083,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                           CustomText(
                                                             text:
                                                             model.activityTime!=null?CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                                                model.activityTime??"", "hh:mm a MMM dd, yyyy"):
+                                                                model.activityTime??"", "hh:mm a MM/dd/yyyy"):
                                                             '10:12 am jan 20, 2024',
                                                             textAlign:
                                                             TextAlign.end,

@@ -299,7 +299,14 @@ class CustomWidgets {
 
   static formattedStringDate(String date) {
     var inputDate = DateTime.parse(date);
-    var outputFormat = DateFormat('MMM dd, yyyy');
+    var outputFormat = DateFormat('MM/dd/yyyy');
+    var outputDate = outputFormat.format(inputDate);
+    return outputDate;
+  }
+
+  static formattedStringTime(String date) {
+    var inputDate = DateTime.parse(date);
+    var outputFormat = DateFormat('hh:mm a');
     var outputDate = outputFormat.format(inputDate);
     return outputDate;
   }

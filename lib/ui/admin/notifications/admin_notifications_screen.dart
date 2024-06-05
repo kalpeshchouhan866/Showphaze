@@ -233,7 +233,7 @@ class _AdminNotificationScreenState extends State<AdminNotificationScreen>
                               CustomText(
                                 text: notificationModel.createdAt != null
                                     ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                    notificationModel.createdAt ?? "","MMM dd, yyyy - hh:mm a")
+                                    notificationModel.createdAt ?? "","MM/dd/yyyy - hh:mm a")
                                     : 'May 12, 2024 - 10:00 AM',
                                 textAlign: TextAlign.end,
                                 textColor: whiteColor,

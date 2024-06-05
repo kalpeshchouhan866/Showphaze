@@ -44,7 +44,7 @@ class MyApp extends StatelessWidget {
             dividerColor: Colors.grey,
             cardColor: Colors.white,
             sliderTheme: const SliderThemeData(
-              activeTrackColor: Color(0xff89CFF0),
+              activeTrackColor: Color(0xffffffff),
               inactiveTrackColor: Color(0x0c000000),
             ),
             colorScheme:

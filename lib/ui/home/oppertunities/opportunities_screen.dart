@@ -143,7 +143,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                             text: model.startDate != null
                                 ? CustomWidgets
                                     .formattedStringDateTimeWithFormatIOS(
-                                        model.startDate ?? "", "MMM dd, yyyy")
+                                        model.startDate ?? "", "MM/dd/yyyy")
                                 : "",
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,
