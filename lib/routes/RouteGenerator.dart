@@ -7,6 +7,7 @@ import 'package:showphaze/ui/admin/home/new_request/admin_postion_screen.dart';
 import 'package:showphaze/ui/admin/message/admin_contractor_chat_screen.dart';
 import 'package:showphaze/ui/admin/notification/admin_notification_screen.dart';
 import 'package:showphaze/ui/authentication/change_passswod_screen.dart';
+import 'package:showphaze/ui/authentication/delete_account_screen.dart';
 import 'package:showphaze/ui/authentication/login_screen.dart';
 import 'package:showphaze/ui/client_side/client_main_screen.dart';
 import 'package:showphaze/ui/client_side/message/admin_chat_screen.dart';
@@ -108,6 +109,9 @@ class RouteGenerator {
       case Routes.loginOptionScreen:
         widgetScreen = const LoginOptionScreen();
         break;
+      case Routes.deleteAccountScreen:
+        widgetScreen = const DeleteAccountScreen();
+        break;
       case Routes.buildYourEventScreen:
         widgetScreen = const BuildYourEventScreen();
         break;
@@ -168,7 +172,7 @@ class RouteGenerator {
         widgetScreen = const MessageSettingsScreen();
         break;
       case Routes.mapScreen:
-        widgetScreen =  MapScreen();
+        widgetScreen = MapScreen();
         break;
       default:
         widgetScreen = _errorRoute();

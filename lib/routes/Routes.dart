@@ -14,7 +14,7 @@ class Routes {
   static const String resourceDetailScreen = "/ResourceDetailScreen";
   static const String contentDetailScreen = "/ContentDetailScreen";
   static const String loginOptionScreen = "/loginOptionScreen";
-
+  static const String deleteAccountScreen = "/deleteAccountScreen";
   static const String opportunitiesDetailScreen = "/opportunitiesDetailScreen";
   static const String reportIssueScreen = "/reportIssueScreen";
 
