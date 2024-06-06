@@ -188,7 +188,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                   ),
                                                   CustomText(
                                                     text:
-                                                        "ShowPhaze Lead : ${model.coordinatorName ?? ""}",
+                                                        "Coordinator : ${model.coordinatorName ?? ""}",
                                                     textColor: whiteColor,
                                                     fontWeight: FontWeight.w400,
                                                     textSize: 11,

@@ -1058,7 +1058,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
       child: GridView.count(
         physics: const NeverScrollableScrollPhysics(),
         crossAxisCount: 7,
-        childAspectRatio: isMobile ? 1 / 1.89 : 1 / 1,
+        childAspectRatio: isMobile ? (1 / 1.85 ): 1 / 1,
         children: dayWidgets,
       ),
     );

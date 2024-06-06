@@ -1,8 +1,16 @@
 class ApiUrls {
-  // Dev url
-  static String baseUrlV2 = 'http://3.99.73.60:8000/mobile/api/v2/';
 
-  static String baseUrlV1 = 'http://3.99.73.60:8000/mobile/api/v1/';
+
+
+  // Live url
+  static String devUrl = 'https://api-app.showphaze.com/mobile';
+
+  // DEV Url
+  // static String devUrl = 'http://3.99.73.60:8000/mobile';
+
+  static String baseUrlV2 = '$devUrl/api/v2/';
+
+  static String baseUrlV1 = '$devUrl/api/v1/';
 
   static String signInContractor = '${baseUrlV2}signinContractor';
 

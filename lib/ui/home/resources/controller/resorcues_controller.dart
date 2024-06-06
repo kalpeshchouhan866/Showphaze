@@ -76,6 +76,7 @@ class ResourcesController extends GetxController {
   }
 
   hitGetScheduleApi() async {
+    scheduleList.clear();
     isLoading.value = true;
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       CustomWidgets.showLoader();
@@ -94,6 +95,10 @@ class ResourcesController extends GetxController {
   }
 
   hitGetContentApi() async {
+    pptList.clear();
+    videoList.clear();
+    musicList.clear();
+    otherList.clear();
     isLoading.value = true;
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       CustomWidgets.showLoader();
