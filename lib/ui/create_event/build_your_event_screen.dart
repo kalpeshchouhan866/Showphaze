@@ -36,6 +36,7 @@ import '../../network/model/common_models/single_model.dart';
 import '../../network/model/position_info_data_model.dart';
 import '../../network/model/position_info_model.dart';
 import '../../widgets/common_heading_client_login.dart';
+import '../../widgets/custom_model_dropdown.dart';
 import '../../widgets/custom_text_field.dart';
 import '../../widgets/phone_formatter.dart';
 import 'dart:math' as math;
@@ -109,53 +110,79 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
     onboardingController.hitGetPositionsApi();
   }
 
+  Future<bool> _onWillPop() async {
+    return (await showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            backgroundColor: Colors.white,
+            title: const Text('Are you sure?'),
+            content: const Text(
+                'You can lose your entered data if you click on back.'),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: const Text('No'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(true),
+                child: const Text('Yes'),
+              ),
+            ],
+          ),
+        )) ??
+        false;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        // appBar: CustomWidgets.noAppBar(),
-        body: GestureDetector(
-      onTap: () {
-        FocusScope.of(context).unfocus();
-      },
-      child: Container(
-          height: double.infinity,
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage("assets/images/bg_login_options.png"),
-              fit: BoxFit.cover,
+    return WillPopScope(
+      onWillPop: _onWillPop,
+      child: Scaffold(
+          // appBar: CustomWidgets.noAppBar(),
+          body: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: Container(
+            height: double.infinity,
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("assets/images/bg_login_options.png"),
+                fit: BoxFit.cover,
+              ),
             ),
-          ),
-          child: SafeArea(
-            child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 15),
-                child: Column(children: [
-                  CommonHeadingClientLogin(),
-                  SizedBox(
-                    height: 2.h,
-                  ),
-                  Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 30, vertical: 10),
-                      decoration: BoxDecoration(
-                          border: Border.all(color: const Color(0xffD175B6)),
-                          borderRadius: BorderRadius.circular(5)),
-                      child: StepBar()),
-                  SizedBox(
-                    height: 2.h,
-                  ),
-                  Expanded(
-                    child: PageView(
-                        controller: pageController,
-                        physics: const NeverScrollableScrollPhysics(),
-                        onPageChanged: (index) {
-                          buildYourEventController.pageIndex.value = index;
-                        },
-                        children: [page1(), page2(), page3(), page4()]),
-                  ),
-                ])),
-          )),
-    ));
+            child: SafeArea(
+              child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Column(children: [
+                    CommonHeadingClientLogin(),
+                    SizedBox(
+                      height: 2.h,
+                    ),
+                    Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 30, vertical: 10),
+                        decoration: BoxDecoration(
+                            border: Border.all(color: const Color(0xffD175B6)),
+                            borderRadius: BorderRadius.circular(5)),
+                        child: StepBar()),
+                    SizedBox(
+                      height: 2.h,
+                    ),
+                    Expanded(
+                      child: PageView(
+                          controller: pageController,
+                          physics: const NeverScrollableScrollPhysics(),
+                          onPageChanged: (index) {
+                            buildYourEventController.pageIndex.value = index;
+                          },
+                          children: [page1(), page2(), page3(), page4()]),
+                    ),
+                  ])),
+            )),
+      )),
+    );
   }
 
   page1() {
@@ -649,12 +676,12 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
       setState(() {
         if (fromDate) {
           selectedDate = picked;
-          startDateController.text =
-              CustomWidgets.formattedStringDate(selectedDate.toIso8601String());
+          startDateController.text = CustomWidgets.formattedStringDateYy(
+              selectedDate.toIso8601String());
         } else {
           endDate = picked;
           endDateController.text =
-              CustomWidgets.formattedStringDate(endDate.toIso8601String());
+              CustomWidgets.formattedStringDateYy(endDate.toIso8601String());
         }
       });
     }
@@ -679,6 +706,10 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
     }
     if (venueAddress1Controller.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter venue address 1");
+      return;
+    }
+    if (venueCityController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter venue city");
       return;
     }
     if (venueStateController.text.trim().isEmpty) {
@@ -1009,11 +1040,11 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
       setState(() {
         if (fromDate) {
           selectedDateSession = picked;
-          sessionStartDateController.text = CustomWidgets.formattedStringDate(
+          sessionStartDateController.text = CustomWidgets.formattedStringDateYy(
               selectedDateSession.toIso8601String());
         } else {
           selectedDateSessionEnd = picked;
-          sessionEndDateController.text = CustomWidgets.formattedStringDate(
+          sessionEndDateController.text = CustomWidgets.formattedStringDateYy(
               selectedDateSessionEnd.toIso8601String());
         }
       });
@@ -1319,12 +1350,12 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         content: Container(
           width: double.infinity,
           height: 66.h,
-          margin: EdgeInsets.all(15),
+          margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1453,12 +1484,12 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         content: Container(
           width: double.infinity,
           height: 23.h,
-          margin: EdgeInsets.all(15),
+          margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Column(
             children: [
               CustomText(
@@ -1489,11 +1520,14 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                 {}).then((value) async {
                               Get.back();
                               if (value != null) {
-                                buildYourEventController.sessionsList
-                                    .removeAt(index);
-                                buildYourEventController.sessionsList.refresh();
-                                buildYourEventController.hitGetSessionsApi(
-                                    hideLoader: true);
+                                if (value.statusCode == 200) {
+                                  buildYourEventController.sessionsList
+                                      .removeAt(index);
+                                  buildYourEventController.sessionsList
+                                      .refresh();
+                                  buildYourEventController.hitGetSessionsApi(
+                                      hideLoader: true);
+                                }
                               }
                             });
                           },
@@ -1547,7 +1581,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
           return Container(
             width: double.infinity,
             height: 80.h,
-            margin: EdgeInsets.all(15),
+            margin: const EdgeInsets.all(15),
             decoration: BoxDecoration(
                 color: blackColor,
                 borderRadius: BorderRadius.circular(6),
@@ -1575,55 +1609,15 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                     SizedBox(
                       height: 1.5.h,
                     ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      decoration: BoxDecoration(
-                          border: Border.all(color: pinkColor),
-                          borderRadius: BorderRadius.circular(5)),
-                      child: Row(
-                        children: [
-                          Image(
-                            image: const AssetImage(
-                              "assets/images/ic_search.png",
-                            ),
-                            color: pinkColor,
-                            height: 2.5.h,
-                          ),
-                          SizedBox(
-                            width: 2.w,
-                          ),
-                          Expanded(
-                            child: DropdownSearch<Positions>(
-                              filterFn: (user, filter) =>
-                                  user.userFilterByCreationDate(filter),
-                              asyncItems: (String filter) =>
-                                  onboardingController.getData(filter),
-                              itemAsString: (Positions u) => u.userAsString(),
-                              onChanged: (Positions? data) {
-                                buildYourEventController.positionData.value =
-                                    data ?? Positions();
-                              },
-                              selectedItem:
-                                  buildYourEventController.positionData.value,
-                              dropdownDecoratorProps: DropDownDecoratorProps(
-                                baseStyle: TextStyle(
-                                  color: whiteColor,
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 12.sp,
-                                ),
-                                dropdownSearchDecoration: InputDecoration(
-                                  border: InputBorder.none,
-                                  hintText: "Type here to search position...",
-                                  hintStyle: TextStyle(
-                                    color: whiteColor.withAlpha(90),
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 12.sp,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
+                    SizedBox(
+                      width: double.infinity,
+                      child: CustomSearchableDropdown(
+                        items: onboardingController.positionsList,
+                        selectedPositionModel:
+                            Positions(positionName: model.positionName ?? ""),
+                        onChanged: (value) {
+                          buildYourEventController.positionData.value = value;
+                        },
                       ),
                     ),
                     SizedBox(
@@ -1951,12 +1945,12 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         content: Container(
           width: double.infinity,
           height: 24.h,
-          margin: EdgeInsets.all(15),
+          margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Column(
             children: [
               CustomText(
@@ -2033,11 +2027,12 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         selectedDateEditSession = picked;
         if (fromDate) {
           sessionStartDateEditController.text =
-              CustomWidgets.formattedStringDate(
+              CustomWidgets.formattedStringDateYy(
                   selectedDateEditSession.toIso8601String());
         } else {
-          sessionEndDateEditController.text = CustomWidgets.formattedStringDate(
-              selectedDateEditSession.toIso8601String());
+          sessionEndDateEditController.text =
+              CustomWidgets.formattedStringDateYy(
+                  selectedDateEditSession.toIso8601String());
         }
       });
     }
@@ -2472,15 +2467,13 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
       return;
     }
 
-    String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
-        .parse(sessionStartDateEditController.text.trim()));
-    String endDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
-        .parse(sessionEndDateEditController.text.trim()));
+    String startDate = sessionStartDateEditController.text.trim();
+    String endDate = sessionEndDateEditController.text.trim();
 
     var map = {
       "sessionName": sessionNameEditController.text.trim(),
-      "sessionStart": startDate,
-      "sessionEnd": endDate,
+      "sessionStart": startDate.replaceAll("/", "-"),
+      "sessionEnd": endDate.replaceAll("/", "-"),
       "sessionContactPoint": sessionPointOfContactEditController.text.trim(),
       "mobile": sessionContactPhoneEditController.text.trim(),
       "sessionLocation": sessionCheckInLocationEditController.text.trim()
@@ -2570,58 +2563,15 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               SizedBox(
                 height: 1.5.h,
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                decoration: BoxDecoration(
-                    border: Border.all(color: pinkColor),
-                    borderRadius: BorderRadius.circular(5)),
-                child: Row(
-                  children: [
-                    Image(
-                      image: const AssetImage(
-                        "assets/images/ic_search.png",
-                      ),
-                      color: pinkColor,
-                      height: 2.5.h,
-                    ),
-                    SizedBox(
-                      width: 2.w,
-                    ),
-                    Expanded(
-                      child: DropdownSearch<Positions>(
-                        filterFn: (user, filter) =>
-                            user.userFilterByCreationDate(filter),
-                        asyncItems: (String filter) =>
-                            onboardingController.getData(filter),
-                        itemAsString: (Positions u) => u.userAsString(),
-                        onChanged: (Positions? data) {
-                          buildYourEventController.positionData.value =
-                              data ?? Positions();
-                        },
-                        selectedItem:
-                            buildYourEventController.positionData.value,
-                        dropdownDecoratorProps: DropDownDecoratorProps(
-                          baseStyle: TextStyle(
-                            color: whiteColor,
-                            fontWeight: FontWeight.w400,
-                            fontSize: 12.sp,
-                          ),
-                          dropdownSearchDecoration: InputDecoration(
-                            border: InputBorder.none,
-                            hintText: "Type here to search position...",
-                            hintStyle: TextStyle(
-                              color: whiteColor.withAlpha(90),
-                              fontWeight: FontWeight.w400,
-                              fontSize: 12.sp,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+              SizedBox(
+                width: double.infinity,
+                child: CustomSearchableDropdown(
+                  items: onboardingController.positionsList,
+                  onChanged: (value) {
+                    buildYourEventController.positionData.value = value;
+                  },
                 ),
               ),
-
               SizedBox(
                 height: 0.5.h,
               ),
@@ -2909,11 +2859,13 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
       setState(() {
         selectedDatePosition = picked;
         if (fromDate) {
-          positionStartDateController.text = CustomWidgets.formattedStringDate(
-              selectedDatePosition.toIso8601String());
+          positionStartDateController.text =
+              CustomWidgets.formattedStringDateYy(
+                  selectedDatePosition.toIso8601String());
         } else {
-          positionStartDateController.text = CustomWidgets.formattedStringDate(
-              selectedDatePosition.toIso8601String());
+          positionStartDateController.text =
+              CustomWidgets.formattedStringDateYy(
+                  selectedDatePosition.toIso8601String());
         }
       });
     }
@@ -2933,11 +2885,11 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         selectedDatePositionEdit = picked;
         if (fromDate) {
           positionStartDateEditController.text =
-              CustomWidgets.formattedStringDate(
+              CustomWidgets.formattedStringDateYy(
                   selectedDatePositionEdit.toIso8601String());
         } else {
           positionStartDateEditController.text =
-              CustomWidgets.formattedStringDate(
+              CustomWidgets.formattedStringDateYy(
                   selectedDatePositionEdit.toIso8601String());
         }
       });
@@ -4115,6 +4067,14 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                             buildYourEventController.sessionsList[index];
                         return InkWell(
                           onTap: () {
+                            buildYourEventController.sessionInfoModel.value =
+                                model;
+                            buildYourEventController.positionDataList.clear();
+                            for (SessionPosition position
+                                in model.position ?? []) {
+                              buildYourEventController.positionDataList
+                                  .addAll(position.positionData ?? []);
+                            }
                             buildYourEventController.sessionIndex.value = 4;
                           },
                           child: Container(

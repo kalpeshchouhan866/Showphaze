@@ -26,6 +26,8 @@ class OnboardingController extends GetxController {
 
   var positionsList = <Positions>[].obs;
 
+  var filteredPositionsList = <Positions>[].obs;
+
   var reportedIssuesList = <ReportedIssues>[].obs;
 
   var pageController = PageController().obs;

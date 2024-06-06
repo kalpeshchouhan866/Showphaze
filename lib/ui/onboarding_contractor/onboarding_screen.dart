@@ -160,7 +160,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   Obx(() {
                     String title = "";
                     String subTitle = "";
-            
+
                     switch (onboardingController.pageIndex.value) {
                       case 0:
                         title = "Welcome Aboard to showphaze!";
@@ -183,7 +183,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             "Tell us about your depth of experience and range of capabilities.";
                         break;
                     }
-            
+
                     return onboardingController.pageIndex.value == 4
                         ? Container()
                         : Column(
@@ -226,10 +226,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 width: 2.w,
                               ),
                               Image(
-                                image: AssetImage(
-                                    onboardingController.pageIndex.value >= 1
-                                        ? "assets/images/ic_two_selected.png"
-                                        : "assets/images/ic_two_unselected.png"),
+                                image: AssetImage(onboardingController
+                                            .pageIndex.value >=
+                                        1
+                                    ? "assets/images/ic_two_selected.png"
+                                    : "assets/images/ic_two_unselected.png"),
                                 height: 2.5.h,
                               ),
                               SizedBox(
@@ -247,10 +248,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 width: 2.w,
                               ),
                               Image(
-                                image: AssetImage(
-                                    onboardingController.pageIndex.value >= 3
-                                        ? "assets/images/ic_four_selected.png"
-                                        : "assets/images/ic_four_unselected.png"),
+                                image: AssetImage(onboardingController
+                                            .pageIndex.value >=
+                                        3
+                                    ? "assets/images/ic_four_selected.png"
+                                    : "assets/images/ic_four_unselected.png"),
                                 height: 2.5.h,
                               ),
                               SizedBox(
@@ -269,7 +271,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   Obx(() {
                     return SizedBox(
-                      height: 100.h,
+                      height: onboardingController.pageIndex.value == 0
+                          ? 100.h
+                          : onboardingController.pageIndex.value == 1
+                              ? 70.h
+                              : onboardingController.pageIndex.value == 2
+                                  ? 65.h
+                                  : onboardingController.pageIndex.value == 3
+                                      ? 80.h
+                                      : 90.h,
                       child: PageView(
                           controller: onboardingController.pageController.value,
                           physics: const NeverScrollableScrollPhysics(),
@@ -1193,13 +1203,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         children: [
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(15),
+            padding: const EdgeInsets.symmetric(horizontal: 15),
             margin: const EdgeInsets.all(10),
             decoration: BoxDecoration(
                 border: Border.all(color: const Color(0xffD175B6)),
                 borderRadius: BorderRadius.circular(5)),
             child: Column(
               children: [
+                SizedBox(
+                  height: 2.h,
+                ),
                 Row(
                   children: [
                     Expanded(
@@ -1219,86 +1232,90 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 SizedBox(
                   height: 1.5.h,
                 ),
-                ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: onboardingController.positionsList.length,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      Positions model =
-                          onboardingController.positionsList[index];
+                SizedBox(
+                  height: 50.h,
+                  child: ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: onboardingController.positionsList.length,
+                      itemBuilder: (context, index) {
+                        Positions model =
+                            onboardingController.positionsList[index];
 
-                      return Container(
-                        margin: EdgeInsets.only(bottom: 1.h),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 15, vertical: 10),
-                        decoration: BoxDecoration(
-                            border: Border.all(color: whiteColor, width: 1),
-                            borderRadius: BorderRadius.circular(5)),
-                        child: Row(
-                          children: [
-                            Expanded(
-                                child: CustomText(
-                              text: model.positionName ?? "",
-                              textColor: whiteColor,
-                              textSize: 10,
-                            )),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 5, vertical: 5),
-                              decoration: BoxDecoration(
-                                  border:
-                                      Border.all(color: whiteColor, width: 1),
-                                  borderRadius: BorderRadius.circular(5)),
-                              child: Row(
-                                children: [
-                                  InkWell(
-                                    onTap: () {
-                                      int experience = (model.experience ?? 0);
-                                      if (experience != 0) {
-                                        experience--;
-                                        model.experience = experience;
-                                      }
-                                      onboardingController.positionsList
-                                          .refresh();
-                                    },
-                                    child: Image(
-                                      image: const AssetImage(
-                                          "assets/images/ic_minus.png"),
-                                      height: 2.5.h,
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 10.w,
-                                    child: Center(
-                                      child: CustomText(
-                                        text:
-                                            (model.experience ?? 0).toString(),
-                                        textColor: whiteColor,
-                                        textSize: 11,
+                        return Container(
+                          margin: EdgeInsets.only(bottom: 1.h),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 15, vertical: 10),
+                          decoration: BoxDecoration(
+                              border: Border.all(color: whiteColor, width: 1),
+                              borderRadius: BorderRadius.circular(5)),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                  child: CustomText(
+                                text: model.positionName ?? "",
+                                textColor: whiteColor,
+                                textSize: 10,
+                              )),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 5, vertical: 5),
+                                decoration: BoxDecoration(
+                                    border:
+                                        Border.all(color: whiteColor, width: 1),
+                                    borderRadius: BorderRadius.circular(5)),
+                                child: Row(
+                                  children: [
+                                    InkWell(
+                                      onTap: () {
+                                        int experience =
+                                            (model.experience ?? 0);
+                                        if (experience != 0) {
+                                          experience--;
+                                          model.experience = experience;
+                                        }
+                                        onboardingController.positionsList
+                                            .refresh();
+                                      },
+                                      child: Image(
+                                        image: const AssetImage(
+                                            "assets/images/ic_minus.png"),
+                                        height: 2.5.h,
                                       ),
                                     ),
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      int experience = (model.experience ?? 0);
-                                      experience++;
-                                      model.experience = experience;
-                                      onboardingController.positionsList
-                                          .refresh();
-                                    },
-                                    child: Image(
-                                      image: const AssetImage(
-                                          "assets/images/ic_plus.png"),
-                                      height: 2.5.h,
+                                    SizedBox(
+                                      width: 10.w,
+                                      child: Center(
+                                        child: CustomText(
+                                          text: (model.experience ?? 0)
+                                              .toString(),
+                                          textColor: whiteColor,
+                                          textSize: 11,
+                                        ),
+                                      ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            )
-                          ],
-                        ),
-                      );
-                    }),
+                                    InkWell(
+                                      onTap: () {
+                                        int experience =
+                                            (model.experience ?? 0);
+                                        experience++;
+                                        model.experience = experience;
+                                        onboardingController.positionsList
+                                            .refresh();
+                                      },
+                                      child: Image(
+                                        image: const AssetImage(
+                                            "assets/images/ic_plus.png"),
+                                        height: 2.5.h,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
+                        );
+                      }),
+                ),
                 SizedBox(
                   height: 1.h,
                 ),
@@ -1393,16 +1410,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ClipRRect(
           borderRadius: BorderRadius.circular(100),
           child: (userModel.profileImageUrl ?? "").isNotEmpty
-              ? Image(
+              ? CustomWidgets.cachedNetworkImageCustom(
+                  imageUrl: (userModel.profileImageUrl ?? ""),
                   height: 12.h,
                   width: 12.h,
-                  image: NetworkImage(userModel.profileImageUrl ?? ""))
+                )
               : Container(
                   height: 12.h,
                   width: 12.h,
                   decoration: BoxDecoration(
                       color: whiteColor,
                       borderRadius: BorderRadius.circular(100)),
+                  child: const Image(
+                    image: AssetImage("assets/images/ic_user_placeholder.png"),
+                  ),
                 ),
         ),
         SizedBox(

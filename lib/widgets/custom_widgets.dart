@@ -304,6 +304,13 @@ class CustomWidgets {
     return outputDate;
   }
 
+  static formattedStringDateYy(String date) {
+    var inputDate = DateTime.parse(date);
+    var outputFormat = DateFormat('MM/dd/yyyy');
+    var outputDate = outputFormat.format(inputDate);
+    return outputDate;
+  }
+
   static formattedStringTime(String date) {
     var inputDate = DateTime.parse(date);
     var outputFormat = DateFormat('hh:mm a');
@@ -365,7 +372,7 @@ class CustomWidgets {
 
   static String combineDateAndTime(String date, String timeString) {
 // Parse date
-    DateTime parsedDate = DateTime.parse(date);
+    DateTime parsedDate = DateTime.parse(date.replaceAll("/", "-"));
 
     // Parse time
     TimeOfDay parsedTime = TimeOfDay(

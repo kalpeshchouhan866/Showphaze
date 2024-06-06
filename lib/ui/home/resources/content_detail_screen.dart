@@ -70,31 +70,33 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
               Container(
                 width: double.infinity,
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                 margin: const EdgeInsets.only(bottom: 10),
                 decoration: BoxDecoration(
                     border:
-                        Border.all(color: whiteColor.withAlpha(30), width: 1.5),
+                    Border.all(color: whiteColor.withAlpha(30), width: 1.5),
                     borderRadius: BorderRadius.circular(5)),
                 child: Column(
                   children: [
                     CustomText(
                       text:
-                          resourcesController.resourcesModel.value.eventName ??
-                              "",
+                      resourcesController.resourcesModel.value.eventName ??
+                          "",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                     ),
                     CustomText(
                       text:
-                          "Client: ${resourcesController.resourcesModel.value.positionName ?? ""}",
+                      "Client: ${resourcesController.resourcesModel.value
+                          .positionName ?? ""}",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                       textSize: 11,
                     ),
                     CustomText(
                       text:
-                          "Crew Lead : ${resourcesController.resourcesModel.value.venue ?? ""}",
+                      "Crew Lead : ${resourcesController.resourcesModel.value
+                          .venue ?? ""}",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                       textSize: 11,
@@ -109,10 +111,10 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                 text: resourcesController.index.value == 0
                     ? 'Power Point Presentations'
                     : resourcesController.index.value == 1
-                        ? 'Video Files'
-                        : resourcesController.index.value == 2
-                            ? 'Audio Files'
-                            : 'Others',
+                    ? 'Video Files'
+                    : resourcesController.index.value == 2
+                    ? 'Audio Files'
+                    : 'Others',
                 textAlign: TextAlign.start,
                 textColor: greenColor,
                 fontWeight: FontWeight.w600,
@@ -128,10 +130,10 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                   List<ContentModel> list = listIndex == 0
                       ? resourcesController.pptList
                       : listIndex == 1
-                          ? resourcesController.videoList
-                          : listIndex == 2
-                              ? resourcesController.musicList
-                              : resourcesController.otherList;
+                      ? resourcesController.videoList
+                      : listIndex == 2
+                      ? resourcesController.musicList
+                      : resourcesController.otherList;
 
                   return ListView.builder(
                       shrinkWrap: true,
@@ -161,15 +163,15 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                                 Image(
                                   image: listIndex == 0
                                       ? const AssetImage(
-                                          "assets/images/ic_powerpoint.png")
+                                      "assets/images/ic_powerpoint.png")
                                       : listIndex == 1
-                                          ? const AssetImage(
-                                              "assets/images/ic_video.png")
-                                          : listIndex == 2
-                                              ? const AssetImage(
-                                                  "assets/images/ic_music.png")
-                                              : const AssetImage(
-                                                  "assets/images/ic_folder.png"),
+                                      ? const AssetImage(
+                                      "assets/images/ic_video.png")
+                                      : listIndex == 2
+                                      ? const AssetImage(
+                                      "assets/images/ic_music.png")
+                                      : const AssetImage(
+                                      "assets/images/ic_folder.png"),
                                   height: 4.h,
                                 ),
                                 SizedBox(
@@ -177,26 +179,26 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                                 ),
                                 Expanded(
                                     child: CustomText(
-                                  text: contentModel.fileName ?? '',
-                                  textAlign: TextAlign.start,
-                                  textColor: whiteColor,
-                                  fontWeight: FontWeight.w500,
-                                  textSize: 10,
-                                )),
+                                      text: contentModel.fileName ?? '',
+                                      textAlign: TextAlign.start,
+                                      textColor: whiteColor,
+                                      fontWeight: FontWeight.w500,
+                                      textSize: 10,
+                                    )),
                                 Expanded(
                                     child: CustomText(
-                                  text: contentModel.uploadDate != null
-                                      ? "Added: " +
+                                      text: contentModel.uploadDate != null
+                                          ? "Added: " +
                                           CustomWidgets
                                               .formattedStringDateTimeWithFormatIOS(
-                                                  contentModel.uploadDate ?? "",
-                                                  "dd MMM, yyyy")
-                                      : '',
-                                  textAlign: TextAlign.end,
-                                  textColor: whiteColor,
-                                  fontWeight: FontWeight.w500,
-                                  textSize: 10,
-                                ))
+                                              contentModel.uploadDate ?? "",
+                                              "dd MMM, yyyy")
+                                          : '',
+                                      textAlign: TextAlign.end,
+                                      textColor: whiteColor,
+                                      fontWeight: FontWeight.w500,
+                                      textSize: 10,
+                                    ))
                               ],
                             ),
                           ),
@@ -210,36 +212,81 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                     List<String> allowedExt = listIndex == 0
                         ? ["pptx"]
                         : listIndex == 1
-                            ? ["mp4"]
-                            : listIndex == 2
-                                ? ['mp3']
-                                : ["mp3", "ppt", "mp4", "jpg", "png"];
+                        ? ["mp4"]
+                        : listIndex == 2
+                        ? ['mp3']
+                        : ["mp3", "ppt", "mp4", "jpg", "png"];
 
                     FilePickerResult? result =
-                        await FilePicker.platform.pickFiles(
+                    await FilePicker.platform.pickFiles(
                       type: FileType.custom,
                       allowMultiple: false,
                       allowedExtensions: allowedExt,
                     );
 
                     if (result != null) {
-                      File file = File(result.files.single.path ?? "");
+                      File file =
+                      File(result.files.single.path ?? "");
+                      String fileType = file.path
+                          .split('.')
+                          .last;
+
+                      print(fileType);
+
+                      if (resourcesController.index.value == 0) {
+                        if (fileType != "pptx") {
+                          CustomWidgets.errorSnackBar(
+                              content:
+                              "Please upload only pptx files");
+                          return;
+                        }
+                      }
+                      if (resourcesController.index.value == 1) {
+                        if (fileType != "mp4") {
+                          CustomWidgets.errorSnackBar(
+                              content:
+                              "Please upload only mp4 files");
+                          return;
+                        }
+                      }
+                      if (resourcesController.index.value == 2) {
+                        if (fileType != "mp3") {
+                          CustomWidgets.errorSnackBar(
+                              content:
+                              "Please upload only mp3 files");
+                          return;
+                        }
+                      }
+                      if (resourcesController.index.value == 3) {
+                        if (fileType != "mp3" && fileType != "ppt" &&
+                            fileType != "mp4" && fileType != "jpg" &&
+                            fileType != "png") {
+                          CustomWidgets.errorSnackBar(
+                              content:
+                              "Please upload only mp3, ppt, mp4, jpg, png files");
+                          return;
+                        }
+                      }
+
+
                       Dio.FormData formData = Dio.FormData.fromMap({
                         "files": Dio.MultipartFile.fromFileSync(file.path,
-                            filename: file.path.split('/').last),
+                            filename: file.path
+                                .split('/')
+                                .last),
                       });
                       CustomWidgets.showLoader();
                       await DioClient()
                           .patchMultipartApi(
-                              ApiUrls.uploadContentFiles +
-                                  "/${resourcesController.resourcesId.value}",
-                              formData)
+                          ApiUrls.uploadContentFiles +
+                              "/${resourcesController.resourcesId.value}",
+                          formData)
                           .then((value) {
                         Get.back();
                         if (value != null) {
                           var response = SingleResponse<ContentModel>.fromJson(
                             value.data,
-                            (json) => ContentModel.fromJson(json),
+                                (json) => ContentModel.fromJson(json),
                           );
                           if (response.success ?? false) {
                             resourcesController.hitGetContentApi();
@@ -255,10 +302,10 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                   title: resourcesController.index.value == 0
                       ? 'Upload Presentation'
                       : resourcesController.index.value == 1
-                          ? 'Upload Video'
-                          : resourcesController.index.value == 2
-                              ? 'Upload Audio'
-                              : 'Upload File'),
+                      ? 'Upload Video'
+                      : resourcesController.index.value == 2
+                      ? 'Upload Audio'
+                      : 'Upload File'),
               SizedBox(
                 height: 2.h,
               ),

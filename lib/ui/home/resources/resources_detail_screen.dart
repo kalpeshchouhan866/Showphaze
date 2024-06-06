@@ -87,15 +87,16 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
                     ),
                     CustomText(
                       text:
-                          "Client: ${resourcesController.resourcesModel.value.positionName ?? ""}",
+                          "Position: ${resourcesController.resourcesModel.value.positionName ?? ""}",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                       textSize: 11,
                     ),
                     CustomText(
                       text:
-                          "Crew Lead : ${resourcesController.resourcesModel.value.venue ?? ""}",
+                          "Venue : ${resourcesController.resourcesModel.value.venue ?? ""}",
                       textColor: whiteColor,
+                      textAlign: TextAlign.center,
                       fontWeight: FontWeight.w400,
                       textSize: 11,
                     ),

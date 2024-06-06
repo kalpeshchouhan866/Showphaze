@@ -21,6 +21,7 @@ class CustomTextField extends StatelessWidget {
       this.prefixIcon,
       this.onTapSurfix,
       this.onChanged,
+      this.onTap,
       this.focusNode,
       this.textAlign,
       this.textInputAction,
@@ -63,7 +64,7 @@ class CustomTextField extends StatelessWidget {
   final String? Function(String?)? onSumbit;
   final List<TextInputFormatter>? inputFormatters;
   final bool? password;
-
+  final String? Function()? onTap;
   final String? heading;
 
   final int? maxLength;
@@ -146,6 +147,7 @@ class CustomTextField extends StatelessWidget {
               fontSize: isTab ? 8.sp : 12.sp,
             ),
             maxLength: maxLength,
+            onTap: onTap,
             decoration: InputDecoration(
                 counterText: "",
                 contentPadding: contentPadding ??
