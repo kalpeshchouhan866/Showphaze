@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:showphaze/network/client/api_url.dart';
+import 'package:showphaze/network/client/dio_client.dart';
+import 'package:showphaze/network/model/user_model.dart';
+import 'package:showphaze/routes/Routes.dart';
+import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
 import 'package:showphaze/widgets/custom_text.dart';
+import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
 
 class DeleteAccountScreen extends StatefulWidget {
@@ -193,7 +199,11 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                 children: [
                   Expanded(
                       child: CustomButton(
-                          onTap: () {}, color: redColor, title: "Delete")),
+                          onTap: () {
+                            deleteContractor();
+                          },
+                          color: redColor,
+                          title: "Delete")),
                   SizedBox(
                     width: 4.w,
                   ),
@@ -210,6 +220,33 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
         ),
       ),
     );
+  }
+
+  deleteContractor() async {
+    Get.back();
+    UserModel userModel = Get.find<Storage>().restoreUserData();
+    var map = {
+      "contractorId": userModel.id,
+    };
+
+    CustomWidgets.showLoader();
+    await DioClient()
+        .patch(ApiUrls.deleteContractor + (userModel.id ?? ""), map)
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        if (value.data["status"] == 200) {
+          // Clear all data and navigate to login screen
+          Get.find<Storage>().clearData();
+          Get.offAllNamed(Routes.loginOptionScreen);
+          CustomWidgets.successSnackBar(
+              content: value.data["message"] ?? "Account deleted successfully");
+        } else {
+          CustomWidgets.errorSnackBar(
+              content: value.data["message"] ?? "Something went wrong");
+        }
+      }
+    });
   }
 }
 

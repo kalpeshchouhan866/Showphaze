@@ -3,10 +3,10 @@ class ApiUrls {
 
 
   // Live url
-  static String devUrl = 'https://api-app.showphaze.com/mobile';
+  // static String devUrl = 'https://api-app.showphaze.com/mobile';
 
   // DEV Url
-  // static String devUrl = 'http://3.99.73.60:8000/mobile';
+  static String devUrl = 'http://3.99.73.60:8000/mobile';
 
   static String baseUrlV2 = '$devUrl/api/v2/';
 
@@ -43,6 +43,8 @@ class ApiUrls {
   static String verifyOtp = '${baseUrlV2}verifyOtpContractor';
 
   static String resetPassword = '${baseUrlV2}resetPassword/';
+
+  static String deleteContractor = '${baseUrlV2}deleteContractor/';
 
   static String getNotifications = '${baseUrlV2}getNotifications/';
 
