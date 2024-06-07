@@ -72,7 +72,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                       },
                         indicatorSize: TabBarIndicatorSize.tab,
                         labelStyle: TextStyle(
-                            fontSize: 9.5.sp,
+                            fontSize: isTab() ? 8.sp : 9.5.sp,
                             fontWeight: FontWeight.w500,
                             fontFamily: "Kanit"),
                         dividerColor: Colors.transparent,

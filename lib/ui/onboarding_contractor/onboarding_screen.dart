@@ -83,6 +83,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
         setUiData();
       });
+    }else{
+      onboardingController.pageIndex.value = 0;
     }
   }
 
@@ -272,14 +274,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   Obx(() {
                     return SizedBox(
                       height: onboardingController.pageIndex.value == 0
-                          ? 100.h
+                          ? isTab()
+                              ? 120.h
+                              : 100.h
                           : onboardingController.pageIndex.value == 1
-                              ? 70.h
+                              ? isTab()
+                                  ? 80.h
+                                  : 70.h
                               : onboardingController.pageIndex.value == 2
-                                  ? 65.h
+                                  ? isTab()
+                                      ? 75.h
+                                      : 65.h
                                   : onboardingController.pageIndex.value == 3
-                                      ? 80.h
-                                      : 90.h,
+                                      ? isTab()
+                                          ? 90.h
+                                          : 80.h
+                                      : isTab()
+                                          ? 100.h
+                                          : 90.h,
                       child: PageView(
                           controller: onboardingController.pageController.value,
                           physics: const NeverScrollableScrollPhysics(),
@@ -1233,10 +1245,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   height: 1.5.h,
                 ),
                 SizedBox(
-                  height: 50.h,
+                  height:isTab()?30.h: 50.h,
                   child: ListView.builder(
                       shrinkWrap: true,
                       itemCount: onboardingController.positionsList.length,
+                      physics: onboardingController.positionsList.length>5?BouncingScrollPhysics():NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         Positions model =
                             onboardingController.positionsList[index];

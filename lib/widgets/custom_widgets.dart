@@ -50,7 +50,6 @@ class CustomWidgets {
         systemOverlayStyle: SystemUiOverlayStyle.light);
   }
 
-
   static noAppBar({bool isDark = false}) {
     return AppBar(
         toolbarHeight: 0,
@@ -376,7 +375,8 @@ class CustomWidgets {
 
     // Parse time
     TimeOfDay parsedTime = TimeOfDay(
-      hour: int.parse(timeString.split(":")[0]) + (timeString.contains("PM") ? 12 : 0),
+      hour: int.parse(timeString.split(":")[0]) +
+          (timeString.contains("PM") ? 12 : 0),
       minute: int.parse(timeString.split(":")[1].split(" ")[0]),
     );
 
@@ -390,7 +390,6 @@ class CustomWidgets {
     );
     return combinedDateTime.toUtc().toIso8601String();
   }
-
 
   static double roundOfValue(double val, int places) {
     num mod = pow(10.0, places);
@@ -415,8 +414,12 @@ class CustomWidgets {
 
   static noDataPlaceHolder() {
     return Container(
-        height: Get.height/2,
-        child: Center(child: CustomText(text: "No data found",textColor: whiteColor,)));
+        height: Get.height / 2,
+        child: Center(
+            child: CustomText(
+          text: "No data found",
+          textColor: whiteColor,
+        )));
   }
 
   static String removeStringNullValue(String value) {
@@ -466,4 +469,11 @@ class CustomWidgets {
       ],
     );
   }
+
+  static bool getIsTab() {
+    final data = MediaQueryData.fromWindow(WidgetsBinding.instance.window);
+
+    return data.size.shortestSide >= 600;
+  }
+
 }

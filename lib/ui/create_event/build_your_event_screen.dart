@@ -153,7 +153,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
             ),
             child: SafeArea(
               child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  padding: EdgeInsets.symmetric(horizontal: isTab() ? 40 : 10),
                   child: Column(children: [
                     CommonHeadingClientLogin(),
                     SizedBox(
@@ -295,29 +295,25 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                       hitAddContactInfoApi();
                     },
                     child: SizedBox(
-                      height: 5.5.h,
-                      child: Stack(
-                        children: [
-                          const Image(
-                            image:
-                                AssetImage("assets/images/ic_gredient_btn.png"),
-                            height: double.infinity,
-                            fit: BoxFit.fill,
-                          ),
-                          Positioned.fill(
-                            child: Center(
-                              child: CustomText(
-                                text: "Next",
-                                textColor: whiteColor,
-                                textSize: 12,
-                                fontWeight: FontWeight.w400,
-                                textAlign: TextAlign.center,
-                              ),
+                        height: 5.5.h,
+                        child: Container(
+                          decoration: const BoxDecoration(
+                            image: DecorationImage(
+                              image: AssetImage(
+                                  "assets/images/ic_gredient_btn.png"),
+                              fit: BoxFit.fill,
                             ),
                           ),
-                        ],
-                      ),
-                    ),
+                          child: Center(
+                            child: CustomText(
+                              text: "Next",
+                              textColor: whiteColor,
+                              textSize: 12,
+                              fontWeight: FontWeight.w400,
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        )),
                   ),
                 ),
               ],
@@ -511,14 +507,14 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                     hintText: "Type here...",
                     hintStyle: TextStyle(
                       color: Colors.grey,
-                      fontSize: 12.sp,
+                      fontSize:  isTab() ? 8.sp : 12.sp,
                       fontWeight: FontWeight.w400,
                     ),
                   ),
                   containerHorizontalPadding: 15,
                   textStyle: TextStyle(
                     color: Colors.white,
-                    fontSize: 12.sp,
+                    fontSize: isTab() ? 8.sp : 12.sp,
                     fontWeight: FontWeight.w400,
                   ),
 
@@ -628,26 +624,23 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                     },
                     child: SizedBox(
                       height: 5.5.h,
-                      child: Stack(
-                        children: [
-                          const Image(
+                      child: Container(
+                        decoration: const BoxDecoration(
+                          image: DecorationImage(
                             image:
                                 AssetImage("assets/images/ic_gredient_btn.png"),
-                            height: double.infinity,
                             fit: BoxFit.fill,
                           ),
-                          Positioned.fill(
-                            child: Center(
-                              child: CustomText(
-                                text: "Next",
-                                textColor: whiteColor,
-                                textSize: 12,
-                                fontWeight: FontWeight.w400,
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
+                        ),
+                        child: Center(
+                          child: CustomText(
+                            text: "Next",
+                            textColor: whiteColor,
+                            textSize: 12,
+                            fontWeight: FontWeight.w400,
+                            textAlign: TextAlign.center,
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
@@ -822,26 +815,23 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                       },
                       child: SizedBox(
                         height: 5.5.h,
-                        child: Stack(
-                          children: [
-                            const Image(
-                              image: AssetImage(
-                                  "assets/images/ic_gredient_btn.png"),
-                              height: double.infinity,
+                        child: Container(
+                          decoration: const BoxDecoration(
+                            image: DecorationImage(
+                              image:
+                              AssetImage("assets/images/ic_gredient_btn.png"),
                               fit: BoxFit.fill,
                             ),
-                            Positioned.fill(
-                              child: Center(
-                                child: CustomText(
-                                  text: "Next",
-                                  textColor: whiteColor,
-                                  textSize: 12,
-                                  fontWeight: FontWeight.w400,
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
+                          ),
+                          child: Center(
+                            child: CustomText(
+                              text: "Next",
+                              textColor: whiteColor,
+                              textSize: 12,
+                              fontWeight: FontWeight.w400,
+                              textAlign: TextAlign.center,
                             ),
-                          ],
+                          ),
                         ),
                       ),
                     ),
@@ -4211,26 +4201,23 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                             },
                             child: SizedBox(
                               height: 5.5.h,
-                              child: Stack(
-                                children: [
-                                  const Image(
-                                    image: AssetImage(
-                                        "assets/images/ic_gredient_btn.png"),
-                                    height: double.infinity,
+                              child: Container(
+                                decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image:
+                                    AssetImage("assets/images/ic_gredient_btn.png"),
                                     fit: BoxFit.fill,
                                   ),
-                                  Positioned.fill(
-                                    child: Center(
-                                      child: CustomText(
-                                        text: "Submit",
-                                        textColor: whiteColor,
-                                        textSize: 12,
-                                        fontWeight: FontWeight.w400,
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
+                                ),
+                                child: Center(
+                                  child: CustomText(
+                                    text: "Submit",
+                                    textColor: whiteColor,
+                                    textSize: 12,
+                                    fontWeight: FontWeight.w400,
+                                    textAlign: TextAlign.center,
                                   ),
-                                ],
+                                ),
                               ),
                             ),
                           ),

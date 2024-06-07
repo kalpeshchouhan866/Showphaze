@@ -195,7 +195,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
                 child: TabBar(
                     indicatorSize: TabBarIndicatorSize.tab,
                     labelStyle: TextStyle(
-                        fontSize: isMobile ? 12.sp : 10.sp,
+                        fontSize: isTab() ? 8.sp : 12.sp,
                         fontWeight: FontWeight.w500,
                         fontFamily: "Kanit"),
                     dividerColor: Colors.transparent,
@@ -1054,11 +1054,11 @@ class _ScheduleScreenState extends State<ScheduleScreen>
     }
 
     return SizedBox(
-      height: 59.h,
+      height: isTab() ?72.h :59.h,
       child: GridView.count(
         physics: const NeverScrollableScrollPhysics(),
         crossAxisCount: 7,
-        childAspectRatio: isMobile ? (1 / 1.85 ): 1 / 1,
+        childAspectRatio: isTab() ? 1/1 :  (1 / 1.85 ),
         children: dayWidgets,
       ),
     );
