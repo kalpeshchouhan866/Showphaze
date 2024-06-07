@@ -83,7 +83,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
         setUiData();
       });
-    }else{
+    } else {
       onboardingController.pageIndex.value = 0;
     }
   }
@@ -145,169 +145,175 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
           child: SafeArea(
-            child: SingleChildScrollView(
-              controller: controller,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Image(
-                      image: const AssetImage(
-                        "assets/images/ic_splash_logo.png",
+            child: GestureDetector(
+              onTap: () {
+                FocusScope.of(context).unfocus();
+              },
+              child: SingleChildScrollView(
+                controller: controller,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Image(
+                        image: const AssetImage(
+                          "assets/images/ic_splash_logo.png",
+                        ),
+                        height: 15.h,
                       ),
-                      height: 15.h,
                     ),
-                  ),
-                  Obx(() {
-                    String title = "";
-                    String subTitle = "";
+                    Obx(() {
+                      String title = "";
+                      String subTitle = "";
 
-                    switch (onboardingController.pageIndex.value) {
-                      case 0:
-                        title = "Welcome Aboard to showphaze!";
-                        subTitle =
-                            "Our app is your all-in-one solution for scheduling and staying informed. Use it to share your experience, certifications, goals, former roles, references, and career highlights. Plus, showcase your gear knowledge to shine bright.";
-                        break;
-                      case 1:
-                        title = "Contractor Profile";
-                        subTitle =
-                            "Let’s build your professional story together. Your expertise deserves recognition!\n\nHere, you have the opportunity to outline the roles you’re familiar with, certifications, references and gear knowledge,";
-                        break;
-                      case 2:
-                        title = "Contractor Profile";
-                        subTitle =
-                            "Ready to showcase your experience and aspirations?\n\nFill out these sections for career highlights and your goals to craft a comprehensive profile. Your input here will help paint a vivid picture of your professional journey and ambitions.";
-                        break;
-                      case 3:
-                        title = "Contractor Profile";
-                        subTitle =
-                            "Tell us about your depth of experience and range of capabilities.";
-                        break;
-                    }
+                      switch (onboardingController.pageIndex.value) {
+                        case 0:
+                          title = "Welcome Aboard to showphaze!";
+                          subTitle =
+                              "Our app is your all-in-one solution for scheduling and staying informed. Use it to share your experience, certifications, goals, former roles, references, and career highlights. Plus, showcase your gear knowledge to shine bright.";
+                          break;
+                        case 1:
+                          title = "Contractor Profile";
+                          subTitle =
+                              "Let’s build your professional story together. Your expertise deserves recognition!\n\nHere, you have the opportunity to outline the roles you’re familiar with, certifications, references and gear knowledge,";
+                          break;
+                        case 2:
+                          title = "Contractor Profile";
+                          subTitle =
+                              "Ready to showcase your experience and aspirations?\n\nFill out these sections for career highlights and your goals to craft a comprehensive profile. Your input here will help paint a vivid picture of your professional journey and ambitions.";
+                          break;
+                        case 3:
+                          title = "Contractor Profile";
+                          subTitle =
+                              "Tell us about your depth of experience and range of capabilities.";
+                          break;
+                      }
 
-                    return onboardingController.pageIndex.value == 4
-                        ? Container()
-                        : Column(
-                            children: [
-                              CustomText(
-                                text: title.toUpperCase(),
-                                fontWeight: FontWeight.w400,
-                                textAlign: TextAlign.center,
-                                textColor: whiteColor,
-                                textSize: 14,
-                              ),
-                              SizedBox(
-                                height: 1.h,
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(20),
-                                child: CustomText(
-                                  text: subTitle,
-                                  fontWeight: FontWeight.w300,
+                      return onboardingController.pageIndex.value == 4
+                          ? Container()
+                          : Column(
+                              children: [
+                                CustomText(
+                                  text: title.toUpperCase(),
+                                  fontWeight: FontWeight.w400,
                                   textAlign: TextAlign.center,
                                   textColor: whiteColor,
-                                  textSize: 12,
+                                  textSize: 14,
                                 ),
-                              ),
-                            ],
-                          );
-                  }),
-                  Obx(() {
-                    return onboardingController.pageIndex.value == 4
-                        ? Container()
-                        : Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                                SizedBox(
+                                  height: 1.h,
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.all(20),
+                                  child: CustomText(
+                                    text: subTitle,
+                                    fontWeight: FontWeight.w300,
+                                    textAlign: TextAlign.center,
+                                    textColor: whiteColor,
+                                    textSize: 12,
+                                  ),
+                                ),
+                              ],
+                            );
+                    }),
+                    Obx(() {
+                      return onboardingController.pageIndex.value == 4
+                          ? Container()
+                          : Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image(
+                                  image: const AssetImage(
+                                      "assets/images/ic_one_selected.png"),
+                                  height: 2.5.h,
+                                ),
+                                SizedBox(
+                                  width: 2.w,
+                                ),
+                                Image(
+                                  image: AssetImage(onboardingController
+                                              .pageIndex.value >=
+                                          1
+                                      ? "assets/images/ic_two_selected.png"
+                                      : "assets/images/ic_two_unselected.png"),
+                                  height: 2.5.h,
+                                ),
+                                SizedBox(
+                                  width: 2.w,
+                                ),
+                                Image(
+                                  image: AssetImage(onboardingController
+                                              .pageIndex.value >=
+                                          2
+                                      ? "assets/images/ic_three_selected.png"
+                                      : "assets/images/ic_three_unselected.png"),
+                                  height: 2.5.h,
+                                ),
+                                SizedBox(
+                                  width: 2.w,
+                                ),
+                                Image(
+                                  image: AssetImage(onboardingController
+                                              .pageIndex.value >=
+                                          3
+                                      ? "assets/images/ic_four_selected.png"
+                                      : "assets/images/ic_four_unselected.png"),
+                                  height: 2.5.h,
+                                ),
+                                SizedBox(
+                                  width: 2.w,
+                                ),
+                                Image(
+                                  image: const AssetImage(
+                                      "assets/images/ic_five_unselected.png"),
+                                  height: 2.5.h,
+                                ),
+                              ],
+                            );
+                    }),
+                    SizedBox(
+                      height: 1.h,
+                    ),
+                    Obx(() {
+                      return SizedBox(
+                        height: onboardingController.pageIndex.value == 0
+                            ? isTab()
+                                ? 120.h
+                                : 100.h
+                            : onboardingController.pageIndex.value == 1
+                                ? isTab()
+                                    ? 80.h
+                                    : 70.h
+                                : onboardingController.pageIndex.value == 2
+                                    ? isTab()
+                                        ? 75.h
+                                        : 65.h
+                                    : onboardingController.pageIndex.value == 3
+                                        ? isTab()
+                                            ? 90.h
+                                            : 80.h
+                                        : isTab()
+                                            ? 100.h
+                                            : 90.h,
+                        child: PageView(
+                            controller:
+                                onboardingController.pageController.value,
+                            physics: const NeverScrollableScrollPhysics(),
+                            onPageChanged: (index) {
+                              onboardingController.pageIndex.value = index;
+                            },
                             children: [
-                              Image(
-                                image: const AssetImage(
-                                    "assets/images/ic_one_selected.png"),
-                                height: 2.5.h,
-                              ),
-                              SizedBox(
-                                width: 2.w,
-                              ),
-                              Image(
-                                image: AssetImage(onboardingController
-                                            .pageIndex.value >=
-                                        1
-                                    ? "assets/images/ic_two_selected.png"
-                                    : "assets/images/ic_two_unselected.png"),
-                                height: 2.5.h,
-                              ),
-                              SizedBox(
-                                width: 2.w,
-                              ),
-                              Image(
-                                image: AssetImage(onboardingController
-                                            .pageIndex.value >=
-                                        2
-                                    ? "assets/images/ic_three_selected.png"
-                                    : "assets/images/ic_three_unselected.png"),
-                                height: 2.5.h,
-                              ),
-                              SizedBox(
-                                width: 2.w,
-                              ),
-                              Image(
-                                image: AssetImage(onboardingController
-                                            .pageIndex.value >=
-                                        3
-                                    ? "assets/images/ic_four_selected.png"
-                                    : "assets/images/ic_four_unselected.png"),
-                                height: 2.5.h,
-                              ),
-                              SizedBox(
-                                width: 2.w,
-                              ),
-                              Image(
-                                image: const AssetImage(
-                                    "assets/images/ic_five_unselected.png"),
-                                height: 2.5.h,
-                              ),
-                            ],
-                          );
-                  }),
-                  SizedBox(
-                    height: 1.h,
-                  ),
-                  Obx(() {
-                    return SizedBox(
-                      height: onboardingController.pageIndex.value == 0
-                          ? isTab()
-                              ? 120.h
-                              : 100.h
-                          : onboardingController.pageIndex.value == 1
-                              ? isTab()
-                                  ? 80.h
-                                  : 70.h
-                              : onboardingController.pageIndex.value == 2
-                                  ? isTab()
-                                      ? 75.h
-                                      : 65.h
-                                  : onboardingController.pageIndex.value == 3
-                                      ? isTab()
-                                          ? 90.h
-                                          : 80.h
-                                      : isTab()
-                                          ? 100.h
-                                          : 90.h,
-                      child: PageView(
-                          controller: onboardingController.pageController.value,
-                          physics: const NeverScrollableScrollPhysics(),
-                          onPageChanged: (index) {
-                            onboardingController.pageIndex.value = index;
-                          },
-                          children: [
-                            pageOne(),
-                            pageTwo(),
-                            pageThree(),
-                            pageFourth(),
-                            pageFifth()
-                          ]),
-                    );
-                  }),
-                ],
+                              pageOne(),
+                              pageTwo(),
+                              pageThree(),
+                              pageFourth(),
+                              pageFifth()
+                            ]),
+                      );
+                    }),
+                  ],
+                ),
               ),
             ),
           )),
@@ -462,31 +468,38 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               Row(
                 children: [
-                  Expanded(
-                    child: Obx(() {
-                      return CustomTextField(
-                        controller: companyNameController,
-                        heading: "Company Name",
-                        hintText: "Enter your business name",
-                        textInputType: TextInputType.text,
-                        maxLength: 30,
-                        textInputAction: TextInputAction.next,
-                        showOptional:
-                            onboardingController.radioOption.value == 1,
-                      );
-                    }),
-                  ),
-                  SizedBox(
-                    width: 1.5.h,
-                  ),
-                  Expanded(
-                    child: CustomTextField(
-                      controller: einNumberController,
-                      heading: "EIN Number ",
-                      hintText: "Enter your EIN",
-                      textInputType: TextInputType.number,
-                      textInputAction: TextInputAction.done,
-                      maxLength: 30,
+                  InkWell(
+                    onTap: () {
+                      onboardingController.isVendor.value =
+                          !onboardingController.isVendor.value;
+                    },
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        onboardingController.isVendor.value
+                            ? Image(
+                                image: const AssetImage(
+                                    "assets/images/ic_pink_check_box.png"),
+                                height: 2.5.h,
+                              )
+                            : Container(
+                                height: 2.5.h,
+                                width: 2.5.h,
+                                decoration: BoxDecoration(
+                                    border: Border.all(color: pinkColor),
+                                    borderRadius: BorderRadius.circular(4)),
+                              ),
+                        SizedBox(
+                          width: 2.w,
+                        ),
+                        CustomText(
+                          text: "Are You a Vendor Contractor?",
+                          textColor: whiteColor,
+                          textSize: 12,
+                          fontWeight: FontWeight.w300,
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -494,111 +507,147 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               SizedBox(
                 height: 1.h,
               ),
-              Obx(() {
-                return Row(
-                  children: [
-                    Expanded(
-                        child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+              !onboardingController.isVendor.value
+                  ? Container()
+                  : Row(
                       children: [
-                        CustomText(
-                          text: "Select Option",
-                          textSize: 12,
-                          fontWeight: FontWeight.w300,
-                          textColor: whiteColor,
+                        Expanded(
+                          child: Obx(() {
+                            return CustomTextField(
+                              controller: companyNameController,
+                              heading: "Company Name",
+                              hintText: "Enter your business name",
+                              textInputType: TextInputType.text,
+                              maxLength: 30,
+                              textInputAction: TextInputAction.next,
+                              showOptional:
+                                  !onboardingController.isVendor.value,
+                            );
+                          }),
                         ),
                         SizedBox(
-                          height: 1.h,
+                          width: 1.5.h,
                         ),
-                        InkWell(
-                          onTap: () {
-                            onboardingController.radioOption.value = 0;
-                          },
-                          child: Row(
-                            children: [
-                              Container(
-                                  height: 2.2.h,
-                                  width: 2.2.h,
-                                  decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                          color: onboardingController
-                                                      .radioOption.value ==
-                                                  0
-                                              ? pinkColor
-                                              : whiteColor,
-                                          width: 1.5)),
-                                  padding: const EdgeInsets.all(3),
-                                  child: Container(
-                                    height: 2.h,
-                                    width: 2.h,
-                                    decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: onboardingController
-                                                    .radioOption.value ==
-                                                0
-                                            ? pinkColor
-                                            : Colors.transparent),
-                                  )),
-                              CustomText(
-                                text: "  Own Company",
-                                textSize: 12,
-                                fontWeight: FontWeight.w300,
-                                textColor:
-                                    onboardingController.radioOption.value == 0
-                                        ? pinkColor
-                                        : whiteColor,
-                              )
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          height: 1.h,
-                        ),
-                        InkWell(
-                          onTap: () {
-                            onboardingController.radioOption.value = 1;
-                          },
-                          child: Row(
-                            children: [
-                              Container(
-                                  height: 2.2.h,
-                                  width: 2.2.h,
-                                  decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                          color: onboardingController
-                                                      .radioOption.value ==
-                                                  1
-                                              ? pinkColor
-                                              : whiteColor,
-                                          width: 1.5)),
-                                  padding: const EdgeInsets.all(3),
-                                  child: Container(
-                                    height: 2.h,
-                                    width: 2.h,
-                                    decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: onboardingController
-                                                    .radioOption.value ==
-                                                1
-                                            ? pinkColor
-                                            : Colors.transparent),
-                                  )),
-                              CustomText(
-                                text: "  Work Individual",
-                                textSize: 12,
-                                fontWeight: FontWeight.w300,
-                                textColor:
-                                    onboardingController.radioOption.value == 1
-                                        ? pinkColor
-                                        : whiteColor,
-                              )
-                            ],
+                        Expanded(
+                          child: CustomTextField(
+                            controller: einNumberController,
+                            heading: "EIN Number ",
+                            hintText: "Enter your EIN",
+                            textInputType: TextInputType.number,
+                            textInputAction: TextInputAction.done,
+                            maxLength: 30,
                           ),
                         ),
                       ],
-                    )),
+                    ),
+              SizedBox(
+                height: 1.h,
+              ),
+              Obx(() {
+                return Row(
+                  children: [
+                    // Expanded(
+                    //     child: Column(
+                    //   crossAxisAlignment: CrossAxisAlignment.start,
+                    //   children: [
+                    //     CustomText(
+                    //       text: "Select Option",
+                    //       textSize: 12,
+                    //       fontWeight: FontWeight.w300,
+                    //       textColor: whiteColor,
+                    //     ),
+                    //     SizedBox(
+                    //       height: 1.h,
+                    //     ),
+                    //     InkWell(
+                    //       onTap: () {
+                    //         onboardingController.radioOption.value = 0;
+                    //       },
+                    //       child: Row(
+                    //         children: [
+                    //           Container(
+                    //               height: 2.2.h,
+                    //               width: 2.2.h,
+                    //               decoration: BoxDecoration(
+                    //                   shape: BoxShape.circle,
+                    //                   border: Border.all(
+                    //                       color: onboardingController
+                    //                                   .radioOption.value ==
+                    //                               0
+                    //                           ? pinkColor
+                    //                           : whiteColor,
+                    //                       width: 1.5)),
+                    //               padding: const EdgeInsets.all(3),
+                    //               child: Container(
+                    //                 height: 2.h,
+                    //                 width: 2.h,
+                    //                 decoration: BoxDecoration(
+                    //                     shape: BoxShape.circle,
+                    //                     color: onboardingController
+                    //                                 .radioOption.value ==
+                    //                             0
+                    //                         ? pinkColor
+                    //                         : Colors.transparent),
+                    //               )),
+                    //           CustomText(
+                    //             text: "  Own Company",
+                    //             textSize: 12,
+                    //             fontWeight: FontWeight.w300,
+                    //             textColor:
+                    //                 onboardingController.radioOption.value == 0
+                    //                     ? pinkColor
+                    //                     : whiteColor,
+                    //           )
+                    //         ],
+                    //       ),
+                    //     ),
+                    //     SizedBox(
+                    //       height: 1.h,
+                    //     ),
+                    //     InkWell(
+                    //       onTap: () {
+                    //         onboardingController.radioOption.value = 1;
+                    //       },
+                    //       child: Row(
+                    //         children: [
+                    //           Container(
+                    //               height: 2.2.h,
+                    //               width: 2.2.h,
+                    //               decoration: BoxDecoration(
+                    //                   shape: BoxShape.circle,
+                    //                   border: Border.all(
+                    //                       color: onboardingController
+                    //                                   .radioOption.value ==
+                    //                               1
+                    //                           ? pinkColor
+                    //                           : whiteColor,
+                    //                       width: 1.5)),
+                    //               padding: const EdgeInsets.all(3),
+                    //               child: Container(
+                    //                 height: 2.h,
+                    //                 width: 2.h,
+                    //                 decoration: BoxDecoration(
+                    //                     shape: BoxShape.circle,
+                    //                     color: onboardingController
+                    //                                 .radioOption.value ==
+                    //                             1
+                    //                         ? pinkColor
+                    //                         : Colors.transparent),
+                    //               )),
+                    //           CustomText(
+                    //             text: "  Work Individual",
+                    //             textSize: 12,
+                    //             fontWeight: FontWeight.w300,
+                    //             textColor:
+                    //                 onboardingController.radioOption.value == 1
+                    //                     ? pinkColor
+                    //                     : whiteColor,
+                    //           )
+                    //         ],
+                    //       ),
+                    //     ),
+                    //   ],
+                    // )),
                     Expanded(child: Obx(() {
                       return Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -640,33 +689,32 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   ),
                           ),
                           SizedBox(
-                            width: 2.w,
+                            width: 4.w,
                           ),
-                          Expanded(
-                            child: Column(
-                              children: [
-                                CustomText(
-                                  text: "Upload Photo",
-                                  textSize: 12,
-                                  fontWeight: FontWeight.w300,
-                                  textColor: whiteColor,
-                                ),
-                                SizedBox(
-                                  height: 1.h,
-                                ),
-                                SizedBox(
-                                    width: 25.w,
-                                    height: 4.h,
-                                    child: CustomButton(
-                                      onTap: () {
-                                        _showImagePicker();
-                                      },
-                                      color: pinkColor,
-                                      title: "UPLOAD",
-                                      textSize: 9,
-                                    ))
-                              ],
-                            ),
+                          Column(
+
+                            children: [
+                              CustomText(
+                                text: "Upload Photo",
+                                textSize: 12,
+                                fontWeight: FontWeight.w300,
+                                textColor: whiteColor,
+                              ),
+                              SizedBox(
+                                height: 1.h,
+                              ),
+                              SizedBox(
+                                  width: 25.w,
+                                  height: 4.h,
+                                  child: CustomButton(
+                                    onTap: () {
+                                      _showImagePicker();
+                                    },
+                                    color: pinkColor,
+                                    title: "UPLOAD",
+                                    textSize: 9,
+                                  ))
+                            ],
                           )
                         ],
                       );
@@ -675,7 +723,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 );
               }),
               SizedBox(
-                height: 1.h,
+                height: 2.h,
               ),
               CustomButton(
                   onTap: () {
@@ -731,8 +779,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         "zipCode": postalCodeController.text.trim(),
         "einNumber": einNumberController.text.trim(),
         "companyName": companyNameController.text.trim(),
-        "ownCompany": onboardingController.radioOption.value == 0,
-        "workIndividual": onboardingController.radioOption.value == 1,
+        "ownCompany": onboardingController.isVendor.value,
+        "workIndividual": !onboardingController.isVendor.value,
         "deviceToken": deviceToken,
         "files": Dio.MultipartFile.fromFileSync(
             onboardingController.imageFile.value.path,
@@ -751,8 +799,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         "zipCode": postalCodeController.text.trim(),
         "einNumber": einNumberController.text.trim(),
         "companyName": companyNameController.text.trim(),
-        "ownCompany": onboardingController.radioOption.value == 0,
-        "workIndividual": onboardingController.radioOption.value == 1,
+        "ownCompany": onboardingController.isVendor.value,
+        "workIndividual": !onboardingController.isVendor.value,
         "deviceToken": deviceToken
       });
     }
@@ -842,16 +890,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       CustomWidgets.errorSnackBar(content: "Please enter zip code");
       return false;
     }
-    if (onboardingController.radioOption.value == 0) {
+    if (onboardingController.isVendor.value) {
       if (companyNameController.text.trim().isEmpty) {
         CustomWidgets.errorSnackBar(content: "Please enter company name");
         return false;
       }
+      if (einNumberController.text.trim().isEmpty) {
+        CustomWidgets.errorSnackBar(content: "Please enter ein number");
+        return false;
+      }
     }
-    if (einNumberController.text.trim().isEmpty) {
-      CustomWidgets.errorSnackBar(content: "Please enter ein number");
-      return false;
-    }
+
     return true;
   }
 
@@ -1245,11 +1294,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   height: 1.5.h,
                 ),
                 SizedBox(
-                  height:isTab()?30.h: 50.h,
+                  height: isTab() ? 30.h : 50.h,
                   child: ListView.builder(
                       shrinkWrap: true,
                       itemCount: onboardingController.positionsList.length,
-                      physics: onboardingController.positionsList.length>5?BouncingScrollPhysics():NeverScrollableScrollPhysics(),
+                      physics: onboardingController.positionsList.length > 5
+                          ? BouncingScrollPhysics()
+                          : NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         Positions model =
                             onboardingController.positionsList[index];

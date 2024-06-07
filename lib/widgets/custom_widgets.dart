@@ -311,6 +311,9 @@ class CustomWidgets {
   }
 
   static formattedStringTime(String date) {
+    if(!date.contains("T")){
+      return date;
+    }
     var inputDate = DateTime.parse(date);
     var outputFormat = DateFormat('hh:mm a');
     var outputDate = outputFormat.format(inputDate);

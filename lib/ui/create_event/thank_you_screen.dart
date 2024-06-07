@@ -178,17 +178,17 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                         textColor: whiteColor,
                         textSize: 12,
                       ),
-                      SizedBox(
-                        height: 10.h,
-                      ),
-                      CustomText(
-                        text: "Contact Us for Logistics Solutions",
-                        fontWeight: FontWeight.w400,
-                        textAlign: TextAlign.center,
-                        textColor: pinkColor,
-                        underline: true,
-                        textSize: 12,
-                      ),
+                      // SizedBox(
+                      //   height: 10.h,
+                      // ),
+                      // CustomText(
+                      //   text: "Contact Us for Logistics Solutions",
+                      //   fontWeight: FontWeight.w400,
+                      //   textAlign: TextAlign.center,
+                      //   textColor: pinkColor,
+                      //   underline: true,
+                      //   textSize: 12,
+                      // ),
                     ],
                   ),
                 ),

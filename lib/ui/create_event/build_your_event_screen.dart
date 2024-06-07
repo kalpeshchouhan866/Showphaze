@@ -507,7 +507,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                     hintText: "Type here...",
                     hintStyle: TextStyle(
                       color: Colors.grey,
-                      fontSize:  isTab() ? 8.sp : 12.sp,
+                      fontSize: isTab() ? 8.sp : 12.sp,
                       fontWeight: FontWeight.w400,
                     ),
                   ),
@@ -818,8 +818,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         child: Container(
                           decoration: const BoxDecoration(
                             image: DecorationImage(
-                              image:
-                              AssetImage("assets/images/ic_gredient_btn.png"),
+                              image: AssetImage(
+                                  "assets/images/ic_gredient_btn.png"),
                               fit: BoxFit.fill,
                             ),
                           ),
@@ -1196,6 +1196,12 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                     itemBuilder: (context, index) {
                       SessionInfoModel model =
                           buildYourEventController.sessionsList[index];
+                      int positionCount = 0;
+
+                      for (SessionPosition position in model.position ?? []) {
+                        positionCount += (position.positionData ?? []).length;
+                      }
+
                       return InkWell(
                         onTap: () {
                           buildYourEventController.sessionInfoModel.value =
@@ -1237,8 +1243,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                     width: 2.w,
                                   ),
                                   CustomText(
-                                    text:
-                                        "${(model.position ?? []).length} Positions",
+                                    text: "$positionCount Positions",
                                     textColor: pinkColor,
                                     fontWeight: FontWeight.w300,
                                     textSize: 12,
@@ -1601,13 +1606,17 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                     ),
                     SizedBox(
                       width: double.infinity,
-                      child: CustomSearchableDropdown(
-                        items: onboardingController.positionsList,
-                        selectedPositionModel:
-                            Positions(positionName: model.positionName ?? ""),
-                        onChanged: (value) {
-                          buildYourEventController.positionData.value = value;
-                        },
+                      child: AbsorbPointer(
+                        absorbing: true,
+                        child: CustomSearchableDropdown(
+                          items: onboardingController.positionsList,
+                          selectedPositionModel:
+                              Positions(positionName: model.positionName ?? ""),
+                          onChanged: (value) {
+                            buildYourEventController.positionData.value = value;
+                          },
+                          isDisableText: true,
+                        ),
                       ),
                     ),
                     SizedBox(
@@ -1672,6 +1681,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                           heading: "Quantity",
                           textInputType: TextInputType.number,
                           hintText: "0",
+                          enabled: false,
+                          isDisableText: true,
                         )),
                         SizedBox(
                           width: 3.w,
@@ -1869,10 +1880,10 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
       CustomWidgets.errorSnackBar(content: "Please enter quantity");
       return;
     }
-    if (additionalEditCommentController.text.trim().isEmpty) {
-      CustomWidgets.errorSnackBar(content: "Please enter additional comment");
-      return;
-    }
+    // if (additionalEditCommentController.text.trim().isEmpty) {
+    //   CustomWidgets.errorSnackBar(content: "Please enter additional comment");
+    //   return;
+    // }
 
     String startDate = positionStartDateEditController.text.trim();
     String timeIn = CustomWidgets.combineDateAndTime(
@@ -2122,7 +2133,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                     ),
                                     CustomText(
                                       text:
-                                          "${model.startDate ?? ""} ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeIn ?? ""), "hh:mm a")} - ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeOut ?? ""), "hh:mm a")}",
+                                          "${model.startDate ?? ""} ${CustomWidgets.formattedStringTime((model.timeIn ?? ""))} - ${CustomWidgets.formattedStringTime((model.timeOut ?? ""))}",
                                       textColor: whiteColor,
                                       textSize: 8,
                                     )
@@ -2275,9 +2286,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                             ),
                                             CustomText(
                                               text: CustomWidgets
-                                                  .formattedStringDateTimeWithFormatIOS(
-                                                      (model.timeIn ?? ""),
-                                                      "hh:mm a"),
+                                                  .formattedStringTime(
+                                                      (model.timeIn ?? "")),
                                               textColor: whiteColor,
                                               textSize: 10,
                                               fontWeight: FontWeight.w400,
@@ -2296,9 +2306,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                             ),
                                             CustomText(
                                               text: CustomWidgets
-                                                  .formattedStringDateTimeWithFormatIOS(
-                                                      (model.timeOut ?? ""),
-                                                      "hh:mm a"),
+                                                  .formattedStringTime(
+                                                      (model.timeOut ?? "")),
                                               textColor: whiteColor,
                                               textSize: 10,
                                               fontWeight: FontWeight.w400,
@@ -2967,10 +2976,10 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
       CustomWidgets.errorSnackBar(content: "Please enter quantity");
       return;
     }
-    if (additionalCommentController.text.trim().isEmpty) {
-      CustomWidgets.errorSnackBar(content: "Please enter additional comment");
-      return;
-    }
+    // if (additionalCommentController.text.trim().isEmpty) {
+    //   CustomWidgets.errorSnackBar(content: "Please enter additional comment");
+    //   return;
+    // }
     String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
         .parse(positionStartDateController.text.trim()));
     String timeIn = CustomWidgets.combineDateAndTime(
@@ -4055,6 +4064,12 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                       itemBuilder: (context, index) {
                         SessionInfoModel model =
                             buildYourEventController.sessionsList[index];
+                        int positionCount = 0;
+
+                        for (SessionPosition position in model.position ?? []) {
+                          positionCount += (position.positionData ?? []).length;
+                        }
+
                         return InkWell(
                           onTap: () {
                             buildYourEventController.sessionInfoModel.value =
@@ -4096,8 +4111,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                       width: 2.w,
                                     ),
                                     CustomText(
-                                      text:
-                                          "${(model.position ?? []).length} Positions",
+                                      text: "$positionCount Positions",
                                       textColor: pinkColor,
                                       fontWeight: FontWeight.w300,
                                       textSize: 11,
@@ -4204,8 +4218,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                               child: Container(
                                 decoration: const BoxDecoration(
                                   image: DecorationImage(
-                                    image:
-                                    AssetImage("assets/images/ic_gredient_btn.png"),
+                                    image: AssetImage(
+                                        "assets/images/ic_gredient_btn.png"),
                                     fit: BoxFit.fill,
                                   ),
                                 ),

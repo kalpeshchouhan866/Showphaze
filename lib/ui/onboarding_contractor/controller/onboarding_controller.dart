@@ -16,6 +16,7 @@ class OnboardingController extends GetxController {
   var pageIndex = 0.obs;
 
   var radioOption = 0.obs;
+  var isVendor = false.obs;
 
   var imageFile = File("").obs;
   var imageUrl = "".obs;

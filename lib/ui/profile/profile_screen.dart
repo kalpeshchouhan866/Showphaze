@@ -376,7 +376,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ],
                     ),
                   ),
-                  Spacer(),
+                  // Spacer(),
+                  SizedBox(
+                    height: 4.h,
+                  ),
                   CustomButton(
                       onTap: () {
                         Get.toNamed(Routes.reportedIssueScreen);

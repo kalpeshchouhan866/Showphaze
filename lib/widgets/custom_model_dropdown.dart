@@ -13,9 +13,14 @@ class CustomSearchableDropdown extends StatefulWidget {
   final List<Positions> items;
   final Function(Positions) onChanged;
   final Positions? selectedPositionModel;
+  final bool? isDisableText;
 
-   CustomSearchableDropdown(
-      {super.key, required this.items, required this.onChanged,this.selectedPositionModel});
+  CustomSearchableDropdown(
+      {super.key,
+      required this.items,
+      required this.onChanged,
+      this.selectedPositionModel,
+      this.isDisableText});
 
   @override
   _CustomSearchableDropdownState createState() =>
@@ -27,15 +32,14 @@ class _CustomSearchableDropdownState extends State<CustomSearchableDropdown> {
   final LayerLink _layerLink = LayerLink();
   OverlayEntry? _overlayEntry;
 
-
   OnboardingController onboardingController = Get.put(OnboardingController());
 
   @override
   void initState() {
     super.initState();
     onboardingController.filteredPositionsList.value = widget.items;
-    if(widget.selectedPositionModel!=null){
-      _controller.text =widget.selectedPositionModel?.positionName??"";
+    if (widget.selectedPositionModel != null) {
+      _controller.text = widget.selectedPositionModel?.positionName ?? "";
     }
   }
 
@@ -103,9 +107,11 @@ class _CustomSearchableDropdownState extends State<CustomSearchableDropdown> {
                 surfixIconColor: pinkColor,
                 borderColor: pinkColor,
                 hintText: "Type here to search position...",
+                isDisableText: widget.isDisableText ?? false,
                 onChanged: (value) {
                   setState(() {
-                    onboardingController.filteredPositionsList.value = widget.items
+                    onboardingController.filteredPositionsList.value = widget
+                        .items
                         .where((item) => (item.positionName ?? "")
                             .toLowerCase()
                             .contains((value ?? "").toLowerCase()))
@@ -126,8 +132,10 @@ class _CustomSearchableDropdownState extends State<CustomSearchableDropdown> {
                   alignment: Alignment.centerRight,
                   child: Padding(
                     padding: EdgeInsets.only(right: 12),
-                    child: Icon(Icons.keyboard_arrow_down_sharp,
-                    color: Colors.white,),
+                    child: Icon(
+                      Icons.keyboard_arrow_down_sharp,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               )
