@@ -133,6 +133,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         false;
   }
 
+  ScrollController scrollController = ScrollController();
+
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
@@ -770,6 +772,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
   page3() {
     return Obx(() {
       return SingleChildScrollView(
+        controller: scrollController,
         child: Column(
           children: [
             buildYourEventController.sessionIndex.value == 0
@@ -1104,6 +1107,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               response.data ?? SessionInfoModel();
           buildYourEventController.sessionInfoModel.value = sessionInfoModel;
           buildYourEventController.sessionIndex.value = 2;
+          scrollController.jumpTo(scrollController.position.minScrollExtent);
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -1225,19 +1229,25 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  CustomText(
-                                    text: model.sessionName ?? "",
-                                    textColor: whiteColor,
-                                    textSize: 13,
+                                  Flexible(
+                                    child: CustomText(
+                                      text: model.sessionName ?? "",
+                                      textColor: whiteColor,
+                                      textSize: 13,
+                                    ),
                                   ),
                                   SizedBox(
                                     width: 2.w,
                                   ),
-                                  Image(
-                                    image: const AssetImage(
-                                        "assets/images/ic_star.png"),
-                                    height: 2.h,
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 4.0),
+                                    child: Image(
+                                      image: const AssetImage(
+                                          "assets/images/ic_star.png"),
+                                      height: 2.h,
+                                    ),
                                   ),
                                   SizedBox(
                                     width: 2.w,
@@ -1832,7 +1842,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                           child: CustomButton(
                               onTap: () {
                                 Get.back();
-                                hitUpdatePositionApi(model, index);
+                                hitUpdatePositionApi(model, model.sId ?? "",
+                                    model.positionName ?? "", index);
                               },
                               color: pinkColor,
                               title: "Update Position"),
@@ -1859,7 +1870,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
     );
   }
 
-  hitUpdatePositionApi(PositionInfoDataModel model, int index) async {
+  hitUpdatePositionApi(PositionInfoDataModel model, String positionId,
+      String positionName, int index) async {
     if ((buildYourEventController.positionData.value.sId ?? "").isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please select position");
       return;
@@ -1893,9 +1905,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
 
     var map = {
       "id": model.sId ?? "",
-      "positionId": buildYourEventController.positionData.value.sId ?? "",
-      "positionName":
-          buildYourEventController.positionData.value.positionName ?? "",
+      "positionId": model.positionId ?? "",
+      "positionName": model.positionName ?? "",
       "startDate": startDate,
       "timeIn": timeIn,
       "timeOut": timeOut,
@@ -2515,38 +2526,43 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               ),
               Stack(
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Center(
-                        child: CustomText(
-                          text: "Sessions",
-                          fontWeight: FontWeight.w400,
-                          textAlign: TextAlign.center,
-                          textColor: whiteColor,
-                          textSize: 14,
-                        ),
-                      ),
-                      Container(
-                        color: pinkColor,
-                        height: 3.h,
-                        width: 2,
-                        margin: const EdgeInsets.symmetric(horizontal: 10),
-                      ),
-                      Column(
-                        children: [
-                          CustomText(
-                            text: buildYourEventController
-                                    .sessionInfoModel.value.sessionName ??
-                                "",
-                            fontWeight: FontWeight.w300,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 50),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Center(
+                          child: CustomText(
+                            text: "Sessions",
+                            fontWeight: FontWeight.w400,
                             textAlign: TextAlign.center,
                             textColor: whiteColor,
-                            textSize: 11,
+                            textSize: 14,
                           ),
-                        ],
-                      )
-                    ],
+                        ),
+                        Container(
+                          color: pinkColor,
+                          height: 3.h,
+                          width: 2,
+                          margin: const EdgeInsets.symmetric(horizontal: 10),
+                        ),
+                        Flexible(
+                          child: Column(
+                            children: [
+                              CustomText(
+                                text: buildYourEventController
+                                        .sessionInfoModel.value.sessionName ??
+                                    "",
+                                fontWeight: FontWeight.w300,
+                                textAlign: TextAlign.center,
+                                textColor: whiteColor,
+                                textSize: 11,
+                              ),
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                   InkWell(
                     onTap: () {
@@ -3059,21 +3075,19 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               ),
               Stack(
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Center(
-                        child: CustomText(
-                          text: buildYourEventController
-                                  .sessionInfoModel.value.sessionName ??
-                              "",
-                          fontWeight: FontWeight.w400,
-                          textAlign: TextAlign.center,
-                          textColor: whiteColor,
-                          textSize: 14,
-                        ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 50),
+                    child: Center(
+                      child: CustomText(
+                        text: buildYourEventController
+                                .sessionInfoModel.value.sessionName ??
+                            "",
+                        fontWeight: FontWeight.w400,
+                        textAlign: TextAlign.center,
+                        textColor: whiteColor,
+                        textSize: 14,
                       ),
-                    ],
+                    ),
                   ),
                   InkWell(
                     onTap: () {
@@ -3465,15 +3479,18 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                             height: 4.h,
                           ),
                         ),
-                        Center(
-                          child: CustomText(
-                            text: buildYourEventController
-                                    .sessionInfoModel.value.sessionName ??
-                                "",
-                            fontWeight: FontWeight.w300,
-                            textAlign: TextAlign.center,
-                            textColor: whiteColor,
-                            textSize: 14,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 50),
+                          child: Center(
+                            child: CustomText(
+                              text: buildYourEventController
+                                      .sessionInfoModel.value.sessionName ??
+                                  "",
+                              fontWeight: FontWeight.w300,
+                              textAlign: TextAlign.center,
+                              textColor: whiteColor,
+                              textSize: 14,
+                            ),
                           ),
                         ),
                       ],
@@ -3943,29 +3960,29 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                               children: [
                                 Expanded(
                                   child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Row(
-                                        children: [
-                                          CustomText(
-                                            text: "Name: ",
-                                            textColor: pinkColor,
-                                            textSize: 10,
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                          CustomText(
-                                            text:
-                                                "${buildYourEventController.contactInfoModel.value.firstName ?? ""} ${buildYourEventController.contactInfoModel.value.lastName ?? ""}",
-                                            textColor: whiteColor,
-                                            textSize: 10,
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                        ],
+                                      CustomText(
+                                        text: "Name: ",
+                                        textColor: pinkColor,
+                                        textSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      CustomText(
+                                        text:
+                                            "${buildYourEventController.contactInfoModel.value.firstName ?? ""} ${buildYourEventController.contactInfoModel.value.lastName ?? ""}",
+                                        textColor: whiteColor,
+                                        textSize: 10,
+                                        fontWeight: FontWeight.w400,
                                       ),
                                     ],
                                   ),
                                 ),
                                 Expanded(
-                                  child: Row(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       CustomText(
                                         text: "Email: ",
@@ -4093,19 +4110,25 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    CustomText(
-                                      text: model.sessionName ?? "",
-                                      textColor: whiteColor,
-                                      textSize: 12,
+                                    Flexible(
+                                      child: CustomText(
+                                        text: model.sessionName ?? "",
+                                        textColor: whiteColor,
+                                        textSize: 13,
+                                      ),
                                     ),
                                     SizedBox(
                                       width: 2.w,
                                     ),
-                                    Image(
-                                      image: const AssetImage(
-                                          "assets/images/ic_star.png"),
-                                      height: 2.h,
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 4.0),
+                                      child: Image(
+                                        image: const AssetImage(
+                                            "assets/images/ic_star.png"),
+                                        height: 2.h,
+                                      ),
                                     ),
                                     SizedBox(
                                       width: 2.w,
@@ -4114,7 +4137,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                       text: "$positionCount Positions",
                                       textColor: pinkColor,
                                       fontWeight: FontWeight.w300,
-                                      textSize: 11,
+                                      textSize: 12,
                                     ),
                                   ],
                                 ),
@@ -4211,6 +4234,14 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         Expanded(
                           child: InkWell(
                             onTap: () {
+                              if(buildYourEventController.sessionsList.isEmpty){
+                                CustomWidgets.errorSnackBar(content: "Please create one session and one position.");
+                                return;
+                              }
+                              if(buildYourEventController.positionDataList.isEmpty){
+                                CustomWidgets.errorSnackBar(content: "Please create one session and one position.");
+                                return;
+                              }
                               hitSubmitEventApi();
                             },
                             child: SizedBox(

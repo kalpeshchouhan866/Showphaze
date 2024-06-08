@@ -543,185 +543,181 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               SizedBox(
                 height: 1.h,
               ),
-              Obx(() {
-                return Row(
-                  children: [
-                    // Expanded(
-                    //     child: Column(
-                    //   crossAxisAlignment: CrossAxisAlignment.start,
-                    //   children: [
-                    //     CustomText(
-                    //       text: "Select Option",
-                    //       textSize: 12,
-                    //       fontWeight: FontWeight.w300,
-                    //       textColor: whiteColor,
-                    //     ),
-                    //     SizedBox(
-                    //       height: 1.h,
-                    //     ),
-                    //     InkWell(
-                    //       onTap: () {
-                    //         onboardingController.radioOption.value = 0;
-                    //       },
-                    //       child: Row(
-                    //         children: [
-                    //           Container(
-                    //               height: 2.2.h,
-                    //               width: 2.2.h,
-                    //               decoration: BoxDecoration(
-                    //                   shape: BoxShape.circle,
-                    //                   border: Border.all(
-                    //                       color: onboardingController
-                    //                                   .radioOption.value ==
-                    //                               0
-                    //                           ? pinkColor
-                    //                           : whiteColor,
-                    //                       width: 1.5)),
-                    //               padding: const EdgeInsets.all(3),
-                    //               child: Container(
-                    //                 height: 2.h,
-                    //                 width: 2.h,
-                    //                 decoration: BoxDecoration(
-                    //                     shape: BoxShape.circle,
-                    //                     color: onboardingController
-                    //                                 .radioOption.value ==
-                    //                             0
-                    //                         ? pinkColor
-                    //                         : Colors.transparent),
-                    //               )),
-                    //           CustomText(
-                    //             text: "  Own Company",
-                    //             textSize: 12,
-                    //             fontWeight: FontWeight.w300,
-                    //             textColor:
-                    //                 onboardingController.radioOption.value == 0
-                    //                     ? pinkColor
-                    //                     : whiteColor,
-                    //           )
-                    //         ],
-                    //       ),
-                    //     ),
-                    //     SizedBox(
-                    //       height: 1.h,
-                    //     ),
-                    //     InkWell(
-                    //       onTap: () {
-                    //         onboardingController.radioOption.value = 1;
-                    //       },
-                    //       child: Row(
-                    //         children: [
-                    //           Container(
-                    //               height: 2.2.h,
-                    //               width: 2.2.h,
-                    //               decoration: BoxDecoration(
-                    //                   shape: BoxShape.circle,
-                    //                   border: Border.all(
-                    //                       color: onboardingController
-                    //                                   .radioOption.value ==
-                    //                               1
-                    //                           ? pinkColor
-                    //                           : whiteColor,
-                    //                       width: 1.5)),
-                    //               padding: const EdgeInsets.all(3),
-                    //               child: Container(
-                    //                 height: 2.h,
-                    //                 width: 2.h,
-                    //                 decoration: BoxDecoration(
-                    //                     shape: BoxShape.circle,
-                    //                     color: onboardingController
-                    //                                 .radioOption.value ==
-                    //                             1
-                    //                         ? pinkColor
-                    //                         : Colors.transparent),
-                    //               )),
-                    //           CustomText(
-                    //             text: "  Work Individual",
-                    //             textSize: 12,
-                    //             fontWeight: FontWeight.w300,
-                    //             textColor:
-                    //                 onboardingController.radioOption.value == 1
-                    //                     ? pinkColor
-                    //                     : whiteColor,
-                    //           )
-                    //         ],
-                    //       ),
-                    //     ),
-                    //   ],
-                    // )),
-                    Expanded(child: Obx(() {
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(100),
-                            child: onboardingController
-                                    .imageFile.value.path.isNotEmpty
-                                ? Center(
-                                    child: Container(
+              Row(
+                children: [
+                  // Expanded(
+                  //     child: Column(
+                  //   crossAxisAlignment: CrossAxisAlignment.start,
+                  //   children: [
+                  //     CustomText(
+                  //       text: "Select Option",
+                  //       textSize: 12,
+                  //       fontWeight: FontWeight.w300,
+                  //       textColor: whiteColor,
+                  //     ),
+                  //     SizedBox(
+                  //       height: 1.h,
+                  //     ),
+                  //     InkWell(
+                  //       onTap: () {
+                  //         onboardingController.radioOption.value = 0;
+                  //       },
+                  //       child: Row(
+                  //         children: [
+                  //           Container(
+                  //               height: 2.2.h,
+                  //               width: 2.2.h,
+                  //               decoration: BoxDecoration(
+                  //                   shape: BoxShape.circle,
+                  //                   border: Border.all(
+                  //                       color: onboardingController
+                  //                                   .radioOption.value ==
+                  //                               0
+                  //                           ? pinkColor
+                  //                           : whiteColor,
+                  //                       width: 1.5)),
+                  //               padding: const EdgeInsets.all(3),
+                  //               child: Container(
+                  //                 height: 2.h,
+                  //                 width: 2.h,
+                  //                 decoration: BoxDecoration(
+                  //                     shape: BoxShape.circle,
+                  //                     color: onboardingController
+                  //                                 .radioOption.value ==
+                  //                             0
+                  //                         ? pinkColor
+                  //                         : Colors.transparent),
+                  //               )),
+                  //           CustomText(
+                  //             text: "  Own Company",
+                  //             textSize: 12,
+                  //             fontWeight: FontWeight.w300,
+                  //             textColor:
+                  //                 onboardingController.radioOption.value == 0
+                  //                     ? pinkColor
+                  //                     : whiteColor,
+                  //           )
+                  //         ],
+                  //       ),
+                  //     ),
+                  //     SizedBox(
+                  //       height: 1.h,
+                  //     ),
+                  //     InkWell(
+                  //       onTap: () {
+                  //         onboardingController.radioOption.value = 1;
+                  //       },
+                  //       child: Row(
+                  //         children: [
+                  //           Container(
+                  //               height: 2.2.h,
+                  //               width: 2.2.h,
+                  //               decoration: BoxDecoration(
+                  //                   shape: BoxShape.circle,
+                  //                   border: Border.all(
+                  //                       color: onboardingController
+                  //                                   .radioOption.value ==
+                  //                               1
+                  //                           ? pinkColor
+                  //                           : whiteColor,
+                  //                       width: 1.5)),
+                  //               padding: const EdgeInsets.all(3),
+                  //               child: Container(
+                  //                 height: 2.h,
+                  //                 width: 2.h,
+                  //                 decoration: BoxDecoration(
+                  //                     shape: BoxShape.circle,
+                  //                     color: onboardingController
+                  //                                 .radioOption.value ==
+                  //                             1
+                  //                         ? pinkColor
+                  //                         : Colors.transparent),
+                  //               )),
+                  //           CustomText(
+                  //             text: "  Work Individual",
+                  //             textSize: 12,
+                  //             fontWeight: FontWeight.w300,
+                  //             textColor:
+                  //                 onboardingController.radioOption.value == 1
+                  //                     ? pinkColor
+                  //                     : whiteColor,
+                  //           )
+                  //         ],
+                  //       ),
+                  //     ),
+                  //   ],
+                  // )),
+                  Expanded(child: Obx(() {
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(100),
+                          child: onboardingController
+                                  .imageFile.value.path.isNotEmpty
+                              ? Center(
+                                  child: Container(
+                                  width: 7.5.h,
+                                  height: 7.5.h,
+                                  decoration: BoxDecoration(
+                                      border: Border.all(color: whiteColor),
+                                      borderRadius: BorderRadius.circular(100)),
+                                  padding: const EdgeInsets.all(1),
+                                  child: Image(
+                                    image: FileImage(
+                                        onboardingController.imageFile.value),
+                                  ),
+                                ))
+                              : Center(
+                                  child: Container(
                                     width: 7.5.h,
                                     height: 7.5.h,
                                     decoration: BoxDecoration(
                                         border: Border.all(color: whiteColor),
                                         borderRadius:
                                             BorderRadius.circular(100)),
-                                    padding: const EdgeInsets.all(1),
-                                    child: Image(
-                                      image: FileImage(
-                                          onboardingController.imageFile.value),
-                                    ),
-                                  ))
-                                : Center(
-                                    child: Container(
-                                      width: 7.5.h,
-                                      height: 7.5.h,
-                                      decoration: BoxDecoration(
-                                          border: Border.all(color: whiteColor),
-                                          borderRadius:
-                                              BorderRadius.circular(100)),
-                                      padding: const EdgeInsets.all(18),
-                                      child: const Image(
-                                        fit: BoxFit.cover,
-                                        image: AssetImage(
-                                            "assets/images/ic_placeholder.png"),
-                                      ),
+                                    padding: const EdgeInsets.all(18),
+                                    child: const Image(
+                                      fit: BoxFit.cover,
+                                      image: AssetImage(
+                                          "assets/images/ic_placeholder.png"),
                                     ),
                                   ),
-                          ),
-                          SizedBox(
-                            width: 4.w,
-                          ),
-                          Column(
-
-                            children: [
-                              CustomText(
-                                text: "Upload Photo",
-                                textSize: 12,
-                                fontWeight: FontWeight.w300,
-                                textColor: whiteColor,
-                              ),
-                              SizedBox(
-                                height: 1.h,
-                              ),
-                              SizedBox(
-                                  width: 25.w,
-                                  height: 4.h,
-                                  child: CustomButton(
-                                    onTap: () {
-                                      _showImagePicker();
-                                    },
-                                    color: pinkColor,
-                                    title: "UPLOAD",
-                                    textSize: 9,
-                                  ))
-                            ],
-                          )
-                        ],
-                      );
-                    }))
-                  ],
-                );
-              }),
+                                ),
+                        ),
+                        SizedBox(
+                          width: 4.w,
+                        ),
+                        Column(
+                          children: [
+                            CustomText(
+                              text: "Upload Photo",
+                              textSize: 12,
+                              fontWeight: FontWeight.w300,
+                              textColor: whiteColor,
+                            ),
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                            SizedBox(
+                                width: 25.w,
+                                height: 4.h,
+                                child: CustomButton(
+                                  onTap: () {
+                                    _showImagePicker();
+                                  },
+                                  color: pinkColor,
+                                  title: "UPLOAD",
+                                  textSize: 9,
+                                ))
+                          ],
+                        )
+                      ],
+                    );
+                  }))
+                ],
+              ),
               SizedBox(
                 height: 2.h,
               ),

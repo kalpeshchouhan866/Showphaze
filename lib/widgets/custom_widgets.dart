@@ -314,7 +314,7 @@ class CustomWidgets {
     if(!date.contains("T")){
       return date;
     }
-    var inputDate = DateTime.parse(date);
+    var inputDate = DateTime.parse(date).toLocal();
     var outputFormat = DateFormat('hh:mm a');
     var outputDate = outputFormat.format(inputDate);
     return outputDate;
