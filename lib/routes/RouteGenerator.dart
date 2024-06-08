@@ -12,10 +12,12 @@ import 'package:showphaze/ui/authentication/login_screen.dart';
 import 'package:showphaze/ui/client_side/client_main_screen.dart';
 import 'package:showphaze/ui/client_side/message/admin_chat_screen.dart';
 import 'package:showphaze/ui/client_side/message/event_chat_screen.dart';
+import 'package:showphaze/ui/client_side/profile/client_profile_screen.dart';
 import 'package:showphaze/ui/create_event/map_screen.dart';
 import 'package:showphaze/ui/create_event/thank_you_screen.dart';
 import 'package:showphaze/ui/home/schedule/schedule_list_screen.dart';
 import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
+import 'package:showphaze/ui/profile/edit_profile_screen_client.dart';
 import 'package:showphaze/ui/profile/profile_screen.dart';
 import '../ui/admin/home/new_request/event_deatil_screen.dart';
 import '../ui/admin/message/admin_client_chat_screen.dart';
@@ -97,8 +99,14 @@ class RouteGenerator {
       case Routes.profileScreen:
         widgetScreen = const ProfileScreen();
         break;
+      case Routes.clientProfileScreen:
+        widgetScreen = const ClientProfileScreen();
+        break;
       case Routes.editProfileScreen:
         widgetScreen = const EditProfileScreen();
+        break;
+        case Routes.editProfileScreenClient:
+        widgetScreen = const EditProfileScreenClient();
         break;
       case Routes.reportedIssueScreen:
         widgetScreen = const ReportedIssueScreen();

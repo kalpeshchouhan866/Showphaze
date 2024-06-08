@@ -24,10 +24,12 @@ class ClientProfileScreen extends StatefulWidget {
 }
 
 class _ClientProfileScreenState extends State<ClientProfileScreen> {
+  final bool? isRoutedFromHeader = Get.arguments?['isRoutedFromHeader'];
   OnboardingController onboardingController = Get.put(OnboardingController());
 
   @override
   Widget build(BuildContext context) {
+    OnboardingController onboardingController = Get.put(OnboardingController());
     return Scaffold(
       appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
@@ -47,15 +49,14 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
           child: Column(
             children: [
-              SizedBox(
-                height: 3.h,
-              ),
-              Image(
-                image: AssetImage(
-                  'assets/images/ic_splash_logo.png',
+              if (isRoutedFromHeader ?? false) CommonToolBar(),
+              if (!(isRoutedFromHeader ?? false))
+                Image(
+                  image: const AssetImage(
+                    'assets/images/ic_splash_logo.png',
+                  ),
+                  width: 70.w,
                 ),
-                width: 70.w,
-              ),
               SizedBox(
                 height: 3.h,
               ),
@@ -173,7 +174,13 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                   Expanded(
                       child: InkWell(
                     onTap: () {
-                      Get.toNamed(Routes.editProfileScreen);
+                      // check if user is client
+                      if (onboardingController.userModel.value.userRole ==
+                          "client") {
+                        Get.toNamed(Routes.editProfileScreenClient);
+                      } else {
+                        Get.toNamed(Routes.editProfileScreen);
+                      }
                     },
                     child: Container(
                       height: 5.h,
@@ -266,34 +273,34 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                     SizedBox(
                       height: 1.h,
                     ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: CustomText(
-                            text: "EID Number:",
-                            textColor: pinkColor,
-                            textSize: 11,
-                            fontWeight: FontWeight.w300,
-                          ),
-                        ),
-                        Expanded(
-                          child: CustomText(
-                            text: onboardingController
-                                        .userModel.value.einNumber !=
-                                    0
-                                ? onboardingController.userModel.value.einNumber
-                                    .toString()
-                                : "",
-                            textColor: whiteColor,
-                            textSize: 11,
-                            fontWeight: FontWeight.w300,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(
-                      height: 1.h,
-                    ),
+                    // Row(
+                    //   children: [
+                    //     Expanded(
+                    //       child: CustomText(
+                    //         text: "EID Number:",
+                    //         textColor: pinkColor,
+                    //         textSize: 11,
+                    //         fontWeight: FontWeight.w300,
+                    //       ),
+                    //     ),
+                    //     Expanded(
+                    //       child: CustomText(
+                    //         text: onboardingController
+                    //                     .userModel.value.einNumber !=
+                    //                 0
+                    //             ? onboardingController.userModel.value.einNumber
+                    //                 .toString()
+                    //             : "",
+                    //         textColor: whiteColor,
+                    //         textSize: 11,
+                    //         fontWeight: FontWeight.w300,
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
+                    // SizedBox(
+                    //   height: 1.h,
+                    // ),
                     Row(
                       children: [
                         Expanded(
@@ -373,6 +380,13 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                 ),
               ),
               // Spacer(),
+              SizedBox(
+                height: 2.h,
+              ),
+              CustomText(
+                text: "Notification Preferences",
+                textColor: whiteColor,
+              ),
               SizedBox(
                 height: 2.h,
               ),
@@ -512,7 +526,19 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                         ),
                       ),
                     ],
-                  ))
+                  )),
+              SizedBox(
+                height: 2.h,
+              ),
+              CustomStrokeBtn(
+                  onTap: () {
+                    Get.find<Storage>().clearData();
+                    Get.offAllNamed(Routes.loginOptionScreen);
+                  },
+                  title: "LOGOUT"),
+              SizedBox(
+                height: 2.h,
+              ),
             ],
           ),
         ),

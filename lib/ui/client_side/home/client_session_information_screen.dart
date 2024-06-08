@@ -243,7 +243,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                             child: Row(
                                               children: [
                                                 CustomText(
-                                                  text: "OT: ",
+                                                  text: "DT: ",
                                                   textColor: pinkColor,
                                                   textSize: 10,
                                                   fontWeight: FontWeight.w400,
@@ -559,10 +559,11 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                 text: "  Launch Provided",
                                 textSize: 12,
                                 fontWeight: FontWeight.w300,
-                                textColor:
-                                    submittedEventsController.radioOption.value == 0
-                                        ? pinkColor
-                                        : whiteColor,
+                                textColor: submittedEventsController
+                                            .radioOption.value ==
+                                        0
+                                    ? pinkColor
+                                    : whiteColor,
                               )
                             ],
                           ),
@@ -600,10 +601,11 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                 text: "  1 Hour Walkaway",
                                 textSize: 12,
                                 fontWeight: FontWeight.w300,
-                                textColor:
-                                    submittedEventsController.radioOption.value == 1
-                                        ? pinkColor
-                                        : whiteColor,
+                                textColor: submittedEventsController
+                                            .radioOption.value ==
+                                        1
+                                    ? pinkColor
+                                    : whiteColor,
                               )
                             ],
                           ),

@@ -15,6 +15,10 @@ class ApiUrls {
   static String refreshTokenContractor = '${baseUrlV2}refreshTokenContractor';
 
   static String personalInfo = '${baseUrlV2}addPersonalInformation';
+  
+  static String updateClient = '${baseUrlV1}updateClient';
+
+  static String updateProfile = '${baseUrlV2}updateProfile';
 
   static String addRoleInformation = '${baseUrlV2}addRoleInformation/';
 

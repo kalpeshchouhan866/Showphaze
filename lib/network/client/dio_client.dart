@@ -228,6 +228,32 @@ class DioClient {
     return null;
   }
 
+  Future<Response?> putMultipartJson(String apiUrl, dynamic params) async {
+    String token =
+        Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
+
+    var headerOptions = Options(
+      headers: {
+        'Accept': "application/json",
+        'Content-Type': 'application/json',
+        'Authorization': token
+      },
+    );
+
+    try {
+      Response response =
+          await _dio.put(apiUrl, data: params, options: headerOptions);
+
+      return response;
+    } on DioError catch (e) {
+      handleError(e.response);
+    } catch (error, stacktrace) {
+      debugPrint("Exception occured: $error stackTrace: $stacktrace");
+      CustomWidgets.errorSnackBar(content: _handleError(error));
+    }
+    return null;
+  }
+
   Future<Response?> delete(String apiUrl) async {
     String token =
         Get.Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";

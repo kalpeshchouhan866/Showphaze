@@ -14,7 +14,6 @@ CommonHeading() {
   UserModel userModel = Get.find<Storage>().restoreUserData();
   OnboardingController onboardingController = Get.put(OnboardingController());
 
-
   return Obx(() {
     return Padding(
       padding: const EdgeInsets.all(15),
@@ -44,10 +43,8 @@ CommonHeading() {
                           fontWeight: FontWeight.w400,
                         ),
                         CustomText(
-                          text: "${onboardingController
-                                      .userModel.value.firstName ??
-                                  ""} ${onboardingController.userModel.value.lastName ??
-                                  ""}",
+                          text:
+                              "${onboardingController.userModel.value.firstName ?? ""} ${onboardingController.userModel.value.lastName ?? ""}",
                           textColor: nameColor,
                           textSize: 10,
                           fontWeight: FontWeight.w400,
@@ -69,7 +66,14 @@ CommonHeading() {
                   borderRadius: BorderRadius.circular(100),
                   child: InkWell(
                     onTap: () {
-                      Get.toNamed(Routes.profileScreen);
+                      if (onboardingController.userModel.value.userRole ==
+                          "client") {
+                        Get.toNamed(Routes.clientProfileScreen, arguments: {
+                          "isRoutedFromHeader": true,
+                        });
+                      } else {
+                        Get.toNamed(Routes.profileScreen);
+                      }
                     },
                     child: Container(
                       height: 4.5.h,
