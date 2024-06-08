@@ -119,7 +119,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 Obx(() {
                   return CustomTextField(
                       controller: passwordController,
-                      heading: "Password:",
+                      heading: "Password",
                       hintText: "Enter password here",
                       password: !isPasswordOn.value,
                       maxLines: 1,
