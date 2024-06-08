@@ -465,13 +465,12 @@ class _EditProfileScreenClientState extends State<EditProfileScreenClient> {
     if (!validate()) {
       return;
     }
+    CustomWidgets.showLoader();
 
     // get body data - raw
     final Map<String, dynamic> jsonData;
 
     if (onboardingController.imageFile.value.path.isNotEmpty) {
-      CustomWidgets.showLoader();
-
       String fileUrl = "";
       final fileFormData = dio.FormData.fromMap({
         "files": [
