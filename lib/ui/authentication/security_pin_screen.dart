@@ -390,9 +390,7 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
   callResendCodeApi() async {
     var formData = {"email": email};
     CustomWidgets.showLoader();
-    await DioClient()
-        .post(ApiUrls.generateOTPForgotPassword, formData)
-        .then((value) {
+    await DioClient().post(ApiUrls.resendOtp, formData).then((value) {
       Get.back();
       if (value != null) {
         if (value.data["status"] == 200) {

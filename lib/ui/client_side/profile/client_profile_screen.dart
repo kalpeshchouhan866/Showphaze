@@ -223,31 +223,31 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                 padding: EdgeInsets.all(15),
                 child: Column(
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: CustomText(
-                            text: "Mailing Address:",
-                            textColor: pinkColor,
-                            textSize: 11,
-                            fontWeight: FontWeight.w300,
-                          ),
-                        ),
-                        Expanded(
-                          child: CustomText(
-                            text: onboardingController
-                                    .userModel.value.mailingAddress ??
-                                "",
-                            textColor: whiteColor,
-                            textSize: 11,
-                            fontWeight: FontWeight.w300,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(
-                      height: 1.h,
-                    ),
+                    // Row(
+                    //   children: [
+                    //     Expanded(
+                    //       child: CustomText(
+                    //         text: "Mailing Address:",
+                    //         textColor: pinkColor,
+                    //         textSize: 11,
+                    //         fontWeight: FontWeight.w300,
+                    //       ),
+                    //     ),
+                    //     Expanded(
+                    //       child: CustomText(
+                    //         text: onboardingController
+                    //                 .userModel.value.mailingAddress ??
+                    //             "",
+                    //         textColor: whiteColor,
+                    //         textSize: 11,
+                    //         fontWeight: FontWeight.w300,
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
+                    // SizedBox(
+                    //   height: 1.h,
+                    // ),
                     Row(
                       children: [
                         Expanded(

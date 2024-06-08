@@ -40,6 +40,8 @@ class ApiUrls {
   static String generateOTPForgotPassword =
       '${baseUrlV2}generateOTPForgotPassword';
 
+      static String resendOtp = '${baseUrlV1}resendOtp';
+
   static String otpVerification = '${baseUrlV2}OtpVerification';
 
   static String verifyOtp = '${baseUrlV2}verifyOtpContractor';
