@@ -42,6 +42,8 @@ class ApiUrls {
 
   static String resetPassword = '${baseUrlV2}resetPassword/';
 
+  static String resetPasswordClient = '${baseUrlV1}resetPassword/';
+
   static String deleteContractor = '${baseUrlV2}deleteContractor/';
 
   static String getNotifications = '${baseUrlV2}getNotifications/';

@@ -161,16 +161,21 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       "oldPassword": oldPasswordController.text.trim()
     };
 
-    UserModel userModel =Get.find<Storage>().restoreUserData();
+    UserModel userModel = Get.find<Storage>().restoreUserData();
 
     CustomWidgets.showLoader();
-    await DioClient().patch(ApiUrls.resetPassword+(userModel.id??""), map).then((value) {
+    await DioClient()
+        .patch(
+            "${((userModel.userRole ?? "") == "client") ? ApiUrls.resetPasswordClient : ApiUrls.resetPassword}${userModel.id ?? ""}",
+            map)
+        .then((value) {
       Get.back();
       if (value != null) {
-       if(value.data["status"]==200){
-         Get.back();
-         CustomWidgets.successSnackBar(content: "Password successfully changed.");
-       }
+        if (value.data["status"] == 200) {
+          Get.back();
+          CustomWidgets.successSnackBar(
+              content: "Password successfully changed.");
+        }
       }
     });
   }
