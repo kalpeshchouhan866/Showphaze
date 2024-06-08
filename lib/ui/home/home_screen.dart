@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: Obx(() {
         return Container(
           padding: const EdgeInsets.all(15),
-          height: 12.h,
+          height: isTab()?10.h:12.h,
           color: pinkColor,
           child: Center(
             child: Row(

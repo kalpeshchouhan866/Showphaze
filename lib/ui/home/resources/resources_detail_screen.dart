@@ -114,7 +114,7 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
                 child: TabBar(
                     indicatorSize: TabBarIndicatorSize.tab,
                     labelStyle: TextStyle(
-                        fontSize: 10.sp,
+                        fontSize: isTab() ? 8.sp : 10.sp,
                         fontWeight: FontWeight.w500,
                         fontFamily: "Kanit"),
                     dividerColor: Colors.transparent,

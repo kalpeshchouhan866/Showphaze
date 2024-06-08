@@ -97,7 +97,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                   child: TabBar(
                                       indicatorSize: TabBarIndicatorSize.tab,
                                       labelStyle: TextStyle(
-                                          fontSize: 12.sp,
+                                          fontSize: isTab() ? 8.sp : 12.sp,
                                           fontWeight: FontWeight.w500,
                                           fontFamily: "Kanit"),
                                       dividerColor: Colors.transparent,

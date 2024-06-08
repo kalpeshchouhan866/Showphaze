@@ -30,14 +30,12 @@ class CustomText extends StatelessWidget {
       this.lineHeight,
       this.fontStyle,
       this.capitalise,
-      this.textSize=16,
+      this.textSize = 16,
       this.textColor,
       this.overflow});
 
   @override
   Widget build(BuildContext context) {
-
-    final data = MediaQueryData.fromWindow(WidgetsBinding.instance.window);
     return Text(
       capitalise != null && capitalise! ? text.toUpperCase() : text,
       maxLines: maxlines,
@@ -47,9 +45,9 @@ class CustomText extends StatelessWidget {
           TextStyle(
             color: textColor ?? blackColor,
             height: lineHeight,
-            fontSize:data.size.shortestSide < 600 ? textSize?.sp??0:((textSize??0)-2).sp,
+            fontSize: isTab() ? ((textSize ?? 0) - 4).sp : textSize?.sp ?? 0,
             fontWeight: fontWeight ?? FontWeight.w400,
-            decorationColor:textColor,
+            decorationColor: textColor,
             decoration: underline != null && underline == true
                 ? TextDecoration.underline
                 : null,

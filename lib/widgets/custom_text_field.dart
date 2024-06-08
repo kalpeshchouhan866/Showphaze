@@ -86,7 +86,6 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isTab = MediaQuery.of(context).size.shortestSide > 600;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -100,17 +99,18 @@ class CustomTextField extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w300,
-                    fontSize: isTab ? 10.sp : 12.sp,
+                    fontSize: isTab() ? 10.sp : 12.sp,
                   ),
                 ),
               ),
-              Visibility(visible: showOptional,
+              Visibility(
+                visible: showOptional,
                 child: Text(
                   " (Optional)",
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w300,
-                    fontSize: isTab ? 10.sp : 8.sp,
+                    fontSize: isTab() ? 10.sp : 8.sp,
                   ),
                 ),
               ),
@@ -119,8 +119,9 @@ class CustomTextField extends StatelessWidget {
         ),
         SizedBox(height: (heading ?? "").isNotEmpty ? .5.h : 0),
         SizedBox(
-          height:
-              height ?? (maxLines != null ? null : (underLine ? 4.5.h : 6.h)),
+          height: isTab()
+              ? 8.h
+              : height ?? (maxLines != null ? null : (underLine ? 4.5.h : 6.h)),
           child: TextFormField(
             controller: controller,
             obscureText: password ?? false,
@@ -144,7 +145,7 @@ class CustomTextField extends StatelessWidget {
             style: TextStyle(
               color: isDisableText ? whiteColor.withAlpha(90) : whiteColor,
               fontWeight: FontWeight.w500,
-              fontSize: isTab ? 8.sp : 12.sp,
+              fontSize: isTab() ? 8.sp : 12.sp,
             ),
             maxLength: maxLength,
             onTap: onTap,
@@ -153,13 +154,19 @@ class CustomTextField extends StatelessWidget {
                 contentPadding: contentPadding ??
                     (maxLines == 1
                         ? EdgeInsets.symmetric(
-                            horizontal: underLine ? 0 : 12,
-                            vertical: isTab ? 10 : 0)
+                            horizontal: underLine ? 0 : isTab() ? 20:12,
+                            vertical: isTab() ? 20 : 0)
                         : isAddedSurfix
-                            ? const EdgeInsets.fromLTRB(12, 0, 30, 0)
+                            ?(isTab() ? EdgeInsets.symmetric(horizontal: 20): const EdgeInsets.fromLTRB(12, 0, 30, 0))
                             : EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: maxLines != null ? 10 : 0)),
+                                horizontal: isTab() ? 20: 12,
+                                vertical: maxLines != null
+                                    ? isTab()
+                                        ? 30
+                                        : 10
+                                    : isTab()
+                                        ? 20
+                                        : 0)),
                 border: underLine
                     ? UnderlineInputBorder(
                         borderSide: BorderSide(
@@ -206,12 +213,12 @@ class CustomTextField extends StatelessWidget {
                 hintStyle: TextStyle(
                   color: whiteColor.withAlpha(90),
                   fontWeight: FontWeight.w400,
-                  fontSize: isTab ? 8.sp : 12.sp,
+                  fontSize: isTab() ? 8.sp : 12.sp,
                 ),
                 errorStyle: TextStyle(
                   color: Colors.red,
                   fontWeight: FontWeight.w600,
-                  fontSize: isTab ? 8.sp : 10.sp,
+                  fontSize: isTab() ? 8.sp : 10.sp,
                 ),
                 errorMaxLines: 3,
                 fillColor: fillColor ?? Colors.transparent,
@@ -222,10 +229,12 @@ class CustomTextField extends StatelessWidget {
                         child: Container(
                           height: 30,
                           width: 30,
-                          padding: suffixPadding ?? const EdgeInsets.all(12),
+                          padding: isTab()
+                              ? EdgeInsets.all(5)
+                              : (suffixPadding ?? EdgeInsets.all(12)),
                           child: Image(
                             image: AssetImage(suffixIcon ?? ""),
-                            color:Colors.white,
+                            color: Colors.white,
                           ),
                         ),
                       )
@@ -234,7 +243,9 @@ class CustomTextField extends StatelessWidget {
                     ? Container(
                         height: 30,
                         width: 30,
-                        padding: const EdgeInsets.all(13),
+                        padding: isTab()
+                            ? EdgeInsets.all(5)
+                            : const EdgeInsets.all(13),
                         child: Image(
                           image: AssetImage(prefixIcon ?? ""),
                           color: surfixIconColor,

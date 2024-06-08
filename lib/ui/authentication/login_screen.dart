@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get_storage/get_storage.dart';
@@ -70,10 +71,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   image: const AssetImage(
                     "assets/images/ic_splash_logo.png",
                   ),
-                  height: 15.h,
+                  height:  isTab() ? 8.w : 15.h,
+                ),
+                SizedBox(
+                  height: isTab() ? 3.h:0,
                 ),
                 CustomText(
-                  text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                  text: "Join The Team".toUpperCase(),
                   fontWeight: FontWeight.w400,
                   textAlign: TextAlign.center,
                   textColor: whiteColor,

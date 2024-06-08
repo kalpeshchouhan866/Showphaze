@@ -96,7 +96,7 @@ class _NotificationScreenState extends State<NotificationScreen>
                 child: TabBar(
                     indicatorSize: TabBarIndicatorSize.tab,
                     labelStyle: TextStyle(
-                        fontSize: isMobile?12.sp:10.sp,
+                        fontSize: isTab() ? 8.sp : 12.sp,
                         fontWeight: FontWeight.w500,
                         fontFamily: "Kanit"),
                     dividerColor: Colors.transparent,

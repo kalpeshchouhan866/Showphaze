@@ -72,7 +72,7 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                       child: TabBar(
                           indicatorSize: TabBarIndicatorSize.tab,
                           labelStyle: TextStyle(
-                              fontSize: 8.5.sp,
+                              fontSize: isTab() ? 8.sp : 8.5.sp,
                               fontWeight: FontWeight.w500,
                               fontFamily: "Kanit"),
                           dividerColor: Colors.transparent,

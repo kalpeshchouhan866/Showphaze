@@ -50,7 +50,7 @@ class CustomStrokeBtn extends StatelessWidget {
           text: title,
           fontWeight: FontWeight.w500,
           textAlign: TextAlign.center,
-          textSize: isTab ? 8 : textSize,
+          textSize: textSize,
           textColor: textColor,
         ),
       ),
