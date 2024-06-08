@@ -71,10 +71,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   image: const AssetImage(
                     "assets/images/ic_splash_logo.png",
                   ),
-                  height:  isTab() ? 8.w : 15.h,
+                  height: isTab() ? 8.w : 15.h,
                 ),
                 SizedBox(
-                  height: isTab() ? 3.h:0,
+                  height: isTab() ? 3.h : 0,
                 ),
                 CustomText(
                   text: "Join The Team".toUpperCase(),
@@ -249,18 +249,17 @@ class _LoginScreenState extends State<LoginScreen> {
               ConstantKeys.refreshToken, response.refreshToken ?? "");
 
           if ((userModel.userRole ?? "") == "client") {
-
             if (userModel.isTwoFactorAuthentication ?? false) {
               Get.toNamed(Routes.securityPinScreen, arguments: {
                 "userId": userModel.id,
-                "email": userModel.email,
-                "isFromBuildEvent":isFromBuildEvent,
-                "isFromClient":isFromClient
+                "email": emailController.text.trim(),
+                "isFromBuildEvent": isFromBuildEvent,
+                "isFromClient": isFromClient
               });
-            }else{
-              if(isFromBuildEvent){
+            } else {
+              if (isFromBuildEvent) {
                 Get.back();
-              }else{
+              } else {
                 Get.offAllNamed(Routes.clientMainScreen);
               }
             }
@@ -269,8 +268,8 @@ class _LoginScreenState extends State<LoginScreen> {
               Get.toNamed(Routes.securityPinScreen, arguments: {
                 "userId": userModel.id,
                 "email": userModel.email,
-                "isFromBuildEvent":isFromBuildEvent,
-                "isFromClient":isFromClient
+                "isFromBuildEvent": isFromBuildEvent,
+                "isFromClient": isFromClient
               });
             } else {
               if (!(userModel.isRoleInformationAdded ?? false)) {
