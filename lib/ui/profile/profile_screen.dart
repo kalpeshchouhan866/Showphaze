@@ -61,14 +61,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       decoration: BoxDecoration(
                           color: whiteColor,
                           borderRadius: BorderRadius.circular(100)),
-                      child:
-                          onboardingController.userModel.value.profileImageUrl !=
-                                  null
-                              ? CustomWidgets.cachedNetworkImageCustom(
-                                  imageUrl: onboardingController
-                                          .userModel.value.profileImageUrl ??
-                                      "")
-                              : Container(),
+                      child: onboardingController
+                                  .userModel.value.profileImageUrl !=
+                              null
+                          ? CustomWidgets.cachedNetworkImageCustom(
+                              imageUrl: onboardingController
+                                      .userModel.value.profileImageUrl ??
+                                  "")
+                          : const Image(
+                              image: AssetImage(
+                                  'assets/images/ic_user_placeholder.png')),
                     ),
                   ),
                   SizedBox(
@@ -85,8 +87,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         fontWeight: FontWeight.w600,
                       ),
                       CustomText(
-                        text: "${onboardingController.userModel.value.firstName ??
-                                ""} ${onboardingController.userModel.value.lastName ?? ""}",
+                        text:
+                            "${onboardingController.userModel.value.firstName ?? ""} ${onboardingController.userModel.value.lastName ?? ""}",
                         textColor: nameColor,
                         textSize: 18,
                         fontWeight: FontWeight.w600,
@@ -107,8 +109,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        (onboardingController
-                                    .userModel.value.isTwoFactorAuthentication ??
+                        (onboardingController.userModel.value
+                                    .isTwoFactorAuthentication ??
                                 false)
                             ? Image(
                                 image: const AssetImage(
@@ -155,8 +157,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Image(
-                                image:
-                                    AssetImage("assets/images/ic_lock_pink.png"),
+                                image: AssetImage(
+                                    "assets/images/ic_lock_pink.png"),
                                 height: 2.5.h,
                               ),
                               CustomText(
@@ -308,9 +310,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             Expanded(
                               child: CustomText(
-                                text:
-                                    onboardingController.userModel.value.email ??
-                                        "",
+                                text: onboardingController
+                                        .userModel.value.email ??
+                                    "",
                                 textColor: whiteColor,
                                 textSize: 11,
                                 fontWeight: FontWeight.w300,
@@ -363,9 +365,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             Expanded(
                               child: CustomText(
-                                text:
-                                    onboardingController.userModel.value.mobile ??
-                                        "",
+                                text: onboardingController
+                                        .userModel.value.mobile ??
+                                    "",
                                 textColor: whiteColor,
                                 textSize: 11,
                                 fontWeight: FontWeight.w300,
@@ -416,9 +418,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     CustomWidgets.showLoader();
 
     await DioClient()
-        .patch(
-            ApiUrls.isTwoFactorAuthentication,
-            map)
+        .patch(ApiUrls.isTwoFactorAuthentication, map)
         .then((value) {
       Get.back();
       if (value != null) {
