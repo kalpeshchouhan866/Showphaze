@@ -10,6 +10,7 @@ import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_control
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_button_icon.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
+import 'package:showphaze/widgets/phone_formatter.dart';
 import 'package:sizer/sizer.dart';
 import '../../../widgets/colors.dart';
 import '../../../widgets/common_toolbar.dart';
@@ -367,8 +368,9 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                         ),
                         Expanded(
                           child: CustomText(
-                            text: onboardingController.userModel.value.mobile ??
-                                "",
+                            text: PhoneNumberFormatter.formattedPhoneNumber(
+                                onboardingController.userModel.value.mobile ??
+                                    ""),
                             textColor: whiteColor,
                             textSize: 11,
                             fontWeight: FontWeight.w300,
