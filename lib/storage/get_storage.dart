@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:showphaze/network/model/promotion_data_model.dart';
 
 import '../network/model/user_model.dart';
 
@@ -29,5 +30,14 @@ class Storage extends GetxController {
   UserModel restoreUserData() {
     final map = box.read('model') ?? UserModel().toJson();
     return UserModel.fromJson(map);
+  }
+
+  void storePromotionData(PromotionDataModel model) {
+    box.write('promotionData', model.toJson());
+  }
+
+  PromotionDataModel restorePromotionData() {
+    final map = box.read('promotionData') ?? PromotionDataModel().toJson();
+    return PromotionDataModel.fromJson(map);
   }
 }

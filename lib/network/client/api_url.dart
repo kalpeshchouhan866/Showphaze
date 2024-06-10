@@ -116,4 +116,7 @@ class ApiUrls {
   static String getApprovedEventsOfSpecificClient = '${baseUrlV1}getApprovedEventsOfSpecificClient';
   static String getTenLogsOfSpecificUser = '${baseUrlV1}getTenLogsOfSpecificUser';
   static String getEventInformation = '${baseUrlV1}getEventInformation';
+
+  // Raffle Api
+  static String triggerRaffleNotification = '${baseUrlV2}triggerRaffleNotification';
 }
