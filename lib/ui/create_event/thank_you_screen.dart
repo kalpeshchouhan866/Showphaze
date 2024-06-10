@@ -232,6 +232,7 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                                 image: AssetImage(
                                     "assets/images/ic_gredient_btn.png"),
                                 height: double.infinity,
+                                width: double.infinity,
                                 fit: BoxFit.fill,
                               ),
                               Positioned.fill(

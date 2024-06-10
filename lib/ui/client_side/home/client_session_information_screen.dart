@@ -403,12 +403,12 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
               SizedBox(
                 height: 2.h,
               ),
-              CustomButton(
-                  onTap: () {
-                    _showAddPositionDialog();
-                  },
-                  color: pinkColor,
-                  title: "Add Position")
+              // CustomButton(
+              //     onTap: () {
+              //       _showAddPositionDialog();
+              //     },
+              //     color: pinkColor,
+              //     title: "Add Position")
             ],
           ),
         ),

@@ -68,7 +68,7 @@ class _MessageScreenState extends State<MessageScreen>
                 Expanded(
                     child: Center(
                         child: CustomText(
-                  text: "Coming Soon...",
+                  text: "No Messages to dispaly",
                   textColor: whiteColor,
                 )))
 

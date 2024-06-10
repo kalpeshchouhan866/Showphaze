@@ -19,7 +19,7 @@ class RequestLogsScreen extends StatefulWidget {
 class _RequestLogsScreenState extends State<RequestLogsScreen> {
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
+    return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: CustomWidgets.noAppBar(),
       body: Column(
@@ -28,39 +28,39 @@ class _RequestLogsScreenState extends State<RequestLogsScreen> {
           SizedBox(
             height: 1.h,
           ),
-          CustomDropdownButton(items: [], onChanged: (value){}
-          ,selectedValue: "Event Name (Venue)",),
+          CustomDropdownButton(
+            items: [],
+            onChanged: (value) {},
+            selectedValue: "Event Name (Venue)",
+          ),
           SizedBox(
             height: 2.h,
           ),
-          CustomTextField(
-            controller: TextEditingController(),
-            hintText: "Type here to search any log...",
-            prefixIcon: "assets/images/ic_search.png",
-          ),
-          SizedBox(
-            height: 1.h,
-          ),
+          // CustomTextField(
+          //   controller: TextEditingController(),
+          //   hintText: "Type here to search any log...",
+          //   prefixIcon: "assets/images/ic_search.png",
+          // ),
+          // SizedBox(
+          //   height: 1.h,
+          // ),
           Expanded(
             child: ListView.builder(
                 shrinkWrap: true,
                 itemCount: 8,
                 itemBuilder: (context, index) {
                   return InkWell(
-                    onTap: () {
-            
-                    },
+                    onTap: () {},
                     child: Container(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 10),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                       margin: EdgeInsets.only(bottom: 10),
                       decoration: BoxDecoration(
                           color: index.isEven
                               ? whiteColor.withAlpha(30)
                               : Colors.transparent,
                           border: Border.all(
-                              color: whiteColor.withAlpha(30),
-                              width: 1.5),
+                              color: whiteColor.withAlpha(30), width: 1.5),
                           borderRadius: BorderRadius.circular(5)),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,15 +73,16 @@ class _RequestLogsScreenState extends State<RequestLogsScreen> {
                           ),
                           CustomText(
                             text:
-                            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sed libero sit amet urna hendrerit sollicitudin.",
+                                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sed libero sit amet urna hendrerit sollicitudin.",
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,
                             textSize: 9,
                           ),
-                          SizedBox(height: 1.h,),
+                          SizedBox(
+                            height: 1.h,
+                          ),
                           Row(
-                            crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               CustomText(
                                 text: 'Activity Time:  ',
