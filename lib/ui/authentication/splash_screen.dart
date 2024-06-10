@@ -67,7 +67,7 @@ class _SplashScreenState extends State<SplashScreen> {
       _showMyDialog();
     });
     // call function every 10 seconds
-    Timer.periodic(const Duration(seconds: 10), (timer) {
+    Timer.periodic(const Duration(seconds: 180), (timer) {
       // log("Pop up called");
       _showMyDialog();
     });
