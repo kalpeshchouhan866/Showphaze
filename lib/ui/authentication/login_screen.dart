@@ -77,7 +77,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   height: isTab() ? 3.h : 0,
                 ),
                 CustomText(
-                  text: "Join The Team".toUpperCase(),
+                  text: isFromClient
+                      ? "LET US TAKE CARE OF YOUR CREWING NEEDS"
+                      : "Join The Team".toUpperCase(),
                   fontWeight: FontWeight.w400,
                   textAlign: TextAlign.center,
                   textColor: whiteColor,

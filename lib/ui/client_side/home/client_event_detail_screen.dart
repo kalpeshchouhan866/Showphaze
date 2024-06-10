@@ -299,34 +299,124 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                                 SizedBox(
                                   height: 1.h,
                                 ),
-
                               ],
                             ),
                           ),
-                              SingleChildScrollView(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    CustomText(
-                                      text: "Event Information",
-                                      textColor: whiteColor,
-                                      textSize: 15,
-                                    ),
-                                    SizedBox(
-                                      height: 0.5.h,
-                                    ),
-                                    Container(
-                                      width: double.infinity,
-                                      decoration: BoxDecoration(
-                                          border: Border.all(color: pinkColor),
-                                          borderRadius: BorderRadius.circular(5)),
-                                      padding: EdgeInsets.all(15),
-                                      child: Column(
-                                        crossAxisAlignment:
+                          SingleChildScrollView(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                CustomText(
+                                  text: "Event Information",
+                                  textColor: whiteColor,
+                                  textSize: 15,
+                                ),
+                                SizedBox(
+                                  height: 0.5.h,
+                                ),
+                                Container(
+                                  width: double.infinity,
+                                  decoration: BoxDecoration(
+                                      border: Border.all(color: pinkColor),
+                                      borderRadius: BorderRadius.circular(5)),
+                                  padding: EdgeInsets.all(15),
+                                  child: Column(
+                                    crossAxisAlignment:
                                         CrossAxisAlignment.start,
+                                    children: [
+                                      CustomText(
+                                        text: "Event Name:",
+                                        textColor: pinkColor,
+                                        textSize: 11,
+                                      ),
+                                      CustomText(
+                                        text: "Something",
+                                        textColor: whiteColor,
+                                        textSize: 12,
+                                      ),
+                                      SizedBox(
+                                        height: 0.5.h,
+                                      ),
+                                      CustomText(
+                                        text: "Venue Address: ",
+                                        textColor: pinkColor,
+                                        textSize: 11,
+                                      ),
+                                      CustomText(
+                                        text:
+                                            "Some Location 12,  Name Here, City, State.",
+                                        textColor: whiteColor,
+                                        textSize: 12,
+                                      ),
+                                      SizedBox(
+                                        height: 0.5.h,
+                                      ),
+                                      Divider(
+                                        color: pinkColor,
+                                        height: 2.h,
+                                      ),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                              child: Row(
+                                            children: [
+                                              CustomText(
+                                                text: "Start: ",
+                                                textColor: pinkColor,
+                                                textSize: 11,
+                                              ),
+                                              CustomText(
+                                                text: "12-12-2023",
+                                                textColor: whiteColor,
+                                                textSize: 12,
+                                              ),
+                                            ],
+                                          )),
+                                          Expanded(
+                                              child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.end,
+                                            children: [
+                                              CustomText(
+                                                text: "Ends: ",
+                                                textColor: pinkColor,
+                                                textSize: 11,
+                                              ),
+                                              CustomText(
+                                                text: "12-12-2023",
+                                                textColor: whiteColor,
+                                                textSize: 12,
+                                              ),
+                                            ],
+                                          ))
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 1.h,
+                                ),
+                                CustomText(
+                                  text: "Contact Information",
+                                  textColor: whiteColor,
+                                  textSize: 15,
+                                ),
+                                SizedBox(
+                                  height: 0.5.h,
+                                ),
+                                Container(
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                        border: Border.all(color: pinkColor),
+                                        borderRadius: BorderRadius.circular(5)),
+                                    padding: EdgeInsets.all(15),
+                                    child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           CustomText(
-                                            text: "Event Name:",
+                                            text: "First Name:",
                                             textColor: pinkColor,
                                             textSize: 11,
                                           ),
@@ -339,522 +429,432 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                                             height: 0.5.h,
                                           ),
                                           CustomText(
-                                            text: "Venue Address: ",
+                                            text: "Last Name:",
                                             textColor: pinkColor,
                                             textSize: 11,
                                           ),
                                           CustomText(
                                             text:
-                                            "Some Location 12,  Name Here, City, State.",
+                                                "Some Location 12,  Name Here, City, State.",
                                             textColor: whiteColor,
                                             textSize: 12,
                                           ),
                                           SizedBox(
-                                            height: 0.5.h,
-                                          ),
-                                          Divider(
-                                            color: pinkColor,
-                                            height: 2.h,
+                                            height: 1.h,
                                           ),
                                           Row(
                                             children: [
                                               Expanded(
                                                   child: Row(
-                                                    children: [
-                                                      CustomText(
-                                                        text: "Start: ",
-                                                        textColor: pinkColor,
-                                                        textSize: 11,
-                                                      ),
-                                                      CustomText(
-                                                        text: "12-12-2023",
-                                                        textColor: whiteColor,
-                                                        textSize: 12,
-                                                      ),
-                                                    ],
-                                                  )),
-                                              Expanded(
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                    MainAxisAlignment.end,
-                                                    children: [
-                                                      CustomText(
-                                                        text: "Ends: ",
-                                                        textColor: pinkColor,
-                                                        textSize: 11,
-                                                      ),
-                                                      CustomText(
-                                                        text: "12-12-2023",
-                                                        textColor: whiteColor,
-                                                        textSize: 12,
-                                                      ),
-                                                    ],
-                                                  ))
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      height: 1.h,
-                                    ),
-                                    CustomText(
-                                      text: "Contact Information",
-                                      textColor: whiteColor,
-                                      textSize: 15,
-                                    ),
-                                    SizedBox(
-                                      height: 0.5.h,
-                                    ),
-                                    Container(
-                                        width: double.infinity,
-                                        decoration: BoxDecoration(
-                                            border: Border.all(color: pinkColor),
-                                            borderRadius: BorderRadius.circular(5)),
-                                        padding: EdgeInsets.all(15),
-                                        child: Column(
-                                            crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                            children: [
-                                              CustomText(
-                                                text: "First Name:",
-                                                textColor: pinkColor,
-                                                textSize: 11,
-                                              ),
-                                              CustomText(
-                                                text: "Something",
-                                                textColor: whiteColor,
-                                                textSize: 12,
-                                              ),
-                                              SizedBox(
-                                                height: 0.5.h,
-                                              ),
-                                              CustomText(
-                                                text: "Last Name:",
-                                                textColor: pinkColor,
-                                                textSize: 11,
-                                              ),
-                                              CustomText(
-                                                text:
-                                                "Some Location 12,  Name Here, City, State.",
-                                                textColor: whiteColor,
-                                                textSize: 12,
-                                              ),
-                                              SizedBox(
-                                                height: 1.h,
-                                              ),
-                                              Row(
                                                 children: [
-                                                  Expanded(
-                                                      child: Row(
-                                                        children: [
-                                                          CustomText(
-                                                            text: "Start: ",
-                                                            textColor: pinkColor,
-                                                            textSize: 11,
-                                                          ),
-                                                          CustomText(
-                                                            text: "12-12-2023",
-                                                            textColor: whiteColor,
-                                                            textSize: 12,
-                                                          ),
-                                                        ],
-                                                      )),
-                                                  Expanded(
-                                                      child: Row(
-                                                        mainAxisAlignment:
-                                                        MainAxisAlignment.start,
-                                                        children: [
-                                                          CustomText(
-                                                            text: "Ends: ",
-                                                            textColor: pinkColor,
-                                                            textSize: 11,
-                                                          ),
-                                                          CustomText(
-                                                            text: "12-12-2023",
-                                                            textColor: whiteColor,
-                                                            textSize: 12,
-                                                          ),
-                                                        ],
-                                                      ))
-                                                ],
-                                              ),
-                                              SizedBox(
-                                                height: 1.h,
-                                              ),
-                                              CustomText(
-                                                text: "Company Name: ",
-                                                textColor: pinkColor,
-                                                textSize: 11,
-                                              ),
-                                              CustomText(
-                                                text:
-                                                "Company Name Private Limited",
-                                                textColor: whiteColor,
-                                                textSize: 12,
-                                              ),
-                                            ])),
-
-                                    SizedBox(
-                                      height: 1.h,
-                                    ),
-                                    CustomText(
-                                      text: "Sessions",
-                                      textColor: whiteColor,
-                                      textSize: 15,
-                                    ),
-                                    SizedBox(
-                                      height: 0.5.h,
-                                    ),
-                                    ListView.builder(
-                                        shrinkWrap: true,
-                                        physics: NeverScrollableScrollPhysics(),
-                                        itemCount: 3,
-                                        itemBuilder: (context, index) {
-                                          return InkWell(
-                                            onTap: () {
-                                              Get.toNamed(Routes.clientSessionInfoScreen);
-                                            },
-                                            child: Container(
-                                              width: double.infinity,
-                                              padding: EdgeInsets.all(15),
-                                              margin: EdgeInsets.only(bottom: 5),
-                                              decoration: BoxDecoration(
-                                                  border: Border.all(color: pinkColor),
-                                                  borderRadius: BorderRadius.circular(5)),
-                                              child: Column(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                children: [
-                                                  Row(
-                                                    children: [
-                                                      CustomText(
-                                                        text: "Meeting Room 1",
-                                                        textColor: whiteColor,
-                                                        textSize: 13,
-                                                      ),
-                                                      SizedBox(
-                                                        width: 2.w,
-                                                      ),
-                                                      Image(
-                                                        image: AssetImage("assets/images/ic_star.png"),
-                                                        height: 2.h,
-                                                      ),
-                                                      SizedBox(
-                                                        width: 2.w,
-                                                      ),
-                                                      CustomText(
-                                                        text: "12 Positions",
-                                                        textColor: pinkColor,
-                                                        fontWeight: FontWeight.w300,
-                                                        textSize: 12,
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  SizedBox(
-                                                    height: 1.h,
+                                                  CustomText(
+                                                    text: "Start: ",
+                                                    textColor: pinkColor,
+                                                    textSize: 11,
                                                   ),
                                                   CustomText(
-                                                    text:
-                                                    "Start from 12 Jan, 2023 - Ends at 15 Jan, 2023",
+                                                    text: "12-12-2023",
                                                     textColor: whiteColor,
-                                                    fontWeight: FontWeight.w300,
-                                                    textSize: 10,
+                                                    textSize: 12,
                                                   ),
-
                                                 ],
-                                              ),
-                                            ),
-                                          );
-                                        }),
-                                    SizedBox(
-                                      height: 1.h,
-                                    ),
-                                    Container(
-                                        width: double.infinity,
-                                        padding: EdgeInsets.all(10),
-                                        margin: EdgeInsets.only(bottom: 15),
-                                        decoration: BoxDecoration(
-                                            color: whiteColor.withAlpha(30),
-                                            borderRadius: BorderRadius.circular(5)),
-                                        child: Column(
-                                            crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
+                                              )),
+                                              Expanded(
+                                                  child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
                                                 children: [
-                                                  Expanded(
-                                                    flex: 2,
-                                                    child: CustomText(
-                                                      text: "Half day hours:",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
+                                                  CustomText(
+                                                    text: "Ends: ",
+                                                    textColor: pinkColor,
+                                                    textSize: 11,
                                                   ),
-                                                  SizedBox(
-                                                    width: 1.w,
-                                                  ),
-                                                  Expanded(
-                                                    child: CustomText(
-                                                      text: "4 Hours",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
+                                                  CustomText(
+                                                    text: "12-12-2023",
+                                                    textColor: whiteColor,
+                                                    textSize: 12,
                                                   ),
                                                 ],
-                                              ),
-                                              Row(
-                                                children: [
-                                                  Expanded(
-                                                    flex: 2,
-                                                    child: CustomText(
-                                                      text: "Full day hours:",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 1.w,
-                                                  ),
-                                                  Expanded(
-                                                    child: CustomText(
-                                                      text: "4 Hours",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              Row(
-                                                children: [
-                                                  Expanded(
-                                                    flex: 2,
-                                                    child: CustomText(
-                                                      text:
-                                                      "Overtime hours (after full day):",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 1.w,
-                                                  ),
-                                                  Expanded(
-                                                    child: CustomText(
-                                                      text: "4 Hours",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              Row(
-                                                children: [
-                                                  Expanded(
-                                                    flex: 2,
-                                                    child: CustomText(
-                                                      text: "Double time hours:",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 1.w,
-                                                  ),
-                                                  Expanded(
-                                                    child: CustomText(
-                                                      text: "4 Hours",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ])),
-                                    Container(
-                                        width: double.infinity,
-                                        padding: EdgeInsets.all(10),
-                                        margin: EdgeInsets.only(bottom: 15),
-                                        decoration: BoxDecoration(
-                                            color: whiteColor.withAlpha(30),
-                                            borderRadius: BorderRadius.circular(5)),
-                                        child: Column(
-                                            crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                children: [
-                                                  Expanded(
-                                                    flex: 2,
-                                                    child: CustomText(
-                                                      text:
-                                                      "Meeting Room 1 (sub total):",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 1.w,
-                                                  ),
-                                                  Expanded(
-                                                    child: CustomText(
-                                                      text: "+ \$20,000.00",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              Row(
-                                                children: [
-                                                  Expanded(
-                                                    flex: 2,
-                                                    child: CustomText(
-                                                      text:
-                                                      "Meeting Room 2 (sub total):",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 1.w,
-                                                  ),
-                                                  Expanded(
-                                                    child: CustomText(
-                                                      text: "+ \$20,000.00",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              Row(
-                                                children: [
-                                                  Expanded(
-                                                    flex: 2,
-                                                    child: CustomText(
-                                                      text:
-                                                      "Meeting Room 3 (sub total):",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 1.w,
-                                                  ),
-                                                  Expanded(
-                                                    child: CustomText(
-                                                      text: "+ \$20,000.00",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              SizedBox(
-                                                height: 1.h,
-                                              ),
-                                              Align(
-                                                alignment: Alignment.centerRight,
-                                                child: SizedBox(
-                                                    width: 30.w, child: Divider()),
-                                              ),
-                                              SizedBox(
-                                                height: 1.h,
-                                              ),
-                                              Row(
-                                                children: [
-                                                  Expanded(
-                                                    flex: 2,
-                                                    child: CustomText(
-                                                      text: "Total:",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 1.w,
-                                                  ),
-                                                  Expanded(
-                                                    child: CustomText(
-                                                      text: "+ \$60,000.00",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              Row(
-                                                children: [
-                                                  Expanded(
-                                                    flex: 2,
-                                                    child: CustomText(
-                                                      text: "VAT (tax):",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 1.w,
-                                                  ),
-                                                  Expanded(
-                                                    child: CustomText(
-                                                      text: "+ 10%(\$ 600.00)",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 10,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              SizedBox(
-                                                height: 1.h,
-                                              ),
-                                              Row(
-                                                children: [
-                                                  Expanded(
-                                                    flex: 2,
-                                                    child: CustomText(
-                                                      text: "Grand Total:",
-                                                      textColor: whiteColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 15,
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                    width: 1.w,
-                                                  ),
-                                                  Expanded(
-                                                    child: CustomText(
-                                                      text: "\$60,600.00",
-                                                      textColor: pinkColor,
-                                                      textAlign: TextAlign.end,
-                                                      textSize: 15,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ])),
-                                  ],
+                                              ))
+                                            ],
+                                          ),
+                                          SizedBox(
+                                            height: 1.h,
+                                          ),
+                                          CustomText(
+                                            text: "Company Name: ",
+                                            textColor: pinkColor,
+                                            textSize: 11,
+                                          ),
+                                          CustomText(
+                                            text:
+                                                "Company Name Private Limited",
+                                            textColor: whiteColor,
+                                            textSize: 12,
+                                          ),
+                                        ])),
+                                SizedBox(
+                                  height: 1.h,
                                 ),
-                              ),
-                          
+                                CustomText(
+                                  text: "Sessions",
+                                  textColor: whiteColor,
+                                  textSize: 15,
+                                ),
+                                SizedBox(
+                                  height: 0.5.h,
+                                ),
+                                ListView.builder(
+                                    shrinkWrap: true,
+                                    physics: NeverScrollableScrollPhysics(),
+                                    itemCount: 3,
+                                    itemBuilder: (context, index) {
+                                      return InkWell(
+                                        onTap: () {
+                                          // Get.toNamed(Routes.clientSessionInfoScreen);
+                                        },
+                                        child: Container(
+                                          width: double.infinity,
+                                          padding: EdgeInsets.all(15),
+                                          margin: EdgeInsets.only(bottom: 5),
+                                          decoration: BoxDecoration(
+                                              border:
+                                                  Border.all(color: pinkColor),
+                                              borderRadius:
+                                                  BorderRadius.circular(5)),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  CustomText(
+                                                    text: "Meeting Room 1",
+                                                    textColor: whiteColor,
+                                                    textSize: 13,
+                                                  ),
+                                                  SizedBox(
+                                                    width: 2.w,
+                                                  ),
+                                                  Image(
+                                                    image: AssetImage(
+                                                        "assets/images/ic_star.png"),
+                                                    height: 2.h,
+                                                  ),
+                                                  SizedBox(
+                                                    width: 2.w,
+                                                  ),
+                                                  CustomText(
+                                                    text: "12 Positions",
+                                                    textColor: pinkColor,
+                                                    fontWeight: FontWeight.w300,
+                                                    textSize: 12,
+                                                  ),
+                                                ],
+                                              ),
+                                              SizedBox(
+                                                height: 1.h,
+                                              ),
+                                              CustomText(
+                                                text:
+                                                    "Start from 12 Jan, 2023 - Ends at 15 Jan, 2023",
+                                                textColor: whiteColor,
+                                                fontWeight: FontWeight.w300,
+                                                textSize: 10,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    }),
+                                SizedBox(
+                                  height: 1.h,
+                                ),
+                                Container(
+                                    width: double.infinity,
+                                    padding: EdgeInsets.all(10),
+                                    margin: EdgeInsets.only(bottom: 15),
+                                    decoration: BoxDecoration(
+                                        color: whiteColor.withAlpha(30),
+                                        borderRadius: BorderRadius.circular(5)),
+                                    child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                flex: 2,
+                                                child: CustomText(
+                                                  text: "Half day hours:",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 1.w,
+                                              ),
+                                              Expanded(
+                                                child: CustomText(
+                                                  text: "4 Hours",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                flex: 2,
+                                                child: CustomText(
+                                                  text: "Full day hours:",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 1.w,
+                                              ),
+                                              Expanded(
+                                                child: CustomText(
+                                                  text: "4 Hours",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                flex: 2,
+                                                child: CustomText(
+                                                  text:
+                                                      "Overtime hours (after full day):",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 1.w,
+                                              ),
+                                              Expanded(
+                                                child: CustomText(
+                                                  text: "4 Hours",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                flex: 2,
+                                                child: CustomText(
+                                                  text: "Double time hours:",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 1.w,
+                                              ),
+                                              Expanded(
+                                                child: CustomText(
+                                                  text: "4 Hours",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ])),
+                                Container(
+                                    width: double.infinity,
+                                    padding: EdgeInsets.all(10),
+                                    margin: EdgeInsets.only(bottom: 15),
+                                    decoration: BoxDecoration(
+                                        color: whiteColor.withAlpha(30),
+                                        borderRadius: BorderRadius.circular(5)),
+                                    child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                flex: 2,
+                                                child: CustomText(
+                                                  text:
+                                                      "Meeting Room 1 (sub total):",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 1.w,
+                                              ),
+                                              Expanded(
+                                                child: CustomText(
+                                                  text: "+ \$20,000.00",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                flex: 2,
+                                                child: CustomText(
+                                                  text:
+                                                      "Meeting Room 2 (sub total):",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 1.w,
+                                              ),
+                                              Expanded(
+                                                child: CustomText(
+                                                  text: "+ \$20,000.00",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                flex: 2,
+                                                child: CustomText(
+                                                  text:
+                                                      "Meeting Room 3 (sub total):",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 1.w,
+                                              ),
+                                              Expanded(
+                                                child: CustomText(
+                                                  text: "+ \$20,000.00",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          SizedBox(
+                                            height: 1.h,
+                                          ),
+                                          Align(
+                                            alignment: Alignment.centerRight,
+                                            child: SizedBox(
+                                                width: 30.w, child: Divider()),
+                                          ),
+                                          SizedBox(
+                                            height: 1.h,
+                                          ),
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                flex: 2,
+                                                child: CustomText(
+                                                  text: "Total:",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 1.w,
+                                              ),
+                                              Expanded(
+                                                child: CustomText(
+                                                  text: "+ \$60,000.00",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                flex: 2,
+                                                child: CustomText(
+                                                  text: "VAT (tax):",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 1.w,
+                                              ),
+                                              Expanded(
+                                                child: CustomText(
+                                                  text: "+ 10%(\$ 600.00)",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 10,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          SizedBox(
+                                            height: 1.h,
+                                          ),
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                flex: 2,
+                                                child: CustomText(
+                                                  text: "Grand Total:",
+                                                  textColor: whiteColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 15,
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 1.w,
+                                              ),
+                                              Expanded(
+                                                child: CustomText(
+                                                  text: "\$60,600.00",
+                                                  textColor: pinkColor,
+                                                  textAlign: TextAlign.end,
+                                                  textSize: 15,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ])),
+                              ],
+                            ),
+                          ),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -873,15 +873,17 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                                     itemCount: 3,
                                     itemBuilder: (context, index) {
                                       return InkWell(
-                                        onTap: (){
-                                          Get.toNamed(Routes.clientSessionInfoScreen);
+                                        onTap: () {
+                                          Get.toNamed(
+                                              Routes.clientSessionInfoScreen);
                                         },
                                         child: Container(
                                           width: double.infinity,
                                           padding: EdgeInsets.all(5),
                                           margin: EdgeInsets.only(bottom: 15),
                                           decoration: BoxDecoration(
-                                              border: Border.all(color: pinkColor),
+                                              border:
+                                                  Border.all(color: pinkColor),
                                               borderRadius:
                                                   BorderRadius.circular(5)),
                                           child: Column(
@@ -935,90 +937,86 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                               ),
                             ],
                           ),
-                              Expanded(
-                                child: ListView.builder(
-                                    shrinkWrap: true,
-                                    itemCount: 4,
-                                    itemBuilder: (context, index) {
-                                      return InkWell(
-                                        onTap: () {},
-                                        child: Container(
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: 5, vertical: 5),
-                                          margin: EdgeInsets.only(bottom: 10),
-                                          decoration: BoxDecoration(
-                                              color: index.isEven
-                                                  ? whiteColor.withAlpha(30)
-                                                  : Colors.transparent,
-                                              border: Border.all(
-                                                  color: whiteColor.withAlpha(30),
-                                                  width: 1.5),
-                                              borderRadius:
+                          Expanded(
+                            child: ListView.builder(
+                                shrinkWrap: true,
+                                itemCount: 4,
+                                itemBuilder: (context, index) {
+                                  return InkWell(
+                                    onTap: () {},
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 5, vertical: 5),
+                                      margin: EdgeInsets.only(bottom: 10),
+                                      decoration: BoxDecoration(
+                                          color: index.isEven
+                                              ? whiteColor.withAlpha(30)
+                                              : Colors.transparent,
+                                          border: Border.all(
+                                              color: whiteColor.withAlpha(30),
+                                              width: 1.5),
+                                          borderRadius:
                                               BorderRadius.circular(5)),
-                                          child: Column(
-                                            crossAxisAlignment:
+                                      child: Column(
+                                        crossAxisAlignment:
                                             CrossAxisAlignment.start,
+                                        children: [
+                                          CustomText(
+                                            text: 'Log Title Here',
+                                            textColor: whiteColor,
+                                            fontWeight: FontWeight.w300,
+                                            textSize: 10,
+                                          ),
+                                          CustomText(
+                                            text:
+                                                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sed libero sit amet urna hendrerit sollicitudin.",
+                                            textColor: whiteColor,
+                                            fontWeight: FontWeight.w300,
+                                            textSize: 9,
+                                          ),
+                                          SizedBox(
+                                            height: 1.h,
+                                          ),
+                                          Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               CustomText(
-                                                text: 'Log Title Here',
-                                                textColor: whiteColor,
-                                                fontWeight: FontWeight.w300,
-                                                textSize: 10,
-                                              ),
-                                              CustomText(
-                                                text:
-                                                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sed libero sit amet urna hendrerit sollicitudin.",
-                                                textColor: whiteColor,
+                                                text: 'Muhammad Asad:  ',
+                                                textColor: greenColor,
                                                 fontWeight: FontWeight.w300,
                                                 textSize: 9,
                                               ),
                                               SizedBox(
-                                                height: 1.h,
+                                                width: 9.w,
                                               ),
                                               Row(
-                                                crossAxisAlignment:
-                                                CrossAxisAlignment.start,
                                                 children: [
                                                   CustomText(
-                                                    text: 'Muhammad Asad:  ',
-                                                    textColor: greenColor,
+                                                    text: 'Activity Time::  ',
+                                                    textColor: whiteColor
+                                                        .withAlpha(90),
                                                     fontWeight: FontWeight.w300,
                                                     textSize: 9,
                                                   ),
-                                                  SizedBox(
-                                                    width: 9.w,
-                                                  ),
-                                                  Row(
-                                                    children: [
-                                                      CustomText(
-                                                        text:
-                                                        'Activity Time::  ',
-                                                        textColor: whiteColor
-                                                            .withAlpha(90),
-                                                        fontWeight:
-                                                        FontWeight.w300,
-                                                        textSize: 9,
-                                                      ),
-                                                      CustomText(
-                                                        text:
+                                                  CustomText(
+                                                    text:
                                                         '10:12 am jan 20, 2024',
-                                                        textAlign:
-                                                        TextAlign.end,
-                                                        textColor: whiteColor,
-                                                        fontWeight:
-                                                        FontWeight.w300,
-                                                        textSize: 9,
-                                                      ),
-                                                    ],
+                                                    textAlign: TextAlign.end,
+                                                    textColor: whiteColor,
+                                                    fontWeight: FontWeight.w300,
+                                                    textSize: 9,
                                                   ),
                                                 ],
-                                              )
+                                              ),
                                             ],
-                                          ),
-                                        ),
-                                      );
-                                    }),
-                              )
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                }),
+                          )
                         ]))
                   ],
                 ),

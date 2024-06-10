@@ -176,6 +176,7 @@ class _SplashScreenState extends State<SplashScreen> {
           }
         }
       });
+      Get.back();
     }
 
     // check if a dialog is already open
