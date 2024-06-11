@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/utils/utils.dart';
+import 'package:package_info/package_info.dart';
 import 'package:showphaze/network/client/api_url.dart';
 import 'package:showphaze/network/client/dio_client.dart';
 import 'package:showphaze/network/model/promotion_data_model.dart';
@@ -22,8 +23,10 @@ import 'package:showphaze/widgets/custom_storke_btn.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
+import 'package:showphaze/widgets/my_upgrade_alert.dart';
 import 'package:showphaze/widgets/phone_formatter.dart';
 import 'package:sizer/sizer.dart';
+import 'package:upgrader/upgrader.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -43,7 +46,24 @@ class _SplashScreenState extends State<SplashScreen> {
     onboardingController.userModel.value = userModel;
     String token = Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
 
-    Timer(const Duration(seconds: 3), () {
+    Timer(const Duration(seconds: 3), () async {
+      // get available version
+      final appcast = Appcast();
+      final AppcastItem bestItem = appcast.bestItem() ?? AppcastItem();
+      final String? availableVersion = bestItem.displayVersionString;
+
+      // get current app version
+      final PackageInfo packageInfo = await PackageInfo.fromPlatform();
+      final installedVersion = packageInfo.version;
+      log("Installed version: $installedVersion");
+      log("Available version: $availableVersion");
+
+      if ((availableVersion != installedVersion) &&
+          (availableVersion != null)) {
+        log("Update available");
+        return;
+      }
+
       if (token.isNotEmpty) {
         if ((userModel.userRole ?? "") == "client") {
           Get.offAllNamed(Routes.clientMainScreen);
@@ -62,7 +82,7 @@ class _SplashScreenState extends State<SplashScreen> {
           }
         }
       } else {
-        Get.offNamed(Routes.loginOptionScreen);
+        Get.offAllNamed(Routes.loginOptionScreen);
       }
       _showMyDialog();
     });
@@ -75,36 +95,50 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      // appBar: CustomWidgets.noAppBar(),
-      backgroundColor: blackColor,
-      body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assets/images/ic_splashbg.png"),
-            fit: BoxFit.cover,
-          ),
+    return AppUpgradeAlert(
+      dialogStyle: UpgradeDialogStyle.material,
+      shouldPopScope: () => false,
+      showIgnore: false,
+      showLater: false,
+      upgrader: Upgrader(
+        messages: UpgraderMessages(
+          code: 'en',
         ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(25),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image(
-                  image: const AssetImage(
-                    "assets/images/ic_splash_logo.png",
+        languageCode: 'en',
+        // debugDisplayAlways: true,
+        debugLogging: true,
+      ),
+      child: Scaffold(
+        // appBar: CustomWidgets.noAppBar(),
+        backgroundColor: blackColor,
+        body: Container(
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage("assets/images/ic_splashbg.png"),
+              fit: BoxFit.cover,
+            ),
+          ),
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(25),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image(
+                    image: const AssetImage(
+                      "assets/images/ic_splash_logo.png",
+                    ),
+                    height: 15.h,
                   ),
-                  height: 15.h,
-                ),
-                CustomText(
-                  text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
-                  fontWeight: FontWeight.w500,
-                  textAlign: TextAlign.center,
-                  textColor: whiteColor,
-                  textSize: 18,
-                )
-              ],
+                  CustomText(
+                    text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                    fontWeight: FontWeight.w500,
+                    textAlign: TextAlign.center,
+                    textColor: whiteColor,
+                    textSize: 18,
+                  )
+                ],
+              ),
             ),
           ),
         ),

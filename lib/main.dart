@@ -68,20 +68,9 @@ class MyApp extends StatelessWidget {
         ),
         title: 'ShowPhaze',
         initialRoute: Routes.splashScreen,
-        // home: MyUpgradeAlert(
-        //   dialogStyle: UpgradeDialogStyle.material,
-        //   showIgnore: false,
-        //   showLater: false,
-        //   upgrader: Upgrader(
-        //     messages: UpgraderMessages(
-        //       code: 'en',
-        //     ),
-        //     languageCode: 'en',
-        //     debugDisplayAlways: true,
-        //     debugLogging: true,
-        //   ),
-        //   child: const SplashScreen(),
-        // ),
+        // home:
+        // child: const SplashScreen(),
+
         navigatorObservers: [ClearFocusOnPush()],
         defaultTransition: Transition.native,
         onGenerateRoute: RouteGenerator.generateRoute,

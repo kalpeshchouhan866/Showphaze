@@ -2,14 +2,16 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:upgrader/upgrader.dart';
 
-class MyUpgradeAlert extends UpgradeAlert {
-  MyUpgradeAlert(
-      {super.key,
-      super.child,
-      super.upgrader,
-      super.showIgnore,
-      super.dialogStyle,
-      super.showLater});
+class AppUpgradeAlert extends UpgradeAlert {
+  AppUpgradeAlert({
+    super.key,
+    super.child,
+    super.upgrader,
+    super.showIgnore,
+    super.dialogStyle,
+    super.showLater,
+    super.shouldPopScope,
+  });
 
   @override
   UpgradeAlertState createState() => _MyUpgradeAlertState();
