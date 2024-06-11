@@ -126,6 +126,12 @@ class _SplashScreenState extends State<SplashScreen> {
         CustomWidgets.errorSnackBar(content: "Please enter your full name");
         return false;
       }
+      // check email format
+      if (!GetUtils.isEmail(emailController.text.trim())) {
+        CustomWidgets.errorSnackBar(
+            content: "Please enter a valid email address");
+        return false;
+      }
       if (emailController.text.trim().isEmpty) {
         CustomWidgets.errorSnackBar(content: "Please enter your email address");
         return false;
@@ -134,10 +140,18 @@ class _SplashScreenState extends State<SplashScreen> {
         CustomWidgets.errorSnackBar(content: "Please enter your phone number");
         return false;
       }
+      // check phone number format
+      if (phoneController.text.trim().length < 12) {
+        CustomWidgets.errorSnackBar(
+            content: "Please enter a valid phone number");
+        return false;
+      }
       return true;
     }
 
     hitApi() async {
+      // close the keyboard
+      // FocusScope.of(context).unfocus();
       // validate the form
       if (!validateForm()) {
         return;
@@ -155,28 +169,26 @@ class _SplashScreenState extends State<SplashScreen> {
       CustomWidgets.showLoader();
       await DioClient()
           .post(ApiUrls.triggerRaffleNotification, body)
-          .then((value) {
+          .then((value) async {
         Get.back();
         if (value != null) {
           final PromotionDataResult promotionData =
               PromotionDataResult.fromJson(value.data);
 
           if (value.data["status"] == 200) {
-            // Get.back();
+            Get.back();
             CustomWidgets.successSnackBar(
                 content: promotionData.message ?? "Success");
             promotionDataModel.dontShowAgain = true;
             Get.find<Storage>().storePromotionData(promotionDataModel);
-            // Pop the dialog
-            // Get.back();
           } else {
             CustomWidgets.errorSnackBar(
                 content: promotionData.message ?? "Something went wrong");
             // Get.back();
           }
         }
+        Get.back();
       });
-      Get.back();
     }
 
     // check if a dialog is already open
@@ -191,143 +203,148 @@ class _SplashScreenState extends State<SplashScreen> {
     Get.dialog(
       barrierDismissible: false,
       StatefulBuilder(builder: (BuildContext context, setState) {
-        return SimpleDialog(
-          backgroundColor: blackColor,
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(5),
-              side: const BorderSide(color: pinkColor)),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 20,
+        return GestureDetector(
+          onTap: () {
+            FocusScope.of(context).unfocus();
+          },
+          child: SimpleDialog(
+            backgroundColor: blackColor,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(5),
+                side: const BorderSide(color: pinkColor)),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 20,
+              vertical: 20,
+            ),
+            // title: Row(
+            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //   children: [
+            //     CustomText(
+            //       text: "Raffle",
+            //       fontWeight: FontWeight.w500,
+            //       textAlign: TextAlign.center,
+            //       textColor: blackColor,
+            //       textSize: 18,
+            //     ),
+            //     IconButton(
+            //       onPressed: () {
+            //         Get.back();
+            //       },
+            //       icon: const Icon(
+            //         Icons.close,
+            //         color: pinkColor,
+            //         size: 30,
+            //       ),
+            //     ),
+            //   ],
+            // ),
+            children: [
+              const SizedBox(height: 10),
+              SizedBox(
+                  height: 80,
+                  width: 80,
+                  child: Image.asset('assets/images/ic_two_tickets.png')),
+              CustomText(
+                text: "Enter the raffle to get a chance to win Prizes.",
+                fontWeight: FontWeight.w400,
+                textAlign: TextAlign.center,
+                textColor: whiteColor,
+                textSize: 16,
+              ),
+              CustomTextField(
+                prefixIcon: "assets/images/ic_user_sharing.png",
+                isDark: true,
+                controller: nameController,
+                heading: "Full Name",
+                hintText: "Enter your full name",
+                textInputType: TextInputType.text,
+                textInputAction: TextInputAction.next,
+              ),
+              CustomTextField(
+                prefixIcon: "assets/images/ic_mail.png",
+                isDark: true,
+                controller: emailController,
+                heading: "Email",
+                hintText: "Enter your email address",
+                textInputType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+              ),
+              CustomTextField(
+                prefixIcon: "assets/images/ic_calling.png",
+                isDark: true,
+                controller: phoneController,
+                heading: "Phone Number",
+                hintText: "Enter your phone number",
+                textInputType: TextInputType.phone,
+                maxLength: 12,
+                textInputAction: TextInputAction.done,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  PhoneNumberFormatter(),
+                ],
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              // check box - Don't show this pop up again!
+              Row(
+                children: [
+                  // Checkbox
+                  Checkbox(
+                      value: dontShowAgain,
+                      activeColor: pinkColor,
+                      // border color
+                      side: const BorderSide(color: pinkColor),
+                      onChanged: (v) {
+                        setState(() {
+                          dontShowAgain = v ?? false;
+                        });
+                      }),
+                  CustomText(
+                    text: "Don't show this pop up again!",
+                    style: const TextStyle(
+                      color: pinkColor,
+                      fontSize: 16,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: CustomButton(
+                      color: pinkColor,
+                      title: "Participate Now",
+                      onTap: () async {
+                        log("Participate now clicked");
+                        await hitApi();
+                      },
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 10,
+                  ),
+                  Expanded(
+                    child: CustomStrokeBtn(
+                      title: "Close",
+                      onTap: () {
+                        // check if the user has checked the don't show again checkbox
+                        if (dontShowAgain) {
+                          promotionDataModel.dontShowAgain = true;
+                          Get.find<Storage>()
+                              .storePromotionData(promotionDataModel);
+                        }
+                        Get.back();
+                      },
+                    ),
+                  ),
+                ],
+              )
+            ],
           ),
-          // title: Row(
-          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //   children: [
-          //     CustomText(
-          //       text: "Raffle",
-          //       fontWeight: FontWeight.w500,
-          //       textAlign: TextAlign.center,
-          //       textColor: blackColor,
-          //       textSize: 18,
-          //     ),
-          //     IconButton(
-          //       onPressed: () {
-          //         Get.back();
-          //       },
-          //       icon: const Icon(
-          //         Icons.close,
-          //         color: pinkColor,
-          //         size: 30,
-          //       ),
-          //     ),
-          //   ],
-          // ),
-          children: [
-            const SizedBox(height: 10),
-            SizedBox(
-                height: 80,
-                width: 80,
-                child: Image.asset('assets/images/ic_two_tickets.png')),
-            CustomText(
-              text: "Enter the raffle to get a chance to win Prizes.",
-              fontWeight: FontWeight.w400,
-              textAlign: TextAlign.center,
-              textColor: whiteColor,
-              textSize: 16,
-            ),
-            CustomTextField(
-              prefixIcon: "assets/images/ic_user_sharing.png",
-              isDark: true,
-              controller: nameController,
-              heading: "Full Name",
-              hintText: "Enter your full name",
-              textInputType: TextInputType.text,
-              textInputAction: TextInputAction.next,
-            ),
-            CustomTextField(
-              prefixIcon: "assets/images/ic_mail.png",
-              isDark: true,
-              controller: emailController,
-              heading: "Email",
-              hintText: "Enter your email address",
-              textInputType: TextInputType.emailAddress,
-              textInputAction: TextInputAction.next,
-            ),
-            CustomTextField(
-              prefixIcon: "assets/images/ic_calling.png",
-              isDark: true,
-              controller: phoneController,
-              heading: "Phone Number",
-              hintText: "Enter your phone number",
-              textInputType: TextInputType.phone,
-              maxLength: 12,
-              textInputAction: TextInputAction.done,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                PhoneNumberFormatter(),
-              ],
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            // check box - Don't show this pop up again!
-            Row(
-              children: [
-                // Checkbox
-                Checkbox(
-                    value: dontShowAgain,
-                    activeColor: pinkColor,
-                    // border color
-                    side: const BorderSide(color: pinkColor),
-                    onChanged: (v) {
-                      setState(() {
-                        dontShowAgain = v ?? false;
-                      });
-                    }),
-                CustomText(
-                  text: "Don't show this pop up again!",
-                  style: const TextStyle(
-                    color: pinkColor,
-                    fontSize: 16,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            Row(
-              children: [
-                Expanded(
-                  child: CustomButton(
-                    color: pinkColor,
-                    title: "Participate Now",
-                    onTap: () {
-                      log("Participate now clicked");
-                      hitApi();
-                    },
-                  ),
-                ),
-                const SizedBox(
-                  width: 10,
-                ),
-                Expanded(
-                  child: CustomStrokeBtn(
-                    title: "Close",
-                    onTap: () {
-                      // check if the user has checked the don't show again checkbox
-                      if (dontShowAgain) {
-                        promotionDataModel.dontShowAgain = true;
-                        Get.find<Storage>()
-                            .storePromotionData(promotionDataModel);
-                      }
-                      Get.back();
-                    },
-                  ),
-                ),
-              ],
-            )
-          ],
         );
       }),
     );
