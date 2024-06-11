@@ -1,7 +1,9 @@
 class ApiUrls {
 
   // Live url
-  static String devUrl = 'https://api-app.showphaze.com/mobile';
+  static String liveUrl = 'https://api-app.showphaze.com/mobile';
+  // Dev url
+  static String devUrl = 'https://devapi-app.showphaze.com/mobile';
 
   // DEV Url
   // static String devUrl = 'http://3.99.73.60:8000/mobile';
