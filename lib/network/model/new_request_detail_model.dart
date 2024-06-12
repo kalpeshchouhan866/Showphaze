@@ -12,18 +12,18 @@ class NewRequestDetailModel {
 
   NewRequestDetailModel.fromJson(Map<String, dynamic> json) {
     eventData = json['eventData'] != null
-        ? new EventData.fromJson(json['eventData'])
+        ?  EventData.fromJson(json['eventData'])
         : null;
     coordinatorData = json['coordinatorData'] != null
-        ? new CoordinatorData.fromJson(json['coordinatorData'])
+        ?  CoordinatorData.fromJson(json['coordinatorData'])
         : null;
     contactInformationData = json['contactInformationData'] != null
-        ? new ContactInformationData.fromJson(json['contactInformationData'])
+        ?  ContactInformationData.fromJson(json['contactInformationData'])
         : null;
     if (json['sessionData'] != null) {
       sessionData = <SessionData>[];
       json['sessionData'].forEach((v) {
-        sessionData!.add(new SessionData.fromJson(v));
+        sessionData!.add( SessionData.fromJson(v));
       });
     }
   }

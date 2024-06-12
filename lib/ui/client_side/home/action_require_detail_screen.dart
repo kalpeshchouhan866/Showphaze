@@ -31,12 +31,13 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
   final submittedEventsController = Get.put(SubmittedEventsController());
 
   @override
-  void initState() {
-    tabController = TabController(length: 2, vsync: this);
+  void initState()  {
+    tabController = TabController(length: 1, vsync: this);
     tabController.addListener(() {
       setState(() {});
     });
-    submittedEventsController.hitGetActionRequiredDetailApi();
+    final String sId = Get.arguments as String;
+    submittedEventsController.hitGetActionRequiredDetailApi(sId);
     // submittedEventsController.hitGetEventLogsApi();
     super.initState();
   }

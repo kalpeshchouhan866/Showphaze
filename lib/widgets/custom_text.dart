@@ -51,6 +51,7 @@ class CustomText extends StatelessWidget {
             decoration: underline != null && underline == true
                 ? TextDecoration.underline
                 : null,
+                
           ),
     );
   }
