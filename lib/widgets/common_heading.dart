@@ -29,68 +29,78 @@ CommonHeading() {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        CustomText(
-                          text: "Hi, ",
-                          textColor: whiteColor,
-                          textSize: 10,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        CustomText(
-                          text:
-                              "${onboardingController.userModel.value.firstName ?? ""} ${onboardingController.userModel.value.lastName ?? ""}",
-                          textColor: nameColor,
-                          textSize: 10,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ],
-                    ),
-                    CustomText(
-                      text: "Welcome Back",
-                      textColor: whiteColor,
-                      textSize: 10,
-                      fontWeight: FontWeight.w300,
-                    ),
-                  ],
+                SizedBox(width: 4.w,),
+                Expanded(
+                  flex: 3,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          CustomText(
+                            text: "Hi , ",
+                            textColor: whiteColor,
+                            textSize: 10,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          Flexible(
+                            child: CustomText(
+                              text:
+                                  "${onboardingController.userModel.value.firstName ?? ""} ${onboardingController.userModel.value.lastName ?? ""}",
+                              textColor: nameColor,
+                              textSize: 10,
+                              fontWeight: FontWeight.w400,
+                  
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                      CustomText(
+                        text: "Welcome Back",
+                        textColor: whiteColor,
+                        textSize: 10,
+                        fontWeight: FontWeight.w300,
+                      ),
+                    ],
+                  ),
                 ),
                 SizedBox(
-                  width: 1.5.w,
+                  width: 2.w,
                 ),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(100),
-                  child: InkWell(
-                    onTap: () {
-                      if (onboardingController.userModel.value.userRole ==
-                          "client") {
-                        Get.toNamed(Routes.clientProfileScreen, arguments: {
-                          "isRoutedFromHeader": true,
-                        });
-                      } else {
-                        Get.toNamed(Routes.profileScreen);
-                      }
-                    },
-                    child: Container(
-                      height: 4.5.h,
-                      width: 4.5.h,
-                      decoration: BoxDecoration(
-                          color: whiteColor,
-                          borderRadius: BorderRadius.circular(100)),
-                      child: onboardingController
-                                  .userModel.value.profileImageUrl !=
-                              null
-                          ? CustomWidgets.cachedNetworkImageCustom(
-                              imageUrl: onboardingController
-                                      .userModel.value.profileImageUrl ??
-                                  "")
-                          : Image(
-                              image: AssetImage(
-                                  'assets/images/ic_user_placeholder.png')),
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(100),
+                    child: InkWell(
+                      onTap: () {
+                        if (onboardingController.userModel.value.userRole ==
+                            "client") {
+                          Get.toNamed(Routes.clientProfileScreen, arguments: {
+                            "isRoutedFromHeader": true,
+                          });
+                        } else {
+                          Get.toNamed(Routes.profileScreen);
+                        }
+                      },
+                      child: Container(
+                        height: 4.5.h,
+                        width: 4.5.h,
+                        decoration: BoxDecoration(
+                            color: whiteColor,
+                            borderRadius: BorderRadius.circular(100)),
+                        child: onboardingController
+                                    .userModel.value.profileImageUrl !=
+                                null
+                            ? CustomWidgets.cachedNetworkImageCustom(
+                                imageUrl: onboardingController
+                                        .userModel.value.profileImageUrl ??
+                                    "")
+                            : Image(
+                                image: AssetImage(
+                                    'assets/images/ic_user_placeholder.png')),
+                      ),
                     ),
                   ),
                 ),

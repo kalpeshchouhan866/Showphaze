@@ -38,9 +38,9 @@ class ImagePickerUtility {
   /// Takes image input
   static Future cropSelectedImage(String filePath) async {
     return await ImageCropper()
-        .cropImage(sourcePath: filePath,compressQuality: 100, aspectRatioPresets: [
-      CropAspectRatioPreset.square,
-    ], uiSettings: [
+        .cropImage(sourcePath: filePath,compressQuality: 100, aspectRatio: 
+     const CropAspectRatio(ratioX: 1.0, ratioY: 1.0)
+    , uiSettings: [
       AndroidUiSettings(
           toolbarTitle: 'Cropper',
           toolbarColor: Colors.black,

@@ -30,7 +30,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
 
   @override
   void initState() {
-    tabController = TabController(length: 3, vsync: this);
+    tabController = TabController(length: 2, vsync: this);
     tabController.addListener(() {
       setState(() {});
     });
@@ -316,8 +316,10 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                         onTap: () {
                                           submittedEventsController
                                               .eventId.value = model.sId ?? "";
+
                                           Get.toNamed(
-                                              Routes.actionRequireDetailScreen);
+                                              Routes.actionRequireDetailScreen,
+                                              arguments: model.sId ?? "");
                                         },
                                         child: Container(
                                           padding: const EdgeInsets.symmetric(
@@ -463,188 +465,188 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                             )
                           ],
                         ),
-                        Column(
-                          children: [
-                            SizedBox(
-                              height: 1.h,
-                            ),
-                            CustomTextField(
-                              controller: TextEditingController(),
-                              onSumbit: (value) {
-                                if ((value ?? "").isNotEmpty) {
-                                  submittedEventsController
-                                      .eventsSearchEnable.value = true;
-                                  submittedEventsController
-                                      .hitGetEventsSearchApi(value ?? "");
-                                } else {
-                                  submittedEventsController
-                                      .eventsSearchEnable.value = false;
-                                }
-                              },
-                              onChanged: (value) {
-                                if ((value ?? "").isNotEmpty) {
-                                } else {
-                                  submittedEventsController
-                                      .eventsSearchEnable.value = false;
-                                }
-                              },
-                              textInputAction: TextInputAction.search,
-                              hintText: "Type here to search an event...",
-                              prefixIcon: "assets/images/ic_search.png",
-                            ),
-                            SizedBox(
-                              height: 1.h,
-                            ),
-                            Expanded(
-                              child: Obx(() {
-                                List<EventsEstimate> eventsList =
-                                    submittedEventsController
-                                            .eventsSearchEnable.value
-                                        ? submittedEventsController
-                                            .eventsSearchList
-                                        : submittedEventsController.eventsList;
-                                return ListView.builder(
-                                    shrinkWrap: true,
-                                    itemCount: eventsList.length,
-                                    itemBuilder: (context, index) {
-                                      EventsEstimate model =
-                                          submittedEventsController
-                                              .eventsList[index];
-                                      return InkWell(
-                                        onTap: () {
-                                          submittedEventsController
-                                              .eventId.value = model.sId ?? "";
-                                          Get.toNamed(
-                                              Routes.clientEventDetailScreen);
-                                        },
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 10, vertical: 10),
-                                          margin:
-                                              const EdgeInsets.only(bottom: 10),
-                                          decoration: BoxDecoration(
-                                              color: index.isOdd
-                                                  ? whiteColor.withAlpha(30)
-                                                  : Colors.transparent,
-                                              border: Border.all(
-                                                  color:
-                                                      whiteColor.withAlpha(30),
-                                                  width: 1.5),
-                                              borderRadius:
-                                                  BorderRadius.circular(5)),
-                                          child: Column(
-                                            children: [
-                                              Row(
-                                                children: [
-                                                  Expanded(
-                                                      child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      CustomText(
-                                                        text: model.eventName ??
-                                                            "",
-                                                        textColor: whiteColor,
-                                                        fontWeight:
-                                                            FontWeight.w300,
-                                                        textSize: 12,
-                                                      ),
-                                                      CustomText(
-                                                        text: model.venue ?? "",
-                                                        textColor: whiteColor,
-                                                        fontWeight:
-                                                            FontWeight.w300,
-                                                        textSize: 10,
-                                                      ),
-                                                    ],
-                                                  )),
-                                                  Expanded(
-                                                      child: Row(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment.end,
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment.end,
-                                                    children: [
-                                                      Column(
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .start,
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        children: [
-                                                          CustomText(
-                                                            text: "Start Date:",
-                                                            textColor:
-                                                                whiteColor,
-                                                            fontWeight:
-                                                                FontWeight.w300,
-                                                            textSize: 9,
-                                                          ),
-                                                          CustomText(
-                                                            text: "End Date:",
-                                                            textColor:
-                                                                whiteColor,
-                                                            fontWeight:
-                                                                FontWeight.w300,
-                                                            textSize: 9,
-                                                          ),
-                                                        ],
-                                                      ),
-                                                      SizedBox(
-                                                        width: 2.w,
-                                                      ),
-                                                      Column(
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .end,
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .end,
-                                                        children: [
-                                                          CustomText(
-                                                            text: CustomWidgets
-                                                                .formattedStringDateTimeWithFormatIOS(
-                                                                    model.eventStart ??
-                                                                        "",
-                                                                    "MM/dd/yyyy"),
-                                                            textColor:
-                                                                whiteColor,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                            textSize: 10,
-                                                          ),
-                                                          CustomText(
-                                                            text: CustomWidgets
-                                                                .formattedStringDateTimeWithFormatIOS(
-                                                                    model.eventEnd ??
-                                                                        "",
-                                                                    "MM/dd/yyyy"),
-                                                            textColor:
-                                                                whiteColor,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                            textSize: 10,
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ],
-                                                  ))
-                                                ],
-                                              ),
-                                              SizedBox(
-                                                height: 1.h,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      );
-                                    });
-                              }),
-                            )
-                          ],
-                        )
+                        // Column(
+                        //   children: [
+                        //     SizedBox(
+                        //       height: 1.h,
+                        //     ),
+                        //     CustomTextField(
+                        //       controller: TextEditingController(),
+                        //       onSumbit: (value) {
+                        //         if ((value ?? "").isNotEmpty) {
+                        //           submittedEventsController
+                        //               .eventsSearchEnable.value = true;
+                        //           submittedEventsController
+                        //               .hitGetEventsSearchApi(value ?? "");
+                        //         } else {
+                        //           submittedEventsController
+                        //               .eventsSearchEnable.value = false;
+                        //         }
+                        //       },
+                        //       onChanged: (value) {
+                        //         if ((value ?? "").isNotEmpty) {
+                        //         } else {
+                        //           submittedEventsController
+                        //               .eventsSearchEnable.value = false;
+                        //         }
+                        //       },
+                        //       textInputAction: TextInputAction.search,
+                        //       hintText: "Type here to search an event...",
+                        //       prefixIcon: "assets/images/ic_search.png",
+                        //     ),
+                        //     SizedBox(
+                        //       height: 1.h,
+                        //     ),
+                        //     Expanded(
+                        //       child: Obx(() {
+                        //         List<EventsEstimate> eventsList =
+                        //             submittedEventsController
+                        //                     .eventsSearchEnable.value
+                        //                 ? submittedEventsController
+                        //                     .eventsSearchList
+                        //                 : submittedEventsController.eventsList;
+                        //         return ListView.builder(
+                        //             shrinkWrap: true,
+                        //             itemCount: eventsList.length,
+                        //             itemBuilder: (context, index) {
+                        //               EventsEstimate model =
+                        //                   submittedEventsController
+                        //                       .eventsList[index];
+                        //               return InkWell(
+                        //                 onTap: () {
+                        //                   submittedEventsController
+                        //                       .eventId.value = model.sId ?? "";
+                        //                   Get.toNamed(
+                        //                       Routes.clientEventDetailScreen);
+                        //                 },
+                        //                 child: Container(
+                        //                   padding: const EdgeInsets.symmetric(
+                        //                       horizontal: 10, vertical: 10),
+                        //                   margin:
+                        //                       const EdgeInsets.only(bottom: 10),
+                        //                   decoration: BoxDecoration(
+                        //                       color: index.isOdd
+                        //                           ? whiteColor.withAlpha(30)
+                        //                           : Colors.transparent,
+                        //                       border: Border.all(
+                        //                           color:
+                        //                               whiteColor.withAlpha(30),
+                        //                           width: 1.5),
+                        //                       borderRadius:
+                        //                           BorderRadius.circular(5)),
+                        //                   child: Column(
+                        //                     children: [
+                        //                       Row(
+                        //                         children: [
+                        //                           Expanded(
+                        //                               child: Column(
+                        //                             crossAxisAlignment:
+                        //                                 CrossAxisAlignment
+                        //                                     .start,
+                        //                             children: [
+                        //                               CustomText(
+                        //                                 text: model.eventName ??
+                        //                                     "",
+                        //                                 textColor: whiteColor,
+                        //                                 fontWeight:
+                        //                                     FontWeight.w300,
+                        //                                 textSize: 12,
+                        //                               ),
+                        //                               CustomText(
+                        //                                 text: model.venue ?? "",
+                        //                                 textColor: whiteColor,
+                        //                                 fontWeight:
+                        //                                     FontWeight.w300,
+                        //                                 textSize: 10,
+                        //                               ),
+                        //                             ],
+                        //                           )),
+                        //                           Expanded(
+                        //                               child: Row(
+                        //                             crossAxisAlignment:
+                        //                                 CrossAxisAlignment.end,
+                        //                             mainAxisAlignment:
+                        //                                 MainAxisAlignment.end,
+                        //                             children: [
+                        //                               Column(
+                        //                                 mainAxisAlignment:
+                        //                                     MainAxisAlignment
+                        //                                         .start,
+                        //                                 crossAxisAlignment:
+                        //                                     CrossAxisAlignment
+                        //                                         .start,
+                        //                                 children: [
+                        //                                   CustomText(
+                        //                                     text: "Start Date:",
+                        //                                     textColor:
+                        //                                         whiteColor,
+                        //                                     fontWeight:
+                        //                                         FontWeight.w300,
+                        //                                     textSize: 9,
+                        //                                   ),
+                        //                                   CustomText(
+                        //                                     text: "End Date:",
+                        //                                     textColor:
+                        //                                         whiteColor,
+                        //                                     fontWeight:
+                        //                                         FontWeight.w300,
+                        //                                     textSize: 9,
+                        //                                   ),
+                        //                                 ],
+                        //                               ),
+                        //                               SizedBox(
+                        //                                 width: 2.w,
+                        //                               ),
+                        //                               Column(
+                        //                                 mainAxisAlignment:
+                        //                                     MainAxisAlignment
+                        //                                         .end,
+                        //                                 crossAxisAlignment:
+                        //                                     CrossAxisAlignment
+                        //                                         .end,
+                        //                                 children: [
+                        //                                   CustomText(
+                        //                                     text: CustomWidgets
+                        //                                         .formattedStringDateTimeWithFormatIOS(
+                        //                                             model.eventStart ??
+                        //                                                 "",
+                        //                                             "MM/dd/yyyy"),
+                        //                                     textColor:
+                        //                                         whiteColor,
+                        //                                     fontWeight:
+                        //                                         FontWeight.w500,
+                        //                                     textSize: 10,
+                        //                                   ),
+                        //                                   CustomText(
+                        //                                     text: CustomWidgets
+                        //                                         .formattedStringDateTimeWithFormatIOS(
+                        //                                             model.eventEnd ??
+                        //                                                 "",
+                        //                                             "MM/dd/yyyy"),
+                        //                                     textColor:
+                        //                                         whiteColor,
+                        //                                     fontWeight:
+                        //                                         FontWeight.w500,
+                        //                                     textSize: 10,
+                        //                                   ),
+                        //                                 ],
+                        //                               ),
+                        //                             ],
+                        //                           ))
+                        //                         ],
+                        //                       ),
+                        //                       SizedBox(
+                        //                         height: 1.h,
+                        //                       ),
+                        //                     ],
+                        //                   ),
+                        //                 ),
+                        //               );
+                        //             });
+                        //       }),
+                        //     )
+                        //   ],
+                        // )
                       ]))
                 ],
               ),

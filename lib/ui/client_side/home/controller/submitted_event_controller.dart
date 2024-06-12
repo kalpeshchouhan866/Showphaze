@@ -212,7 +212,7 @@ class SubmittedEventsController extends GetxController {
     });
   }
 
-  hitGetActionRequiredDetailApi() async {
+  hitGetActionRequiredDetailApi(eventIds) async {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
 
       isLoading.value = true;
@@ -220,8 +220,9 @@ class SubmittedEventsController extends GetxController {
 
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
+     
     await DioClient()
-        .get("${ApiUrls.getEventInformation}/${eventId.value}")
+        .get("${ApiUrls.getEventInformation}/${eventIds.toString()}")
         .then((value) {
       isLoading.value = false;
       if (value != null) {
@@ -248,7 +249,7 @@ class SubmittedEventsController extends GetxController {
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
     await DioClient()
-        .get("${ApiUrls.getEventInformation}/${eventId.value}")
+        .get("${ApiUrls.getEventInformation}/${int.parse(eventId.value.toString())}")
         .then((value) {
       isLoading.value = false;
       if (value != null) {
