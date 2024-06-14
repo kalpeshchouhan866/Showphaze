@@ -206,7 +206,8 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                       });
                 }),
               ),
-              CustomButton(
+              /// Temporary Remove
+              /*CustomButton(
                   onTap: () async {
                     int listIndex = resourcesController.index.value;
                     List<String> allowedExt = listIndex == 0
@@ -308,7 +309,7 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                       : 'Upload File'),
               SizedBox(
                 height: 2.h,
-              ),
+              ),*/
             ],
           ),
         ),

@@ -24,6 +24,7 @@ class DioClient {
 
   DioClient() {
     _dio.interceptors.add(LoggingInterceptors());
+    debugPrint('DioClient initialized with connectTimeout: ${options.connectTimeout} and receiveTimeout: ${options.receiveTimeout}');
   }
 
   String slash = "/";

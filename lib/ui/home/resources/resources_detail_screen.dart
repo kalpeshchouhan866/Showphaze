@@ -143,15 +143,15 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
               SizedBox(
                 height: 2.h,
               ),
-              Expanded(child: Obx(() {
-                return TabBarView(
-                    physics: const NeverScrollableScrollPhysics(),
-                    controller: tabController,
-                    children: [
-                      Column(
-                        children: [
-                          Expanded(child: commonList()),
-                          CustomButton(
+              Expanded(child: TabBarView(
+                  physics: const NeverScrollableScrollPhysics(),
+                  controller: tabController,
+                  children: [
+                    Column(
+                      children: [
+                        Expanded(child: commonList()),
+                        /// Temporary Remove
+                        /*CustomButton(
                               onTap: () async {
                                 FilePickerResult? result =
                                     await FilePicker.platform.pickFiles(
@@ -223,12 +223,11 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
                               title: 'Upload Document'),
                           SizedBox(
                             height: 2.h,
-                          )
-                        ],
-                      ),
-                      commonList1()
-                    ]);
-              })),
+                          )*/
+                      ],
+                    ),
+                    commonList1()
+                  ])),
             ],
           ),
         ),
@@ -236,13 +235,12 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
     );
   }
 
-  commonList() {
-    return ListView.builder(
+   commonList() {
+    return Obx(() => ListView.builder(
         shrinkWrap: true,
         itemCount: resourcesController.scheduleList.length,
         itemBuilder: (context, index) {
           ContentModel contentModel = resourcesController.scheduleList[index];
-
           String fileName = contentModel.fileName ?? "";
 
           return InkWell(
@@ -253,52 +251,57 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen>
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               margin: const EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(
-                  color: index.isEven
-                      ? whiteColor.withAlpha(30)
-                      : Colors.transparent,
-                  border:
-                      Border.all(color: whiteColor.withAlpha(30), width: 1.5),
-                  borderRadius: BorderRadius.circular(5)),
+                color: index.isEven ? whiteColor.withAlpha(30) : Colors.transparent,
+                border: Border.all(color: whiteColor.withAlpha(30), width: 1.5),
+                borderRadius: BorderRadius.circular(5),
+              ),
               child: Row(
                 children: [
                   Image(
-                    image: AssetImage(fileName.contains(".doc")||fileName.contains(".docx")
-                        ? "assets/images/ic_doc.png":
-                    fileName.contains(".pdf")
-                        ?"assets/images/ic_pdf.png":
-                    fileName.contains(".txt")
-                        ?"assets/images/ic_txt.png"
-                        : "assets/images/ic_excel.png"),
+                    image: AssetImage(
+                      fileName.contains(".doc") || fileName.contains(".docx")
+                          ? "assets/images/ic_doc.png"
+                          : fileName.contains(".pdf")
+                          ? "assets/images/ic_pdf.png"
+                          : fileName.contains(".txt")
+                          ? "assets/images/ic_txt.png"
+                          : "assets/images/ic_excel.png",
+                    ),
                     height: 4.h,
                   ),
                   SizedBox(
                     width: 4.w,
                   ),
                   Expanded(
-                      child: CustomText(
-                    text: contentModel.fileName ?? '',
-                    textAlign: TextAlign.start,
-                    textColor: whiteColor,
-                    fontWeight: FontWeight.w500,
-                    textSize: 10,
-                  )),
+                    child: CustomText(
+                      text: contentModel.fileName ?? '',
+                      textAlign: TextAlign.start,
+                      textColor: whiteColor,
+                      fontWeight: FontWeight.w500,
+                      textSize: 10,
+                    ),
+                  ),
                   Expanded(
-                      child: CustomText(
-                    text: contentModel.uploadDate != null
-                        ? "Added: " +
-                            CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                contentModel.uploadDate ?? "", "dd MMM, yyyy")
-                        : '',
-                    textAlign: TextAlign.end,
-                    textColor: whiteColor,
-                    fontWeight: FontWeight.w500,
-                    textSize: 10,
-                  ))
+                    child: CustomText(
+                      text: contentModel.uploadDate != null
+                          ? "Added: " +
+                          CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                              contentModel.uploadDate ?? "",
+                              "dd MMM, yyyy")
+                          : '',
+                      textAlign: TextAlign.end,
+                      textColor: whiteColor,
+                      fontWeight: FontWeight.w500,
+                      textSize: 10,
+                    ),
+                  )
                 ],
               ),
             ),
           );
-        });
+        },
+      )
+    );
   }
 
   commonList1() {

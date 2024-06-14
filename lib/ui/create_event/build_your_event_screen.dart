@@ -1872,10 +1872,13 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
 
   hitUpdatePositionApi(PositionInfoDataModel model, String positionId,
       String positionName, int index) async {
-    if ((buildYourEventController.positionData.value.sId ?? "").isEmpty) {
+
+    /// On Update Time this should be not required.
+   /* if ((buildYourEventController.positionData.value.sId ?? "").isEmpty) {
+      print("Position id :: ${buildYourEventController.positionData.value.sId ?? ""}");
       CustomWidgets.errorSnackBar(content: "Please select position");
       return;
-    }
+    }*/
     if (positionStartDateEditController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please select start date");
       return;
@@ -2943,7 +2946,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
   Future<void> _selectTimeEdit(BuildContext context, bool isFromIn) async {
     final TimeOfDay? pickedTime = await showTimePicker(
         context: context,
-        initialTime: selectedTime,
+        initialTime: selectedTimeEdit,
         builder: (BuildContext? context, Widget? child) {
           return MediaQuery(
             data:
@@ -3150,7 +3153,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                     ),
                                     CustomText(
                                       text:
-                                          "${model.startDate ?? ""} ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeIn ?? ""), "hh:mm a")} - ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeOut ?? ""), "hh:mm a")}",
+                                          "${model.startDate ?? ""} ${CustomWidgets.formattedStringTime((model.timeIn ?? ""))} - ${CustomWidgets.formattedStringTime((model.timeOut ?? ""))}",
                                       textColor: whiteColor,
                                       textSize: 8,
                                     )
@@ -3303,9 +3306,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                             ),
                                             CustomText(
                                               text: CustomWidgets
-                                                  .formattedStringDateTimeWithFormatIOS(
-                                                      (model.timeIn ?? ""),
-                                                      "hh:mm a"),
+                                                  .formattedStringTime(
+                                                      (model.timeIn ?? "")),
                                               textColor: whiteColor,
                                               textSize: 10,
                                               fontWeight: FontWeight.w400,
@@ -3324,9 +3326,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                             ),
                                             CustomText(
                                               text: CustomWidgets
-                                                  .formattedStringDateTimeWithFormatIOS(
-                                                      (model.timeOut ?? ""),
-                                                      "hh:mm a"),
+                                                  .formattedStringTime(
+                                                      (model.timeOut ?? "")),
                                               textColor: whiteColor,
                                               textSize: 10,
                                               fontWeight: FontWeight.w400,

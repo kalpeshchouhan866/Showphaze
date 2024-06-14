@@ -334,13 +334,15 @@ class _SplashScreenState extends State<SplashScreen> {
                           dontShowAgain = v ?? false;
                         });
                       }),
-                  CustomText(
-                    text: "Don't show this pop up again!",
-                    style: const TextStyle(
-                      color: pinkColor,
-                      fontSize: 16,
+                  Expanded(
+                    child: CustomText(
+                      text: "Don't show this pop up again!",
+                      style: const TextStyle(
+                        color: pinkColor,
+                        fontSize: 16,
+                      ),
                     ),
-                  ),
+                  )
                 ],
               ),
               const SizedBox(
