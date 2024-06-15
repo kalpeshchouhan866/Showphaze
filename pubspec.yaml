@@ -41,7 +41,7 @@ dependencies:
   get_storage: 2.1.1
   sizer: 2.0.15
   permission_handler: 10.2.0
-  intl: 0.18.1
+  intl: 0.19.0
   dio:
   file_picker:
   image_cropper:
@@ -50,7 +50,7 @@ dependencies:
   firebase_messaging:
   firebase_core:
   flutter_local_notifications:
-  google_maps_flutter:
+  google_maps_flutter: ^2.7.0
   google_places_flutter:
   geolocator:
   geocoding:

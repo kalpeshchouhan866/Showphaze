@@ -37,6 +37,7 @@ class ScheduleController extends GetxController {
   var eventLogsList = <EventLogsModel>[].obs;
 
   var sessionId = "".obs;
+  var eventId = "".obs;
   var positionId = "".obs;
   var scheduleDetailModel = ScheduleDetailModel().obs;
   var sowDetailModel = SowDetailModel().obs;
@@ -185,7 +186,7 @@ class ScheduleController extends GetxController {
     CustomWidgets.showLoader();
     await DioClient()
         .get(
-            "${ApiUrls.getEventContractorDetailsForSow}?sessionId=${sessionId.value}&contractorId=${userModel.id ?? ""}")
+            "${ApiUrls.getEventContractorDetailsForSow}?eventId=${eventId.value}&contractorId=${userModel.id ?? ""}")
         .then((value) {
       Get.back();
       if (value != null) {
@@ -212,7 +213,7 @@ class ScheduleController extends GetxController {
     CustomWidgets.showLoader();
     await DioClient()
         .get(
-            "${ApiUrls.getEventContractorDetailsForPo}?sessionId=${sessionId.value}&contractorId=${userModel.id ?? ""}")
+            "${ApiUrls.getEventContractorDetailsForPo}?eventId=${eventId.value}&contractorId=${userModel.id ?? ""}")
         .then((value) {
       Get.back();
       if (value != null) {

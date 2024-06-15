@@ -17,6 +17,7 @@ import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../widgets/custom_storke_btn.dart';
 import '../../../widgets/custom_text_field.dart';
@@ -678,7 +679,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                       children: [
                                                         CustomText(
                                                           text:
-                                                              model.eventVenue ??
+                                                              model.eventLocation ??
                                                                   '',
                                                           textColor: whiteColor,
                                                           textAlign:
@@ -700,44 +701,47 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                             6),
                                                     child: SizedBox(
                                                         height: 12.h,
-                                                        child: GoogleMap(
-                                                          zoomControlsEnabled:
-                                                              false,
-                                                          scrollGesturesEnabled:
-                                                              false,
-                                                          markers: {
-                                                            Marker(
-                                                              markerId:
-                                                                  const MarkerId(
-                                                                      'initial_marker'),
-                                                              position: LatLng(
+                                                        child: GestureDetector(
+                                                          onTap: () {},
+                                                          child: GoogleMap(
+                                                            zoomControlsEnabled:
+                                                            false,
+                                                            scrollGesturesEnabled:
+                                                            false,
+                                                            markers: {
+                                                              Marker(
+                                                                markerId:
+                                                                const MarkerId(
+                                                                    'initial_marker'),
+                                                                position: LatLng(
+                                                                    double.parse(model
+                                                                        .lat ??
+                                                                        "37.7749"),
+                                                                    double.parse(model
+                                                                        .long ??
+                                                                        "-122.4194")),
+                                                                infoWindow:
+                                                                InfoWindow(
+                                                                  title: model
+                                                                      .eventLocation ??
+                                                                      "",
+                                                                  snippet: '',
+                                                                ),
+                                                              )
+                                                            },
+                                                             onMapCreated:
+                                                          _onMapCreated,
+                                                            initialCameraPosition:
+                                                            CameraPosition(
+                                                              target: LatLng(
                                                                   double.parse(model
-                                                                          .lat ??
+                                                                      .lat ??
                                                                       "37.7749"),
                                                                   double.parse(model
-                                                                          .long ??
+                                                                      .long ??
                                                                       "-122.4194")),
-                                                              infoWindow:
-                                                                  InfoWindow(
-                                                                title: model
-                                                                        .location ??
-                                                                    "",
-                                                                snippet: '',
-                                                              ),
-                                                            )
-                                                          },
-                                                          onMapCreated:
-                                                              _onMapCreated,
-                                                          initialCameraPosition:
-                                                              CameraPosition(
-                                                            target: LatLng(
-                                                                double.parse(model
-                                                                        .lat ??
-                                                                    "37.7749"),
-                                                                double.parse(model
-                                                                        .long ??
-                                                                    "-122.4194")),
-                                                            zoom: 14.0,
+                                                              zoom: 14.0,
+                                                            ),
                                                           ),
                                                         )),
                                                   ))
@@ -963,7 +967,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                             CustomWidgets.showLoader();
                             await DioClient()
                                 .put(
-                                    "${ApiUrls.addIssues}?sessionId=${scheduleController.sessionId.value}&Id=${scheduleController.positionId.value}",
+                                    "${ApiUrls.addIssues}?sessionId=${scheduleController.eventId.value}&Id=${scheduleController.positionId.value}",
                                     map)
                                 .then((value) {
                               Get.back();
@@ -994,5 +998,18 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
         ),
       ),
     );
+  }
+
+}
+
+class MapUtils {
+  static Future<void> openMap(double latitude, double longitude) async {
+    String googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=$latitude,$longitude";
+
+    if (await canLaunch(googleMapsUrl)) {
+      await launch(googleMapsUrl);
+    } else {
+      throw 'Could not open the map.';
+    }
   }
 }

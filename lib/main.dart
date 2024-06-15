@@ -53,7 +53,7 @@ class MyApp extends StatelessWidget {
           fontFamily: 'Kanit',
           primaryColor: Colors.white,
           brightness: Brightness.light,
-          backgroundColor: Colors.white,
+          //backgroundColor: Colors.white,
           scaffoldBackgroundColor: Colors.white,
           dividerColor: Colors.grey,
           cardColor: Colors.white,

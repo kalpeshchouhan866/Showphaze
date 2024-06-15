@@ -232,33 +232,85 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         ),
                         Row(
                           children: [
-                            Expanded(
-                              child: Obx(() {
-                                return CustomTextField(
-                                  controller: companyNameController,
-                                  heading: "Company Name",
-                                  hintText: "Enter your business name",
-                                  textInputType: TextInputType.text,
-                                  textInputAction: TextInputAction.next,
-                                  showOptional:
-                                      onboardingController.radioOption.value == 1,
-                                );
-                              }),
-                            ),
-                            SizedBox(
-                              width: 1.5.h,
-                            ),
-                            Expanded(
-                              child: CustomTextField(
-                                controller: einNumberController,
-                                heading: "EIN Number ",
-                                hintText: "Enter your EIN",
-                                textInputType: TextInputType.number,
-                                textInputAction: TextInputAction.done,
-                              ),
-                            ),
+                            Obx(() => InkWell(
+                                  onTap: () {
+                                    if (onboardingController.radioOption.value == 0) {
+                                      onboardingController.isVendor.value = !onboardingController.isVendor.value;
+                                    } else {
+                                      onboardingController.isVendor.value = true;
+                                    }
+                                  },
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      onboardingController.isVendor.value
+                                          ? Image(
+                                              image: const AssetImage(
+                                                  "assets/images/ic_pink_check_box.png"),
+                                              height: 2.5.h,
+                                            )
+                                          : Container(
+                                              height: 2.5.h,
+                                              width: 2.5.h,
+                                              decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color: pinkColor),
+                                                  borderRadius:
+                                                      BorderRadius.circular(4)),
+                                            ),
+                                      SizedBox(
+                                        width: 2.w,
+                                      ),
+                                      CustomText(
+                                        text: "Are You a Vendor Contractor?",
+                                        textColor: whiteColor,
+                                        textSize: 12,
+                                        fontWeight: FontWeight.w300,
+                                      ),
+                                    ],
+                                  ),
+                                )),
                           ],
                         ),
+                        SizedBox(
+                          height: 1.h,
+                        ),
+                        Obx(() {
+                          return !onboardingController.isVendor.value
+                              ? Container()
+                              : Row(
+                                  children: [
+                                    Expanded(
+                                      child: Obx(() {
+                                        return CustomTextField(
+                                          controller: companyNameController,
+                                          heading: "Company Name",
+                                          hintText: "Enter your business name",
+                                          textInputType: TextInputType.text,
+                                          textInputAction: TextInputAction.next,
+                                          showOptional: onboardingController
+                                                  .radioOption.value ==
+                                              1,
+                                        );
+                                      }),
+                                    ),
+                                    SizedBox(
+                                      width: 1.5.h,
+                                    ),
+                                    Expanded(
+                                      child: CustomTextField(
+                                        controller: einNumberController,
+                                        heading: "EIN Number ",
+                                        hintText: "Enter your EIN",
+                                        textInputType: TextInputType.number,
+                                        textInputAction: TextInputAction.done,
+                                      ),
+                                    ),
+                                  ],
+                                );
+                        }),
                         SizedBox(
                           height: 1.h,
                         ),
@@ -280,7 +332,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                   ),
                                   InkWell(
                                     onTap: () {
-                                      onboardingController.radioOption.value = 0;
+                                      onboardingController.radioOption.value =
+                                          0;
                                     },
                                     child: Row(
                                       children: [
@@ -328,7 +381,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                   ),
                                   InkWell(
                                     onTap: () {
-                                      onboardingController.radioOption.value = 1;
+                                      onboardingController.radioOption.value =
+                                          1;
                                     },
                                     child: Row(
                                       children: [
@@ -390,7 +444,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                   border: Border.all(
                                                       color: whiteColor),
                                                   borderRadius:
-                                                      BorderRadius.circular(100)),
+                                                      BorderRadius.circular(
+                                                          100)),
                                               padding: const EdgeInsets.all(1),
                                               child: Image(
                                                 image: FileImage(
@@ -415,10 +470,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                                         border: Border.all(
                                                             color: whiteColor),
                                                         borderRadius:
-                                                            BorderRadius.circular(
-                                                                100)),
+                                                            BorderRadius
+                                                                .circular(100)),
                                                     padding:
-                                                        const EdgeInsets.all(18),
+                                                        const EdgeInsets.all(
+                                                            18),
                                                     child: const Image(
                                                       fit: BoxFit.cover,
                                                       image: AssetImage(
@@ -543,7 +599,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           onboardingController.userModel.value = userModel;
           Get.find<Storage>().storeUserData(userModel);
           Get.back();
-          CustomWidgets.successSnackBar(content: "Profile updated successfully!");
+          CustomWidgets.successSnackBar(
+              content: "Profile updated successfully!");
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }

@@ -28,6 +28,8 @@ class EventData {
   String? eventName;
   String? eventVenue;
   String? sessionName;
+  String? sessionLocation;
+  String? eventId;
   String? sessionId;
   String? id;
   String? positionName;
@@ -40,6 +42,8 @@ class EventData {
       {this.eventName,
         this.eventVenue,
         this.sessionName,
+        this.sessionLocation,
+        this.eventId,
         this.sessionId,
         this.id,
         this.positionName,
@@ -53,6 +57,8 @@ class EventData {
     eventName = json['eventName'];
     eventVenue = json['eventVenue'];
     sessionName = json['sessionName'];
+    sessionLocation = json['sessionLocation'];
+    eventId = json['eventId'];
     sessionId = json['sessionId'];
     id = json['id'];
     positionName = json['positionName'];
@@ -67,6 +73,8 @@ class EventData {
     data['eventName'] = eventName;
     data['eventVenue'] = eventVenue;
     data['sessionName'] = sessionName;
+    data['sessionLocation'] = sessionLocation;
+    data['eventId'] = eventId;
     data['sessionId'] = sessionId;
     data['id'] = id;
     data['positionName'] = positionName;
