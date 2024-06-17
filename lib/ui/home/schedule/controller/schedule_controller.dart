@@ -194,12 +194,9 @@ class ScheduleController extends GetxController {
             value.data, (json) => SowDetailModel.fromJson(json));
         sowDetailModel.value = response.data ?? SowDetailModel();
         positionDataList.clear();
-        for (PositionData positionData
+        for (PositionDataModel positionData
             in (sowDetailModel.value.positionData ?? [])) {
-          for (PositionDataModel positionDataModel
-              in (positionData.positionData ?? [])) {
-            positionDataList.add(positionDataModel);
-          }
+          positionDataList.add(positionData);
         }
 
         Get.toNamed(Routes.scheduleSowScreen);
@@ -221,12 +218,9 @@ class ScheduleController extends GetxController {
             value.data, (json) => SowDetailModel.fromJson(json));
         sowDetailModel.value = response.data ?? SowDetailModel();
         positionDataList.clear();
-        for (PositionData positionData
+        for (PositionDataModel positionData
             in (sowDetailModel.value.positionData ?? [])) {
-          for (PositionDataModel positionDataModel
-              in (positionData.positionData ?? [])) {
-            positionDataList.add(positionDataModel);
-          }
+          positionDataList.add(positionData);
         }
 
         Get.toNamed(Routes.scheduleSowScreen);

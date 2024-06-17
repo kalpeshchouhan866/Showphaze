@@ -69,11 +69,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
     if (userModel.ownCompany ?? false) {
       onboardingController.radioOption.value = 0;
+      onboardingController.isVendor.value = true;
+    } else if (userModel.workIndividual ?? false) {
+      onboardingController.radioOption.value = 1;
+      onboardingController.isVendor.value = false;
     }
 
-    if (userModel.workIndividual ?? false) {
-      onboardingController.radioOption.value = 1;
-    }
   }
 
   @override
@@ -233,91 +234,74 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         Row(
                           children: [
                             Obx(() => InkWell(
-                                  onTap: () {
-                                    if (onboardingController.radioOption.value == 0) {
-                                      onboardingController.isVendor.value = !onboardingController.isVendor.value;
-                                    } else {
-                                      onboardingController.isVendor.value = true;
-                                    }
-                                  },
-                                  child: Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      onboardingController.isVendor.value
-                                          ? Image(
-                                              image: const AssetImage(
-                                                  "assets/images/ic_pink_check_box.png"),
-                                              height: 2.5.h,
-                                            )
-                                          : Container(
-                                              height: 2.5.h,
-                                              width: 2.5.h,
-                                              decoration: BoxDecoration(
-                                                  border: Border.all(
-                                                      color: pinkColor),
-                                                  borderRadius:
-                                                      BorderRadius.circular(4)),
-                                            ),
-                                      SizedBox(
-                                        width: 2.w,
-                                      ),
-                                      CustomText(
-                                        text: "Are You a Vendor Contractor?",
-                                        textColor: whiteColor,
-                                        textSize: 12,
-                                        fontWeight: FontWeight.w300,
-                                      ),
-                                    ],
+                              onTap: () {
+                                onboardingController.isVendor.value = !onboardingController.isVendor.value;
+                              },
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  onboardingController.isVendor.value
+                                      ? Image(
+                                    image: const AssetImage("assets/images/ic_pink_check_box.png"),
+                                    height: 2.5.h,
+                                  )
+                                      : Container(
+                                    height: 2.5.h,
+                                    width: 2.5.h,
+                                    decoration: BoxDecoration(
+                                      border: Border.all(color: pinkColor),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
                                   ),
-                                )),
+                                  SizedBox(width: 2.w),
+                                  CustomText(
+                                    text: "Are You a Vendor Contractor?",
+                                    textColor: whiteColor,
+                                    textSize: 12,
+                                    fontWeight: FontWeight.w300,
+                                  ),
+                                ],
+                              ),
+                            )),
                           ],
                         ),
-                        SizedBox(
-                          height: 1.h,
-                        ),
+                        SizedBox(height: 1.h),
                         Obx(() {
                           return !onboardingController.isVendor.value
                               ? Container()
                               : Row(
-                                  children: [
-                                    Expanded(
-                                      child: Obx(() {
-                                        return CustomTextField(
-                                          controller: companyNameController,
-                                          heading: "Company Name",
-                                          hintText: "Enter your business name",
-                                          textInputType: TextInputType.text,
-                                          textInputAction: TextInputAction.next,
-                                          showOptional: onboardingController
-                                                  .radioOption.value ==
-                                              1,
-                                        );
-                                      }),
-                                    ),
-                                    SizedBox(
-                                      width: 1.5.h,
-                                    ),
-                                    Expanded(
-                                      child: CustomTextField(
-                                        controller: einNumberController,
-                                        heading: "EIN Number ",
-                                        hintText: "Enter your EIN",
-                                        textInputType: TextInputType.number,
-                                        textInputAction: TextInputAction.done,
-                                      ),
-                                    ),
-                                  ],
-                                );
+                            children: [
+                              Expanded(
+                                child: CustomTextField(
+                                  controller: companyNameController,
+                                  heading: "Company Name",
+                                  hintText: "Enter your business name",
+                                  textInputType: TextInputType.text,
+                                  textInputAction: TextInputAction.next,
+                                  showOptional: onboardingController.radioOption.value == 1,
+                                ),
+                              ),
+                              SizedBox(width: 1.5.h),
+                              Expanded(
+                                child: CustomTextField(
+                                  controller: einNumberController,
+                                  heading: "EIN Number",
+                                  hintText: "Enter your EIN",
+                                  textInputType: TextInputType.number,
+                                  textInputAction: TextInputAction.done,
+                                ),
+                              ),
+                            ],
+                          );
                         }),
                         SizedBox(
                           height: 1.h,
                         ),
-                        Obx(() {
-                          return Row(
+                      /*  Obx(() {
+                          return */Row(
                             children: [
-                              Expanded(
+                           /*   Expanded(
                                   child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -426,7 +410,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                     ),
                                   ),
                                 ],
-                              )),
+                              )),*/
                               Expanded(child: Obx(() {
                                 return Row(
                                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -486,8 +470,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                     SizedBox(
                                       width: 2.w,
                                     ),
-                                    Expanded(
-                                      child: Column(
+                                  /*  Expanded(
+                                      child:*/ Column(
                                         children: [
                                           CustomText(
                                             text: "Upload Photo",
@@ -511,13 +495,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                               ))
                                         ],
                                       ),
-                                    )
+                                   /* )*/
                                   ],
                                 );
-                              }))
+                              })
+                              )
                             ],
-                          );
-                        }),
+                          ),
+                   /*     }),*/
                         SizedBox(
                           height: 1.h,
                         ),
@@ -579,8 +564,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         "zipCode": postalCodeController.text.trim(),
         "einNumber": einNumberController.text.trim(),
         "companyName": companyNameController.text.trim(),
-        "ownCompany": onboardingController.radioOption.value == 0,
-        "workIndividual": onboardingController.radioOption.value == 1,
+        "ownCompany": onboardingController.isVendor.value ,
+        "workIndividual": !onboardingController.isVendor.value,
       });
     }
 

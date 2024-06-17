@@ -84,13 +84,14 @@ class _SplashScreenState extends State<SplashScreen> {
       } else {
         Get.offAllNamed(Routes.loginOptionScreen);
       }
-      _showMyDialog();
+     // _showMyDialog();
     });
+    /// raffle commit for now
     // call function every 10 seconds
-    Timer.periodic(const Duration(seconds: 180), (timer) {
+   /* Timer.periodic(const Duration(seconds: 180), (timer) {
       // log("Pop up called");
       _showMyDialog();
-    });
+    });*/
   }
 
   @override
@@ -145,8 +146,8 @@ class _SplashScreenState extends State<SplashScreen> {
       ),
     );
   }
-
-  Future<void> _showMyDialog() async {
+/// raffle Widget commit for now
+/*  Future<void> _showMyDialog() async {
     // get local promotion data
     PromotionDataModel promotionDataModel =
         Get.find<Storage>().restorePromotionData();
@@ -384,5 +385,5 @@ class _SplashScreenState extends State<SplashScreen> {
         );
       }),
     );
-  }
+  }*/
 }

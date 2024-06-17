@@ -135,8 +135,9 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                                 )),
                                 Expanded(
                                     child: CustomText(
-                                  text: sowDetailModel.contractorDetails?.email ??
-                                      '',
+                                  text:
+                                      sowDetailModel.contractorDetails?.email ??
+                                          '',
                                   textColor: whiteColor,
                                   fontWeight: FontWeight.w500,
                                   textSize: 10,
@@ -162,9 +163,9 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                                 )),
                                 Expanded(
                                     child: CustomText(
-                                  text:
-                                      sowDetailModel.contractorDetails?.mobile ??
-                                          '',
+                                  text: sowDetailModel
+                                          .contractorDetails?.mobile ??
+                                      '',
                                   textColor: whiteColor,
                                   fontWeight: FontWeight.w500,
                                   textSize: 10,
@@ -221,8 +222,9 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                                 )),
                                 Expanded(
                                     child: CustomText(
-                                  text: sowDetailModel.eventDetails?.eventName ??
-                                      '',
+                                  text:
+                                      sowDetailModel.eventDetails?.eventName ??
+                                          '',
                                   textColor: whiteColor,
                                   fontWeight: FontWeight.w500,
                                   textSize: 10,
@@ -248,8 +250,9 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                                 )),
                                 Expanded(
                                     child: CustomText(
-                                  text: sowDetailModel.eventDetails?.eventVenue ??
-                                      '',
+                                  text:
+                                      sowDetailModel.eventDetails?.eventVenue ??
+                                          '',
                                   textColor: whiteColor,
                                   fontWeight: FontWeight.w500,
                                   textSize: 10,
@@ -314,31 +317,45 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                           SizedBox(
                             height: 2.h,
                           ),
-                          CustomText(
-                            text:
-                                '*Over-Time can only be applied to approved hours\n worked, over 10 Hours.',
-                            textAlign: TextAlign.center,
-                            textColor: whiteColor,
-                            fontWeight: FontWeight.w400,
-                            textSize: 10,
-                          ),
+                          Visibility(
+                              visible:
+                                  scheduleController.positionDataList.isEmpty ==
+                                      false,
+                              child: CustomText(
+                                text:
+                                    '*Over-Time can only be applied to approved hours\n worked, over 10 Hours.',
+                                textAlign: TextAlign.center,
+                                textColor: whiteColor,
+                                fontWeight: FontWeight.w400,
+                                textSize: 10,
+                              )),
                           SizedBox(
                             height: 0.3.h,
                           ),
-                          CustomText(
-                            text:
-                                '**Scheduled Hours are not Official Worked Hours',
-                            textAlign: TextAlign.center,
-                            textColor: whiteColor,
-                            fontWeight: FontWeight.w400,
-                            textSize: 10,
-                          ),
+                          Visibility(
+                              visible:
+                                  scheduleController.positionDataList.isEmpty ==
+                                      false,
+                              child: CustomText(
+                                text:
+                                    '**Scheduled Hours are not Official Worked Hours',
+                                textAlign: TextAlign.center,
+                                textColor: whiteColor,
+                                fontWeight: FontWeight.w400,
+                                textSize: 10,
+                              )),
                           SizedBox(
                             height: 2.h,
                           ),
                           Obx(() {
                             if (scheduleController.positionDataList.isEmpty) {
-                              return Container();
+                              return CustomText(
+                                text: 'PO is not generated',
+                                textAlign: TextAlign.center,
+                                textColor: whiteColor,
+                                fontWeight: FontWeight.w400,
+                                textSize: 18,
+                              );
                             } else {
                               return Center(
                                 child: SingleChildScrollView(
@@ -394,7 +411,8 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                                                   DataCell(Text(
                                                       model.startDate ?? "",
                                                       style: const TextStyle(
-                                                          color: Colors.white))),
+                                                          color:
+                                                              Colors.white))),
                                                   DataCell(Text(
                                                       model.timeIn != null
                                                           ? CustomWidgets
@@ -404,7 +422,8 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                                                                   "hh:mm a")
                                                           : "-",
                                                       style: const TextStyle(
-                                                          color: Colors.white))),
+                                                          color:
+                                                              Colors.white))),
                                                   DataCell(Text(
                                                       model.timeIn != null
                                                           ? CustomWidgets
@@ -414,49 +433,57 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                                                                   "hh:mm a")
                                                           : "-",
                                                       style: const TextStyle(
-                                                          color: Colors.white))),
+                                                          color:
+                                                              Colors.white))),
                                                   DataCell(Text(
                                                       model.positionName ?? '-',
                                                       style: const TextStyle(
-                                                          color: Colors.white))),
+                                                          color:
+                                                              Colors.white))),
                                                   DataCell(Text(
                                                       "\$${model.updatedContractorRate ?? 0}",
                                                       style: const TextStyle(
-                                                          color: Colors.white))),
+                                                          color:
+                                                              Colors.white))),
                                                   DataCell(Text(
                                                       sowDetailModel
                                                               .sessionDetails
                                                               ?.sessionLocation ??
                                                           '-',
                                                       style: const TextStyle(
-                                                          color: Colors.white))),
+                                                          color:
+                                                              Colors.white))),
                                                   DataCell(Text(
                                                       sowDetailModel
                                                               .sessionDetails
                                                               ?.sessionContactPoint ??
                                                           '-',
                                                       style: const TextStyle(
-                                                          color: Colors.white))),
+                                                          color:
+                                                              Colors.white))),
                                                   DataCell(Text(
                                                       model.attire ?? "-",
                                                       style: const TextStyle(
-                                                          color: Colors.white))),
+                                                          color:
+                                                              Colors.white))),
                                                   DataCell(Text(
                                                       "\$${model.totalAmount ?? 0}",
                                                       style: const TextStyle(
-                                                          color: Colors.white))),
+                                                          color:
+                                                              Colors.white))),
                                                 ],
                                               ))
                                           .toList(),
                                       headingRowColor:
-                                          MaterialStateProperty.all(Colors.black),
-                                      dataRowColor:
-                                          MaterialStateProperty.all(Colors.black),
+                                          MaterialStateProperty.all(
+                                              Colors.black),
+                                      dataRowColor: MaterialStateProperty.all(
+                                          Colors.black),
                                       headingRowHeight: 50.0,
                                       dataRowHeight: 50.0,
                                       border: TableBorder(
-                                          horizontalInside:
-                                              const BorderSide(color: pinkColor),
+                                          horizontalInside: const BorderSide(
+                                              color: pinkColor),
                                           borderRadius:
                                               BorderRadius.circular(10)),
                                       columnSpacing: 24.0,

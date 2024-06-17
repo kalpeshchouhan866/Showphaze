@@ -1,17 +1,15 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:showphaze/network/model/schedule_model.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/ui/home/schedule/controller/schedule_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
-import 'package:showphaze/widgets/custom_dropdown.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
+import 'package:showphaze/widgets/new_custom_dropdown.dart';
 import 'package:sizer/sizer.dart';
-import 'package:swipe_refresh/swipe_refresh.dart';
+
 
 class ScheduleScreen extends StatefulWidget {
   const ScheduleScreen({super.key});
@@ -154,7 +152,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
     return scheduleController.weekDates.value;
   }
 
-  void _onYearChanged(int? year) {
+  void _onYearChanged(dynamic year) {
     if (year != null) {
       scheduleController.selectedDate.value =
           DateTime(year, scheduleController.selectedDate.value.month);
@@ -325,7 +323,12 @@ class _ScheduleScreenState extends State<ScheduleScreen>
                                           }).toList(),
                                           onChanged: _onYearChanged,
                                         ),
-                                      ),
+                                      )/*CustomDropdown(
+                                        selectedItem: scheduleController
+                                            .selectedDate.value.year,
+                                        items: years,
+                                        onChanged: _onYearChanged,
+                                      )*/,
                                     ),
                                     const Positioned.fill(
                                       child: Align(

@@ -1,6 +1,8 @@
 class ScheduleDetailModel {
   String? eventId;
   String? eventName;
+  String? lat;
+  String? long;
   String? eventVenue;
   String? positionName;
   String? eventLocation;
@@ -24,41 +26,42 @@ class ScheduleDetailModel {
   String? location;
   String? clientName;
   String? coordinatorName;
-  String? lat;
-  String? long;
 
-  ScheduleDetailModel(
-      {this.eventId,
-        this.eventName,
-      this.eventVenue,
-      this.positionName,
-        this.eventLocation,
-      this.startDate,
-      this.timeIn,
-      this.timeOut,
-      this.complexity,
-      this.info,
-      this.attire,
-      this.comments,
-      this.actualStart,
-      this.actualEnd,
-      this.firstBreak,
-      this.afterFirstBreakIn,
-      this.secondBreak,
-      this.afterSecondBreakIn,
-      this.oT,
-      this.dT,
-      this.mealPenalty,
-      this.notes,
-      this.location,
-      this.clientName,
-      this.coordinatorName,
-      this.lat,
-      this.long});
+  ScheduleDetailModel({
+    this.eventId,
+    this.eventName,
+    this.lat,
+    this.long,
+    this.eventVenue,
+    this.positionName,
+    this.eventLocation,
+    this.startDate,
+    this.timeIn,
+    this.timeOut,
+    this.complexity,
+    this.info,
+    this.attire,
+    this.comments,
+    this.actualStart,
+    this.actualEnd,
+    this.firstBreak,
+    this.afterFirstBreakIn,
+    this.secondBreak,
+    this.afterSecondBreakIn,
+    this.oT,
+    this.dT,
+    this.mealPenalty,
+    this.notes,
+    this.location,
+    this.clientName,
+    this.coordinatorName,
+  });
 
   ScheduleDetailModel.fromJson(Map<String, dynamic> json) {
     eventId = json['eventId'];
     eventName = json['eventName'];
+    lat = json['lat'];
+    long = json['long'];
     eventVenue = json['eventVenue'];
     positionName = json['positionName'];
     eventLocation = json['eventLocation'];
@@ -82,14 +85,14 @@ class ScheduleDetailModel {
     location = json['location'];
     clientName = json['clientName'];
     coordinatorName = json['coordinatorName'];
-    lat = json['lat'];
-    long = json['long'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['eventId'] = eventId;
     data['eventName'] = eventName;
+    data['lat'] = lat;
+    data['long'] = long;
     data['eventVenue'] = eventVenue;
     data['positionName'] = positionName;
     data['eventLocation'] = eventLocation;
@@ -113,8 +116,6 @@ class ScheduleDetailModel {
     data['location'] = location;
     data['clientName'] = clientName;
     data['coordinatorName'] = coordinatorName;
-    data['lat'] = lat;
-    data['long'] = long;
     return data;
   }
 }

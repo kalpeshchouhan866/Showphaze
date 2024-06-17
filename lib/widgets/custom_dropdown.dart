@@ -9,12 +9,12 @@ class CustomDropdownButton extends StatelessWidget {
   final ValueChanged<String?> onChanged;
 
   const CustomDropdownButton({
-    Key? key,
+    super.key,
     required this.items,
     this.selectedValue,
     required this.onChanged,
     this.heading,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +48,7 @@ class CustomDropdownButton extends StatelessWidget {
               ),
               child: DropdownButtonHideUnderline(
                 child: DropdownButton<String>(
-                  icon: Icon(Icons.keyboard_arrow_down,
+                  icon: const Icon(Icons.keyboard_arrow_down,
                       color: Colors.transparent),
                   // Add this line
                   iconEnabledColor: Colors.transparent,

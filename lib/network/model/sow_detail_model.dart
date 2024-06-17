@@ -2,7 +2,7 @@ class SowDetailModel {
   ContractorDetails? contractorDetails;
   EventDetails? eventDetails;
   SessionDetails? sessionDetails;
-  List<PositionData>? positionData;
+  List<PositionDataModel>? positionData;
   String? clientName;
 
   SowDetailModel(
@@ -22,10 +22,10 @@ class SowDetailModel {
     sessionDetails = json['sessionDetails'] != null
         ? SessionDetails.fromJson(json['sessionDetails'])
         : null;
-    if (json['positionData'] != null) {
-      positionData = <PositionData>[];
-      json['positionData'].forEach((v) {
-        positionData!.add(PositionData.fromJson(v));
+    if (json['positions'] != null) {
+      positionData = <PositionDataModel>[];
+      json['positions'].forEach((v) {
+        positionData!.add(PositionDataModel.fromJson(v));
       });
     }
     clientName = json['clientName'];
