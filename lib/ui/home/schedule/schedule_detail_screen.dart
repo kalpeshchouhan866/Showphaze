@@ -858,7 +858,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                   children: [
                                                     CustomText(
                                                       text:
-                                                          model.eventName ?? '',
+                                                          model.description ?? '',
                                                       textColor: whiteColor,
                                                       fontWeight:
                                                           FontWeight.w400,
@@ -866,8 +866,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                     ),
                                                     const SizedBox(height: 2),
                                                     CustomText(
-                                                      text: model.description ??
-                                                          "",
+                                                      text: '${model.description ?? ''} by ${model.actionByUserName ?? ''}',
                                                       textColor: whiteColor,
                                                       fontWeight:
                                                           FontWeight.w300,
@@ -878,7 +877,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                     ),
                                                     Row(
                                                       children: [
-                                                        CustomText(
+                                                       /* CustomText(
                                                           text:
                                                               model.userName ??
                                                                   '',
@@ -886,6 +885,15 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                           fontWeight:
                                                               FontWeight.w300,
                                                           textSize: 8,
+                                                        ),*/
+                                                        CustomText(
+                                                          text:
+                                                          model.actionByUserName ??
+                                                              '',
+                                                          textColor: greenColor,
+                                                          fontWeight:
+                                                          FontWeight.w300,
+                                                          textSize: 10,
                                                         ),
                                                         Expanded(
                                                           child: Row(
