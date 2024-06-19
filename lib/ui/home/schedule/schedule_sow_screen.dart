@@ -350,7 +350,9 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                           Obx(() {
                             if (scheduleController.positionDataList.isEmpty) {
                               return CustomText(
-                                text: 'PO is not generated',
+                                text: scheduleController.isFromSow.value
+                                    ? "SOW is not generated".toUpperCase()
+                                    : "PO is not generated".toUpperCase(),
                                 textAlign: TextAlign.center,
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w400,
@@ -441,22 +443,18 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                                                           color:
                                                               Colors.white))),
                                                   DataCell(Text(
-                                                      "\$${model.updatedContractorRate ?? 0}",
+                                                      "\$${model.updatedContractorRate ?? "${model.contractorRate ?? 0}"}",
                                                       style: const TextStyle(
                                                           color:
                                                               Colors.white))),
                                                   DataCell(Text(
-                                                      sowDetailModel
-                                                              .sessionDetails
-                                                              ?.sessionLocation ??
+                                                      model.sessionLocation ??
                                                           '-',
                                                       style: const TextStyle(
                                                           color:
                                                               Colors.white))),
                                                   DataCell(Text(
-                                                      sowDetailModel
-                                                              .sessionDetails
-                                                              ?.sessionContactPoint ??
+                                                      model.sessionContactPoint ??
                                                           '-',
                                                       style: const TextStyle(
                                                           color:

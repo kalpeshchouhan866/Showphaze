@@ -1,14 +1,14 @@
 class SowDetailModel {
   ContractorDetails? contractorDetails;
   EventDetails? eventDetails;
-  SessionDetails? sessionDetails;
+  //SessionDetails? sessionDetails;
   List<PositionDataModel>? positionData;
   String? clientName;
 
   SowDetailModel(
       {this.contractorDetails,
         this.eventDetails,
-        this.sessionDetails,
+        //this.sessionDetails,
         this.positionData,
         this.clientName});
 
@@ -19,9 +19,9 @@ class SowDetailModel {
     eventDetails = json['eventDetails'] != null
         ? EventDetails.fromJson(json['eventDetails'])
         : null;
-    sessionDetails = json['sessionDetails'] != null
+   /* sessionDetails = json['sessionDetails'] != null
         ? SessionDetails.fromJson(json['sessionDetails'])
-        : null;
+        : null;*/
     if (json['positions'] != null) {
       positionData = <PositionDataModel>[];
       json['positions'].forEach((v) {
@@ -39,9 +39,9 @@ class SowDetailModel {
     if (eventDetails != null) {
       data['eventDetails'] = eventDetails!.toJson();
     }
-    if (sessionDetails != null) {
+   /* if (sessionDetails != null) {
       data['sessionDetails'] = sessionDetails!.toJson();
-    }
+    }*/
     if (positionData != null) {
       data['positionData'] = positionData!.map((v) => v.toJson()).toList();
     }
@@ -141,42 +141,6 @@ class Terms {
   }
 }
 
-class SessionDetails {
-  String? sessionName;
-  String? sessionStart;
-  String? sessionEnd;
-  String? sessionContactPoint;
-  String? sessionLocation;
-  String? mobile;
-
-  SessionDetails(
-      {this.sessionName,
-        this.sessionStart,
-        this.sessionEnd,
-        this.sessionContactPoint,
-        this.sessionLocation,
-        this.mobile});
-
-  SessionDetails.fromJson(Map<String, dynamic> json) {
-    sessionName = json['sessionName'];
-    sessionStart = json['sessionStart'];
-    sessionEnd = json['sessionEnd'];
-    sessionContactPoint = json['sessionContactPoint'];
-    sessionLocation = json['sessionLocation'];
-    mobile = json['mobile'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['sessionName'] = sessionName;
-    data['sessionStart'] = sessionStart;
-    data['sessionEnd'] = sessionEnd;
-    data['sessionContactPoint'] = sessionContactPoint;
-    data['sessionLocation'] = sessionLocation;
-    data['mobile'] = mobile;
-    return data;
-  }
-}
 
 class PositionData {
   String? positionId;
@@ -238,6 +202,12 @@ class PositionDataModel {
   int? estimateAppliedRate;
   int? updatedContractorRate;
   int? totalAmount;
+  String? sessionName;
+  String? sessionStart;
+  String? sessionEnd;
+  String? sessionContactPoint;
+  String? sessionLocation;
+  String? mobile;
 
   PositionDataModel(
       {this.sId,
@@ -258,7 +228,13 @@ class PositionDataModel {
         this.contractorRate,
         this.estimateAppliedRate,
         this.updatedContractorRate,
-        this.totalAmount});
+        this.totalAmount,
+        this.sessionName,
+        this.sessionStart,
+        this.sessionEnd,
+        this.sessionContactPoint,
+        this.sessionLocation,
+        this.mobile});
 
   PositionDataModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -280,6 +256,12 @@ class PositionDataModel {
     estimateAppliedRate = json['estimateAppliedRate'];
     updatedContractorRate = json['updatedContractorRate'];
     totalAmount = json['totalAmount'];
+    sessionName = json['sessionName'];
+    sessionStart = json['sessionStart'];
+    sessionEnd = json['sessionEnd'];
+    sessionContactPoint = json['sessionContactPoint'];
+    sessionLocation = json['sessionLocation'];
+    mobile = json['mobile'];
   }
 
   Map<String, dynamic> toJson() {
@@ -303,6 +285,12 @@ class PositionDataModel {
     data['estimateAppliedRate'] = estimateAppliedRate;
     data['updatedContractorRate'] = updatedContractorRate;
     data['totalAmount'] = totalAmount;
+    data['sessionName'] = sessionName;
+    data['sessionStart'] = sessionStart;
+    data['sessionEnd'] = sessionEnd;
+    data['sessionContactPoint'] = sessionContactPoint;
+    data['sessionLocation'] = sessionLocation;
+    data['mobile'] = mobile;
     return data;
   }
 }

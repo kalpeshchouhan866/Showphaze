@@ -2767,8 +2767,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               ),
               CustomDropdownButton(
                 items: const [
-                  "AV Black",
-                  "AV White",
+                  "Blacks (Shorts OK)",
+                  "Show Blacks",
+                  "Dress Blacks",
                 ],
                 onChanged: (value) {
                   buildYourEventController.attire.value = value ?? "";

@@ -170,7 +170,7 @@ class ScheduleController extends GetxController {
   }
 
   hitGetEventLogsApi() async {
-    await DioClient().get(ApiUrls.getTenLatestLogsContractor).then((value) {
+    await DioClient().get("${ApiUrls.getTenLatestLogsContractor}?eventId=${eventId.value}").then((value) {
       isLoading.value = false;
       if (value != null) {
         var response = ListResponse<EventLogsModel>.fromJson(
