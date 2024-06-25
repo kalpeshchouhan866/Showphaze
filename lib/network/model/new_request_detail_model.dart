@@ -52,13 +52,24 @@ class EventData {
   String? eventStart;
   String? eventEnd;
   String? eventVenue;
+  List<SessionEstimate>? sessionsEstimate;
+  Terms? terms;
+  Tax? tax;
+  int? estimatedProfit;
+  int? estimateGrandTotal;
 
-  EventData(
-      {this.sId,
-        this.eventName,
-        this.eventStart,
-        this.eventEnd,
-        this.eventVenue});
+  EventData({
+    this.sId,
+    this.eventName,
+    this.eventStart,
+    this.eventEnd,
+    this.eventVenue,
+    this.sessionsEstimate,
+    this.terms,
+    this.tax,
+    this.estimatedProfit,
+    this.estimateGrandTotal,
+  });
 
   EventData.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -66,6 +77,16 @@ class EventData {
     eventStart = json['eventStart'];
     eventEnd = json['eventEnd'];
     eventVenue = json['eventVenue'];
+    if (json['sessionsEstimate'] != null) {
+      sessionsEstimate = <SessionEstimate>[];
+      json['sessionsEstimate'].forEach((v) {
+        sessionsEstimate!.add(SessionEstimate.fromJson(v));
+      });
+    }
+    terms = json['terms'] != null ? Terms.fromJson(json['terms']) : null;
+    tax = json['tax'] != null ? Tax.fromJson(json['tax']) : null;
+    estimatedProfit = json['estimatedProfit'];
+    estimateGrandTotal = json['estimateGrandTotal'];
   }
 
   Map<String, dynamic> toJson() {
@@ -75,6 +96,81 @@ class EventData {
     data['eventStart'] = this.eventStart;
     data['eventEnd'] = this.eventEnd;
     data['eventVenue'] = this.eventVenue;
+    if (this.sessionsEstimate != null) {
+      data['sessionsEstimate'] =
+          this.sessionsEstimate!.map((v) => v.toJson()).toList();
+    }
+    if (this.terms != null) {
+      data['terms'] = this.terms!.toJson();
+    }
+    if (this.tax != null) {
+      data['tax'] = this.tax!.toJson();
+    }
+    data['estimatedProfit'] = this.estimatedProfit;
+    data['estimateGrandTotal'] = this.estimateGrandTotal;
+    return data;
+  }
+}
+
+class SessionEstimate {
+  String? sessionId;
+  int? estimateSession;
+  String? sId;
+
+  SessionEstimate({this.sessionId, this.estimateSession, this.sId});
+
+  SessionEstimate.fromJson(Map<String, dynamic> json) {
+    sessionId = json['sessionId'];
+    estimateSession = json['estimateSession'];
+    sId = json['_id'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['sessionId'] = this.sessionId;
+    data['estimateSession'] = this.estimateSession;
+    data['_id'] = this.sId;
+    return data;
+  }
+}
+
+class Terms {
+  int? halfDayHours;
+  int? fullDayHours;
+  int? overTimeHours;
+
+  Terms({this.halfDayHours, this.fullDayHours, this.overTimeHours});
+
+  Terms.fromJson(Map<String, dynamic> json) {
+    halfDayHours = json['halfDayHours'];
+    fullDayHours = json['fullDayHours'];
+    overTimeHours = json['overTimeHours'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['halfDayHours'] = this.halfDayHours;
+    data['fullDayHours'] = this.fullDayHours;
+    data['overTimeHours'] = this.overTimeHours;
+    return data;
+  }
+}
+
+class Tax {
+  String? taxName;
+  int? taxValue;
+
+  Tax({this.taxName, this.taxValue});
+
+  Tax.fromJson(Map<String, dynamic> json) {
+    taxName = json['taxName'];
+    taxValue = json['taxValue'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['taxName'] = this.taxName;
+    data['taxValue'] = this.taxValue;
     return data;
   }
 }

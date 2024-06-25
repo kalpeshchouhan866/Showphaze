@@ -90,7 +90,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
             ),
             Expanded(
                 child: TabBarView(
-                    physics: NeverScrollableScrollPhysics(),
+                    physics: const NeverScrollableScrollPhysics(),
                     controller: tabController,
                     children: [
                   Obx(() {

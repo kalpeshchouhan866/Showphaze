@@ -362,131 +362,457 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                               return Center(
                                 child: SingleChildScrollView(
                                   scrollDirection: Axis.horizontal,
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        border: Border.all(color: pinkColor)),
-                                    padding:
-                                        const EdgeInsets.symmetric(vertical: 5),
-                                    child: DataTable(
-                                      columns: const [
-                                        DataColumn(
-                                            label: Text('Event Date',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                        DataColumn(
-                                            label: Text('In',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                        DataColumn(
-                                            label: Text('Out',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                        DataColumn(
-                                            label: Text('Role',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                        DataColumn(
-                                            label: Text('Rate',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                        DataColumn(
-                                            label: Text('Check-In Location',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                        DataColumn(
-                                            label: Text('Onsite Contact',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                        DataColumn(
-                                            label: Text('Attire',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                        DataColumn(
-                                            label: Text('Amount',
-                                                style: TextStyle(
-                                                    color: Colors.white))),
-                                      ],
-                                      rows: scheduleController.positionDataList
-                                          .map((model) => DataRow(
+                                  child: scheduleController.isFromSow.value
+                                      ? Container(
+                                          decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              border:
+                                                  Border.all(color: pinkColor)),
+                                          padding: const EdgeInsets.symmetric(
+                                              vertical: 5),
+                                          child: DataTable(
+                                            columns: const [
+                                              DataColumn(
+                                                  label: Text('Event Date',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('In',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('Out',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('Role',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('Rate',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text(
+                                                      'Check-In Location',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('Onsite Contact',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('Attire',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('Amount',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                            ],
+                                            rows:
+                                                scheduleController
+                                                    .positionDataList
+                                                    .map((model) => DataRow(
+                                                          cells: [
+                                                            DataCell(Text(
+                                                                model.startDate ??
+                                                                    "",
+                                                                style: const TextStyle(
+                                                                    color: Colors
+                                                                        .white))),
+                                                            DataCell(Text(
+                                                                model.timeIn !=
+                                                                        null
+                                                                    ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                                        model.timeIn ??
+                                                                            "",
+                                                                        "hh:mm a")
+                                                                    : "-",
+                                                                style: const TextStyle(
+                                                                    color: Colors
+                                                                        .white))),
+                                                            DataCell(Text(
+                                                                model.timeIn !=
+                                                                        null
+                                                                    ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                                        model.timeOut ??
+                                                                            "",
+                                                                        "hh:mm a")
+                                                                    : "-",
+                                                                style: const TextStyle(
+                                                                    color: Colors
+                                                                        .white))),
+                                                            DataCell(Text(
+                                                                model.positionName ??
+                                                                    '-',
+                                                                style: const TextStyle(
+                                                                    color: Colors
+                                                                        .white))),
+                                                            DataCell(Text(
+                                                                "\$${model.updatedContractorRate ?? "${model.contractorRate ?? 0}"}",
+                                                                style: const TextStyle(
+                                                                    color: Colors
+                                                                        .white))),
+                                                            DataCell(Text(
+                                                                model.sessionLocation ??
+                                                                    '-',
+                                                                style: const TextStyle(
+                                                                    color: Colors
+                                                                        .white))),
+                                                            DataCell(Text(
+                                                                model.sessionContactPoint ??
+                                                                    '-',
+                                                                style: const TextStyle(
+                                                                    color: Colors
+                                                                        .white))),
+                                                            DataCell(Text(
+                                                                model.attire ??
+                                                                    "-",
+                                                                style: const TextStyle(
+                                                                    color: Colors
+                                                                        .white))),
+                                                            DataCell(Text(
+                                                                "\$${model.totalAmount ?? 0}",
+                                                                style: const TextStyle(
+                                                                    color: Colors
+                                                                        .white))),
+                                                          ],
+                                                        ))
+                                                    .toList(),
+                                            headingRowColor:
+                                                MaterialStateProperty.all(
+                                                    Colors.black),
+                                            dataRowColor:
+                                                MaterialStateProperty.all(
+                                                    Colors.black),
+                                            headingRowHeight: 50.0,
+                                            dataRowHeight: 50.0,
+                                            border: TableBorder(
+                                                horizontalInside:
+                                                    const BorderSide(
+                                                        color: pinkColor),
+                                                borderRadius:
+                                                    BorderRadius.circular(10)),
+                                            columnSpacing: 24.0,
+                                          ),
+                                        )
+                                      : Container(
+                                          decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              border:
+                                                  Border.all(color: pinkColor)),
+                                          padding: const EdgeInsets.symmetric(
+                                              vertical: 5),
+                                          child: DataTable(
+                                            columns: const [
+                                              DataColumn(
+                                                  label: Text('Date',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('Position',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('Description',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('Hours',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('Rate',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('OT Hours',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('OT Rate',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('DT Hours',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('DT Rate',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                              DataColumn(
+                                                  label: Text('Total',
+                                                      style: TextStyle(
+                                                          color:
+                                                              Colors.white))),
+                                            ],
+                                            rows: scheduleController
+                                                .positionData
+                                                .map((model) {
+                                              num rate = model
+                                                      .positionData
+                                                      ?.first
+                                                      .updatedContractorRate ??
+                                                  model.positionData?.first
+                                                      .contractorRate ??
+                                                  0.0;
+                                              double hours = 0;
+
+                                              // Calculate hours based on actual start/end or time in/out
+                                              if (model.positionData?.first
+                                                          .actualStart !=
+                                                      null &&
+                                                  model.positionData?.first
+                                                          .actualEnd !=
+                                                      null) {
+                                                hours = getDifferenceInHours(
+                                                    model.positionData!.first
+                                                        .actualStart!,
+                                                    model.positionData!.first
+                                                        .actualEnd!);
+                                              } else if (model.positionData
+                                                          ?.first.timeIn !=
+                                                      null &&
+                                                  model.positionData?.first
+                                                          .timeOut !=
+                                                      null) {
+                                                hours = getDifferenceInHours(
+                                                    model.positionData!.first
+                                                        .timeIn!,
+                                                    model.positionData!.first
+                                                        .timeOut!);
+                                              }
+
+                                              double otHours = double.parse(
+                                                  model.positionData?.first
+                                                          .oT ??
+                                                      '0');
+                                              double dtHours = double.parse(
+                                                  model.positionData?.first
+                                                          .dT ??
+                                                      '0');
+
+                                              // Adjust hours based on overtime and double time
+                                              if (model.positionData?.first
+                                                          .oT !=
+                                                      null ||
+                                                  model.positionData?.first
+                                                          .dT !=
+                                                      null) {
+                                                hours =
+                                                    hours - otHours - dtHours;
+                                                if (hours <=
+                                                    (model.eventDetails?.terms
+                                                                ?.halfDayHours ??
+                                                            0)
+                                                        .toDouble()) {
+                                                  hours = (model
+                                                              .eventDetails
+                                                              ?.terms
+                                                              ?.halfDayHours ??
+                                                          0)
+                                                      .toDouble();
+                                                } else if (hours <=
+                                                    (model.eventDetails?.terms
+                                                                ?.fullDayHours ??
+                                                            0)
+                                                        .toDouble()) {
+                                                  hours = (model
+                                                              .eventDetails
+                                                              ?.terms
+                                                              ?.fullDayHours ??
+                                                          0)
+                                                      .toDouble();
+                                                }
+                                              } else {
+                                                if (hours <=
+                                                    (model.eventDetails?.terms
+                                                                ?.halfDayHours ??
+                                                            0)
+                                                        .toDouble()) {
+                                                  hours = (model
+                                                              .eventDetails
+                                                              ?.terms
+                                                              ?.halfDayHours ??
+                                                          0)
+                                                      .toDouble();
+                                                  otHours = 0;
+                                                  dtHours = 0;
+                                                } else if (hours <=
+                                                    (model.eventDetails?.terms
+                                                                ?.fullDayHours ??
+                                                            0)
+                                                        .toDouble()) {
+                                                  hours = (model
+                                                              .eventDetails
+                                                              ?.terms
+                                                              ?.fullDayHours ??
+                                                          0)
+                                                      .toDouble();
+                                                  otHours = 0;
+                                                  dtHours = 0;
+                                                } else if (hours >=
+                                                    (model.eventDetails?.terms
+                                                                ?.fullDayHours ??
+                                                            0)
+                                                        .toDouble()) {
+                                                  double rest = hours -
+                                                      (model.eventDetails?.terms
+                                                                  ?.fullDayHours ??
+                                                              0)
+                                                          .toDouble();
+                                                  hours = (model
+                                                              .eventDetails
+                                                              ?.terms
+                                                              ?.fullDayHours ??
+                                                          0)
+                                                      .toDouble();
+                                                  if (rest <=
+                                                      (model.eventDetails?.terms
+                                                                  ?.overTimeHours ??
+                                                              0)
+                                                          .toDouble()) {
+                                                    otHours = rest;
+                                                  } else {
+                                                    otHours = (model
+                                                                .eventDetails
+                                                                ?.terms
+                                                                ?.overTimeHours ??
+                                                            0)
+                                                        .toDouble();
+                                                    dtHours = rest -
+                                                        (model
+                                                                    .eventDetails
+                                                                    ?.terms
+                                                                    ?.overTimeHours ??
+                                                                0)
+                                                            .toDouble();
+                                                  }
+                                                }
+                                              }
+
+                                              double otHoursRate =
+                                                  rate * 1.5;
+                                              double dtHoursRate =
+                                                   rate * 2;
+
+                                              double totalCount = rate * hours + otHoursRate * otHours + dtHoursRate * dtHours;
+
+                                              String total =
+                                                  totalCount.toStringAsFixed(2);
+
+                                              return DataRow(
                                                 cells: [
                                                   DataCell(Text(
-                                                      model.startDate ?? "",
+                                                      model.positionData?.first
+                                                              .startDate ??
+                                                          "-",
                                                       style: const TextStyle(
                                                           color:
                                                               Colors.white))),
                                                   DataCell(Text(
-                                                      model.timeIn != null
-                                                          ? CustomWidgets
-                                                              .formattedStringDateTimeWithFormatIOS(
-                                                                  model.timeIn ??
-                                                                      "",
-                                                                  "hh:mm a")
-                                                          : "-",
+                                                      model.positionData?.first
+                                                              .positionName ??
+                                                          "-",
                                                       style: const TextStyle(
                                                           color:
                                                               Colors.white))),
                                                   DataCell(Text(
-                                                      model.timeIn != null
-                                                          ? CustomWidgets
-                                                              .formattedStringDateTimeWithFormatIOS(
-                                                                  model.timeOut ??
-                                                                      "",
-                                                                  "hh:mm a")
-                                                          : "-",
+                                                      model.positionData?.first
+                                                              .notes ??
+                                                          "-",
                                                       style: const TextStyle(
                                                           color:
                                                               Colors.white))),
                                                   DataCell(Text(
-                                                      model.positionName ?? '-',
-                                                      style: const TextStyle(
-                                                          color:
-                                                              Colors.white))),
+                                                    hours != 0
+                                                        ? '${hours.toStringAsFixed(2)} ${hours == 1 ? "Hour" : "Hours"}'
+                                                        : "N/A",
+                                                    style: const TextStyle(
+                                                        color: Colors.white),
+                                                  )),
                                                   DataCell(Text(
-                                                      "\$${model.updatedContractorRate ?? "${model.contractorRate ?? 0}"}",
-                                                      style: const TextStyle(
-                                                          color:
-                                                              Colors.white))),
+                                                    hours != 0
+                                                        ? '\$${rate.toStringAsFixed(2)}'
+                                                        : "N/A",
+                                                    style: const TextStyle(
+                                                        color: Colors.white),
+                                                  )),
                                                   DataCell(Text(
-                                                      model.sessionLocation ??
-                                                          '-',
-                                                      style: const TextStyle(
-                                                          color:
-                                                              Colors.white))),
+                                                    otHours != 0
+                                                        ? '${otHours.toStringAsFixed(2)} ${otHours == 1 ? "Hour" : "Hours"}'
+                                                        : "N/A",
+                                                    style: const TextStyle(
+                                                        color: Colors.white),
+                                                  )),
                                                   DataCell(Text(
-                                                      model.sessionContactPoint ??
-                                                          '-',
-                                                      style: const TextStyle(
-                                                          color:
-                                                              Colors.white))),
+                                                    otHours != 0
+                                                        ? '\$${(otHoursRate).toStringAsFixed(2)}'
+                                                        : "N/A",
+                                                    style: const TextStyle(
+                                                        color: Colors.white),
+                                                  )),
                                                   DataCell(Text(
-                                                      model.attire ?? "-",
-                                                      style: const TextStyle(
-                                                          color:
-                                                              Colors.white))),
+                                                    dtHours != 0
+                                                        ? '${dtHours.toStringAsFixed(2)} ${dtHours == 1 ? "Hour" : "Hours"}'
+                                                        : "N/A",
+                                                    style: const TextStyle(
+                                                        color: Colors.white),
+                                                  )),
                                                   DataCell(Text(
-                                                      "\$${model.totalAmount ?? 0}",
+                                                    dtHours != 0
+                                                        ? '\$${(dtHoursRate).toStringAsFixed(2)}'
+                                                        : "N/A",
+                                                    style: const TextStyle(
+                                                        color: Colors.white),
+                                                  )),
+                                                  DataCell(Text('\$${total}',
                                                       style: const TextStyle(
                                                           color:
                                                               Colors.white))),
                                                 ],
-                                              ))
-                                          .toList(),
-                                      headingRowColor:
-                                          MaterialStateProperty.all(
-                                              Colors.black),
-                                      dataRowColor: MaterialStateProperty.all(
-                                          Colors.black),
-                                      headingRowHeight: 50.0,
-                                      dataRowHeight: 50.0,
-                                      border: TableBorder(
-                                          horizontalInside: const BorderSide(
-                                              color: pinkColor),
-                                          borderRadius:
-                                              BorderRadius.circular(10)),
-                                      columnSpacing: 24.0,
-                                    ),
-                                  ),
+                                              );
+                                            }).toList(),
+                                            headingRowColor:
+                                                MaterialStateProperty.all(
+                                                    Colors.black),
+                                            dataRowColor:
+                                                MaterialStateProperty.all(
+                                                    Colors.black),
+                                            headingRowHeight: 50.0,
+                                            dataRowHeight: 50.0,
+                                            border: TableBorder(
+                                              horizontalInside:
+                                                  const BorderSide(
+                                                      color: Colors.pink),
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                            ),
+                                            columnSpacing: 24.0,
+                                          ),
+                                        ),
                                 ),
                               );
                             }
@@ -500,5 +826,41 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
             ),
           ),
         ));
+  }
+
+  double getDifferenceInHours(String start, String end) {
+    final DateTime startTime = DateTime.parse(start);
+    final DateTime endTime = DateTime.parse(end);
+    final Duration difference = endTime.difference(startTime);
+    return difference.inHours.toDouble() +
+        difference.inMinutes.remainder(60) / 60.0;
+  }
+
+  double calcEstimate(
+      Map<String, double> terms, double appliedRate, double timeDiff) {
+    final double halfDay = terms['halfDay'] ?? 0;
+    final double fullDay = terms['fullDay'] ?? 0;
+    final double overTime = terms['overTime'] ?? 0;
+
+    double estimate = 0;
+
+    if (halfDay == 0 || fullDay == 0 || overTime == 0) {
+      return 0;
+    }
+
+    if (timeDiff <= halfDay) {
+      estimate = appliedRate * halfDay;
+    } else if (timeDiff <= fullDay) {
+      estimate = appliedRate * fullDay;
+    } else if (timeDiff <= fullDay + overTime) {
+      estimate =
+          appliedRate * fullDay + (timeDiff - fullDay) * (appliedRate * 1.5);
+    } else {
+      estimate = appliedRate * fullDay +
+          overTime * (appliedRate * 1.5) +
+          (timeDiff - fullDay - overTime) * (appliedRate * 2);
+    }
+
+    return estimate;
   }
 }

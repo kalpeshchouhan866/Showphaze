@@ -1009,7 +1009,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                             CustomWidgets.showLoader();
                             await DioClient()
                                 .put(
-                                    "${ApiUrls.addIssues}?sessionId=${scheduleController.eventId.value}&Id=${scheduleController.positionId.value}",
+                                    "${ApiUrls.addIssues}?sessionId=${scheduleController.sessionId.value}&Id=${scheduleController.positionId.value}",
                                     map)
                                 .then((value) {
                               Get.back();
@@ -1046,6 +1046,11 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
 
 class MapUtils {
   static Future<void> openMap(String latitude, String longitude) async {
+    if (latitude == "37.7749" || longitude == "-122.4194") {
+      CustomWidgets.successSnackBar(
+          content: "Location coordinates not found.");
+      return;
+    }
     String googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=$latitude,$longitude";
 
     if (await canLaunch(googleMapsUrl)) {

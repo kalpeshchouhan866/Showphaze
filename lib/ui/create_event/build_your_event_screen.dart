@@ -100,6 +100,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
 
   final onboardingController = Get.put(OnboardingController());
 
+  final bool isCreatingEvent = Get.arguments ?? false;
+
   @override
   void initState() {
     super.initState();
@@ -157,7 +159,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: isTab() ? 40 : 10),
                   child: Column(children: [
-                    CommonHeadingClientLogin(),
+                    CommonHeadingClientLogin(isCreatingEvent),
                     SizedBox(
                       height: 2.h,
                     ),
@@ -278,7 +280,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
               children: [
-                Expanded(
+                 Expanded(
                   child: CustomButton(
                     onTap: () {
                       Get.back();
@@ -531,12 +533,15 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         double.parse(buildYourEventController.lat.value),
                         double.parse(buildYourEventController.long.value));
 
-                    Placemark place = p[0];
-
-                    venueCityController.text =
-                        place.locality ?? place.administrativeArea ?? "";
-                    venueStateController.text = place.administrativeArea ?? "";
-                    venueZipCodeController.text = place.postalCode ?? "";
+                    if (p.isNotEmpty) {
+                      Placemark place = p[0];
+                      venueCityController.text = place.locality ?? place.administrativeArea ?? "";
+                      if (place.country == 'Saudi Arabia') {
+                        venueCityController.text = 'Riyadh';
+                      }
+                      venueStateController.text = place.administrativeArea ?? "";
+                      venueZipCodeController.text = place.postalCode ?? "";
+                    }
                   },
                   itemClick: (Prediction prediction) async {
                     venueAddress1Controller.text = prediction.description ?? "";
@@ -1814,8 +1819,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                     ),
                     CustomDropdownButton(
                       items: const [
-                        "AV Black",
-                        "AV White",
+                        "Blacks (Shorts OK)",
+                        "Show Blacks",
+                        "Dress Blacks",
                       ],
                       onChanged: (value) {
                         buildYourEventController.attireEdit.value = value ?? "";
@@ -4223,6 +4229,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         Expanded(
                           child: CustomButton(
                             onTap: () {
+                              isCreatingEvent ? Get.back():
                               pageController.jumpToPage(2);
                             },
                             color: whiteColor,

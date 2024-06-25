@@ -208,33 +208,52 @@ class PositionDataModel {
   String? sessionContactPoint;
   String? sessionLocation;
   String? mobile;
+  String? actualStart;
+  String? actualEnd;
+  String? firstBreak;
+  String? afterFirstBreakIn;
+  String? secondBreak;
+  String? afterSecondBreakIn;
+  String? oT;
+  String? dT;
+  String? notes;
 
-  PositionDataModel(
-      {this.sId,
-        this.positionName,
-        this.startDate,
-        this.timeIn,
-        this.timeOut,
-        this.quantity,
-        this.complexity,
-        this.selectOption,
-        this.attire,
-        this.positionId,
-        this.positionDescription,
-        this.positionBrief,
-        this.equipmentRequired,
-        this.tag,
-        this.defaultRate,
-        this.contractorRate,
-        this.estimateAppliedRate,
-        this.updatedContractorRate,
-        this.totalAmount,
-        this.sessionName,
-        this.sessionStart,
-        this.sessionEnd,
-        this.sessionContactPoint,
-        this.sessionLocation,
-        this.mobile});
+  PositionDataModel({
+    this.sId,
+    this.positionName,
+    this.startDate,
+    this.timeIn,
+    this.timeOut,
+    this.quantity,
+    this.complexity,
+    this.selectOption,
+    this.attire,
+    this.positionId,
+    this.positionDescription,
+    this.positionBrief,
+    this.equipmentRequired,
+    this.tag,
+    this.defaultRate,
+    this.contractorRate,
+    this.estimateAppliedRate,
+    this.updatedContractorRate,
+    this.totalAmount,
+    this.sessionName,
+    this.sessionStart,
+    this.sessionEnd,
+    this.sessionContactPoint,
+    this.sessionLocation,
+    this.mobile,
+    this.actualStart,
+    this.actualEnd,
+    this.firstBreak,
+    this.afterFirstBreakIn,
+    this.secondBreak,
+    this.afterSecondBreakIn,
+    this.oT,
+    this.dT,
+    this.notes,
+  });
 
   PositionDataModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -262,6 +281,15 @@ class PositionDataModel {
     sessionContactPoint = json['sessionContactPoint'];
     sessionLocation = json['sessionLocation'];
     mobile = json['mobile'];
+    actualStart = json['actualStart'];
+    actualEnd = json['actualEnd'];
+    firstBreak = json['firstBreak'];
+    afterFirstBreakIn = json['afterFirstBreakIn'];
+    secondBreak = json['secondBreak'];
+    afterSecondBreakIn = json['afterSecondBreakIn'];
+    oT = json['oT'];
+    dT = json['dT'];
+    notes = json['notes'];
   }
 
   Map<String, dynamic> toJson() {
@@ -291,6 +319,16 @@ class PositionDataModel {
     data['sessionContactPoint'] = sessionContactPoint;
     data['sessionLocation'] = sessionLocation;
     data['mobile'] = mobile;
+    data['actualStart'] = actualStart;
+    data['actualEnd'] = actualEnd;
+    data['firstBreak'] = firstBreak;
+    data['afterFirstBreakIn'] = afterFirstBreakIn;
+    data['secondBreak'] = secondBreak;
+    data['afterSecondBreakIn'] = afterSecondBreakIn;
+    data['oT'] = oT;
+    data['dT'] = dT;
+    data['notes'] = notes;
     return data;
   }
 }
+

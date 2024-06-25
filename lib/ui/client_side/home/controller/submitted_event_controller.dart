@@ -23,10 +23,15 @@ class SubmittedEventsController extends GetxController {
   var newRequestSearchList = <Events>[].obs;
   var actionRequiredSearchList = <EventsEstimate>[].obs;
   var eventsSearchList = <EventsEstimate>[].obs;
+  var allEventsOfClient = <EventsEstimate>[].obs;
+  var filteredAllEventsOfClient = <EventsEstimate>[].obs;
   var eventLogsList = <EventLogsModel>[].obs;
+  var requestLogsList = <EventLogsModel>[].obs;
   var newRequestSearchEnable = false.obs;
   var actionRequiredSearchEnable = false.obs;
   var eventsSearchEnable = false.obs;
+
+  var allEventsOfClientData = EventsEstimate(eventName: "").obs;
 
 
   var eventId = "".obs;
@@ -273,6 +278,46 @@ class SubmittedEventsController extends GetxController {
         var response = ListResponse<EventLogsModel>.fromJson(
             value.data, (json) => EventLogsModel.fromJson(json));
         eventLogsList.value = response.data ?? [];
+      }
+    });
+  }
+
+  hitGetEventDropDownLogsApi() async {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      CustomWidgets.showLoader();
+    });
+    await DioClient().get(ApiUrls.getAllEventsOfClient).then((value) {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<EventEstimateModel>.fromJson(
+          value.data,
+              (json) => EventEstimateModel.fromJson(json),
+        );
+        if (response.success ?? false) {
+          allEventsOfClient.value = response.data?.events ?? [];
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
+  }
+
+  hitGetRequestLogsApi(eventValue) async {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      CustomWidgets.showLoader();
+    });
+    await DioClient().get("${ApiUrls.getLatestLogsOfEvent}/$eventValue").then((value) {
+      Get.back();
+      if (value != null) {
+        var response = ListResponse<EventLogsModel>.fromJson(
+            value.data, (json) => EventLogsModel.fromJson(json));
+        if (response.success ?? false) {
+          requestLogsList.value = response.data ?? [];
+
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+
       }
     });
   }

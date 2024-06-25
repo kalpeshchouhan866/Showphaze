@@ -17,10 +17,10 @@ class CustomSearchableDropdown extends StatefulWidget {
 
   CustomSearchableDropdown(
       {super.key,
-      required this.items,
-      required this.onChanged,
-      this.selectedPositionModel,
-      this.isDisableText});
+        required this.items,
+        required this.onChanged,
+        this.selectedPositionModel,
+        this.isDisableText});
 
   @override
   _CustomSearchableDropdownState createState() =>
@@ -44,9 +44,19 @@ class _CustomSearchableDropdownState extends State<CustomSearchableDropdown> {
   }
 
   OverlayEntry _createOverlayEntry() {
+    RenderBox renderBox = context.findRenderObject() as RenderBox;
+    var size = renderBox.size;
+
     return OverlayEntry(
-        builder: (context) => Positioned(
-              width: MediaQuery.of(context).size.width - 70,
+      builder: (context) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          _hideOverlay();
+        },
+        child: Stack(
+          children: [
+            Positioned(
+              width: size.width - 70,
               child: CompositedTransformFollower(
                 link: _layerLink,
                 showWhenUnlinked: false,
@@ -56,26 +66,33 @@ class _CustomSearchableDropdownState extends State<CustomSearchableDropdown> {
                   child: Padding(
                     padding: const EdgeInsets.only(right: 15),
                     child: Obx(() {
-                      return ListView(
-                        padding: EdgeInsets.zero,
-                        shrinkWrap: true,
-                        children: onboardingController.filteredPositionsList
-                            .map((item) => ListTile(
-                                  title: Text(item.positionName ?? ""),
-                                  onTap: () {
-                                    _controller.text = item.positionName ?? "";
-                                    widget.onChanged(item);
-                                    _overlayEntry?.remove();
-                                    _overlayEntry = null;
-                                  },
-                                ))
-                            .toList(),
+                      return Container(
+                        height: 500,
+                        child: ListView(
+                          padding: EdgeInsets.zero,
+                          shrinkWrap: true,
+                          children: onboardingController.filteredPositionsList
+                              .map((item) => ListTile(
+                            title: Text(item.positionName ?? ""),
+                            onTap: () {
+                              _controller.text =
+                                  item.positionName ?? "";
+                              widget.onChanged(item);
+                              _hideOverlay();
+                            },
+                          ))
+                              .toList(),
+                        ),
                       );
                     }),
                   ),
                 ),
               ),
-            ));
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   void _showOverlay() {
@@ -113,8 +130,8 @@ class _CustomSearchableDropdownState extends State<CustomSearchableDropdown> {
                     onboardingController.filteredPositionsList.value = widget
                         .items
                         .where((item) => (item.positionName ?? "")
-                            .toLowerCase()
-                            .contains((value ?? "").toLowerCase()))
+                        .toLowerCase()
+                        .contains((value ?? "").toLowerCase()))
                         .toList();
                     if (onboardingController.filteredPositionsList.isEmpty) {
                       _hideOverlay();

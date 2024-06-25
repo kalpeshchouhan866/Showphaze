@@ -30,39 +30,42 @@ class OpportunitiesModel {
   bool? pending;
   bool? applied;
   bool? declined;
+  String? eventLocation;
 
-  OpportunitiesModel(
-      {this.sId,
-      this.firstName,
-      this.lastName,
-      this.email,
-      this.mobile,
-      this.companyName,
-      this.contractorId,
-      this.updatedDate,
-      this.response,
-      this.positionId,
-      this.positionName,
-      this.startDate,
-      this.timeIn,
-      this.timeEnd,
-      this.complexity,
-      this.attire,
-      this.info,
-      this.comments,
-      this.location,
-      this.opportunityId,
-      this.eventName,
-      this.clientName,
-      this.coordinatorName,
-      this.timeOut,
-      this.sessionId,
-      this.id,
-      this.lat,
-      this.long,
-      this.pending,
-      this.applied,
-      this.declined});
+  OpportunitiesModel({
+    this.sId,
+    this.firstName,
+    this.lastName,
+    this.email,
+    this.mobile,
+    this.companyName,
+    this.contractorId,
+    this.updatedDate,
+    this.response,
+    this.positionId,
+    this.positionName,
+    this.startDate,
+    this.timeIn,
+    this.timeEnd,
+    this.complexity,
+    this.attire,
+    this.info,
+    this.comments,
+    this.location,
+    this.opportunityId,
+    this.eventName,
+    this.clientName,
+    this.coordinatorName,
+    this.timeOut,
+    this.sessionId,
+    this.id,
+    this.lat,
+    this.long,
+    this.pending,
+    this.applied,
+    this.declined,
+    this.eventLocation,
+  });
 
   OpportunitiesModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -74,7 +77,7 @@ class OpportunitiesModel {
     contractorId = json['contractorId'];
     updatedDate = json['updatedDate'];
     response =
-        json['response'] != null ? Response.fromJson(json['response']) : null;
+    json['response'] != null ? Response.fromJson(json['response']) : null;
     positionId = json['positionId'];
     positionName = json['positionName'];
     startDate = json['startDate'];
@@ -97,6 +100,7 @@ class OpportunitiesModel {
     pending = json['pending'];
     applied = json['applied'];
     declined = json['declined'];
+    eventLocation = json['eventLocation'];
   }
 
   Map<String, dynamic> toJson() {
@@ -134,6 +138,7 @@ class OpportunitiesModel {
     data['pending'] = pending;
     data['applied'] = applied;
     data['declined'] = declined;
+    data['eventLocation'] = eventLocation;
     return data;
   }
 }
