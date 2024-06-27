@@ -106,8 +106,8 @@ class _SplashScreenState extends State<SplashScreen> {
           code: 'en',
         ),
         languageCode: 'en',
-        // debugDisplayAlways: true,
-        debugLogging: true,
+        //debugDisplayAlways: true,
+        debugLogging: false,
       ),
       child: Scaffold(
         // appBar: CustomWidgets.noAppBar(),
@@ -132,7 +132,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     height: 15.h,
                   ),
                   CustomText(
-                    text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                    text: "PROFESSIONAL CREWS FOR PRODUCTIONS AND EVENTS",
                     fontWeight: FontWeight.w500,
                     textAlign: TextAlign.center,
                     textColor: whiteColor,

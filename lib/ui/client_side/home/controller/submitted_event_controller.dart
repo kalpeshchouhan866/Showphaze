@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:showphaze/network/model/get_specific_position.dart';
 import 'package:showphaze/network/model/new_request_event_model.dart';
 import '../../../../network/client/api_url.dart';
 import '../../../../network/client/dio_client.dart';
@@ -30,11 +31,15 @@ class SubmittedEventsController extends GetxController {
   var newRequestSearchEnable = false.obs;
   var actionRequiredSearchEnable = false.obs;
   var eventsSearchEnable = false.obs;
+  var eventName = "EventName".obs;
+  var sessionName = "SessionName".obs;
+  var specificPosition = <PositionData>[].obs;
 
   var allEventsOfClientData = EventsEstimate(eventName: "").obs;
 
 
   var eventId = "".obs;
+  var sessionId = ''.obs;
   var newRequestDetailModel = NewRequestDetailModel().obs;
   var isLoading = false.obs;
 
@@ -225,7 +230,7 @@ class SubmittedEventsController extends GetxController {
 
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
-     
+
     await DioClient()
         .get("${ApiUrls.getEventInformation}/${eventIds.toString()}")
         .then((value) {
@@ -319,6 +324,35 @@ class SubmittedEventsController extends GetxController {
         }
 
       }
+    });
+  }
+
+  /// Get Specific Session event data
+  hitGetSpecificEventApi() async {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      CustomWidgets.showLoader();
+    });
+
+    UserModel userModel = Get.find<Storage>().restoreUserData();
+
+    await DioClient()
+        .get("${ApiUrls.getSpecificSessionPositions}/${sessionId.toString()}")
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<SpecificPosition>.fromJson(
+          value.data,
+              (json) => SpecificPosition.fromJson(json),
+        );
+        if (response.success ?? false) {
+          eventName.value = response.data?.eventName ?? "";
+          sessionName.value = response.data?.sessionName ?? "";
+          specificPosition.value = response.data?.positionData ?? [];
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+
     });
   }
 }

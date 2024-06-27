@@ -277,10 +277,10 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
             height: 5.h,
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: isCreatingEvent ? const EdgeInsets.symmetric(horizontal: 0) : const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
               children: [
-                 Expanded(
+                isCreatingEvent ? const SizedBox.shrink() : Expanded(
                   child: CustomButton(
                     onTap: () {
                       Get.back();
@@ -1820,7 +1820,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                     CustomDropdownButton(
                       items: const [
                         "Blacks (Shorts OK)",
-                        "Show Blacks",
+                        "Tech Blacks",
                         "Dress Blacks",
                       ],
                       onChanged: (value) {
@@ -2774,7 +2774,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               CustomDropdownButton(
                 items: const [
                   "Blacks (Shorts OK)",
-                  "Show Blacks",
+                  "Tech Blacks",
                   "Dress Blacks",
                 ],
                 onChanged: (value) {
@@ -3545,7 +3545,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                           ),
                                           CustomText(
                                             text:
-                                                "${model.startDate ?? ""} ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeIn ?? ""), "hh:mm a")} - ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeOut ?? ""), "hh:mm a")}",
+                                            "${model.startDate ?? ""} ${CustomWidgets.formattedStringTime((model.timeIn ?? ""))} - ${CustomWidgets.formattedStringTime((model.timeOut ?? ""))}",
                                             textColor: whiteColor,
                                             textSize: 8,
                                           )
@@ -3700,10 +3700,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                   ),
                                                   CustomText(
                                                     text: CustomWidgets
-                                                        .formattedStringDateTimeWithFormatIOS(
-                                                            (model.timeIn ??
-                                                                ""),
-                                                            "hh:mm a"),
+                                                        .formattedStringTime(
+                                                        (model.timeIn ?? "")),
                                                     textColor: whiteColor,
                                                     textSize: 10,
                                                     fontWeight: FontWeight.w400,
@@ -3722,10 +3720,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                   ),
                                                   CustomText(
                                                     text: CustomWidgets
-                                                        .formattedStringDateTimeWithFormatIOS(
-                                                            (model.timeOut ??
-                                                                ""),
-                                                            "hh:mm a"),
+                                                        .formattedStringTime(
+                                                        (model.timeOut ?? "")),
                                                     textColor: whiteColor,
                                                     textSize: 10,
                                                     fontWeight: FontWeight.w400,

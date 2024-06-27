@@ -217,6 +217,7 @@ class PositionDataModel {
   String? oT;
   String? dT;
   String? notes;
+  Terms? terms;
 
   PositionDataModel({
     this.sId,
@@ -253,6 +254,7 @@ class PositionDataModel {
     this.oT,
     this.dT,
     this.notes,
+    this.terms
   });
 
   PositionDataModel.fromJson(Map<String, dynamic> json) {
@@ -290,6 +292,7 @@ class PositionDataModel {
     oT = json['oT'];
     dT = json['dT'];
     notes = json['notes'];
+    terms = json['terms'] != null ? Terms.fromJson(json['terms']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -328,6 +331,9 @@ class PositionDataModel {
     data['oT'] = oT;
     data['dT'] = dT;
     data['notes'] = notes;
+    if (terms != null) {
+      data['terms'] = terms!.toJson();
+    }
     return data;
   }
 }

@@ -1,10 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
-import 'package:sizer/sizer.dart';
 
 import '../network/model/positions_model.dart';
 import 'colors.dart';
@@ -15,15 +13,16 @@ class CustomSearchableDropdown extends StatefulWidget {
   final Positions? selectedPositionModel;
   final bool? isDisableText;
 
-  CustomSearchableDropdown(
-      {super.key,
-        required this.items,
-        required this.onChanged,
-        this.selectedPositionModel,
-        this.isDisableText});
+  const CustomSearchableDropdown({
+    super.key,
+    required this.items,
+    required this.onChanged,
+    this.selectedPositionModel,
+    this.isDisableText,
+  });
 
   @override
-  _CustomSearchableDropdownState createState() =>
+  State<CustomSearchableDropdown> createState() =>
       _CustomSearchableDropdownState();
 }
 
@@ -46,6 +45,7 @@ class _CustomSearchableDropdownState extends State<CustomSearchableDropdown> {
   OverlayEntry _createOverlayEntry() {
     RenderBox renderBox = context.findRenderObject() as RenderBox;
     var size = renderBox.size;
+    double maxHeight = 400;
 
     return OverlayEntry(
       builder: (context) => GestureDetector(
@@ -56,36 +56,106 @@ class _CustomSearchableDropdownState extends State<CustomSearchableDropdown> {
         child: Stack(
           children: [
             Positioned(
-              width: size.width - 70,
+              width: size.width,
               child: CompositedTransformFollower(
                 link: _layerLink,
                 showWhenUnlinked: false,
                 offset: const Offset(0.0, 50.0),
                 child: Material(
                   elevation: 4.0,
-                  child: Padding(
-                    padding: const EdgeInsets.only(right: 15),
-                    child: Obx(() {
-                      return Container(
-                        height: 500,
-                        child: ListView(
-                          padding: EdgeInsets.zero,
-                          shrinkWrap: true,
-                          children: onboardingController.filteredPositionsList
-                              .map((item) => ListTile(
-                            title: Text(item.positionName ?? ""),
+                  child: Obx(() {
+                    double containerHeight =
+                        onboardingController.filteredPositionsList.length *
+                            50.0;
+                    if (containerHeight > maxHeight)
+                      containerHeight = maxHeight;
+
+                    return Container(
+                      height: containerHeight,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: const AssetImage("assets/images/ic_loginbg.png"),
+                          fit: BoxFit.cover,
+                          colorFilter: ColorFilter.mode(
+                            Colors.black.withOpacity(0.7),
+                            BlendMode.darken,
+                          ),
+                        ),
+                      ),
+                      child: ListView(
+                        padding: EdgeInsets.zero,
+                        shrinkWrap: true,
+                        children: onboardingController.filteredPositionsList
+                            .map((item) => Padding(padding: const EdgeInsets.all(4),
+                        child: Container(
+                          decoration: BoxDecoration(
+                              borderRadius:
+                              BorderRadius.circular(10),
+                              border:
+                              Border.all(color: pinkColor)),
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 5),
+                          child: InkWell(
                             onTap: () {
-                              _controller.text =
-                                  item.positionName ?? "";
+                              _controller.text = item.positionName ?? "";
                               widget.onChanged(item);
                               _hideOverlay();
                             },
-                          ))
-                              .toList(),
-                        ),
-                      );
-                    }),
-                  ),
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 4.0,bottom: 4.0),
+                              child: Row(
+                                children: [
+                                  Expanded(child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        item.positionName ?? "",
+                                        style: const TextStyle(
+                                          fontSize: 13,
+                                          color: Colors.white,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        item.positionDescription ?? "",
+                                        style: const TextStyle(
+                                          fontSize: 11,
+                                          color: Colors.white,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        item.positionBrief ?? "",
+                                        style: const TextStyle(
+                                          fontSize: 9,
+                                          color: Colors.white,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                    ],
+                                  )),
+                                  const Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.info_outline,
+                                        size: 18,
+                                        color: Colors.grey,
+                                      ),
+                                    ],
+                                  )
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),))
+                            .toList(),
+                      ),
+                    );
+                  }),
                 ),
               ),
             ),
@@ -130,8 +200,8 @@ class _CustomSearchableDropdownState extends State<CustomSearchableDropdown> {
                     onboardingController.filteredPositionsList.value = widget
                         .items
                         .where((item) => (item.positionName ?? "")
-                        .toLowerCase()
-                        .contains((value ?? "").toLowerCase()))
+                            .toLowerCase()
+                            .contains((value ?? "").toLowerCase()))
                         .toList();
                     if (onboardingController.filteredPositionsList.isEmpty) {
                       _hideOverlay();
@@ -155,9 +225,9 @@ class _CustomSearchableDropdownState extends State<CustomSearchableDropdown> {
                     ),
                   ),
                 ),
-              )
+              ),
             ],
-          )
+          ),
         ],
       ),
     );

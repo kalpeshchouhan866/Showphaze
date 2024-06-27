@@ -16,15 +16,26 @@ CommonHeadingClientLogin(bool isCreatingEvent) {
 
   return isCreatingEvent
       ? Padding(
-          padding: const EdgeInsets.all(15),
+          padding: const EdgeInsets.only(top: 10),
           child: Row(
             children: [
+              InkWell(
+                onTap: () {
+                  Get.back();
+                },
+                child: Image(
+                  image: const AssetImage("assets/images/ic_back.png"),
+                  height: 4.h,
+                ),
+              ),
               Expanded(
+                  child: Align(
+                alignment: Alignment.center,
                 child: Image(
                   image: const AssetImage("assets/images/ic_splash_logo.png"),
                   height: 5.h,
                 ),
-              ),
+              ))
             ],
           ),
         )
