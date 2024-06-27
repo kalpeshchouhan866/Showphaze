@@ -277,19 +277,23 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
             height: 5.h,
           ),
           Padding(
-            padding: isCreatingEvent ? const EdgeInsets.symmetric(horizontal: 0) : const EdgeInsets.symmetric(horizontal: 20),
+            padding: isCreatingEvent
+                ? const EdgeInsets.symmetric(horizontal: 0)
+                : const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
               children: [
-                isCreatingEvent ? const SizedBox.shrink() : Expanded(
-                  child: CustomButton(
-                    onTap: () {
-                      Get.back();
-                    },
-                    color: whiteColor,
-                    title: 'Back',
-                    textColor: pinkColor,
-                  ),
-                ),
+                isCreatingEvent
+                    ? const SizedBox.shrink()
+                    : Expanded(
+                        child: CustomButton(
+                          onTap: () {
+                            Get.back();
+                          },
+                          color: whiteColor,
+                          title: 'Back',
+                          textColor: pinkColor,
+                        ),
+                      ),
                 SizedBox(
                   width: 4.w,
                 ),
@@ -535,11 +539,13 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
 
                     if (p.isNotEmpty) {
                       Placemark place = p[0];
-                      venueCityController.text = place.locality ?? place.administrativeArea ?? "";
+                      venueCityController.text =
+                          place.locality ?? place.administrativeArea ?? "";
                       if (place.country == 'Saudi Arabia') {
                         venueCityController.text = 'Riyadh';
                       }
-                      venueStateController.text = place.administrativeArea ?? "";
+                      venueStateController.text =
+                          place.administrativeArea ?? "";
                       venueZipCodeController.text = place.postalCode ?? "";
                     }
                   },
@@ -1878,9 +1884,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
 
   hitUpdatePositionApi(PositionInfoDataModel model, String positionId,
       String positionName, int index) async {
-
     /// On Update Time this should be not required.
-   /* if ((buildYourEventController.positionData.value.sId ?? "").isEmpty) {
+    /* if ((buildYourEventController.positionData.value.sId ?? "").isEmpty) {
       print("Position id :: ${buildYourEventController.positionData.value.sId ?? ""}");
       CustomWidgets.errorSnackBar(content: "Please select position");
       return;
@@ -3542,7 +3547,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                           ),
                                           CustomText(
                                             text:
-                                            "${model.startDate ?? ""} ${CustomWidgets.formattedStringTime((model.timeIn ?? ""))} - ${CustomWidgets.formattedStringTime((model.timeOut ?? ""))}",
+                                                "${model.startDate ?? ""} ${CustomWidgets.formattedStringTime((model.timeIn ?? ""))} - ${CustomWidgets.formattedStringTime((model.timeOut ?? ""))}",
                                             textColor: whiteColor,
                                             textSize: 8,
                                           )
@@ -3698,7 +3703,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                   CustomText(
                                                     text: CustomWidgets
                                                         .formattedStringTime(
-                                                        (model.timeIn ?? "")),
+                                                            (model.timeIn ??
+                                                                "")),
                                                     textColor: whiteColor,
                                                     textSize: 10,
                                                     fontWeight: FontWeight.w400,
@@ -3718,7 +3724,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                   CustomText(
                                                     text: CustomWidgets
                                                         .formattedStringTime(
-                                                        (model.timeOut ?? "")),
+                                                            (model.timeOut ??
+                                                                "")),
                                                     textColor: whiteColor,
                                                     textSize: 10,
                                                     fontWeight: FontWeight.w400,
@@ -4222,8 +4229,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         Expanded(
                           child: CustomButton(
                             onTap: () {
-                              isCreatingEvent ? Get.back():
-                              pageController.jumpToPage(2);
+                              isCreatingEvent
+                                  ? Get.back()
+                                  : pageController.jumpToPage(2);
                             },
                             color: whiteColor,
                             title: 'Back',
@@ -4236,12 +4244,18 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         Expanded(
                           child: InkWell(
                             onTap: () {
-                              if(buildYourEventController.sessionsList.isEmpty){
-                                CustomWidgets.errorSnackBar(content: "Please create one session and one position.");
+                              if (buildYourEventController
+                                  .sessionsList.isEmpty) {
+                                CustomWidgets.errorSnackBar(
+                                    content:
+                                        "Please create one session and one position.");
                                 return;
                               }
-                              if(buildYourEventController.positionDataList.isEmpty){
-                                CustomWidgets.errorSnackBar(content: "Please create one session and one position.");
+                              if (buildYourEventController
+                                  .positionDataList.isEmpty) {
+                                CustomWidgets.errorSnackBar(
+                                    content:
+                                        "Please create one session and one position.");
                                 return;
                               }
                               hitSubmitEventApi();
