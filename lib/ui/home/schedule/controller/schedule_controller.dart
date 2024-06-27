@@ -33,7 +33,7 @@ class ScheduleController extends GetxController {
   var weekDaysListWithData = <Map<String, dynamic>>[].obs;
 
   var positionDataList = <PositionDataModel>[].obs;
-  var positionData = <SowDetailModel>[].obs;
+  var positionData = <PositionDataModel>[].obs;
 
   var eventLogsList = <EventLogsModel>[].obs;
 
@@ -219,8 +219,10 @@ class ScheduleController extends GetxController {
             value.data, (json) => SowDetailModel.fromJson(json));
         sowDetailModel.value = response.data ?? SowDetailModel();
         positionData.clear();
-        positionData.add(sowDetailModel.value);
-
+        for (PositionDataModel positionDatas
+        in (sowDetailModel.value.positionData ?? [])) {
+          positionData.add(positionDatas);
+        }
         Get.toNamed(Routes.scheduleSowScreen);
       }
     });

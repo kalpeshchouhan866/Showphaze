@@ -1018,41 +1018,46 @@ class _ScheduleScreenState extends State<ScheduleScreen>
 
       dayWidgets.add(
         Container(
-          height: 6.h,
+          height: 4.h,
           decoration: BoxDecoration(
             border: Border.all(color: pinkColor),
           ),
-          child: Column(
-            children: [
-              CustomText(
-                text: day.toString(),
-                textColor: whiteColor,
-                textSize: 13,
-              ),
-              Expanded(child: Container()),
-              showEye
-                  ? InkWell(
-                      onTap: () {
-                        scheduleController.dailyList2.clear();
-                        scheduleController.selectedDate2.value = DateTime(
-                            scheduleController.selectedDate2.value.year,
-                            scheduleController.selectedDate2.value.month,
-                            day);
-                        Get.toNamed(Routes.scheduleListScreen);
-                      },
-                      child: Image(
-                        image:
-                            const AssetImage("assets/images/ic_green_eye.png"),
-                        height: 2.5.h,
-                      ),
-                    )
-                  : SizedBox(
-                      height: 2.5.h,
-                    ),
-              SizedBox(
-                height: 1.5.h,
-              )
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                CustomText(
+                  text: day.toString(),
+                  textColor: whiteColor,
+                  textSize: 13,
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(
+                  height: 2.h,
+                ),
+                showEye
+                    ? InkWell(
+                  onTap: () {
+                    scheduleController.dailyList2.clear();
+                    scheduleController.selectedDate2.value = DateTime(
+                        scheduleController.selectedDate2.value.year,
+                        scheduleController.selectedDate2.value.month,
+                        day);
+                    Get.toNamed(Routes.scheduleListScreen);
+                  },
+                  child: Image(
+                    image:
+                    const AssetImage("assets/images/ic_green_eye.png"),
+                    height: 2.5.h,
+                  ),
+                )
+                    : SizedBox(
+                  height: 2.5.h,
+                ),
+                SizedBox(
+                  height: 1.5.h,
+                )
+              ],
+            ),
           ),
         ),
       );

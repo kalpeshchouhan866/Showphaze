@@ -70,6 +70,14 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
               Obx(() {
                 NewRequestDetailModel model =
                     submittedEventsController.newRequestDetailModel.value;
+
+                final sessionsEstimate = model.eventData?.sessionsEstimate ?? [];
+
+                double totalEstimate = sessionsEstimate.fold(
+                    0.0, (sum, session) => sum + (session.estimateSession ?? 0.0));
+                num vatPercentage = model.eventData?.tax?.taxValue ?? 0.0;
+                double vatAmount = (totalEstimate * vatPercentage) / 100;
+                double grandTotal = totalEstimate + vatAmount;
                 return submittedEventsController.isLoading.value
                     ? CustomWidgets.showScreenLoader()
                     : Expanded(
@@ -330,6 +338,8 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       [])[index];
                                               return InkWell(
                                                 onTap: () {
+                                                  submittedEventsController
+                                                      .sessionId.value = model.sessionData?.first.sId ?? "";
                                                   Get.toNamed(Routes
                                                       .clientSessionInfoScreen);
                                                 },
@@ -523,83 +533,31 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                   ),
                                                 ])),
                                         Container(
-                                            width: double.infinity,
-                                            padding: const EdgeInsets.all(10),
-                                            margin: const EdgeInsets.only(bottom: 15),
-                                            decoration: BoxDecoration(
-                                                color: whiteColor.withAlpha(30),
-                                                borderRadius:
-                                                    BorderRadius.circular(5)),
-                                            child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  ListView.builder(
-                                                      shrinkWrap: true,
-                                                      physics:
-                                                      const NeverScrollableScrollPhysics(),
-                                                      itemCount: (model.eventData?.sessionsEstimate ?? [])
-                                                          .length,
-                                                      itemBuilder: (context, index) {
-                                                        SessionEstimate sessionEstimateModel =
-                                                        (model.eventData?.sessionsEstimate ??
-                                                            [])[index];
-                                                        return InkWell(
-                                                          onTap: () {
-                                                            Get.toNamed(Routes
-                                                                .clientSessionInfoScreen);
-                                                          },
-                                                          child: Row(
-                                                            children: [
-                                                              Expanded(
-                                                                flex: 2,
-                                                                child: CustomText(
-                                                                  text:
-                                                                  "Meeting Room 1 (sub total):",
-                                                                  textColor: whiteColor,
-                                                                  textAlign:
-                                                                  TextAlign.end,
-                                                                  textSize: 10,
-                                                                ),
-                                                              ),
-                                                              SizedBox(
-                                                                width: 1.w,
-                                                              ),
-                                                              Expanded(
-                                                                child: CustomText(
-                                                                  text: "+ \$${sessionEstimateModel.estimateSession ?? "N/A"}",
-                                                                  textColor: whiteColor,
-                                                                  textAlign:
-                                                                  TextAlign.end,
-                                                                  textSize: 10,
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                        );
-                                                      }),
-                                                  SizedBox(
-                                                    height: 1.h,
-                                                  ),
-                                                  Align(
-                                                    alignment:
-                                                        Alignment.centerRight,
-                                                    child: SizedBox(
-                                                        width: 30.w,
-                                                        child: const Divider()),
-                                                  ),
-                                                  SizedBox(
-                                                    height: 1.h,
-                                                  ),
-                                                  Row(
+                                          width: double.infinity,
+                                          padding: const EdgeInsets.all(10),
+                                          margin: const EdgeInsets.only(bottom: 15),
+                                          decoration: BoxDecoration(
+                                              color: whiteColor.withAlpha(30),
+                                              borderRadius: BorderRadius.circular(5)),
+                                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                            ListView.builder(
+                                              shrinkWrap: true,
+                                              physics: const NeverScrollableScrollPhysics(),
+                                              itemCount: sessionsEstimate.length,
+                                              itemBuilder: (context, index) {
+                                                SessionEstimate sessionEstimateModel = sessionsEstimate[index];
+                                                return InkWell(
+                                                  onTap: () {
+                                                    Get.toNamed(Routes.clientSessionInfoScreen);
+                                                  },
+                                                  child: Row(
                                                     children: [
                                                       Expanded(
                                                         flex: 2,
                                                         child: CustomText(
-                                                          text: "Total:",
+                                                          text: model.eventData?.eventName ?? "N/A",
                                                           textColor: whiteColor,
-                                                          textAlign:
-                                                              TextAlign.end,
+                                                          textAlign: TextAlign.end,
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -608,72 +566,106 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       ),
                                                       Expanded(
                                                         child: CustomText(
-                                                          text: "+ \$${model.eventData?.estimateGrandTotal ?? "N/A"}",
+                                                          text: "+ \$${sessionEstimateModel.estimateSession ?? "N/A"}",
                                                           textColor: whiteColor,
-                                                          textAlign:
-                                                              TextAlign.end,
+                                                          textAlign: TextAlign.end,
                                                           textSize: 10,
                                                         ),
                                                       ),
                                                     ],
                                                   ),
-                                                  Row(
-                                                    children: [
-                                                      Expanded(
-                                                        flex: 2,
-                                                        child: CustomText(
-                                                          text: "VAT (${model.eventData?.tax?.taxValue?.toString() ?? "N/A"}%):",
-                                                          textColor: whiteColor,
-                                                          textAlign:
-                                                              TextAlign.end,
-                                                          textSize: 10,
-                                                        ),
-                                                      ),
-                                                      SizedBox(
-                                                        width: 1.w,
-                                                      ),
-                                                      Expanded(
-                                                        child: CustomText(
-                                                          text:
-                                                              "+\$ ${model.eventData?.tax?.taxValue ?? "N/A"}",
-                                                          textColor: whiteColor,
-                                                          textAlign:
-                                                              TextAlign.end,
-                                                          textSize: 10,
-                                                        ),
-                                                      ),
-                                                    ],
+                                                );
+                                              },
+                                            ),
+                                            SizedBox(
+                                              height: 1.h,
+                                            ),
+                                            Align(
+                                              alignment: Alignment.centerRight,
+                                              child: SizedBox(
+                                                  width: 30.w,
+                                                  child: const Divider()),
+                                            ),
+                                            SizedBox(
+                                              height: 1.h,
+                                            ),
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                  flex: 2,
+                                                  child: CustomText(
+                                                    text: "Total:",
+                                                    textColor: whiteColor,
+                                                    textAlign: TextAlign.end,
+                                                    textSize: 10,
                                                   ),
-                                                  SizedBox(
-                                                    height: 1.h,
+                                                ),
+                                                SizedBox(
+                                                  width: 1.w,
+                                                ),
+                                                Expanded(
+                                                  child: CustomText(
+                                                    text: "+ \$${totalEstimate.toStringAsFixed(2)}",
+                                                    textColor: whiteColor,
+                                                    textAlign: TextAlign.end,
+                                                    textSize: 10,
                                                   ),
-                                                  Row(
-                                                    children: [
-                                                      Expanded(
-                                                        flex: 2,
-                                                        child: CustomText(
-                                                          text: "Grand Total:",
-                                                          textColor: whiteColor,
-                                                          textAlign:
-                                                              TextAlign.end,
-                                                          textSize: 15,
-                                                        ),
-                                                      ),
-                                                      SizedBox(
-                                                        width: 1.w,
-                                                      ),
-                                                      Expanded(
-                                                        child: CustomText(
-                                                          text: "\$${model.eventData?.estimateGrandTotal ?? "N/A"}",
-                                                          textColor: pinkColor,
-                                                          textAlign:
-                                                              TextAlign.end,
-                                                          textSize: 15,
-                                                        ),
-                                                      ),
-                                                    ],
+                                                ),
+                                              ],
+                                            ),
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                  flex: 2,
+                                                  child: CustomText(
+                                                    text: "VAT ($vatPercentage%):",
+                                                    textColor: whiteColor,
+                                                    textAlign: TextAlign.end,
+                                                    textSize: 10,
                                                   ),
-                                                ])),
+                                                ),
+                                                SizedBox(
+                                                  width: 1.w,
+                                                ),
+                                                Expanded(
+                                                  child: CustomText(
+                                                    text: "+\$ ${vatAmount.toStringAsFixed(2)}",
+                                                    textColor: whiteColor,
+                                                    textAlign: TextAlign.end,
+                                                    textSize: 10,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                            SizedBox(
+                                              height: 1.h,
+                                            ),
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                  flex: 2,
+                                                  child: CustomText(
+                                                    text: "Grand Total:",
+                                                    textColor: whiteColor,
+                                                    textAlign: TextAlign.end,
+                                                    textSize: 15,
+                                                  ),
+                                                ),
+                                                SizedBox(
+                                                  width: 1.w,
+                                                ),
+                                                Expanded(
+                                                  child: CustomText(
+                                                    text: "\$${grandTotal.toStringAsFixed(2)}",
+                                                    textColor: pinkColor,
+                                                    textAlign: TextAlign.end,
+                                                    textSize: 15,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ]),
+                                        ),
                                       ],
                                     ),
                                   ),

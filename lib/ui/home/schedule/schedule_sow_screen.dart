@@ -348,7 +348,7 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                             height: 2.h,
                           ),
                           Obx(() {
-                            if (scheduleController.positionDataList.isEmpty) {
+                            if (scheduleController.positionDataList.isEmpty && scheduleController.positionData.isEmpty) {
                               return CustomText(
                                 text: scheduleController.isFromSow.value
                                     ? "SOW is not generated".toUpperCase()
@@ -568,230 +568,124 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                                                           color:
                                                               Colors.white))),
                                             ],
-                                            rows: scheduleController
-                                                .positionData
-                                                .map((model) {
-                                              num rate = model
-                                                      .positionData
-                                                      ?.first
-                                                      .updatedContractorRate ??
-                                                  model.positionData?.first
-                                                      .contractorRate ??
-                                                  0.0;
-                                              double hours = 0;
+                                            rows: scheduleController.positionData.map((model) {
+                                              num rate = model.updatedContractorRate ?? model.contractorRate ?? 0.0;
+                                              dynamic hours = 0;
 
                                               // Calculate hours based on actual start/end or time in/out
-                                              if (model.positionData?.first
-                                                          .actualStart !=
-                                                      null &&
-                                                  model.positionData?.first
-                                                          .actualEnd !=
-                                                      null) {
-                                                hours = getDifferenceInHours(
-                                                    model.positionData!.first
-                                                        .actualStart!,
-                                                    model.positionData!.first
-                                                        .actualEnd!);
-                                              } else if (model.positionData
-                                                          ?.first.timeIn !=
-                                                      null &&
-                                                  model.positionData?.first
-                                                          .timeOut !=
-                                                      null) {
-                                                hours = getDifferenceInHours(
-                                                    model.positionData!.first
-                                                        .timeIn!,
-                                                    model.positionData!.first
-                                                        .timeOut!);
+                                              if (model.actualStart != null && model.actualEnd != null) {
+                                                hours = getDifferenceInHours(model.actualStart!, model.actualEnd!);
+                                              } else if (model.timeIn != null && model.timeOut != null) {
+                                                hours = getDifferenceInHours(model.timeIn!, model.timeOut!);
                                               }
 
-                                              double otHours = double.parse(
-                                                  model.positionData?.first
-                                                          .oT ??
-                                                      '0');
-                                              double dtHours = double.parse(
-                                                  model.positionData?.first
-                                                          .dT ??
-                                                      '0');
+                                              dynamic otHours = 0.0;
+                                              dynamic dtHours = 0.0;
+
+                                              // Parse ot and dt hours only if they are provided and valid
+                                              if (model.oT != null) {
+                                                try {
+                                                  otHours = double.parse(model.oT!);
+                                                } catch (e) {
+                                                  print('Error parsing OT hours: $e');
+                                                  otHours = 0.0; // Set default value if parsing fails
+                                                }
+                                              }
+
+                                              if (model.dT != null) {
+                                                try {
+                                                  dtHours = double.parse(model.dT!);
+                                                } catch (e) {
+                                                  print('Error parsing DT hours: $e');
+                                                  dtHours = 0.0; // Set default value if parsing fails
+                                                }
+                                              }
 
                                               // Adjust hours based on overtime and double time
-                                              if (model.positionData?.first
-                                                          .oT !=
-                                                      null ||
-                                                  model.positionData?.first
-                                                          .dT !=
-                                                      null) {
-                                                hours =
-                                                    hours - otHours - dtHours;
-                                                if (hours <=
-                                                    (model.eventDetails?.terms
-                                                                ?.halfDayHours ??
-                                                            0)
-                                                        .toDouble()) {
-                                                  hours = (model
-                                                              .eventDetails
-                                                              ?.terms
-                                                              ?.halfDayHours ??
-                                                          0)
-                                                      .toDouble();
-                                                } else if (hours <=
-                                                    (model.eventDetails?.terms
-                                                                ?.fullDayHours ??
-                                                            0)
-                                                        .toDouble()) {
-                                                  hours = (model
-                                                              .eventDetails
-                                                              ?.terms
-                                                              ?.fullDayHours ??
-                                                          0)
-                                                      .toDouble();
+                                              if (model.oT != null || model.dT != null) {
+                                                hours = hours - otHours - dtHours;
+                                                if (hours <= (model.terms?.halfDayHours ?? 0).toDouble()) {
+                                                  hours = (model.terms?.halfDayHours ?? 0).toDouble();
+                                                } else if (hours <= (model.terms?.fullDayHours ?? 0).toDouble()) {
+                                                  hours = (model.terms?.fullDayHours ?? 0).toDouble();
                                                 }
                                               } else {
-                                                if (hours <=
-                                                    (model.eventDetails?.terms
-                                                                ?.halfDayHours ??
-                                                            0)
-                                                        .toDouble()) {
-                                                  hours = (model
-                                                              .eventDetails
-                                                              ?.terms
-                                                              ?.halfDayHours ??
-                                                          0)
-                                                      .toDouble();
+                                                if (hours <= (model.terms?.halfDayHours ?? 0).toDouble()) {
+                                                  hours = (model.terms?.halfDayHours ?? 0).toDouble();
                                                   otHours = 0;
                                                   dtHours = 0;
-                                                } else if (hours <=
-                                                    (model.eventDetails?.terms
-                                                                ?.fullDayHours ??
-                                                            0)
-                                                        .toDouble()) {
-                                                  hours = (model
-                                                              .eventDetails
-                                                              ?.terms
-                                                              ?.fullDayHours ??
-                                                          0)
-                                                      .toDouble();
+                                                } else if (hours <= (model.terms?.fullDayHours ?? 0).toDouble()) {
+                                                  hours = (model.terms?.fullDayHours ?? 0).toDouble();
                                                   otHours = 0;
                                                   dtHours = 0;
-                                                } else if (hours >=
-                                                    (model.eventDetails?.terms
-                                                                ?.fullDayHours ??
-                                                            0)
-                                                        .toDouble()) {
-                                                  double rest = hours -
-                                                      (model.eventDetails?.terms
-                                                                  ?.fullDayHours ??
-                                                              0)
-                                                          .toDouble();
-                                                  hours = (model
-                                                              .eventDetails
-                                                              ?.terms
-                                                              ?.fullDayHours ??
-                                                          0)
-                                                      .toDouble();
-                                                  if (rest <=
-                                                      (model.eventDetails?.terms
-                                                                  ?.overTimeHours ??
-                                                              0)
-                                                          .toDouble()) {
+                                                } else if (hours >= (model.terms?.fullDayHours ?? 0).toDouble()) {
+                                                  double rest = hours - (model.terms?.fullDayHours ?? 0).toDouble();
+                                                  hours = (model.terms?.fullDayHours ?? 0).toDouble();
+                                                  if (rest <= (model.terms?.overTimeHours ?? 0).toDouble()) {
                                                     otHours = rest;
                                                   } else {
-                                                    otHours = (model
-                                                                .eventDetails
-                                                                ?.terms
-                                                                ?.overTimeHours ??
-                                                            0)
-                                                        .toDouble();
-                                                    dtHours = rest -
-                                                        (model
-                                                                    .eventDetails
-                                                                    ?.terms
-                                                                    ?.overTimeHours ??
-                                                                0)
-                                                            .toDouble();
+                                                    otHours = (model.terms?.overTimeHours ?? 0).toDouble();
+                                                    dtHours = rest - (model.terms?.overTimeHours ?? 0).toDouble();
                                                   }
                                                 }
                                               }
 
-                                              double otHoursRate =
-                                                  rate * 1.5;
-                                              double dtHoursRate =
-                                                   rate * 2;
+                                              double otHoursRate = rate * 1.5;
+                                              double dtHoursRate = rate * 2;
 
-                                              double totalCount = rate * hours + otHoursRate * otHours + dtHoursRate * dtHours;
+                                              double totalCount = rate * hours +
+                                                  otHoursRate * otHours +
+                                                  dtHoursRate * dtHours;
 
-                                              String total =
-                                                  totalCount.toStringAsFixed(2);
+                                              String total = totalCount.toStringAsFixed(2);
 
                                               return DataRow(
                                                 cells: [
-                                                  DataCell(Text(
-                                                      model.positionData?.first
-                                                              .startDate ??
-                                                          "-",
-                                                      style: const TextStyle(
-                                                          color:
-                                                              Colors.white))),
-                                                  DataCell(Text(
-                                                      model.positionData?.first
-                                                              .positionName ??
-                                                          "-",
-                                                      style: const TextStyle(
-                                                          color:
-                                                              Colors.white))),
-                                                  DataCell(Text(
-                                                      model.positionData?.first
-                                                              .notes ??
-                                                          "-",
-                                                      style: const TextStyle(
-                                                          color:
-                                                              Colors.white))),
-                                                  DataCell(Text(
-                                                    hours != 0
-                                                        ? '${hours.toStringAsFixed(2)} ${hours == 1 ? "Hour" : "Hours"}'
-                                                        : "N/A",
-                                                    style: const TextStyle(
-                                                        color: Colors.white),
-                                                  )),
-                                                  DataCell(Text(
-                                                    hours != 0
-                                                        ? '\$${rate.toStringAsFixed(2)}'
-                                                        : "N/A",
-                                                    style: const TextStyle(
-                                                        color: Colors.white),
-                                                  )),
-                                                  DataCell(Text(
-                                                    otHours != 0
-                                                        ? '${otHours.toStringAsFixed(2)} ${otHours == 1 ? "Hour" : "Hours"}'
-                                                        : "N/A",
-                                                    style: const TextStyle(
-                                                        color: Colors.white),
-                                                  )),
-                                                  DataCell(Text(
-                                                    otHours != 0
-                                                        ? '\$${(otHoursRate).toStringAsFixed(2)}'
-                                                        : "N/A",
-                                                    style: const TextStyle(
-                                                        color: Colors.white),
-                                                  )),
-                                                  DataCell(Text(
-                                                    dtHours != 0
-                                                        ? '${dtHours.toStringAsFixed(2)} ${dtHours == 1 ? "Hour" : "Hours"}'
-                                                        : "N/A",
-                                                    style: const TextStyle(
-                                                        color: Colors.white),
-                                                  )),
-                                                  DataCell(Text(
-                                                    dtHours != 0
-                                                        ? '\$${(dtHoursRate).toStringAsFixed(2)}'
-                                                        : "N/A",
-                                                    style: const TextStyle(
-                                                        color: Colors.white),
-                                                  )),
-                                                  DataCell(Text('\$${total}',
-                                                      style: const TextStyle(
-                                                          color:
-                                                              Colors.white))),
+                                                  DataCell(Text(model.startDate ?? "-", style: const TextStyle(color: Colors.white))),
+                                                  DataCell(Text(model.positionName ?? "-", style: const TextStyle(color: Colors.white))),
+                                                  DataCell(Text(model.notes ?? "-", style: const TextStyle(color: Colors.white))),
+                                                  DataCell(
+                                                    Text(
+                                                      hours != 0 ? '${hours.toStringAsFixed(2)} ${hours == 1 ? "Hour" : "Hours"}' : "N/A",
+                                                      style: const TextStyle(color: Colors.white),
+                                                    ),
+                                                  ),
+                                                  DataCell(
+                                                    Text(
+                                                      hours != 0 ? '\$${rate.toStringAsFixed(2)}' : "N/A",
+                                                      style: const TextStyle(color: Colors.white),
+                                                    ),
+                                                  ),
+                                                  DataCell(
+                                                    Text(
+                                                      otHours != 0 ? '${otHours.toStringAsFixed(2)} ${otHours == 1 ? "Hour" : "Hours"}' : "N/A",
+                                                      style: const TextStyle(color: Colors.white),
+                                                    ),
+                                                  ),
+                                                  DataCell(
+                                                    Text(
+                                                      otHours != 0 ? '\$${(otHoursRate).toStringAsFixed(2)}' : "N/A",
+                                                      style: const TextStyle(color: Colors.white),
+                                                    ),
+                                                  ),
+                                                  DataCell(
+                                                    Text(
+                                                      dtHours != 0 ? '${dtHours.toStringAsFixed(2)} ${dtHours == 1 ? "Hour" : "Hours"}' : "N/A",
+                                                      style: const TextStyle(color: Colors.white),
+                                                    ),
+                                                  ),
+                                                  DataCell(
+                                                    Text(
+                                                      dtHours != 0 ? '\$${(dtHoursRate).toStringAsFixed(2)}' : "N/A",
+                                                      style: const TextStyle(color: Colors.white),
+                                                    ),
+                                                  ),
+                                                  DataCell(
+                                                    Text(
+                                                      '\$${total}',
+                                                      style: const TextStyle(color: Colors.white),
+                                                    ),
+                                                  ),
                                                 ],
                                               );
                                             }).toList(),

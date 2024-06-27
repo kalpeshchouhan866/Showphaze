@@ -296,6 +296,13 @@ class CustomWidgets {
     return 'Good Evening';
   }
 
+  static String formattedStringDates(String date) {
+    var inputDate = DateTime.parse(date);
+    var outputFormat = DateFormat('MMM dd, yyyy');
+    var outputDate = outputFormat.format(inputDate);
+    return outputDate;
+  }
+
   static formattedStringDate(String date) {
     var inputDate = DateTime.parse(date);
     var outputFormat = DateFormat('MM/dd/yyyy');
