@@ -1998,11 +1998,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                             Get.back();
                             CustomWidgets.showLoader();
                             await DioClient().patch(
-                                "${ApiUrls.deletePosition}/${buildYourEventController.sessionInfoModel.value.sId ?? ""}",
-                                {
-                                  "positionId": model.positionId ?? "",
-                                  "id": model.sId ?? ""
-                                }).then((value) async {
+                                "${ApiUrls.deletePosition}?sessionId=${buildYourEventController.sessionInfoModel.value.sId}&id=${model.sId ?? ""}",
+                                {}).then((value) async {
                               Get.back();
                               if (value != null) {
                                 buildYourEventController.positionDataList

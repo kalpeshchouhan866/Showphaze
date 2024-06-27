@@ -256,8 +256,8 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                     );
                                   });
                             })),
-                            CustomStrokeBtn(
-                                onTap: () => Get.toNamed(Routes.buildYourEventScreen, arguments: true), title: "Create Event"),
+                           /* CustomStrokeBtn(
+                                onTap: () => Get.toNamed(Routes.buildYourEventScreen, arguments: true), title: "Create Event"),*/
                             SizedBox(
                               height: 1.h,
                             ),

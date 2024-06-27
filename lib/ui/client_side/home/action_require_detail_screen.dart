@@ -338,10 +338,10 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       [])[index];
                                               return InkWell(
                                                 onTap: () {
-                                                  submittedEventsController
+                                                  /*submittedEventsController
                                                       .sessionId.value = model.sessionData?.first.sId ?? "";
                                                   Get.toNamed(Routes
-                                                      .clientSessionInfoScreen);
+                                                      .clientSessionInfoScreen);*/
                                                 },
                                                 child: Container(
                                                   width: double.infinity,
@@ -548,7 +548,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                 SessionEstimate sessionEstimateModel = sessionsEstimate[index];
                                                 return InkWell(
                                                   onTap: () {
-                                                    Get.toNamed(Routes.clientSessionInfoScreen);
+                                                   // Get.toNamed(Routes.clientSessionInfoScreen);
                                                   },
                                                   child: Row(
                                                     children: [
