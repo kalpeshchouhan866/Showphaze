@@ -71,6 +71,25 @@ class _CustomSearchableDropdownState extends State<CustomSearchableDropdown> {
                       containerHeight = maxHeight;
 
                     return Container(
+                      height: 500,
+                      child: ListView(
+                        padding: EdgeInsets.zero,
+                        shrinkWrap: true,
+                        children: onboardingController.filteredPositionsList
+                            .map((item) => ListTile(
+                          title: Text(item.positionName ?? ""),
+                          onTap: () {
+                            _controller.text =
+                                item.positionName ?? "";
+                            widget.onChanged(item);
+                            _hideOverlay();
+                          },
+                        ))
+                            .toList(),
+                      ),
+                    );
+
+                    /*return Container(
                       height: containerHeight,
                       width: double.infinity,
                       decoration: BoxDecoration(
@@ -154,7 +173,7 @@ class _CustomSearchableDropdownState extends State<CustomSearchableDropdown> {
                         ),))
                             .toList(),
                       ),
-                    );
+                    );*/
                   }),
                 ),
               ),

@@ -967,10 +967,10 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                       [])[index];
                                               return InkWell(
                                                 onTap: () {
-                                                  submittedEventsController
-                                                      .sessionId.value = model.sessionData?.first.sId ?? "";
-                                                  Get.toNamed(Routes
-                                                      .clientSessionInfoScreen);
+                                                  // submittedEventsController
+                                                  //     .sessionId.value = model.sessionData?.first.sId ?? "";
+                                                  // Get.toNamed(Routes
+                                                  //     .clientSessionInfoScreen);
                                                 },
                                                 child: Container(
                                                   width: double.infinity,
