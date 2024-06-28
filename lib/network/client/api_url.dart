@@ -8,9 +8,9 @@ class ApiUrls {
   // DEV Url
   // static String devUrl = 'http://3.99.73.60:8000/mobile';
 
-  static String baseUrlV2 = '$devUrl/api/v2/';
+  static String baseUrlV2 = '$liveUrl/api/v2/';
 
-  static String baseUrlV1 = '$devUrl/api/v1/';
+  static String baseUrlV1 = '$liveUrl/api/v1/';
 
   static String signInContractor = '${baseUrlV2}signinContractor';
 
