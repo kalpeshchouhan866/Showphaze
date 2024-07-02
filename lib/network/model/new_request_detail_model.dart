@@ -57,6 +57,9 @@ class EventData {
   Tax? tax;
   int? estimatedProfit;
   int? estimateGrandTotal;
+  bool? approved;
+  bool? clientApproved;
+  bool? isRejected;
 
   EventData({
     this.sId,
@@ -69,6 +72,9 @@ class EventData {
     this.tax,
     this.estimatedProfit,
     this.estimateGrandTotal,
+    this.approved,
+    this.clientApproved,
+    this.isRejected,
   });
 
   EventData.fromJson(Map<String, dynamic> json) {
@@ -87,6 +93,9 @@ class EventData {
     tax = json['tax'] != null ? Tax.fromJson(json['tax']) : null;
     estimatedProfit = json['estimatedProfit'];
     estimateGrandTotal = json['estimateGrandTotal'];
+    approved = json['approved'];
+    clientApproved = json['clientApproved'];
+    isRejected = json['isRejected'];
   }
 
   Map<String, dynamic> toJson() {
@@ -108,6 +117,9 @@ class EventData {
     }
     data['estimatedProfit'] = this.estimatedProfit;
     data['estimateGrandTotal'] = this.estimateGrandTotal;
+    data['approved'] = this.approved;
+    data['clientApproved'] = this.clientApproved;
+    data['isRejected'] = this.isRejected;
     return data;
   }
 }
@@ -243,13 +255,22 @@ class SessionData {
   String? sessionStart;
   String? sessionEnd;
   int? positionsCount;
+  String? sessionContactPoint;
+  String? mobile;
+  String? sessionLocation;
+  bool? isDeleted;
+
 
   SessionData(
       {this.sId,
         this.sessionName,
         this.sessionStart,
         this.sessionEnd,
-        this.positionsCount});
+        this.positionsCount,
+        this.sessionContactPoint,
+        this.mobile,
+        this.sessionLocation,
+        this.isDeleted,});
 
   SessionData.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -257,6 +278,10 @@ class SessionData {
     sessionStart = json['sessionStart'];
     sessionEnd = json['sessionEnd'];
     positionsCount = json['positionsCount'];
+    sessionContactPoint = json['sessionContactPoint'];
+    mobile = json['mobile'];
+    sessionLocation = json['sessionLocation'];
+    isDeleted = json['isDeleted'];
   }
 
   Map<String, dynamic> toJson() {
@@ -266,6 +291,10 @@ class SessionData {
     data['sessionStart'] = this.sessionStart;
     data['sessionEnd'] = this.sessionEnd;
     data['positionsCount'] = this.positionsCount;
+    data['sessionContactPoint'] = sessionContactPoint;
+    data['mobile'] = mobile;
+    data['sessionLocation'] = sessionLocation;
+    data['isDeleted'] = isDeleted;
     return data;
   }
 }
