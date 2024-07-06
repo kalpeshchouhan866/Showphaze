@@ -3,9 +3,8 @@ import 'package:showphaze/ui/client_side/home/client_home_screen.dart';
 import 'package:showphaze/ui/client_side/message/message_screen.dart';
 import 'package:showphaze/ui/client_side/profile/client_profile_screen.dart';
 import 'package:showphaze/ui/client_side/request_logs/request_logs_screens.dart';
+import 'package:showphaze/widgets/colors.dart';
 import 'package:sizer/sizer.dart';
-
-import '../../widgets/colors.dart';
 
 class ClientMainScreen extends StatefulWidget {
   const ClientMainScreen({super.key});
@@ -17,11 +16,11 @@ class ClientMainScreen extends StatefulWidget {
 class _ClientMainScreenState extends State<ClientMainScreen> {
   int _selectedIndex = 0;
 
-  static List<Widget> _widgetOptions = <Widget>[
-    ClientHomeScreen(),
-    // RequestLogsScreen(),
-    MessageScreen(),
-    ClientProfileScreen(),
+  static final List<Widget> _widgetOptions = <Widget>[
+    const ClientHomeScreen(),
+    const RequestLogsScreen(),
+    const MessageScreen(),
+    const ClientProfileScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -59,7 +58,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onItemTapped;
 
-  CustomBottomNavigationBar({
+  const CustomBottomNavigationBar({super.key,
     required this.currentIndex,
     required this.onItemTapped,
   });
@@ -68,7 +67,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: pinkColor,
-      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
       child: Row(
         children: [
           Expanded(
@@ -80,8 +79,10 @@ class CustomBottomNavigationBar extends StatelessWidget {
           Expanded(
               child: _buildNavItem("assets/images/ic_mail.png", 'Message', 1)),
           Expanded(
+              child: _buildNavItem("assets/images/ic_mail.png", 'Message', 2)),
+          Expanded(
               child:
-                  _buildNavItem("assets/images/ic_profile.png", 'Profile', 2)),
+                  _buildNavItem("assets/images/ic_profile.png", 'Profile', 3)),
         ],
       ),
     );
@@ -92,7 +93,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
     return InkWell(
       onTap: () => onItemTapped(index),
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(
           color:
               isSelected ? Colors.white.withOpacity(0.3) : Colors.transparent,
@@ -105,10 +106,10 @@ class CustomBottomNavigationBar extends StatelessWidget {
               image: AssetImage(icon),
               height: 3.h,
             ),
-            SizedBox(height: 4),
+            const SizedBox(height: 4),
             Text(
               label,
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.white,
                 fontSize: 12,
               ),

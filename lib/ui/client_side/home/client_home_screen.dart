@@ -8,7 +8,6 @@ import 'package:showphaze/network/model/new_request_event_model.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/ui/client_side/home/controller/submitted_event_controller.dart';
 import 'package:showphaze/widgets/common_heading.dart';
-import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
@@ -257,8 +256,8 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                     );
                                   });
                             })),
-                            // CustomStrokeBtn(
-                            //     onTap: () {}, title: "Create Event"),
+                           /* CustomStrokeBtn(
+                                onTap: () => Get.toNamed(Routes.buildYourEventScreen, arguments: true), title: "Create Event"),*/
                             SizedBox(
                               height: 1.h,
                             ),

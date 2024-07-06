@@ -22,8 +22,8 @@ class BuildYourEventController extends GetxController {
   var complexity = "None".obs;
   var complexityEdit = "None".obs;
 
-  var attire = "AV Black".obs;
-  var attireEdit = "AV Black".obs;
+  var attire = "Blacks (Shorts OK)".obs;
+  var attireEdit = "Blacks (Shorts OK)".obs;
 
   var contactInfoModel = ContactInfoModel().obs;
 

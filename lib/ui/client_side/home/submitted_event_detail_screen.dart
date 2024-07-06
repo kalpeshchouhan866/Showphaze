@@ -133,7 +133,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                   Border.all(color: pinkColor),
                                               borderRadius:
                                                   BorderRadius.circular(5)),
-                                          padding: EdgeInsets.all(15),
+                                          padding: const EdgeInsets.all(15),
                                           child: Column(
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
@@ -207,7 +207,35 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                             "",
                                                         textColor: whiteColor,
                                                         textSize: 12,
+
                                                       ),
+                                                      // Row(
+                                                      //   children: [
+                                                      //     InkWell(
+                                                      //       onTap: () {
+                                                      //         _showEditDialog();
+                                                      //       },
+                                                      //       child: Image(
+                                                      //         image: AssetImage(
+                                                      //             "assets/images/ic_edit_admin.png"),
+                                                      //         height: 4.25.h,
+                                                      //       ),
+                                                      //     ),
+                                                      //     SizedBox(
+                                                      //       width: 4.w,
+                                                      //     ),
+                                                      //     InkWell(
+                                                      //       onTap: () {
+                                                      //         _showDialog();
+                                                      //       },
+                                                      //       child: Image(
+                                                      //         image: AssetImage(
+                                                      //             "assets/images/ic_delete_admin.png"),
+                                                      //         height: 4.2.h,
+                                                      //       ),
+                                                      //     ),
+                                                      //   ],
+                                                      // ),
                                                     ],
                                                   ))
                                                 ],
@@ -797,7 +825,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                       color: pinkColor),
                                                   borderRadius:
                                                       BorderRadius.circular(5)),
-                                              padding: EdgeInsets.all(15),
+                                              padding: const EdgeInsets.all(15),
                                               child: Column(
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.start,
@@ -911,7 +939,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                               textColor: whiteColor,
                                               textSize: 15,
                                             ),
-                                            Spacer(),
+                                            const Spacer(),
                                             // InkWell(
                                             //   onTap: () {
                                             //     _showAddSessionDialog();
@@ -958,7 +986,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                         ListView.builder(
                                             shrinkWrap: true,
                                             physics:
-                                                NeverScrollableScrollPhysics(),
+                                                const NeverScrollableScrollPhysics(),
                                             itemCount: (model.sessionData ?? [])
                                                 .length,
                                             itemBuilder: (context, index) {
@@ -967,13 +995,15 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                       [])[index];
                                               return InkWell(
                                                 onTap: () {
-                                                  Get.toNamed(Routes
-                                                      .clientSessionInfoScreen);
+                                                  // submittedEventsController
+                                                  //     .sessionId.value = model.sessionData?.first.sId ?? "";
+                                                  // Get.toNamed(Routes
+                                                  //     .clientSessionInfoScreen);
                                                 },
                                                 child: Container(
                                                   width: double.infinity,
-                                                  padding: EdgeInsets.all(15),
-                                                  margin: EdgeInsets.only(
+                                                  padding: const EdgeInsets.all(15),
+                                                  margin: const EdgeInsets.only(
                                                       bottom: 15),
                                                   decoration: BoxDecoration(
                                                       border: Border.all(
@@ -1000,7 +1030,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                             width: 2.w,
                                                           ),
                                                           Image(
-                                                            image: AssetImage(
+                                                            image: const AssetImage(
                                                                 "assets/images/ic_star.png"),
                                                             height: 2.h,
                                                           ),
@@ -1085,10 +1115,10 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                   submittedEventsController
                                                       .eventLogsList[index];
                                               return Container(
-                                                  padding: EdgeInsets.symmetric(
+                                                  padding: const EdgeInsets.symmetric(
                                                       horizontal: 10,
                                                       vertical: 5),
-                                                  margin: EdgeInsets.only(
+                                                  margin: const EdgeInsets.only(
                                                       bottom: 10),
                                                   decoration: BoxDecoration(
                                                       color: index.isEven
@@ -1209,12 +1239,12 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
         content: Container(
           width: double.infinity,
           height: 24.h,
-          margin: EdgeInsets.all(15),
+          margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Column(
             children: [
               CustomText(
@@ -1266,12 +1296,12 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
         content: Container(
           width: double.infinity,
           height: 66.h,
-          margin: EdgeInsets.all(15),
+          margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1386,12 +1416,12 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
         content: Container(
           width: double.infinity,
           height: 68.h,
-          margin: EdgeInsets.all(15),
+          margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

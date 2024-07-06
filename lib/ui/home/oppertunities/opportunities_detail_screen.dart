@@ -9,6 +9,7 @@ import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:sizer/sizer.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../network/client/api_url.dart';
 import '../../../network/client/dio_client.dart';
 import '../../../network/model/opportunities_model.dart';
@@ -375,22 +376,36 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                             color: pinkColor.withAlpha(100),
                             borderRadius: BorderRadius.circular(5),
                           ),
-                          child: Column(
+                          child: Row(
                             children: [
-                              CustomText(
-                                text: opportunitiesModel.location??'',
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w300,
-                                textSize: 11,
+                              Expanded(
+                                child: Column(
+                                  children: [
+                                    CustomText(
+                                      text: opportunitiesModel.eventLocation??'',
+                                      textColor: whiteColor,
+                                      fontWeight: FontWeight.w300,
+                                      textSize: 11,
+                                    ),
+                                  ],
+                                ),
                               ),
                               SizedBox(
-                                height: 2.h,
+                                width: 2.w,
                               ),
-                              opportunitiesModel.lat!=null?  ClipRRect(
-                                borderRadius: BorderRadius.circular(6),
-                                child: SizedBox(
-                                  height: 16.h,
-                                  child: GoogleMap(
+                              Expanded(child: opportunitiesModel.lat!=null?  GestureDetector(
+                                onTap: () {
+                                  MapUtils.openMap(opportunitiesModel.lat??
+                                      "37.7749",
+                                      opportunitiesModel
+                                          .long ??
+                                          "-122.4194");
+                                },
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(6),
+                                  child: SizedBox(
+                                    height: 16.h,
+                                    child: /*GoogleMap(
                                     zoomControlsEnabled: false,
                                     scrollGesturesEnabled: false,
                                     markers: {Marker(
@@ -408,9 +423,37 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           double.parse(opportunitiesModel.long ?? "-122.4194")),
                                       zoom: 14.0,
                                     ),
+                                  )*/ Center(
+                                      child: Container(
+                                        height: 120,
+                                        width: 300, // Adjust width as needed
+                                        color: Colors.white,
+                                        child: Stack(
+                                          children: [
+                                            Positioned(
+                                              bottom: 8,
+                                              left: 8,
+                                              child: RichText(
+                                                text: const TextSpan(
+                                                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                                                  children: [
+                                                    TextSpan(text: 'G', style: TextStyle(color: Colors.blue)),
+                                                    TextSpan(text: 'o', style: TextStyle(color: Colors.red)),
+                                                    TextSpan(text: 'o', style: TextStyle(color: Colors.yellow)),
+                                                    TextSpan(text: 'g', style: TextStyle(color: Colors.blue)),
+                                                    TextSpan(text: 'l', style: TextStyle(color: Colors.green)),
+                                                    TextSpan(text: 'e', style: TextStyle(color: Colors.red)),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ):Container(),
+                              ):Container()),
                             ],
                           ),
                         ),
@@ -478,6 +521,8 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
         ));
   }
 
+
+
   hitChangeStatusApi(bool isApproved) async {
     var map = {
       "response": isApproved ? "applied" : "declined",
@@ -507,3 +552,21 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
     });
   }
 }
+
+class MapUtils {
+  static Future<void> openMap(String latitude, String longitude) async {
+    if (latitude == "37.7749" || longitude == "-122.4194") {
+      CustomWidgets.successSnackBar(
+          content: "Location coordinates not found.");
+      return;
+    }
+    String googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=$latitude,$longitude";
+
+    if (await canLaunch(googleMapsUrl)) {
+      await launch(googleMapsUrl);
+    } else {
+      throw 'Could not open the map.';
+    }
+  }
+}
+

@@ -1,17 +1,15 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:showphaze/network/model/schedule_model.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/ui/home/schedule/controller/schedule_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
-import 'package:showphaze/widgets/custom_dropdown.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
+import 'package:showphaze/widgets/new_custom_dropdown.dart';
 import 'package:sizer/sizer.dart';
-import 'package:swipe_refresh/swipe_refresh.dart';
+
 
 class ScheduleScreen extends StatefulWidget {
   const ScheduleScreen({super.key});
@@ -154,7 +152,7 @@ class _ScheduleScreenState extends State<ScheduleScreen>
     return scheduleController.weekDates.value;
   }
 
-  void _onYearChanged(int? year) {
+  void _onYearChanged(dynamic year) {
     if (year != null) {
       scheduleController.selectedDate.value =
           DateTime(year, scheduleController.selectedDate.value.month);
@@ -325,7 +323,12 @@ class _ScheduleScreenState extends State<ScheduleScreen>
                                           }).toList(),
                                           onChanged: _onYearChanged,
                                         ),
-                                      ),
+                                      )/*CustomDropdown(
+                                        selectedItem: scheduleController
+                                            .selectedDate.value.year,
+                                        items: years,
+                                        onChanged: _onYearChanged,
+                                      )*/,
                                     ),
                                     const Positioned.fill(
                                       child: Align(
@@ -933,6 +936,8 @@ class _ScheduleScreenState extends State<ScheduleScreen>
                                   onTap: () {
                                     scheduleController.sessionId.value =
                                         eventData.sessionId ?? "";
+                                    scheduleController.eventId.value =
+                                        eventData.eventId ?? "";
                                     scheduleController.positionId.value =
                                         eventData.id ?? "";
                                     Get.toNamed(Routes.scheduleDetailScreen);
@@ -1013,41 +1018,46 @@ class _ScheduleScreenState extends State<ScheduleScreen>
 
       dayWidgets.add(
         Container(
-          height: 6.h,
+          height: 4.h,
           decoration: BoxDecoration(
             border: Border.all(color: pinkColor),
           ),
-          child: Column(
-            children: [
-              CustomText(
-                text: day.toString(),
-                textColor: whiteColor,
-                textSize: 13,
-              ),
-              Expanded(child: Container()),
-              showEye
-                  ? InkWell(
-                      onTap: () {
-                        scheduleController.dailyList2.clear();
-                        scheduleController.selectedDate2.value = DateTime(
-                            scheduleController.selectedDate2.value.year,
-                            scheduleController.selectedDate2.value.month,
-                            day);
-                        Get.toNamed(Routes.scheduleListScreen);
-                      },
-                      child: Image(
-                        image:
-                            const AssetImage("assets/images/ic_green_eye.png"),
-                        height: 2.5.h,
-                      ),
-                    )
-                  : SizedBox(
-                      height: 2.5.h,
-                    ),
-              SizedBox(
-                height: 1.5.h,
-              )
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                CustomText(
+                  text: day.toString(),
+                  textColor: whiteColor,
+                  textSize: 13,
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(
+                  height: 2.h,
+                ),
+                showEye
+                    ? InkWell(
+                  onTap: () {
+                    scheduleController.dailyList2.clear();
+                    scheduleController.selectedDate2.value = DateTime(
+                        scheduleController.selectedDate2.value.year,
+                        scheduleController.selectedDate2.value.month,
+                        day);
+                    Get.toNamed(Routes.scheduleListScreen);
+                  },
+                  child: Image(
+                    image:
+                    const AssetImage("assets/images/ic_green_eye.png"),
+                    height: 2.5.h,
+                  ),
+                )
+                    : SizedBox(
+                  height: 2.5.h,
+                ),
+                SizedBox(
+                  height: 1.5.h,
+                )
+              ],
+            ),
           ),
         ),
       );

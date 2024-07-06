@@ -17,6 +17,7 @@ import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../widgets/custom_storke_btn.dart';
 import '../../../widgets/custom_text_field.dart';
@@ -678,7 +679,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                       children: [
                                                         CustomText(
                                                           text:
-                                                              model.eventVenue ??
+                                                              model.eventLocation ??
                                                                   '',
                                                           textColor: whiteColor,
                                                           textAlign:
@@ -700,44 +701,80 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                             6),
                                                     child: SizedBox(
                                                         height: 12.h,
-                                                        child: GoogleMap(
-                                                          zoomControlsEnabled:
-                                                              false,
-                                                          scrollGesturesEnabled:
-                                                              false,
-                                                          markers: {
-                                                            Marker(
-                                                              markerId:
-                                                                  const MarkerId(
-                                                                      'initial_marker'),
-                                                              position: LatLng(
+                                                        child: GestureDetector(
+                                                          onTap: () {
+                                                            MapUtils.openMap(model.lat??
+                                                                "37.7749",
+                                                                model
+                                                                    .long ??
+                                                                    "-122.4194");
+                                                          },
+                                                          child: /*GoogleMap(
+                                                            zoomControlsEnabled:
+                                                            false,
+                                                            scrollGesturesEnabled:
+                                                            false,
+                                                            markers: {
+                                                              Marker(
+                                                                markerId:
+                                                                const MarkerId(
+                                                                    'initial_marker'),
+                                                                position: LatLng(
+                                                                    double.parse(model
+                                                                        .lat ??
+                                                                        "37.7749"),
+                                                                    double.parse(model
+                                                                        .long ??
+                                                                        "-122.4194")),
+                                                                infoWindow:
+                                                                InfoWindow(
+                                                                  title: model
+                                                                      .eventLocation ??
+                                                                      "",
+                                                                  snippet: '',
+                                                                ),
+                                                              )
+                                                            },
+                                                             onMapCreated:
+                                                          _onMapCreated,
+                                                            initialCameraPosition:
+                                                            CameraPosition(
+                                                              target: LatLng(
                                                                   double.parse(model
-                                                                          .lat ??
+                                                                      .lat ??
                                                                       "37.7749"),
                                                                   double.parse(model
-                                                                          .long ??
+                                                                      .long ??
                                                                       "-122.4194")),
-                                                              infoWindow:
-                                                                  InfoWindow(
-                                                                title: model
-                                                                        .location ??
-                                                                    "",
-                                                                snippet: '',
+                                                              zoom: 14.0,
+                                                            ),
+                                                          )*/ Center(
+                                                            child: Container(
+                                                              height: 120,
+                                                              width: 300, // Adjust width as needed
+                                                              color: Colors.white,
+                                                              child: Stack(
+                                                                children: [
+                                                                  Positioned(
+                                                                    bottom: 8,
+                                                                    left: 8,
+                                                                    child: RichText(
+                                                                      text: const TextSpan(
+                                                                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                                                                        children: [
+                                                                          TextSpan(text: 'G', style: TextStyle(color: Colors.blue)),
+                                                                          TextSpan(text: 'o', style: TextStyle(color: Colors.red)),
+                                                                          TextSpan(text: 'o', style: TextStyle(color: Colors.yellow)),
+                                                                          TextSpan(text: 'g', style: TextStyle(color: Colors.blue)),
+                                                                          TextSpan(text: 'l', style: TextStyle(color: Colors.green)),
+                                                                          TextSpan(text: 'e', style: TextStyle(color: Colors.red)),
+                                                                        ],
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ],
                                                               ),
-                                                            )
-                                                          },
-                                                          onMapCreated:
-                                                              _onMapCreated,
-                                                          initialCameraPosition:
-                                                              CameraPosition(
-                                                            target: LatLng(
-                                                                double.parse(model
-                                                                        .lat ??
-                                                                    "37.7749"),
-                                                                double.parse(model
-                                                                        .long ??
-                                                                    "-122.4194")),
-                                                            zoom: 14.0,
+                                                            ),
                                                           ),
                                                         )),
                                                   ))
@@ -800,7 +837,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                 padding:
                                                     const EdgeInsets.symmetric(
                                                         horizontal: 15,
-                                                        vertical: 15),
+                                                        vertical: 8),
                                                 margin: const EdgeInsets.only(
                                                     bottom: 10),
                                                 decoration: BoxDecoration(
@@ -821,15 +858,15 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                   children: [
                                                     CustomText(
                                                       text:
-                                                          model.eventName ?? '',
+                                                          model.description ?? '',
                                                       textColor: whiteColor,
                                                       fontWeight:
-                                                          FontWeight.w300,
+                                                          FontWeight.w400,
                                                       textSize: 10,
                                                     ),
+                                                    const SizedBox(height: 2),
                                                     CustomText(
-                                                      text: model.description ??
-                                                          "",
+                                                      text: '${model.description ?? ''} by ${model.actionByUserName ?? ''}',
                                                       textColor: whiteColor,
                                                       fontWeight:
                                                           FontWeight.w300,
@@ -840,7 +877,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                     ),
                                                     Row(
                                                       children: [
-                                                        CustomText(
+                                                       /* CustomText(
                                                           text:
                                                               model.userName ??
                                                                   '',
@@ -848,6 +885,15 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                           fontWeight:
                                                               FontWeight.w300,
                                                           textSize: 8,
+                                                        ),*/
+                                                        CustomText(
+                                                          text:
+                                                          model.actionByUserName ??
+                                                              '',
+                                                          textColor: greenColor,
+                                                          fontWeight:
+                                                          FontWeight.w300,
+                                                          textSize: 10,
                                                         ),
                                                         Expanded(
                                                           child: Row(
@@ -994,5 +1040,23 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
         ),
       ),
     );
+  }
+
+}
+
+class MapUtils {
+  static Future<void> openMap(String latitude, String longitude) async {
+    if (latitude == "37.7749" || longitude == "-122.4194") {
+      CustomWidgets.successSnackBar(
+          content: "Location coordinates not found.");
+      return;
+    }
+    String googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=$latitude,$longitude";
+
+    if (await canLaunch(googleMapsUrl)) {
+      await launch(googleMapsUrl);
+    } else {
+      throw 'Could not open the map.';
+    }
   }
 }

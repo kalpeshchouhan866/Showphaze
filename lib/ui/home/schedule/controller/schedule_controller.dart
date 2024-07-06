@@ -33,10 +33,12 @@ class ScheduleController extends GetxController {
   var weekDaysListWithData = <Map<String, dynamic>>[].obs;
 
   var positionDataList = <PositionDataModel>[].obs;
+  var positionData = <PositionDataModel>[].obs;
 
   var eventLogsList = <EventLogsModel>[].obs;
 
   var sessionId = "".obs;
+  var eventId = "".obs;
   var positionId = "".obs;
   var scheduleDetailModel = ScheduleDetailModel().obs;
   var sowDetailModel = SowDetailModel().obs;
@@ -169,7 +171,7 @@ class ScheduleController extends GetxController {
   }
 
   hitGetEventLogsApi() async {
-    await DioClient().get(ApiUrls.getTenLatestLogsContractor).then((value) {
+    await DioClient().get("${ApiUrls.getTenLatestLogsContractor}?eventId=${eventId.value}").then((value) {
       isLoading.value = false;
       if (value != null) {
         var response = ListResponse<EventLogsModel>.fromJson(
@@ -185,7 +187,7 @@ class ScheduleController extends GetxController {
     CustomWidgets.showLoader();
     await DioClient()
         .get(
-            "${ApiUrls.getEventContractorDetailsForSow}?sessionId=${sessionId.value}&contractorId=${userModel.id ?? ""}")
+            "${ApiUrls.getEventContractorDetailsForSow}?eventId=${eventId.value}&contractorId=${userModel.id ?? ""}")
         .then((value) {
       Get.back();
       if (value != null) {
@@ -193,12 +195,9 @@ class ScheduleController extends GetxController {
             value.data, (json) => SowDetailModel.fromJson(json));
         sowDetailModel.value = response.data ?? SowDetailModel();
         positionDataList.clear();
-        for (PositionData positionData
+        for (PositionDataModel positionData
             in (sowDetailModel.value.positionData ?? [])) {
-          for (PositionDataModel positionDataModel
-              in (positionData.positionData ?? [])) {
-            positionDataList.add(positionDataModel);
-          }
+          positionDataList.add(positionData);
         }
 
         Get.toNamed(Routes.scheduleSowScreen);
@@ -212,22 +211,18 @@ class ScheduleController extends GetxController {
     CustomWidgets.showLoader();
     await DioClient()
         .get(
-            "${ApiUrls.getEventContractorDetailsForPo}?sessionId=${sessionId.value}&contractorId=${userModel.id ?? ""}")
+            "${ApiUrls.getEventContractorDetailsForPo}?eventId=${eventId.value}&contractorId=${userModel.id ?? ""}")
         .then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<SowDetailModel>.fromJson(
             value.data, (json) => SowDetailModel.fromJson(json));
         sowDetailModel.value = response.data ?? SowDetailModel();
-        positionDataList.clear();
-        for (PositionData positionData
-            in (sowDetailModel.value.positionData ?? [])) {
-          for (PositionDataModel positionDataModel
-              in (positionData.positionData ?? [])) {
-            positionDataList.add(positionDataModel);
-          }
+        positionData.clear();
+        for (PositionDataModel positionDatas
+        in (sowDetailModel.value.positionData ?? [])) {
+          positionData.add(positionDatas);
         }
-
         Get.toNamed(Routes.scheduleSowScreen);
       }
     });

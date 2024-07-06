@@ -1,14 +1,14 @@
 class SowDetailModel {
   ContractorDetails? contractorDetails;
   EventDetails? eventDetails;
-  SessionDetails? sessionDetails;
-  List<PositionData>? positionData;
+  //SessionDetails? sessionDetails;
+  List<PositionDataModel>? positionData;
   String? clientName;
 
   SowDetailModel(
       {this.contractorDetails,
         this.eventDetails,
-        this.sessionDetails,
+        //this.sessionDetails,
         this.positionData,
         this.clientName});
 
@@ -19,13 +19,13 @@ class SowDetailModel {
     eventDetails = json['eventDetails'] != null
         ? EventDetails.fromJson(json['eventDetails'])
         : null;
-    sessionDetails = json['sessionDetails'] != null
+   /* sessionDetails = json['sessionDetails'] != null
         ? SessionDetails.fromJson(json['sessionDetails'])
-        : null;
-    if (json['positionData'] != null) {
-      positionData = <PositionData>[];
-      json['positionData'].forEach((v) {
-        positionData!.add(PositionData.fromJson(v));
+        : null;*/
+    if (json['positions'] != null) {
+      positionData = <PositionDataModel>[];
+      json['positions'].forEach((v) {
+        positionData!.add(PositionDataModel.fromJson(v));
       });
     }
     clientName = json['clientName'];
@@ -39,9 +39,9 @@ class SowDetailModel {
     if (eventDetails != null) {
       data['eventDetails'] = eventDetails!.toJson();
     }
-    if (sessionDetails != null) {
+   /* if (sessionDetails != null) {
       data['sessionDetails'] = sessionDetails!.toJson();
-    }
+    }*/
     if (positionData != null) {
       data['positionData'] = positionData!.map((v) => v.toJson()).toList();
     }
@@ -141,42 +141,6 @@ class Terms {
   }
 }
 
-class SessionDetails {
-  String? sessionName;
-  String? sessionStart;
-  String? sessionEnd;
-  String? sessionContactPoint;
-  String? sessionLocation;
-  String? mobile;
-
-  SessionDetails(
-      {this.sessionName,
-        this.sessionStart,
-        this.sessionEnd,
-        this.sessionContactPoint,
-        this.sessionLocation,
-        this.mobile});
-
-  SessionDetails.fromJson(Map<String, dynamic> json) {
-    sessionName = json['sessionName'];
-    sessionStart = json['sessionStart'];
-    sessionEnd = json['sessionEnd'];
-    sessionContactPoint = json['sessionContactPoint'];
-    sessionLocation = json['sessionLocation'];
-    mobile = json['mobile'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['sessionName'] = sessionName;
-    data['sessionStart'] = sessionStart;
-    data['sessionEnd'] = sessionEnd;
-    data['sessionContactPoint'] = sessionContactPoint;
-    data['sessionLocation'] = sessionLocation;
-    data['mobile'] = mobile;
-    return data;
-  }
-}
 
 class PositionData {
   String? positionId;
@@ -238,27 +202,60 @@ class PositionDataModel {
   int? estimateAppliedRate;
   int? updatedContractorRate;
   int? totalAmount;
+  String? sessionName;
+  String? sessionStart;
+  String? sessionEnd;
+  String? sessionContactPoint;
+  String? sessionLocation;
+  String? mobile;
+  String? actualStart;
+  String? actualEnd;
+  String? firstBreak;
+  String? afterFirstBreakIn;
+  String? secondBreak;
+  String? afterSecondBreakIn;
+  String? oT;
+  String? dT;
+  String? notes;
+  Terms? terms;
 
-  PositionDataModel(
-      {this.sId,
-        this.positionName,
-        this.startDate,
-        this.timeIn,
-        this.timeOut,
-        this.quantity,
-        this.complexity,
-        this.selectOption,
-        this.attire,
-        this.positionId,
-        this.positionDescription,
-        this.positionBrief,
-        this.equipmentRequired,
-        this.tag,
-        this.defaultRate,
-        this.contractorRate,
-        this.estimateAppliedRate,
-        this.updatedContractorRate,
-        this.totalAmount});
+  PositionDataModel({
+    this.sId,
+    this.positionName,
+    this.startDate,
+    this.timeIn,
+    this.timeOut,
+    this.quantity,
+    this.complexity,
+    this.selectOption,
+    this.attire,
+    this.positionId,
+    this.positionDescription,
+    this.positionBrief,
+    this.equipmentRequired,
+    this.tag,
+    this.defaultRate,
+    this.contractorRate,
+    this.estimateAppliedRate,
+    this.updatedContractorRate,
+    this.totalAmount,
+    this.sessionName,
+    this.sessionStart,
+    this.sessionEnd,
+    this.sessionContactPoint,
+    this.sessionLocation,
+    this.mobile,
+    this.actualStart,
+    this.actualEnd,
+    this.firstBreak,
+    this.afterFirstBreakIn,
+    this.secondBreak,
+    this.afterSecondBreakIn,
+    this.oT,
+    this.dT,
+    this.notes,
+    this.terms
+  });
 
   PositionDataModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -280,6 +277,22 @@ class PositionDataModel {
     estimateAppliedRate = json['estimateAppliedRate'];
     updatedContractorRate = json['updatedContractorRate'];
     totalAmount = json['totalAmount'];
+    sessionName = json['sessionName'];
+    sessionStart = json['sessionStart'];
+    sessionEnd = json['sessionEnd'];
+    sessionContactPoint = json['sessionContactPoint'];
+    sessionLocation = json['sessionLocation'];
+    mobile = json['mobile'];
+    actualStart = json['actualStart'];
+    actualEnd = json['actualEnd'];
+    firstBreak = json['firstBreak'];
+    afterFirstBreakIn = json['afterFirstBreakIn'];
+    secondBreak = json['secondBreak'];
+    afterSecondBreakIn = json['afterSecondBreakIn'];
+    oT = json['oT'];
+    dT = json['dT'];
+    notes = json['notes'];
+    terms = json['terms'] != null ? Terms.fromJson(json['terms']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -303,6 +316,25 @@ class PositionDataModel {
     data['estimateAppliedRate'] = estimateAppliedRate;
     data['updatedContractorRate'] = updatedContractorRate;
     data['totalAmount'] = totalAmount;
+    data['sessionName'] = sessionName;
+    data['sessionStart'] = sessionStart;
+    data['sessionEnd'] = sessionEnd;
+    data['sessionContactPoint'] = sessionContactPoint;
+    data['sessionLocation'] = sessionLocation;
+    data['mobile'] = mobile;
+    data['actualStart'] = actualStart;
+    data['actualEnd'] = actualEnd;
+    data['firstBreak'] = firstBreak;
+    data['afterFirstBreakIn'] = afterFirstBreakIn;
+    data['secondBreak'] = secondBreak;
+    data['afterSecondBreakIn'] = afterSecondBreakIn;
+    data['oT'] = oT;
+    data['dT'] = dT;
+    data['notes'] = notes;
+    if (terms != null) {
+      data['terms'] = terms!.toJson();
+    }
     return data;
   }
 }
+

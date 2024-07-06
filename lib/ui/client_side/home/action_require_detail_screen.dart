@@ -70,6 +70,14 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
               Obx(() {
                 NewRequestDetailModel model =
                     submittedEventsController.newRequestDetailModel.value;
+
+                final sessionsEstimate = model.eventData?.sessionsEstimate ?? [];
+
+                double totalEstimate = sessionsEstimate.fold(
+                    0.0, (sum, session) => sum + (session.estimateSession ?? 0.0));
+                num vatPercentage = model.eventData?.tax?.taxValue ?? 0.0;
+                double vatAmount = (totalEstimate * vatPercentage) / 100;
+                double grandTotal = totalEstimate + vatAmount;
                 return submittedEventsController.isLoading.value
                     ? CustomWidgets.showScreenLoader()
                     : Expanded(
@@ -131,7 +139,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                   Border.all(color: pinkColor),
                                               borderRadius:
                                                   BorderRadius.circular(5)),
-                                          padding: EdgeInsets.all(15),
+                                          padding: const EdgeInsets.all(15),
                                           child: Column(
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
@@ -231,7 +239,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                     color: pinkColor),
                                                 borderRadius:
                                                     BorderRadius.circular(5)),
-                                            padding: EdgeInsets.all(15),
+                                            padding: const EdgeInsets.all(15),
                                             child: Column(
                                                 crossAxisAlignment:
                                                     CrossAxisAlignment.start,
@@ -321,7 +329,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                         ListView.builder(
                                             shrinkWrap: true,
                                             physics:
-                                                NeverScrollableScrollPhysics(),
+                                                const NeverScrollableScrollPhysics(),
                                             itemCount: (model.sessionData ?? [])
                                                 .length,
                                             itemBuilder: (context, index) {
@@ -330,13 +338,15 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       [])[index];
                                               return InkWell(
                                                 onTap: () {
-                                                  // Get.toNamed(Routes
-                                                  //     .clientSessionInfoScreen);
+                                                  /*submittedEventsController
+                                                      .sessionId.value = model.sessionData?.first.sId ?? "";
+                                                  Get.toNamed(Routes
+                                                      .clientSessionInfoScreen);*/
                                                 },
                                                 child: Container(
                                                   width: double.infinity,
-                                                  padding: EdgeInsets.all(15),
-                                                  margin: EdgeInsets.only(
+                                                  padding: const EdgeInsets.all(15),
+                                                  margin: const EdgeInsets.only(
                                                       bottom: 15),
                                                   decoration: BoxDecoration(
                                                       border: Border.all(
@@ -363,7 +373,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                             width: 2.w,
                                                           ),
                                                           Image(
-                                                            image: AssetImage(
+                                                            image: const AssetImage(
                                                                 "assets/images/ic_star.png"),
                                                             height: 2.h,
                                                           ),
@@ -400,10 +410,10 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                 ),
                                               );
                                             }),
-                                        Container(
+                                       /* Container(
                                             width: double.infinity,
-                                            padding: EdgeInsets.all(10),
-                                            margin: EdgeInsets.only(bottom: 15),
+                                            padding: const EdgeInsets.all(10),
+                                            margin: const EdgeInsets.only(bottom: 15),
                                             decoration: BoxDecoration(
                                                 color: whiteColor.withAlpha(30),
                                                 borderRadius:
@@ -430,7 +440,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       ),
                                                       Expanded(
                                                         child: CustomText(
-                                                          text: "4 Hours",
+                                                          text: "${model.eventData?.terms?.halfDayHours ?? "N/A"} Hours",
                                                           textColor: whiteColor,
                                                           textAlign:
                                                               TextAlign.end,
@@ -457,7 +467,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       ),
                                                       Expanded(
                                                         child: CustomText(
-                                                          text: "4 Hours",
+                                                          text: "${model.eventData?.terms?.fullDayHours ?? "N/A"} Hours",
                                                           textColor: whiteColor,
                                                           textAlign:
                                                               TextAlign.end,
@@ -484,7 +494,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       ),
                                                       Expanded(
                                                         child: CustomText(
-                                                          text: "4 Hours",
+                                                          text: "${model.eventData?.terms?.overTimeHours ?? "N/A"} Hours",
                                                           textColor: whiteColor,
                                                           textAlign:
                                                               TextAlign.end,
@@ -496,13 +506,189 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                   Row(
                                                     children: [
                                                       Expanded(
-                                                        flex: 2,
+                                                        //flex: 2,
                                                         child: CustomText(
                                                           text:
-                                                              "Double time hours:",
+                                                              "Note: Rest of the hours will be double time hours",
                                                           textColor: whiteColor,
                                                           textAlign:
                                                               TextAlign.end,
+                                                          fontWeight: FontWeight.w500,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                      *//*SizedBox(
+                                                        width: 1.w,
+                                                      ),
+                                                      Expanded(
+                                                        child: CustomText(
+                                                          text: "4 Hours",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),*//*
+                                                    ],
+                                                  ),
+                                                ])),
+                                        Container(
+                                          width: double.infinity,
+                                          padding: const EdgeInsets.all(10),
+                                          margin: const EdgeInsets.only(bottom: 15),
+                                          decoration: BoxDecoration(
+                                              color: whiteColor.withAlpha(30),
+                                              borderRadius: BorderRadius.circular(5)),
+                                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                            ListView.builder(
+                                              shrinkWrap: true,
+                                              physics: const NeverScrollableScrollPhysics(),
+                                              itemCount: sessionsEstimate.length,
+                                              itemBuilder: (context, index) {
+                                                SessionEstimate sessionEstimateModel = sessionsEstimate[index];
+                                                return InkWell(
+                                                  onTap: () {
+                                                   // Get.toNamed(Routes.clientSessionInfoScreen);
+                                                  },
+                                                  child: Row(
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 2,
+                                                        child: CustomText(
+                                                          text: model.eventData?.eventName ?? "N/A",
+                                                          textColor: whiteColor,
+                                                          textAlign: TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        width: 1.w,
+                                                      ),
+                                                      Expanded(
+                                                        child: CustomText(
+                                                          text: "+ \$${sessionEstimateModel.estimateSession ?? "N/A"}",
+                                                          textColor: whiteColor,
+                                                          textAlign: TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                            SizedBox(
+                                              height: 1.h,
+                                            ),
+                                            Align(
+                                              alignment: Alignment.centerRight,
+                                              child: SizedBox(
+                                                  width: 30.w,
+                                                  child: const Divider()),
+                                            ),
+                                            SizedBox(
+                                              height: 1.h,
+                                            ),
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                  flex: 2,
+                                                  child: CustomText(
+                                                    text: "Total:",
+                                                    textColor: whiteColor,
+                                                    textAlign: TextAlign.end,
+                                                    textSize: 10,
+                                                  ),
+                                                ),
+                                                SizedBox(
+                                                  width: 1.w,
+                                                ),
+                                                Expanded(
+                                                  child: CustomText(
+                                                    text: "+ \$${totalEstimate.toStringAsFixed(2)}",
+                                                    textColor: whiteColor,
+                                                    textAlign: TextAlign.end,
+                                                    textSize: 10,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                  flex: 2,
+                                                  child: CustomText(
+                                                    text: "VAT ($vatPercentage%):",
+                                                    textColor: whiteColor,
+                                                    textAlign: TextAlign.end,
+                                                    textSize: 10,
+                                                  ),
+                                                ),
+                                                SizedBox(
+                                                  width: 1.w,
+                                                ),
+                                                Expanded(
+                                                  child: CustomText(
+                                                    text: "+\$ ${vatAmount.toStringAsFixed(2)}",
+                                                    textColor: whiteColor,
+                                                    textAlign: TextAlign.end,
+                                                    textSize: 10,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                            SizedBox(
+                                              height: 1.h,
+                                            ),
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                  flex: 2,
+                                                  child: CustomText(
+                                                    text: "Grand Total:",
+                                                    textColor: whiteColor,
+                                                    textAlign: TextAlign.end,
+                                                    textSize: 15,
+                                                  ),
+                                                ),
+                                                SizedBox(
+                                                  width: 1.w,
+                                                ),
+                                                Expanded(
+                                                  child: CustomText(
+                                                    text: "\$${grandTotal.toStringAsFixed(2)}",
+                                                    textColor: pinkColor,
+                                                    textAlign: TextAlign.end,
+                                                    textSize: 15,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ]),
+                                        ),*/
+
+                                        Container(
+                                            width: double.infinity,
+                                            padding: EdgeInsets.all(10),
+                                            margin: EdgeInsets.only(bottom: 15),
+                                            decoration: BoxDecoration(
+                                                color: whiteColor.withAlpha(30),
+                                                borderRadius:
+                                                BorderRadius.circular(5)),
+                                            child: Column(
+                                                crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                                children: [
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 2,
+                                                        child: CustomText(
+                                                          text:
+                                                          "Half day hours:",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                          TextAlign.end,
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -514,7 +700,88 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                           text: "4 Hours",
                                                           textColor: whiteColor,
                                                           textAlign:
-                                                              TextAlign.end,
+                                                          TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 2,
+                                                        child: CustomText(
+                                                          text:
+                                                          "Full day hours:",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                          TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        width: 1.w,
+                                                      ),
+                                                      Expanded(
+                                                        child: CustomText(
+                                                          text: "4 Hours",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                          TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 2,
+                                                        child: CustomText(
+                                                          text:
+                                                          "Overtime hours (after full day):",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                          TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        width: 1.w,
+                                                      ),
+                                                      Expanded(
+                                                        child: CustomText(
+                                                          text: "4 Hours",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                          TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 2,
+                                                        child: CustomText(
+                                                          text:
+                                                          "Double time hours:",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                          TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        width: 1.w,
+                                                      ),
+                                                      Expanded(
+                                                        child: CustomText(
+                                                          text: "4 Hours",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                          TextAlign.end,
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -528,10 +795,10 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                             decoration: BoxDecoration(
                                                 color: whiteColor.withAlpha(30),
                                                 borderRadius:
-                                                    BorderRadius.circular(5)),
+                                                BorderRadius.circular(5)),
                                             child: Column(
                                                 crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
+                                                CrossAxisAlignment.start,
                                                 children: [
                                                   Row(
                                                     children: [
@@ -539,10 +806,11 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                         flex: 2,
                                                         child: CustomText(
                                                           text:
-                                                              "Meeting Room 1 (sub total):",
+                                                          "Meeting Room 1 (sub total):",
                                                           textColor: whiteColor,
                                                           textAlign:
-                                                              TextAlign.end,
+                                                          TextAlign.end,
+
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -554,7 +822,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                           text: "+ \$20,000.00",
                                                           textColor: whiteColor,
                                                           textAlign:
-                                                              TextAlign.end,
+                                                          TextAlign.end,
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -566,10 +834,10 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                         flex: 2,
                                                         child: CustomText(
                                                           text:
-                                                              "Meeting Room 2 (sub total):",
+                                                          "Meeting Room 2 (sub total):",
                                                           textColor: whiteColor,
                                                           textAlign:
-                                                              TextAlign.end,
+                                                          TextAlign.end,
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -581,7 +849,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                           text: "+ \$20,000.00",
                                                           textColor: whiteColor,
                                                           textAlign:
-                                                              TextAlign.end,
+                                                          TextAlign.end,
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -593,10 +861,10 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                         flex: 2,
                                                         child: CustomText(
                                                           text:
-                                                              "Meeting Room 3 (sub total):",
+                                                          "Meeting Room 3 (sub total):",
                                                           textColor: whiteColor,
                                                           textAlign:
-                                                              TextAlign.end,
+                                                          TextAlign.end,
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -608,7 +876,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                           text: "+ \$20,000.00",
                                                           textColor: whiteColor,
                                                           textAlign:
-                                                              TextAlign.end,
+                                                          TextAlign.end,
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -619,7 +887,8 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                   ),
                                                   Align(
                                                     alignment:
-                                                        Alignment.centerRight,
+                                                    Alignment.centerRight,
+
                                                     child: SizedBox(
                                                         width: 30.w,
                                                         child: Divider()),
@@ -635,7 +904,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                           text: "Total:",
                                                           textColor: whiteColor,
                                                           textAlign:
-                                                              TextAlign.end,
+                                                          TextAlign.end,
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -647,7 +916,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                           text: "+ \$60,000.00",
                                                           textColor: whiteColor,
                                                           textAlign:
-                                                              TextAlign.end,
+                                                          TextAlign.end,
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -661,7 +930,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                           text: "VAT (tax):",
                                                           textColor: whiteColor,
                                                           textAlign:
-                                                              TextAlign.end,
+                                                          TextAlign.end,
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -671,10 +940,10 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       Expanded(
                                                         child: CustomText(
                                                           text:
-                                                              "+ 10%(\$ 600.00)",
+                                                          "+ 10%(\$ 600.00)",
                                                           textColor: whiteColor,
                                                           textAlign:
-                                                              TextAlign.end,
+                                                          TextAlign.end,
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -691,7 +960,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                           text: "Grand Total:",
                                                           textColor: whiteColor,
                                                           textAlign:
-                                                              TextAlign.end,
+                                                          TextAlign.end,
                                                           textSize: 15,
                                                         ),
                                                       ),
@@ -703,13 +972,13 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                           text: "\$60,600.00",
                                                           textColor: pinkColor,
                                                           textAlign:
-                                                              TextAlign.end,
+                                                          TextAlign.end,
                                                           textSize: 15,
                                                         ),
                                                       ),
                                                     ],
                                                   ),
-                                                ])),
+                                                ]))
                                       ],
                                     ),
                                   ),
@@ -735,12 +1004,12 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
         content: Container(
           width: double.infinity,
           height: 24.h,
-          margin: EdgeInsets.all(15),
+          margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Column(
             children: [
               CustomText(
@@ -788,12 +1057,12 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
         content: Container(
           width: double.infinity,
           height: 66.h,
-          margin: EdgeInsets.all(15),
+          margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

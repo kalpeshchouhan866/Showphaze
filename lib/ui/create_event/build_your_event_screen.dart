@@ -100,6 +100,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
 
   final onboardingController = Get.put(OnboardingController());
 
+  final bool isCreatingEvent = Get.arguments ?? false;
+
   @override
   void initState() {
     super.initState();
@@ -157,7 +159,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: isTab() ? 40 : 10),
                   child: Column(children: [
-                    CommonHeadingClientLogin(),
+                    CommonHeadingClientLogin(isCreatingEvent),
                     SizedBox(
                       height: 2.h,
                     ),
@@ -275,19 +277,23 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
             height: 5.h,
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: isCreatingEvent
+                ? const EdgeInsets.symmetric(horizontal: 0)
+                : const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
               children: [
-                Expanded(
-                  child: CustomButton(
-                    onTap: () {
-                      Get.back();
-                    },
-                    color: whiteColor,
-                    title: 'Back',
-                    textColor: pinkColor,
-                  ),
-                ),
+                isCreatingEvent
+                    ? const SizedBox.shrink()
+                    : Expanded(
+                        child: CustomButton(
+                          onTap: () {
+                            Get.back();
+                          },
+                          color: whiteColor,
+                          title: 'Back',
+                          textColor: pinkColor,
+                        ),
+                      ),
                 SizedBox(
                   width: 4.w,
                 ),
@@ -531,12 +537,17 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         double.parse(buildYourEventController.lat.value),
                         double.parse(buildYourEventController.long.value));
 
-                    Placemark place = p[0];
-
-                    venueCityController.text =
-                        place.locality ?? place.administrativeArea ?? "";
-                    venueStateController.text = place.administrativeArea ?? "";
-                    venueZipCodeController.text = place.postalCode ?? "";
+                    if (p.isNotEmpty) {
+                      Placemark place = p[0];
+                      venueCityController.text =
+                          place.locality ?? place.administrativeArea ?? "";
+                      if (place.country == 'Saudi Arabia') {
+                        venueCityController.text = 'Riyadh';
+                      }
+                      venueStateController.text =
+                          place.administrativeArea ?? "";
+                      venueZipCodeController.text = place.postalCode ?? "";
+                    }
                   },
                   itemClick: (Prediction prediction) async {
                     venueAddress1Controller.text = prediction.description ?? "";
@@ -1814,8 +1825,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                     ),
                     CustomDropdownButton(
                       items: const [
-                        "AV Black",
-                        "AV White",
+                        "Blacks (Shorts OK)",
+                        "Tech Blacks",
+                        "Dress Blacks",
                       ],
                       onChanged: (value) {
                         buildYourEventController.attireEdit.value = value ?? "";
@@ -1872,10 +1884,12 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
 
   hitUpdatePositionApi(PositionInfoDataModel model, String positionId,
       String positionName, int index) async {
-    if ((buildYourEventController.positionData.value.sId ?? "").isEmpty) {
+    /// On Update Time this should be not required.
+    /* if ((buildYourEventController.positionData.value.sId ?? "").isEmpty) {
+      print("Position id :: ${buildYourEventController.positionData.value.sId ?? ""}");
       CustomWidgets.errorSnackBar(content: "Please select position");
       return;
-    }
+    }*/
     if (positionStartDateEditController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please select start date");
       return;
@@ -1989,11 +2003,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                             Get.back();
                             CustomWidgets.showLoader();
                             await DioClient().patch(
-                                "${ApiUrls.deletePosition}/${buildYourEventController.sessionInfoModel.value.sId ?? ""}",
-                                {
-                                  "positionId": model.positionId ?? "",
-                                  "id": model.sId ?? ""
-                                }).then((value) async {
+                                "${ApiUrls.deletePosition}?sessionId=${buildYourEventController.sessionInfoModel.value.sId}&id=${model.sId ?? ""}",
+                                {}).then((value) async {
                               Get.back();
                               if (value != null) {
                                 buildYourEventController.positionDataList
@@ -2764,8 +2775,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               ),
               CustomDropdownButton(
                 items: const [
-                  "AV Black",
-                  "AV White",
+                  "Blacks (Shorts OK)",
+                  "Tech Blacks",
+                  "Dress Blacks",
                 ],
                 onChanged: (value) {
                   buildYourEventController.attire.value = value ?? "";
@@ -2943,7 +2955,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
   Future<void> _selectTimeEdit(BuildContext context, bool isFromIn) async {
     final TimeOfDay? pickedTime = await showTimePicker(
         context: context,
-        initialTime: selectedTime,
+        initialTime: selectedTimeEdit,
         builder: (BuildContext? context, Widget? child) {
           return MediaQuery(
             data:
@@ -3150,7 +3162,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                     ),
                                     CustomText(
                                       text:
-                                          "${model.startDate ?? ""} ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeIn ?? ""), "hh:mm a")} - ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeOut ?? ""), "hh:mm a")}",
+                                          "${model.startDate ?? ""} ${CustomWidgets.formattedStringTime((model.timeIn ?? ""))} - ${CustomWidgets.formattedStringTime((model.timeOut ?? ""))}",
                                       textColor: whiteColor,
                                       textSize: 8,
                                     )
@@ -3303,9 +3315,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                             ),
                                             CustomText(
                                               text: CustomWidgets
-                                                  .formattedStringDateTimeWithFormatIOS(
-                                                      (model.timeIn ?? ""),
-                                                      "hh:mm a"),
+                                                  .formattedStringTime(
+                                                      (model.timeIn ?? "")),
                                               textColor: whiteColor,
                                               textSize: 10,
                                               fontWeight: FontWeight.w400,
@@ -3324,9 +3335,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                             ),
                                             CustomText(
                                               text: CustomWidgets
-                                                  .formattedStringDateTimeWithFormatIOS(
-                                                      (model.timeOut ?? ""),
-                                                      "hh:mm a"),
+                                                  .formattedStringTime(
+                                                      (model.timeOut ?? "")),
                                               textColor: whiteColor,
                                               textSize: 10,
                                               fontWeight: FontWeight.w400,
@@ -3537,7 +3547,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                           ),
                                           CustomText(
                                             text:
-                                                "${model.startDate ?? ""} ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeIn ?? ""), "hh:mm a")} - ${CustomWidgets.formattedStringDateTimeWithFormatIOS((model.timeOut ?? ""), "hh:mm a")}",
+                                                "${model.startDate ?? ""} ${CustomWidgets.formattedStringTime((model.timeIn ?? ""))} - ${CustomWidgets.formattedStringTime((model.timeOut ?? ""))}",
                                             textColor: whiteColor,
                                             textSize: 8,
                                           )
@@ -3692,10 +3702,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                   ),
                                                   CustomText(
                                                     text: CustomWidgets
-                                                        .formattedStringDateTimeWithFormatIOS(
+                                                        .formattedStringTime(
                                                             (model.timeIn ??
-                                                                ""),
-                                                            "hh:mm a"),
+                                                                "")),
                                                     textColor: whiteColor,
                                                     textSize: 10,
                                                     fontWeight: FontWeight.w400,
@@ -3714,10 +3723,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                   ),
                                                   CustomText(
                                                     text: CustomWidgets
-                                                        .formattedStringDateTimeWithFormatIOS(
+                                                        .formattedStringTime(
                                                             (model.timeOut ??
-                                                                ""),
-                                                            "hh:mm a"),
+                                                                "")),
                                                     textColor: whiteColor,
                                                     textSize: 10,
                                                     fontWeight: FontWeight.w400,
@@ -4221,7 +4229,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         Expanded(
                           child: CustomButton(
                             onTap: () {
-                              pageController.jumpToPage(2);
+                              isCreatingEvent
+                                  ? Get.back()
+                                  : pageController.jumpToPage(2);
                             },
                             color: whiteColor,
                             title: 'Back',
@@ -4234,12 +4244,18 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         Expanded(
                           child: InkWell(
                             onTap: () {
-                              if(buildYourEventController.sessionsList.isEmpty){
-                                CustomWidgets.errorSnackBar(content: "Please create one session and one position.");
+                              if (buildYourEventController
+                                  .sessionsList.isEmpty) {
+                                CustomWidgets.errorSnackBar(
+                                    content:
+                                        "Please create one session and one position.");
                                 return;
                               }
-                              if(buildYourEventController.positionDataList.isEmpty){
-                                CustomWidgets.errorSnackBar(content: "Please create one session and one position.");
+                              if (buildYourEventController
+                                  .positionDataList.isEmpty) {
+                                CustomWidgets.errorSnackBar(
+                                    content:
+                                        "Please create one session and one position.");
                                 return;
                               }
                               hitSubmitEventApi();

@@ -231,9 +231,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             Expanded(
                               child: CustomText(
-                                text: onboardingController
-                                        .userModel.value.mailingAddress ??
-                                    "",
+                                text: (onboardingController
+                                    .userModel.value.mailingAddress!.isNotEmpty) ?
+                                onboardingController
+                                        .userModel.value.mailingAddress.toString()
+                                   : "N/A",
                                 textColor: whiteColor,
                                 textSize: 11,
                                 fontWeight: FontWeight.w300,
@@ -256,9 +258,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             Expanded(
                               child: CustomText(
-                                text: onboardingController
-                                        .userModel.value.companyName ??
-                                    "",
+                                text: (onboardingController
+                                    .userModel.value.companyName!.isNotEmpty) ?
+                                onboardingController
+                                        .userModel.value.companyName.toString()
+                                    : "N/A",
                                 textColor: whiteColor,
                                 textSize: 11,
                                 fontWeight: FontWeight.w300,
@@ -281,13 +285,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             Expanded(
                               child: CustomText(
-                                text: onboardingController
-                                            .userModel.value.einNumber !=
-                                        0
-                                    ? onboardingController
-                                        .userModel.value.einNumber
-                                        .toString()
-                                    : "",
+                                text: (onboardingController.userModel.value.einNumber != null &&
+                                    onboardingController.userModel.value.einNumber != 0)
+                                    ? onboardingController.userModel.value.einNumber.toString()
+                                    : "N/A",
                                 textColor: whiteColor,
                                 textSize: 11,
                                 fontWeight: FontWeight.w300,
@@ -310,9 +311,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             Expanded(
                               child: CustomText(
-                                text: onboardingController
-                                        .userModel.value.email ??
-                                    "",
+                                text: (onboardingController
+                                    .userModel.value.email!.isNotEmpty) ?
+                                onboardingController
+                                        .userModel.value.email.toString() :
+                                    "N/A",
                                 textColor: whiteColor,
                                 textSize: 11,
                                 fontWeight: FontWeight.w300,
@@ -341,8 +344,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     ? CustomWidgets.formattedStringDate(
                                         onboardingController
                                                 .userModel.value.createdAt ??
-                                            "")
-                                    : "",
+                                            "N/A")
+                                    : "N/A",
                                 textColor: whiteColor,
                                 textSize: 11,
                                 fontWeight: FontWeight.w300,
@@ -365,9 +368,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             Expanded(
                               child: CustomText(
-                                text: onboardingController
-                                        .userModel.value.mobile ??
-                                    "",
+                                text: (onboardingController
+                                    .userModel.value.mobile!.isNotEmpty) ?
+                                onboardingController
+                                        .userModel.value.mobile.toString()
+                                    : "N/A",
                                 textColor: whiteColor,
                                 textSize: 11,
                                 fontWeight: FontWeight.w300,

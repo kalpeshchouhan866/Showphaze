@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:showphaze/network/model/get_specific_position.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
 import 'package:showphaze/widgets/custom_button.dart';
@@ -13,6 +14,7 @@ import 'package:sizer/sizer.dart';
 import '../../../../widgets/custom_dropdown.dart';
 import '../../../../widgets/custom_text_field.dart';
 import 'controller/submitted_event_controller.dart';
+import 'dart:math' as math;
 
 class ClientSessionInfoScreen extends StatefulWidget {
   const ClientSessionInfoScreen({super.key});
@@ -24,6 +26,12 @@ class ClientSessionInfoScreen extends StatefulWidget {
 
 class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
   final submittedEventsController = Get.put(SubmittedEventsController());
+
+  @override
+  void initState() {
+    submittedEventsController.hitGetSpecificEventApi();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,355 +58,190 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
               SizedBox(
                 height: 2.h,
               ),
-              Row(
+              Obx(() => Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  CustomText(
-                    text: "Event Name ",
+                  Expanded(child: CustomText(
+                    text: submittedEventsController.eventName.value,
                     textColor: whiteColor,
+                  )),
+                  SizedBox(
+                    width: 2.w,
                   ),
-                  CustomText(
-                    text: " (Session Name)",
+                  Expanded(child: CustomText(
+                    text: "(${submittedEventsController.sessionName.value})",
                     fontWeight: FontWeight.w300,
                     textColor: greenColor,
-                  )
+                  ))
                 ],
-              ),
+              ),),
               SizedBox(
                 height: 1.h,
               ),
               Expanded(
-                child: ListView.builder(
+                child: Obx(() {
+                  return ListView.builder(
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
-                    itemCount: 3,
+                    itemCount: submittedEventsController.specificPosition.length,
                     itemBuilder: (context, index) {
+                      PositionData? model = submittedEventsController.specificPosition[index];
+
                       return Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(10),
                         margin: const EdgeInsets.only(bottom: 8),
                         decoration: BoxDecoration(
-                            border: Border.all(color: whiteColor),
-                            borderRadius: BorderRadius.circular(5)),
+                          border: Border.all(color: whiteColor),
+                          borderRadius: BorderRadius.circular(5),
+                        ),
                         child: Column(
                           children: [
-                            Row(
-                              children: [
-                                Expanded(
+                            InkWell(
+                              onTap: () {
+                                bool isExpand = model.isExpand ?? false;
+                                isExpand = !isExpand;
+                                model.isExpand = isExpand;
+                                submittedEventsController.specificPosition.refresh();
+                              },
+                              child: Row(
+                                children: [
+                                  Expanded(
                                     child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    CustomText(
-                                      text: "Position Name",
-                                      textColor: whiteColor,
-                                      textSize: 10,
-                                    ),
-                                    CustomText(
-                                      text: "Jan 14, 2024 12:00 pm - 2:30 pm",
-                                      textColor: whiteColor,
-                                      textSize: 8,
-                                    )
-                                  ],
-                                )),
-                                Expanded(
-                                    child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Row(
-                                          children: [
-                                            CustomText(
-                                              text: "Complexity:: ",
-                                              textColor:
-                                                  whiteColor.withAlpha(90),
-                                              textSize: 8,
-                                            ),
-                                            CustomText(
-                                              text: "Medium",
-                                              textColor: whiteColor,
-                                              textSize: 8,
-                                            )
-                                          ],
+                                        CustomText(
+                                          text:  model.positionName ?? "N/a",
+                                          textColor: whiteColor,
+                                          textSize: 10,
                                         ),
-                                        Row(
-                                          children: [
-                                            CustomText(
-                                              text: "Attire: ",
-                                              textColor:
-                                                  whiteColor.withAlpha(90),
-                                              textSize: 8,
-                                            ),
-                                            CustomText(
-                                              text: "AV Black",
-                                              textColor: whiteColor,
-                                              textSize: 8,
-                                            )
-                                          ],
+                                        CustomText(
+                                          text: CustomWidgets.formattedStringDates(model.startDate),
+                                          textColor: whiteColor,
+                                          textSize: 8,
                                         ),
-                                        Row(
-                                          children: [
-                                            CustomText(
-                                              text: "Info: ",
-                                              textColor:
-                                                  whiteColor.withAlpha(90),
-                                              textSize: 8,
-                                            ),
-                                            CustomText(
-                                              text: "LP",
-                                              textColor: whiteColor,
-                                              textSize: 8,
-                                            )
-                                          ],
+                                        CustomText(
+                                          text:"${CustomWidgets.formattedStringTime(model.timeIn ?? "N/A")} - ${CustomWidgets.formattedStringTime(model.timeOut ?? "N/a")}",
+                                          textColor: whiteColor,
+                                          textSize: 8,
                                         ),
                                       ],
                                     ),
-                                    SizedBox(
-                                      width: 2.w,
+                                  ),
+                                  Expanded(
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: [
+                                        Column(
+                                          children: [
+                                            Row(
+                                              children: [
+                                                CustomText(
+                                                  text: "Complexity: ",
+                                                  textColor: whiteColor.withAlpha(90),
+                                                  textSize: 8,
+                                                ),
+                                                CustomText(
+                                                  text: model.complexity.capitalizeFirst ?? "",
+                                                  textColor: whiteColor,
+                                                  textSize: 8,
+                                                ),
+                                              ],
+                                            ),
+                                            Row(
+                                              children: [
+                                                CustomText(
+                                                  text: "Attire: ",
+                                                  textColor: whiteColor.withAlpha(90),
+                                                  textSize: 8,
+                                                ),
+                                                CustomText(
+                                                  text: model.attire ,
+                                                  textColor: whiteColor,
+                                                  textSize: 8,
+                                                ),
+                                              ],
+                                            ),
+                                            Row(
+                                              children: [
+                                                CustomText(
+                                                  text: "Info: ",
+                                                  textColor: whiteColor.withAlpha(90),
+                                                  textSize: 8,
+                                                ),
+                                                CustomText(
+                                                  text: model.selectOption.capitalizeFirst ?? "",
+                                                  textColor: whiteColor,
+                                                  textSize: 8,
+                                                ),
+                                              ],
+                                            ),
+
+                                          ],
+                                        ),
+                                        SizedBox(
+                                          width: 2.w,
+                                        ),
+                                        Transform.rotate(
+                                          angle: (model.isExpand ?? false) ? -80 * math.pi / 80 : 0,
+                                          child: Image(
+                                            image: const AssetImage('assets/images/ic_arrow_down.png'),
+                                            height: 3.h,
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                    Image(
-                                      image: const AssetImage(
-                                          'assets/images/ic_arrow_down.png'),
-                                      height: 3.h,
-                                    )
-                                  ],
-                                )),
-                              ],
+                                  ),
+                                ],
+                              ),
                             ),
-                            index != 0
-                                ? Container()
-                                : Column(
+                            Visibility(
+                              visible: model.isExpand ?? false,
+                              child: Column(
+                                children: [
+                                  Divider(
+                                    color: pinkColor,
+                                    height: 2.h,
+                                  ),
+                                  Row(
                                     children: [
-                                      Divider(
-                                        color: pinkColor,
-                                        height: 2.h,
-                                      ),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Row(
-                                              children: [
-                                                CustomText(
-                                                  text: "Actual Start: ",
-                                                  textColor: whiteColor,
-                                                  textSize: 10,
+                                      Expanded(
+                                        child: RichText(
+                                          text: TextSpan(
+                                            children: [
+                                              const TextSpan(
+                                                text: 'Comments: ',
+                                                style: TextStyle(
+                                                  color: pinkColor,
+                                                  fontSize: 10,
                                                   fontWeight: FontWeight.w400,
                                                 ),
-                                                CustomText(
-                                                  text: " hh : mm : aa",
-                                                  textColor: pinkColor,
-                                                  textSize: 10,
+                                              ),
+                                              TextSpan(
+                                                text: model.positionDescription ?? "N/A",
+                                                style: const TextStyle(
+                                                  color: whiteColor, // Set white color for the rest of the text
+                                                  fontSize: 10,
                                                   fontWeight: FontWeight.w400,
                                                 ),
-                                              ],
-                                            ),
+                                              ),
+                                            ],
                                           ),
-                                          Expanded(
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.end,
-                                              children: [
-                                                CustomText(
-                                                  text: "Actual End: ",
-                                                  textColor: whiteColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                                CustomText(
-                                                  text: " hh : mm : aa",
-                                                  textColor: pinkColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      Divider(
-                                        color: pinkColor,
-                                        height: 2.h,
-                                      ),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Row(
-                                              children: [
-                                                CustomText(
-                                                  text: "OT: ",
-                                                  textColor: pinkColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                                CustomText(
-                                                  text: " hh : mm : aa",
-                                                  textColor: whiteColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Row(
-                                              children: [
-                                                CustomText(
-                                                  text: "DT: ",
-                                                  textColor: pinkColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                                CustomText(
-                                                  text: " hh : mm : aa",
-                                                  textColor: whiteColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Row(
-                                              children: [
-                                                CustomText(
-                                                  text: "Meal Penalty: ",
-                                                  textColor: pinkColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                                CustomText(
-                                                  text: " No",
-                                                  textColor: whiteColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      Divider(
-                                        color: pinkColor,
-                                        height: 2.h,
-                                      ),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Row(
-                                              children: [
-                                                CustomText(
-                                                  text: "1st Break:: ",
-                                                  textColor: pinkColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                                CustomText(
-                                                  text: " hh : mm : aa",
-                                                  textColor: whiteColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Row(
-                                              children: [
-                                                CustomText(
-                                                  text: "In: ",
-                                                  textColor: pinkColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                                CustomText(
-                                                  text: " hh : mm : aa",
-                                                  textColor: whiteColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      Divider(
-                                        color: pinkColor,
-                                        height: 2.h,
-                                      ),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Row(
-                                              children: [
-                                                CustomText(
-                                                  text: "2nd Break:: ",
-                                                  textColor: pinkColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                                CustomText(
-                                                  text: " hh : mm : aa",
-                                                  textColor: whiteColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Row(
-                                              children: [
-                                                CustomText(
-                                                  text: "In: ",
-                                                  textColor: pinkColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                                CustomText(
-                                                  text: " hh : mm : aa",
-                                                  textColor: whiteColor,
-                                                  textSize: 10,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      Divider(
-                                        color: pinkColor,
-                                        height: 2.h,
-                                      ),
-                                      Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          CustomText(
-                                            text: "Notes: ",
-                                            textColor: whiteColor,
-                                            textSize: 10,
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                          Expanded(
-                                            child: CustomText(
-                                              text:
-                                                  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sed libero sit amet urna hendrerit sollicitudin.",
-                                              textColor: whiteColor,
-                                              textSize: 9,
-                                              fontWeight: FontWeight.w400,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      SizedBox(
-                                        height: 1.h,
+                                          maxLines: 5,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
                                       ),
                                     ],
                                   )
+                                ],
+                              ),
+                            ),
                           ],
                         ),
                       );
-                    }),
+                    },
+                  );
+                }),
               ),
               SizedBox(
                 height: 2.h,
@@ -426,12 +269,12 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
         content: Container(
           width: double.infinity,
           height: 85.h,
-          margin: EdgeInsets.all(15),
+          margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Center(
             child: SingleChildScrollView(
               child: Column(

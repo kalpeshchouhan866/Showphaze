@@ -304,6 +304,8 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
                                   onTap: () {
                                     scheduleController.sessionId.value =
                                         eventData.sessionId ?? "";
+                                    scheduleController.eventId.value =
+                                        eventData.eventId ?? "";
                                     scheduleController.positionId.value =
                                         eventData.id ?? "";
                                     Get.toNamed(Routes.scheduleDetailScreen);

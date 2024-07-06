@@ -84,13 +84,14 @@ class _SplashScreenState extends State<SplashScreen> {
       } else {
         Get.offAllNamed(Routes.loginOptionScreen);
       }
-      _showMyDialog();
+     // _showMyDialog();
     });
+    /// raffle commit for now
     // call function every 10 seconds
-    Timer.periodic(const Duration(seconds: 180), (timer) {
+   /* Timer.periodic(const Duration(seconds: 180), (timer) {
       // log("Pop up called");
       _showMyDialog();
-    });
+    });*/
   }
 
   @override
@@ -105,8 +106,8 @@ class _SplashScreenState extends State<SplashScreen> {
           code: 'en',
         ),
         languageCode: 'en',
-        // debugDisplayAlways: true,
-        debugLogging: true,
+        //debugDisplayAlways: true,
+        debugLogging: false,
       ),
       child: Scaffold(
         // appBar: CustomWidgets.noAppBar(),
@@ -131,7 +132,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     height: 15.h,
                   ),
                   CustomText(
-                    text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                    text: "PROFESSIONAL CREWS FOR PRODUCTIONS AND EVENTS",
                     fontWeight: FontWeight.w500,
                     textAlign: TextAlign.center,
                     textColor: whiteColor,
@@ -145,8 +146,8 @@ class _SplashScreenState extends State<SplashScreen> {
       ),
     );
   }
-
-  Future<void> _showMyDialog() async {
+/// raffle Widget commit for now
+/*  Future<void> _showMyDialog() async {
     // get local promotion data
     PromotionDataModel promotionDataModel =
         Get.find<Storage>().restorePromotionData();
@@ -334,13 +335,15 @@ class _SplashScreenState extends State<SplashScreen> {
                           dontShowAgain = v ?? false;
                         });
                       }),
-                  CustomText(
-                    text: "Don't show this pop up again!",
-                    style: const TextStyle(
-                      color: pinkColor,
-                      fontSize: 16,
+                  Expanded(
+                    child: CustomText(
+                      text: "Don't show this pop up again!",
+                      style: const TextStyle(
+                        color: pinkColor,
+                        fontSize: 16,
+                      ),
                     ),
-                  ),
+                  )
                 ],
               ),
               const SizedBox(
@@ -382,5 +385,5 @@ class _SplashScreenState extends State<SplashScreen> {
         );
       }),
     );
-  }
+  }*/
 }

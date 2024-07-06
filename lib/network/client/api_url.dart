@@ -8,9 +8,9 @@ class ApiUrls {
   // DEV Url
   // static String devUrl = 'http://3.99.73.60:8000/mobile';
 
-  static String baseUrlV2 = '$devUrl/api/v2/';
+  static String baseUrlV2 = '$liveUrl/api/v2/';
 
-  static String baseUrlV1 = '$devUrl/api/v1/';
+  static String baseUrlV1 = '$liveUrl/api/v1/';
 
   static String signInContractor = '${baseUrlV2}signinContractor';
 
@@ -42,7 +42,7 @@ class ApiUrls {
   static String generateOTPForgotPassword =
       '${baseUrlV2}generateOTPForgotPassword';
 
-      static String resendOtp = '${baseUrlV1}resendOtp';
+  static String resendOtp = '${baseUrlV1}resendOtp';
 
   static String otpVerification = '${baseUrlV2}OtpVerification';
 
@@ -114,9 +114,12 @@ class ApiUrls {
   ///client urls Api
   static String login = '${baseUrlV1}login';
   static String getNewEventsForClients = '${baseUrlV1}getNewEventsForClients';
+  static String getSpecificSessionPositions = '${baseUrlV1}Get_Specific_Session_Positions';
   static String getAllEventsEstimate = '${baseUrlV1}getAllEventsEstimate';
   static String getApprovedEventsOfSpecificClient = '${baseUrlV1}getApprovedEventsOfSpecificClient';
   static String getTenLogsOfSpecificUser = '${baseUrlV1}getTenLogsOfSpecificUser';
+  static String getLatestLogsOfEvent = '${baseUrlV1}getLatestLogsOfEvent';
+  static String getAllEventsOfClient = '${baseUrlV1}getAllEventsOfClient';
   static String getEventInformation = '${baseUrlV1}getEventInformation';
 
   // Raffle Api
