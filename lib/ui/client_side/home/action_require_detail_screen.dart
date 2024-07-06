@@ -810,6 +810,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                           textColor: whiteColor,
                                                           textAlign:
                                                           TextAlign.end,
+
                                                           textSize: 10,
                                                         ),
                                                       ),
@@ -887,6 +888,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                   Align(
                                                     alignment:
                                                     Alignment.centerRight,
+
                                                     child: SizedBox(
                                                         width: 30.w,
                                                         child: Divider()),

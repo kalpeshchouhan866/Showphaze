@@ -207,7 +207,35 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                             "",
                                                         textColor: whiteColor,
                                                         textSize: 12,
+
                                                       ),
+                                                      // Row(
+                                                      //   children: [
+                                                      //     InkWell(
+                                                      //       onTap: () {
+                                                      //         _showEditDialog();
+                                                      //       },
+                                                      //       child: Image(
+                                                      //         image: AssetImage(
+                                                      //             "assets/images/ic_edit_admin.png"),
+                                                      //         height: 4.25.h,
+                                                      //       ),
+                                                      //     ),
+                                                      //     SizedBox(
+                                                      //       width: 4.w,
+                                                      //     ),
+                                                      //     InkWell(
+                                                      //       onTap: () {
+                                                      //         _showDialog();
+                                                      //       },
+                                                      //       child: Image(
+                                                      //         image: AssetImage(
+                                                      //             "assets/images/ic_delete_admin.png"),
+                                                      //         height: 4.2.h,
+                                                      //       ),
+                                                      //     ),
+                                                      //   ],
+                                                      // ),
                                                     ],
                                                   ))
                                                 ],
