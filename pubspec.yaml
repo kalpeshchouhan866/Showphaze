@@ -63,6 +63,8 @@ dependencies:
   upgrader: ^10.3.0
   package_info: ^2.0.2
   dropdown_button2: ^2.3.9
+  pdf: ^3.11.0
+  share: ^2.0.4
 
 
 dev_dependencies:
