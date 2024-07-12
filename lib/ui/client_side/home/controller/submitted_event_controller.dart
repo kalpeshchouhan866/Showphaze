@@ -230,7 +230,6 @@ class SubmittedEventsController extends GetxController {
 
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
-
     await DioClient()
         .get("${ApiUrls.getEventInformation}/${eventIds.toString()}")
         .then((value) {
