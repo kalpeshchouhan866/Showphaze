@@ -33,46 +33,47 @@ class EventInfoModel {
   String? updatedAt;
   int? iV;
 
-  EventInfoModel(
-      {this.contactInformationId,
-        this.sessionId,
-        this.assignedCoordinatorId,
-        this.assignedContractorId,
-        this.eventName,
-        this.eventStart,
-        this.eventEnd,
-        this.venue,
-        this.poNumber,
-        this.venueAddressLine1,
-        this.venueAddressLine2,
-        this.venueCity,
-        this.venueState,
-        this.venueZipCode,
-        this.approved,
-        this.isRejected,
-        this.clientApproved,
-        this.submitted,
-        this.isDeleted,
-        this.isEstimateGenerated,
-        this.isEventEditedAfterEstimate,
-        this.newEstimateRequestValue,
-        this.isNewEstimateRequest,
-        this.showContractorInitials,
-        this.markEventComplete,
-        this.eventTimezone,
-        this.jobNumber,
-        this.sId,
-        this.estimate,
-        this.estimateChat,
-        this.createdAt,
-        this.updatedAt,
-        this.iV});
+  EventInfoModel({
+    this.contactInformationId,
+    this.sessionId,
+    this.assignedCoordinatorId,
+    this.assignedContractorId,
+    this.eventName,
+    this.eventStart,
+    this.eventEnd,
+    this.venue,
+    this.poNumber,
+    this.venueAddressLine1,
+    this.venueAddressLine2,
+    this.venueCity,
+    this.venueState,
+    this.venueZipCode,
+    this.approved,
+    this.isRejected,
+    this.clientApproved,
+    this.submitted,
+    this.isDeleted,
+    this.isEstimateGenerated,
+    this.isEventEditedAfterEstimate,
+    this.newEstimateRequestValue,
+    this.isNewEstimateRequest,
+    this.showContractorInitials,
+    this.markEventComplete,
+    this.eventTimezone,
+    this.jobNumber,
+    this.sId,
+    this.estimate,
+    this.estimateChat,
+    this.createdAt,
+    this.updatedAt,
+    this.iV,
+  });
 
   EventInfoModel.fromJson(Map<String, dynamic> json) {
     contactInformationId = json['contactInformationId'];
-    sessionId = json['sessionId'].cast<String>();
-    assignedCoordinatorId = json['assignedCoordinatorId'].cast<String>();
-    assignedContractorId = json['assignedContractorId'].cast<String>();
+    sessionId = json['sessionId'] != null ? List<String>.from(json['sessionId']) : null;
+    assignedCoordinatorId = json['assignedCoordinatorId'] != null ? List<String>.from(json['assignedCoordinatorId']) : null;
+    assignedContractorId = json['assignedContractorId'] != null ? List<String>.from(json['assignedContractorId']) : null;
     eventName = json['eventName'];
     eventStart = json['eventStart'];
     eventEnd = json['eventEnd'];
@@ -97,8 +98,8 @@ class EventInfoModel {
     eventTimezone = json['eventTimezone'];
     jobNumber = json['jobNumber'];
     sId = json['_id'];
-    estimate = json['estimate'].cast<String>();
-    estimateChat = json['estimateChat'].cast<String>();
+    estimate = json['estimate'] != null ? List<String>.from(json['estimate']) : null;
+    estimateChat = json['estimateChat'] != null ? List<String>.from(json['estimateChat']) : null;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     iV = json['__v'];
@@ -142,3 +143,4 @@ class EventInfoModel {
     return data;
   }
 }
+

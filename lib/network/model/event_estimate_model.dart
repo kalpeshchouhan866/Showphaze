@@ -37,8 +37,8 @@ class EventsEstimate {
   String? sId;
   String? contactInformationId;
   List<String>? sessionId;
-  List<int>? assignedCoordinatorId;
-  List<int>? assignedContractorId;
+  List<String>? assignedCoordinatorId;
+  List<String>? assignedContractorId;
   String? eventName;
   String? eventStart;
   String? eventEnd;
@@ -63,15 +63,15 @@ class EventsEstimate {
   String? eventTimezone;
   int? jobNumber;
   List<Estimate>? estimate;
-  List<int>? estimateChat;
+  List<EstimateChats>? estimateChat;
   String? createdAt;
   String? updatedAt;
   int? iV;
   String? userId;
-  dynamic? estimatedProfit;
-  dynamic? grandTotalEstimate;
+  dynamic estimatedProfit;
+  dynamic grandTotalEstimate;
   ContactInformation? contactInformation;
-  dynamic? clientDetail;
+  dynamic clientDetail;
 
   EventsEstimate(
       {this.terms,
@@ -120,9 +120,9 @@ class EventsEstimate {
     tax = json['tax'] != null ? new Tax.fromJson(json['tax']) : null;
     sId = json['_id'];
     contactInformationId = json['contactInformationId'];
-    sessionId = json['sessionId'].cast<String>();
-    assignedCoordinatorId = json['assignedCoordinatorId'].cast<int>();
-    assignedContractorId = json['assignedContractorId'].cast<int>();
+    sessionId = json['sessionId'] != null ? List<String>.from(json['sessionId']) : null;
+    assignedCoordinatorId = json['assignedCoordinatorId'] != null ? List<String>.from(json['assignedCoordinatorId']) : null;
+    assignedContractorId = json['assignedContractorId'] != null ? List<String>.from(json['assignedContractorId']) : null;
     eventName = json['eventName'];
     eventStart = json['eventStart'];
     eventEnd = json['eventEnd'];
@@ -152,7 +152,12 @@ class EventsEstimate {
         estimate!.add(new Estimate.fromJson(v));
       });
     }
-    estimateChat = json['estimateChat'].cast<int>();
+    if (json['estimateChat'] != null) {
+      estimateChat = <EstimateChats>[];
+      json['estimateChat'].forEach((v) {
+        estimateChat!.add(new EstimateChats.fromJson(v));
+      });
+    }
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     iV = json['__v'];
@@ -204,7 +209,9 @@ class EventsEstimate {
     if (this.estimate != null) {
       data['estimate'] = this.estimate!.map((v) => v.toJson()).toList();
     }
-    data['estimateChat'] = this.estimateChat;
+    if (this.estimateChat != null) {
+      data['estimateChat'] = this.estimateChat!.map((v) => v.toJson()).toList();
+    }
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
     data['__v'] = this.iV;
@@ -215,6 +222,43 @@ class EventsEstimate {
       data['contactInformation'] = this.contactInformation!.toJson();
     }
     data['clientDetail'] = this.clientDetail;
+    return data;
+  }
+}
+
+class EstimateChats {
+  String? comment;
+  String? name;
+  String? clientId;
+  String? sId;
+  String? createdAt;
+  String? updatedAt;
+
+  EstimateChats(
+      {this.comment,
+        this.name,
+        this.clientId,
+        this.sId,
+        this.createdAt,
+        this.updatedAt});
+
+  EstimateChats.fromJson(Map<String, dynamic> json) {
+    comment = json['comment'];
+    name = json['name'];
+    clientId = json['clientId'];
+    sId = json['_id'];
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['comment'] = this.comment;
+    data['name'] = this.name;
+    data['clientId'] = this.clientId;
+    data['_id'] = this.sId;
+    data['createdAt'] = this.createdAt;
+    data['updatedAt'] = this.updatedAt;
     return data;
   }
 }

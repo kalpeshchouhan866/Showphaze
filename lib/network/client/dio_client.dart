@@ -108,7 +108,7 @@ class DioClient {
       Response response = await _dio.get(apiUrl, options: headerOptions);
 
       return response;
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       handleError(e.response);
     } catch (error, stacktrace) {
       debugPrint("Exception occured: $error stackTrace: $stacktrace");
@@ -135,7 +135,7 @@ class DioClient {
           await _dio.put(apiUrl, data: params, options: headerOptions);
 
       return response;
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       handleError(e.response);
     } catch (error, stacktrace) {
       debugPrint("Exception occured: $error stackTrace: $stacktrace");
@@ -162,7 +162,7 @@ class DioClient {
           await _dio.patch(apiUrl, data: params, options: headerOptions);
 
       return response;
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       handleError(e.response);
     } catch (error, stacktrace) {
       debugPrint("Exception occured: $error stackTrace: $stacktrace");
@@ -194,7 +194,7 @@ class DioClient {
       await _dio.patch(apiUrl, data: params, options: headerOptions);
 
       return response;
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       handleError(e.response);
     } catch (error, stacktrace) {
       debugPrint("Exception occured: $error stackTrace: $stacktrace");
@@ -220,7 +220,7 @@ class DioClient {
           await _dio.put(apiUrl, data: params, options: headerOptions);
 
       return response;
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       handleError(e.response);
     } catch (error, stacktrace) {
       debugPrint("Exception occured: $error stackTrace: $stacktrace");
