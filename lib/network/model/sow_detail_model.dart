@@ -191,6 +191,7 @@ class PositionDataModel {
   int? quantity;
   String? complexity;
   String? selectOption;
+  String? additionalComments;
   String? attire;
   String? positionId;
   String? positionDescription;
@@ -228,6 +229,7 @@ class PositionDataModel {
     this.quantity,
     this.complexity,
     this.selectOption,
+    this.additionalComments,
     this.attire,
     this.positionId,
     this.positionDescription,
@@ -266,6 +268,7 @@ class PositionDataModel {
     quantity = json['quantity'];
     complexity = json['complexity'];
     selectOption = json['selectOption'];
+    additionalComments = json['additionalComments'];
     attire = json['attire'];
     positionId = json['positionId'];
     positionDescription = json['positionDescription'];
@@ -305,6 +308,7 @@ class PositionDataModel {
     data['quantity'] = quantity;
     data['complexity'] = complexity;
     data['selectOption'] = selectOption;
+    data['additionalComments'] = this.additionalComments;
     data['attire'] = attire;
     data['positionId'] = positionId;
     data['positionDescription'] = positionDescription;

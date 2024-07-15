@@ -10,7 +10,9 @@ class SessionInfoModel {
   String? sessionLocation;
   bool? isDeleted;
   String? sId;
+  int? positionsCount;
   List<SessionPosition>? position;
+  List<PositionInfoDataModel>? positionData;
   String? createdAt;
   String? updatedAt;
   int? iV;
@@ -25,6 +27,7 @@ class SessionInfoModel {
         this.sessionLocation,
         this.isDeleted,
         this.sId,
+        this.positionsCount,
         this.position,
         this.createdAt,
         this.updatedAt,
@@ -39,6 +42,7 @@ class SessionInfoModel {
     mobile = json['mobile'];
     sessionLocation = json['sessionLocation'];
     isDeleted = json['isDeleted'];
+    positionsCount = json['positionCount'];
     sId = json['_id'];
     if (json['position'] != null) {
       position = <SessionPosition>[];
@@ -61,6 +65,7 @@ class SessionInfoModel {
     data['mobile'] = mobile;
     data['sessionLocation'] = sessionLocation;
     data['isDeleted'] = isDeleted;
+    data['positionCount'] = this.positionsCount;
     data['_id'] = sId;
     if (position != null) {
       data['position'] = position!.map((v) => v.toJson()).toList();

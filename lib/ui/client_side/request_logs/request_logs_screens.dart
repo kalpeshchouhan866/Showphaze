@@ -43,18 +43,18 @@ class _RequestLogsScreenState extends State<RequestLogsScreen> {
               SizedBox(
                 height: 1.h,
               ),
-             /* CustomSearchableEventDropdown(
+              CustomSearchableEventDropdown(
                 items: submittedEventsController.allEventsOfClient,
                 onChanged: (value) {
                   submittedEventsController.allEventsOfClientData.value = value;
                   submittedEventsController.hitGetRequestLogsApi(value.sId);
                 },
-              ),*/
-              CustomDropdownButton(
+              ),
+              /*CustomDropdownButton(
                 items: [],
                 onChanged: (value) {},
                 selectedValue: "Event Name (Venue)",
-              ),
+              ),*/
               SizedBox(
                 height: 2.h,
               ),
@@ -71,7 +71,7 @@ class _RequestLogsScreenState extends State<RequestLogsScreen> {
                   return (submittedEventsController.requestLogsList.isEmpty)
                       ? Center(
                           child: CustomText(
-                            text: "No Data",
+                            text: "No logs",
                             textColor: whiteColor,
                           ),
                         )
