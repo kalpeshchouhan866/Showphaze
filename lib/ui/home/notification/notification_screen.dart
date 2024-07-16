@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/ui/home/notification/controller/notification_controller.dart';
+import 'package:showphaze/widgets/common_heading.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:sizer/sizer.dart';
 import 'package:swipe_refresh/swipe_refresh.dart';
@@ -13,7 +14,11 @@ import '../../../widgets/custom_text.dart';
 import '../../../widgets/custom_widgets.dart';
 
 class NotificationScreen extends StatefulWidget {
-  const NotificationScreen({super.key});
+  final bool isClient;
+  const NotificationScreen({
+    super.key,
+    this.isClient = false,
+  });
 
   @override
   State<NotificationScreen> createState() => _NotificationScreenState();
@@ -68,114 +73,124 @@ class _NotificationScreenState extends State<NotificationScreen>
   @override
   Widget build(BuildContext context) {
     bool isMobile = MediaQueryData.fromWindow(WidgetsBinding.instance.window)
-        .size
-        .shortestSide <
+            .size
+            .shortestSide <
         600;
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: Obx(() {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: Column(
-            children: [
-              Center(
-                  child: CustomText(
-                text: "Notifications".toUpperCase(),
-                textColor: greenColor,
-                fontWeight: FontWeight.w500,
-                textSize: 20,
-              )),
-              SizedBox(
-                height: 1.5.h,
-              ),
-              Container(
-                height: 5.5.h,
-                decoration: BoxDecoration(
-                    border: Border.all(color: pinkColor, width: 2),
-                    borderRadius: BorderRadius.circular(5)),
-                child: TabBar(
-                    indicatorSize: TabBarIndicatorSize.tab,
-                    labelStyle: TextStyle(
-                        fontSize: isTab() ? 8.sp : 12.sp,
-                        fontWeight: FontWeight.w500,
-                        fontFamily: "Kanit"),
-                    dividerColor: Colors.transparent,
-                    indicator: const BoxDecoration(
-                      color: pinkColor,
+      body: Column(
+        children: [
+          if (widget.isClient) SizedBox(height: 4.h),
+          if (widget.isClient) CommonHeading(),
+          Expanded(
+            child: Obx(() {
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: Column(
+                  children: [
+                    Center(
+                        child: CustomText(
+                      text: "Notifications".toUpperCase(),
+                      textColor: greenColor,
+                      fontWeight: FontWeight.w500,
+                      textSize: 20,
+                    )),
+                    SizedBox(
+                      height: 1.5.h,
                     ),
-                    labelColor: whiteColor,
-                    unselectedLabelColor: whiteColor,
-                    controller: tabController,
-                    tabs: const [
-                      Tab(
-                        text: 'All Notifications',
-                      ),
-                      Tab(
-                        text: 'Unread',
-                      ),
-                    ]),
-              ),
-              Expanded(
-                  child: TabBarView(
-                      physics: const NeverScrollableScrollPhysics(),
-                      controller: tabController,
-                      children: [
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SizedBox(
-                          height: 2.h,
-                        ),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: InkWell(
-                                onTap: () {
-                                  _selectDate(context, true);
-                                },
-                                child: CustomTextField(
-                                  controller: dateFromController,
-                                  enabled: false,
-                                  hintText: "Select Date",
-                                  heading: "Date From",
-                                  suffixIcon: "assets/images/ic_calender.png",
-                                ),
-                              ),
+                    Container(
+                      height: 5.5.h,
+                      decoration: BoxDecoration(
+                          border: Border.all(color: pinkColor, width: 2),
+                          borderRadius: BorderRadius.circular(5)),
+                      child: TabBar(
+                          indicatorSize: TabBarIndicatorSize.tab,
+                          labelStyle: TextStyle(
+                              fontSize: isTab() ? 8.sp : 12.sp,
+                              fontWeight: FontWeight.w500,
+                              fontFamily: "Kanit"),
+                          dividerColor: Colors.transparent,
+                          indicator: const BoxDecoration(
+                            color: pinkColor,
+                          ),
+                          labelColor: whiteColor,
+                          unselectedLabelColor: whiteColor,
+                          controller: tabController,
+                          tabs: const [
+                            Tab(
+                              text: 'All Notifications',
                             ),
-                            SizedBox(
-                              width: 3.w,
+                            Tab(
+                              text: 'Unread',
                             ),
-                            Expanded(
-                              child: InkWell(
-                                onTap: () {
-                                  _selectDate(context, false);
-                                },
-                                child: CustomTextField(
-                                  controller: dateToController,
-                                  enabled: false,
-                                  hintText: "Select Date",
-                                  heading: "Date To",
-                                  suffixIcon: "assets/images/ic_calender.png",
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        commonListView(
-                            notificationController.notificationList.value)
-                      ],
+                          ]),
                     ),
-                    Column(
-                      children: [
-                        commonListView(
-                            notificationController.unreadNotificationList.value)
-                      ],
-                    )
-                  ]))
-            ],
+                    Expanded(
+                        child: TabBarView(
+                            physics: const NeverScrollableScrollPhysics(),
+                            controller: tabController,
+                            children: [
+                          Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(
+                                height: 2.h,
+                              ),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        _selectDate(context, true);
+                                      },
+                                      child: CustomTextField(
+                                        controller: dateFromController,
+                                        enabled: false,
+                                        hintText: "Select Date",
+                                        heading: "Date From",
+                                        suffixIcon:
+                                            "assets/images/ic_calender.png",
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: 3.w,
+                                  ),
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        _selectDate(context, false);
+                                      },
+                                      child: CustomTextField(
+                                        controller: dateToController,
+                                        enabled: false,
+                                        hintText: "Select Date",
+                                        heading: "Date To",
+                                        suffixIcon:
+                                            "assets/images/ic_calender.png",
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              commonListView(
+                                  notificationController.notificationList.value)
+                            ],
+                          ),
+                          Column(
+                            children: [
+                              commonListView(notificationController
+                                  .unreadNotificationList.value)
+                            ],
+                          )
+                        ]))
+                  ],
+                ),
+              );
+            }),
           ),
-        );
-      }),
+        ],
+      ),
     );
   }
 
