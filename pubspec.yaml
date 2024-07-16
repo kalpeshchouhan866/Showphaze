@@ -64,6 +64,9 @@ dependencies:
   package_info: ^2.0.2
   dropdown_button2: ^2.3.9
   super_tooltip: ^2.0.7
+  pdf: ^3.11.0
+  share: ^2.0.4
+
 
 
 
