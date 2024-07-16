@@ -18,6 +18,9 @@ class PositionInfoDataModel {
   String? createdAt;
   String? updatedAt;
   bool? isExpand;
+   int? defaultRate;
+   int? contractorRate;
+   int? estimateAppliedRate;
 
   PositionInfoDataModel(
       {this.positionId,
@@ -37,7 +40,10 @@ class PositionInfoDataModel {
       // this.reportedIssues,
       this.createdAt,
       this.updatedAt,
-      this.isExpand});
+      this.isExpand,
+        this.defaultRate,
+        this.contractorRate,
+        this.estimateAppliedRate,});
 
   PositionInfoDataModel.fromJson(Map<String, dynamic> json) {
     positionId = json['positionId'];
@@ -62,6 +68,9 @@ class PositionInfoDataModel {
     }
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
+    defaultRate = json['defaultRate'];
+    contractorRate = json['contractorRate'];
+    estimateAppliedRate = json['estimateAppliedRate'];
   }
 
   Map<String, dynamic> toJson() {
@@ -86,6 +95,9 @@ class PositionInfoDataModel {
     // }
     data['createdAt'] = this.createdAt;
     data['updatedAt'] = this.updatedAt;
+    data['defaultRate'] = this.defaultRate;
+    data['contractorRate'] = this.contractorRate;
+    data['estimateAppliedRate'] = this.estimateAppliedRate;
     return data;
   }
 }

@@ -34,11 +34,11 @@ class CustomButton extends StatelessWidget {
       child: ElevatedButton(
         style: ButtonStyle(
             elevation:
-                MaterialStateProperty.resolveWith((states) => isElevation),
-            backgroundColor: MaterialStateColor.resolveWith((states) => color),
+                WidgetStateProperty.resolveWith((states) => isElevation),
+            backgroundColor: WidgetStateColor.resolveWith((states) => color),
             shadowColor:
-                MaterialStateColor.resolveWith((states) => shadowColor),
-            shape: MaterialStateProperty.resolveWith(
+                WidgetStateColor.resolveWith((states) => shadowColor),
+            shape: WidgetStateProperty.resolveWith(
               (states) => RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(6),
                   side: BorderSide(color: isStrokeBtn ? appColor : color)),

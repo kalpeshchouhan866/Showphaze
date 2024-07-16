@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:showphaze/network/model/positions_model.dart';
 import 'package:showphaze/network/model/reported_issue_model.dart';
 import 'package:showphaze/network/model/user_model.dart';
+import 'package:showphaze/network/notifications_services.dart';
 import 'package:showphaze/storage/get_storage.dart';
 
 import '../../../network/client/api_url.dart';
@@ -118,5 +119,18 @@ class OnboardingController extends GetxController {
       }
     }
     return "";
+  }
+
+  logOutApi() async {
+    UserModel userModel = Get.find<Storage>().restoreUserData();
+    String deviceToken = await NotificationServices().getDeviceToken();
+    var formData = {"email": userModel.email, "deviceToken": deviceToken};
+    CustomWidgets.showLoader();
+    await DioClient().post(ApiUrls.logout, formData).then((value) {
+      Get.back();
+      if (value != null) {
+        if (value.data["status"] == 200) {}
+      }
+    });
   }
 }

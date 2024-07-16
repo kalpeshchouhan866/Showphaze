@@ -62,7 +62,7 @@ class _MapScreenState extends State<MapScreen> {
   Widget _searchLocation() {
     return GooglePlaceAutoCompleteTextField(
         textEditingController: searchController,
-        googleAPIKey: "AIzaSyDcp9HdFHDzO3w2Ds1iwAa8ZldUOrrmURI",
+        googleAPIKey: "AIzaSyAPQhuPckap8IecTrmVKovVLvOU_KIEU2I",
         inputDecoration: const InputDecoration(
           border: InputBorder.none,
           hintText: "Enter your venue location...",

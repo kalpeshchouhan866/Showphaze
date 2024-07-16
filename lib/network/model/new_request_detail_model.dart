@@ -52,11 +52,12 @@ class EventData {
   String? eventStart;
   String? eventEnd;
   String? eventVenue;
+  String? location;
   List<SessionEstimate>? sessionsEstimate;
   Terms? terms;
   Tax? tax;
-  int? estimatedProfit;
-  int? estimateGrandTotal;
+  dynamic estimatedProfit;
+  dynamic  estimateGrandTotal;
   bool? approved;
   bool? clientApproved;
   bool? isRejected;
@@ -67,6 +68,7 @@ class EventData {
     this.eventStart,
     this.eventEnd,
     this.eventVenue,
+    this.location,
     this.sessionsEstimate,
     this.terms,
     this.tax,
@@ -82,6 +84,7 @@ class EventData {
     eventName = json['eventName'];
     eventStart = json['eventStart'];
     eventEnd = json['eventEnd'];
+    location = json['location'];
     eventVenue = json['eventVenue'];
     if (json['sessionsEstimate'] != null) {
       sessionsEstimate = <SessionEstimate>[];
@@ -105,6 +108,7 @@ class EventData {
     data['eventStart'] = this.eventStart;
     data['eventEnd'] = this.eventEnd;
     data['eventVenue'] = this.eventVenue;
+    data['location'] = this.location;
     if (this.sessionsEstimate != null) {
       data['sessionsEstimate'] =
           this.sessionsEstimate!.map((v) => v.toJson()).toList();
