@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:get/get.dart';
 import 'package:sizer/sizer.dart';
@@ -18,6 +19,14 @@ class ThankYouScreen extends StatefulWidget {
 
 class _ThankYouScreenState extends State<ThankYouScreen> {
   final onboardingController = Get.put(OnboardingController());
+
+  var isCreatingEvent;
+
+  @override
+  void initState() {
+    isCreatingEvent = Get.arguments;
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -205,14 +214,15 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                         onTap: () {
                           if ((onboardingController.userModel.value.name ?? "")
                               .isNotEmpty) {
+                            Get.find<Storage>().clearCreateEventInfo();
                             Get.offAllNamed(Routes.clientMainScreen);
                           } else {
-                            Get.back();
+                            Get.offAllNamed(Routes.clientMainScreen);
                           }
                         },
                         color: whiteColor,
-                        title: 'Back Home',
-                        textColor: pinkColor,
+                        title: isCreatingEvent ? 'All Event' : 'Back Home',
+                        textColor:  pinkColor,
                       ),
                     ),
                     SizedBox(
@@ -238,7 +248,7 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                               Positioned.fill(
                                 child: Center(
                                   child: CustomText(
-                                    text: "Create New Event",
+                                    text: isCreatingEvent ? 'Build New Event' :"Create New Event",
                                     textColor: whiteColor,
                                     textSize: 12,
                                     fontWeight: FontWeight.w400,

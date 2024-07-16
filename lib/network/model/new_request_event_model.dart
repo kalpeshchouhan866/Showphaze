@@ -110,9 +110,9 @@ class Events {
   Events.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
     contactInformationId = json['contactInformationId'];
-    sessionId = json['sessionId'].cast<String>();
-    assignedCoordinatorId = json['assignedCoordinatorId'].cast<String>();
-    assignedContractorId = json['assignedContractorId'].cast<String>();
+    sessionId = json['sessionId'] != null ? List<String>.from(json['sessionId']) : null;
+    assignedCoordinatorId = json['assignedCoordinatorId'] != null ? List<String>.from(json['assignedCoordinatorId']) : null;
+    assignedContractorId = json['assignedContractorId'] != null ? List<String>.from(json['assignedContractorId']) : null;
     eventName = json['eventName'];
     eventStart = json['eventStart'];
     eventEnd = json['eventEnd'];
@@ -136,8 +136,8 @@ class Events {
     markEventComplete = json['markEventComplete'];
     eventTimezone = json['eventTimezone'];
     jobNumber = json['jobNumber'];
-    estimate = json['estimate'].cast<String>();
-    estimateChat = json['estimateChat'].cast<String>();
+    estimate = json['estimate'] != null ? List<String>.from(json['estimate']) : null;
+    estimateChat = json['estimateChat'] != null ? List<String>.from(json['estimateChat']) : null;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     iV = json['__v'];

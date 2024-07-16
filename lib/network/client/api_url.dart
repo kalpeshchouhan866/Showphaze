@@ -8,11 +8,13 @@ class ApiUrls {
   // DEV Url
   // static String devUrl = 'http://3.99.73.60:8000/mobile';
 
-  static String baseUrlV2 = '$liveUrl/api/v2/';
+  static String baseUrlV2 = '$devUrl/api/v2/';
 
-  static String baseUrlV1 = '$liveUrl/api/v1/';
+  static String baseUrlV1 = '$devUrl/api/v1/';
 
   static String signInContractor = '${baseUrlV2}signinContractor';
+
+  static String logout = '${baseUrlV2}logOut';
 
   static String refreshTokenContractor = '${baseUrlV2}refreshTokenContractor';
 
@@ -88,6 +90,10 @@ class ApiUrls {
 
   static String uploadContentFiles = '${baseUrlV2}uploadContentFiles';
 
+  static String deleteScheduleFile = '${baseUrlV2}deleteScheduleFile';
+
+  static String deleteContentFile = '${baseUrlV2}deleteContentFile';
+
   ///Create Event
   static String addContactInformation = '${baseUrlV1}addContactInformation';
 
@@ -101,11 +107,17 @@ class ApiUrls {
 
   static String updateSessionData = '${baseUrlV1}updateSessionData';
 
+  static String getSession = '${baseUrlV1}getSession';
+
+  static String getSessionPositions = '${baseUrlV1}getSessionPositions';
+
   static String getSessionsOfSpecificEvent = '${baseUrlV1}getSessionsOfSpecificEvent';
 
   static String addPosition = '${baseUrlV1}addPosition';
 
   static String updatePosition = '${baseUrlV1}updatePosition';
+
+  static String isEventEditedAfterEstimate = '${baseUrlV1}isEventEditedAfterEstimate';
 
   static String deletePosition = '${baseUrlV1}deletePosition';
 
@@ -118,9 +130,17 @@ class ApiUrls {
   static String getAllEventsEstimate = '${baseUrlV1}getAllEventsEstimate';
   static String getApprovedEventsOfSpecificClient = '${baseUrlV1}getApprovedEventsOfSpecificClient';
   static String getTenLogsOfSpecificUser = '${baseUrlV1}getTenLogsOfSpecificUser';
+  static String getLogsOfSpecificEvent = '${baseUrlV1}getLogsOfSpecificEvent';
   static String getLatestLogsOfEvent = '${baseUrlV1}getLatestLogsOfEvent';
   static String getAllEventsOfClient = '${baseUrlV1}getAllEventsOfClient';
   static String getEventInformation = '${baseUrlV1}getEventInformation';
+  static String clientApproveEvent = '${baseUrlV1}clientApproveEvent';
+  static String getEstimateComments = '${baseUrlV1}getEstimateComments';
+  static String addEstimateComment = '${baseUrlV1}addEstimateComment';
+
+  static String updateEvent = '${baseUrlV1}updateEvent';
+
+  static String updateContactInformation = '${baseUrlV1}updateContactInformation';
 
   // Raffle Api
   static String triggerRaffleNotification = '${baseUrlV2}triggerRaffleNotification';

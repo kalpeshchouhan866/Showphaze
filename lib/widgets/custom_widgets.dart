@@ -296,9 +296,29 @@ class CustomWidgets {
     return 'Good Evening';
   }
 
+  static String formattedStringDated(String date) {
+    if (date.isEmpty) return '';
+    try {
+      // Check if the date string has a time component and adjust parsing accordingly
+      DateTime inputDate;
+      if (date.contains('T') || date.contains('Z')) {
+        inputDate = DateTime.parse(date); // ISO 8601 format with time
+      } else {
+        // Assume the date is in 'yyyy-MM-dd' format without time
+        inputDate = DateFormat('yyyy-MM-dd').parse(date);
+      }
+      var outputFormat = DateFormat('MM/dd/yyyy');
+      var outputDate = outputFormat.format(inputDate);
+      return outputDate;
+    } catch (e) {
+      print('Error parsing date: $e');
+      return ''; // or return a default value like 'Invalid Date'
+    }
+  }
+
   static String formattedStringDates(String date) {
     var inputDate = DateTime.parse(date);
-    var outputFormat = DateFormat('MMM dd, yyyy');
+    var outputFormat = DateFormat('MM/dd/yyyy');
     var outputDate = outputFormat.format(inputDate);
     return outputDate;
   }

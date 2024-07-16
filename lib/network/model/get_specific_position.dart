@@ -1,11 +1,13 @@
 class SpecificPosition {
   String? eventName;
   String? sessionName;
+  String? sessionId;
   List<PositionData>? positionData;
 
   SpecificPosition({
     this.eventName,
     this.sessionName,
+    this.sessionId,
     this.positionData,
   });
 
@@ -13,6 +15,7 @@ class SpecificPosition {
     return SpecificPosition(
       eventName: json['eventName'],
       sessionName: json['sessionName'],
+      sessionId: json['sessionId'],
       positionData: json['positionData'] != null
           ? List<PositionData>.from(json['positionData'].map((x) => PositionData.fromJson(x)))
           : [],
@@ -23,6 +26,7 @@ class SpecificPosition {
     final Map<String, dynamic> data = {
       'eventName': eventName,
       'sessionName': sessionName,
+      'sessionId': sessionId,
     };
     if (positionData != null) {
       data['positionData'] = positionData!.map((x) => x.toJson()).toList();
@@ -32,22 +36,25 @@ class SpecificPosition {
 }
 
 class PositionData {
+  String? sId;
   bool? isExpand;
-  final String positionName;
-  final String startDate;
-  final String timeIn;
-  final String timeOut;
-  final int quantity;
-  final String complexity;
-  final String selectOption;
-  final String attire;
-  final String positionId;
-  final String positionDescription;
-  final String positionBrief;
-  final List<String> equipmentRequired;
-  final List<String> tag;
-  final int defaultRate;
-  final int contractorRate;
+  final String? positionName;
+  final String? startDate;
+  final String? timeIn;
+  final String? timeOut;
+  final int? quantity;
+  final String? complexity;
+  final String? selectOption;
+  final String? attire;
+  String? additionalComments;
+  final String? positionId;
+  final String? positionDescription;
+  final String? positionBrief;
+  final List<String>? equipmentRequired;
+  final List<String>? tag;
+  final int? defaultRate;
+  final int? contractorRate;
+  final int? estimateAppliedRate;
   final String? notes;
   final String? actualStart;
   final String? actualEnd;
@@ -57,24 +64,28 @@ class PositionData {
   final String? afterSecondBreakIn;
   final String? oT;
   final String? dT;
+  final Terms terms;
 
   PositionData({
+    this.sId,
     this.isExpand,
-    required this.positionName,
-    required this.startDate,
-    required this.timeIn,
-    required this.timeOut,
-    required this.quantity,
-    required this.complexity,
-    required this.selectOption,
-    required this.attire,
-    required this.positionId,
-    required this.positionDescription,
-    required this.positionBrief,
-    required this.equipmentRequired,
-    required this.tag,
-    required this.defaultRate,
-    required this.contractorRate,
+    this.positionName,
+    this.startDate,
+    this.timeIn,
+    this.timeOut,
+    this.quantity,
+    this.complexity,
+    this.selectOption,
+    this.attire,
+    this.additionalComments,
+    this.positionId,
+    this.positionDescription,
+    this.positionBrief,
+    this.equipmentRequired,
+    this.tag,
+    this.defaultRate,
+    this.contractorRate,
+    this.estimateAppliedRate,
     this.notes,
     this.actualStart,
     this.actualEnd,
@@ -84,25 +95,31 @@ class PositionData {
     this.afterSecondBreakIn,
     this.oT,
     this.dT,
+    required this.terms,
   });
 
   factory PositionData.fromJson(Map<String, dynamic> json) {
     return PositionData(
+      sId : json['id'],
       positionName: json['positionName'],
       startDate: json['startDate'],
       timeIn: json['timeIn'],
       timeOut: json['timeOut'],
-      quantity: json['quantity'],
+      quantity: json['quantity'] != null ? json['quantity'] : 0,  // Default value for null
       complexity: json['complexity'],
       selectOption: json['selectOption'],
       attire: json['attire'],
+      additionalComments : json['additionalComments'],
       positionId: json['positionId'],
       positionDescription: json['positionDescription'],
       positionBrief: json['positionBrief'],
-      equipmentRequired: List<String>.from(json['equipmentRequired']),
-      tag: List<String>.from(json['tag']),
-      defaultRate: json['defaultRate'],
-      contractorRate: json['contractorRate'],
+      equipmentRequired: json['equipmentRequired'] != null
+          ? List<String>.from(json['equipmentRequired'])
+          : [],  // Default to empty list if null
+      tag: json['tag'] != null ? List<String>.from(json['tag']) : [],
+      defaultRate: json['defaultRate'] != null ? json['defaultRate'] : 0,
+      contractorRate: json['contractorRate'] != null ? json['contractorRate'] : 0,
+      estimateAppliedRate: json['estimateAppliedRate'] != null ? json['estimateAppliedRate'] : 0,
       notes: json['notes'],
       actualStart: json['actualStart'],
       actualEnd: json['actualEnd'],
@@ -112,11 +129,13 @@ class PositionData {
       afterSecondBreakIn: json['afterSecondBreakIn'],
       oT: json['oT'],
       dT: json['dT'],
+      terms: Terms.fromJson(json['terms'] ?? {}),  // Handle null terms
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
+      'id': sId,
       'positionName': positionName,
       'startDate': startDate,
       'timeIn': timeIn,
@@ -125,6 +144,7 @@ class PositionData {
       'complexity': complexity,
       'selectOption': selectOption,
       'attire': attire,
+      'additionalComments' : this.additionalComments,
       'positionId': positionId,
       'positionDescription': positionDescription,
       'positionBrief': positionBrief,
@@ -132,6 +152,7 @@ class PositionData {
       'tag': tag,
       'defaultRate': defaultRate,
       'contractorRate': contractorRate,
+      'estimateAppliedRate': estimateAppliedRate,
       'notes': notes,
       'actualStart': actualStart,
       'actualEnd': actualEnd,
@@ -141,7 +162,38 @@ class PositionData {
       'afterSecondBreakIn': afterSecondBreakIn,
       'oT': oT,
       'dT': dT,
+      'terms': terms.toJson(),
     };
   }
 }
+
+class Terms {
+  final int halfDayHours;
+  final int fullDayHours;
+  final int overTimeHours;
+
+  Terms({
+    required this.halfDayHours,
+    required this.fullDayHours,
+    required this.overTimeHours,
+  });
+
+  factory Terms.fromJson(Map<String, dynamic> json) {
+    return Terms(
+      halfDayHours: json['halfDayHours'] ?? 0,
+      fullDayHours: json['fullDayHours'] ?? 0,
+      overTimeHours: json['overTimeHours'] ?? 0,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'halfDayHours': halfDayHours,
+      'fullDayHours': fullDayHours,
+      'overTimeHours': overTimeHours,
+    };
+  }
+}
+
+
 

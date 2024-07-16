@@ -1,4 +1,3 @@
-import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,18 +9,14 @@ import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:intl/intl.dart';
 import 'package:showphaze/network/model/event_info_model.dart';
-import 'package:showphaze/network/model/opportunities_model.dart';
 import 'package:showphaze/network/model/positions_model.dart';
 import 'package:showphaze/network/model/session_info_model.dart';
 import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/ui/create_event/controller/build_your_event_controller.dart';
-import 'package:showphaze/ui/home/controller/home_controller.dart';
-import 'package:showphaze/ui/home/oppertunities/opportunities_detail_screen.dart';
 import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
-import 'package:showphaze/widgets/common_heading.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_dropdown.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
@@ -101,15 +96,117 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
   final onboardingController = Get.put(OnboardingController());
 
   final bool isCreatingEvent = Get.arguments ?? false;
+  final contactInfo = Get.find<Storage>().restoreContactInfo();
+  final eventInfo = Get.find<Storage>().restoreEventInfo();
+  final sessionInfo = Get.find<Storage>().restoreSessionInfo();
+  final positionInfo = Get.find<Storage>().restorePositionInfo();
 
   @override
   void initState() {
     super.initState();
+
+    nameController.text = contactInfo?.firstName ?? "";
+    lastNameController.text = contactInfo?.lastName ?? "";
+    emailController.text = contactInfo?.email ?? "";
+    numberController.text = contactInfo?.mobile ?? "";
+    companyController.text = contactInfo?.company ?? "";
+
+    eventNameController.text = eventInfo?.eventName ?? "";
+    startDateController.text = eventInfo?.eventStart ?? "";
+    endDateController.text = eventInfo?.eventEnd ?? "";
+    venueController.text = eventInfo?.venue ?? "";
+    poNumberController.text = eventInfo?.poNumber ?? "";
+    venueAddress1Controller.text = eventInfo?.venueAddressLine1 ?? "";
+    venueAddress2Controller.text = eventInfo?.venueAddressLine2 ?? "";
+    venueCityController.text = eventInfo?.venueCity ?? "";
+    venueStateController.text = eventInfo?.venueState ?? "";
+    venueZipCodeController.text = eventInfo?.venueZipCode ?? "";
+
+    sessionNameController.text = sessionInfo?.sessionName ?? "";
+    sessionStartDateController.text = CustomWidgets.formattedStringDated(sessionInfo?.sessionStart ?? "");
+    sessionEndDateController.text = CustomWidgets.formattedStringDated(sessionInfo?.sessionEnd ?? "");
+    sessionPointOfContact.text = sessionInfo?.sessionContactPoint ?? "";
+    sessionContactPhoneController.text = sessionInfo?.mobile ?? "";
+    sessionCheckInLocation.text = sessionInfo?.sessionLocation ?? "";
+
+    positionStartDateController.text = CustomWidgets.formattedStringDated(positionInfo?.positionData?.first.startDate ?? "");
+    timeInController.text = CustomWidgets.formattedStringTime(
+        positionInfo?.positionData?.first.timeIn ?? "");
+    timeEndController.text = CustomWidgets.formattedStringTime(
+        positionInfo?.positionData?.first.timeOut ?? "");
+    quantityController.text =
+        positionInfo?.positionData?.first.quantity.toString() ?? "";
+    attireController.text = positionInfo?.positionData?.first.attire ?? "";
+    additionalCommentController.text =
+        positionInfo?.positionData?.first.additionalComments ?? "";
+
     buildYourEventController.sessionsList.clear();
     buildYourEventController.positionDataList.clear();
     buildYourEventController.sessionIndex.value = 0;
     buildYourEventController.pageIndex.value = 0;
     onboardingController.hitGetPositionsApi();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_isSessionInfoFilled()) {
+        print('Navigating to page 2');
+        if (_isPositionInfoFilled()) {
+          print('Navigating to page 3');
+          buildYourEventController.hitGetSessionsApi(hideLoader: true);
+          buildYourEventController.sessionIndex.value = 1;
+          pageController.jumpToPage(2);
+        } else {
+          buildYourEventController.sessionIndex.value = 2;
+          pageController.jumpToPage(2);
+        }
+      } else if (_isEventInfoFilled()) {
+        print('Navigating to page 2');
+        pageController.jumpToPage(2);
+      } else if (_isContactInfoFilled()) {
+        print('Navigating to page 1');
+        pageController.jumpToPage(1);
+      } else {
+        print('Navigating to page 0');
+        pageController.jumpToPage(0);
+      }
+    });
+  }
+
+  bool _isContactInfoFilled() {
+    // Retrieve contact info from storage
+
+    bool isFilled = contactInfo != null &&
+        contactInfo?.firstName != null &&
+        contactInfo?.email != null;
+    print('Is Contact Info Filled: $isFilled');
+    return isFilled;
+  }
+
+  bool _isEventInfoFilled() {
+    // Retrieve event info from storage
+    bool isFilled = eventInfo != null &&
+        eventInfo?.eventName != null &&
+        eventInfo?.eventStart != null &&
+        eventInfo?.eventEnd != null;
+    print('Is Event Info Filled: $isFilled');
+    return isFilled;
+  }
+
+  bool _isSessionInfoFilled() {
+    // Retrieve session info from storage
+    bool isFilled = sessionInfo != null &&
+        sessionInfo?.sessionName != null &&
+        sessionInfo?.sessionStart != null;
+    print('Is Session Info Filled: $isFilled');
+    return isFilled;
+  }
+
+  bool _isPositionInfoFilled() {
+    // Retrieve session info from storage
+    bool isFilled = positionInfo != null &&
+        positionInfo?.positionData?.first.positionName != null &&
+        positionInfo?.positionData?.first.startDate != null;
+    print('Is Session Info Filled: $isFilled');
+    return isFilled;
   }
 
   Future<bool> _onWillPop() async {
@@ -126,7 +223,10 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                 child: const Text('No'),
               ),
               TextButton(
-                onPressed: () => Navigator.of(context).pop(true),
+                onPressed: () {
+                  Get.find<Storage>().clearCreateEventInfo();
+                  Navigator.of(context).pop(true);
+                  },
                 child: const Text('Yes'),
               ),
             ],
@@ -295,7 +395,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         ),
                       ),
                 SizedBox(
-                  width: 4.w,
+                  width: isCreatingEvent ? 0.w : 4.w,
                 ),
                 Expanded(
                   child: InkWell(
@@ -383,6 +483,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
           ContactInfoModel contactInfoModel =
               response.data ?? ContactInfoModel();
           buildYourEventController.contactInfoModel.value = contactInfoModel;
+          // Store data in GetStorage
+          Get.find<Storage>().storeContactInfo(contactInfoModel);
           pageController.jumpToPage(1);
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
@@ -509,7 +611,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                   ),
                   isCrossBtnShown: false,
                   textEditingController: venueAddress1Controller,
-                  googleAPIKey: "AIzaSyDcp9HdFHDzO3w2Ds1iwAa8ZldUOrrmURI",
+                  googleAPIKey: "AIzaSyAPQhuPckap8IecTrmVKovVLvOU_KIEU2I",
                   inputDecoration: InputDecoration(
                     border: InputBorder.none,
                     hintText: "Type here...",
@@ -734,9 +836,13 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
     String endDate = DateFormat('yyyy-MM-dd')
         .format(DateFormat('MM/dd/yyyy').parse(endDateController.text.trim()));
 
+    final contactInfo = Get.find<Storage>().restoreContactInfo();
+
     var map = {
       "contactInformationId":
-          buildYourEventController.contactInfoModel.value.sId ?? "",
+          buildYourEventController.contactInfoModel.value.sId ??
+              contactInfo?.sId ??
+              "",
       "eventName": eventNameController.text.trim(),
       "eventStart": startDate,
       "eventEnd": endDate,
@@ -772,6 +878,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         if (response.success ?? false) {
           EventInfoModel eventInfoModel = response.data ?? EventInfoModel();
           buildYourEventController.eventInfoModel.value = eventInfoModel;
+          Get.find<Storage>().storeEventInfo(eventInfoModel);
           pageController.jumpToPage(2);
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
@@ -1095,7 +1202,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         DateFormat('MM/dd/yyyy').parse(sessionEndDateController.text.trim()));
 
     var map = {
-      "eventId": buildYourEventController.eventInfoModel.value.sId ?? "",
+      "eventId": buildYourEventController.eventInfoModel.value.sId ??
+          eventInfo?.sId ??
+          "",
       "sessionName": sessionNameController.text.trim(),
       "sessionStart": startDate,
       "sessionEnd": endDate,
@@ -1116,6 +1225,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
           buildYourEventController.hitGetSessionsApi();
           SessionInfoModel sessionInfoModel =
               response.data ?? SessionInfoModel();
+          Get.find<Storage>().storeSessionInfo(sessionInfoModel);
           buildYourEventController.sessionInfoModel.value = sessionInfoModel;
           buildYourEventController.sessionIndex.value = 2;
           scrollController.jumpTo(scrollController.position.minScrollExtent);
@@ -1128,7 +1238,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
 
   hitSkipSessionApi() async {
     var map = {
-      "eventId": buildYourEventController.eventInfoModel.value.sId ?? "",
+      "eventId": buildYourEventController.eventInfoModel.value.sId ??
+          eventInfo?.sId ??
+          "",
       "eventName":
           buildYourEventController.eventInfoModel.value.eventName ?? "",
       "eventStart":
@@ -1154,6 +1266,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
           buildYourEventController.hitGetSessionsApi();
           SessionInfoModel sessionInfoModel =
               response.data ?? SessionInfoModel();
+          Get.find<Storage>().storeSessionInfo(sessionInfoModel);
           buildYourEventController.sessionInfoModel.value = sessionInfoModel;
           buildYourEventController.sessionIndex.value = 2;
         } else {
@@ -1350,12 +1463,18 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
   }
 
   void _showEditSessionDialog(SessionInfoModel model) {
-    sessionNameEditController.text = model.sessionName ?? "";
-    sessionStartDateEditController.text = model.sessionStart ?? "";
-    sessionEndDateEditController.text = model.sessionEnd ?? "";
-    sessionPointOfContactEditController.text = model.sessionContactPoint ?? "";
-    sessionContactPhoneEditController.text = model.mobile ?? "";
-    sessionCheckInLocationEditController.text = model.sessionLocation ?? "";
+    sessionNameEditController.text =
+        model.sessionName ?? sessionInfo?.sessionName ?? "";
+    sessionStartDateEditController.text =
+        model.sessionStart ?? sessionInfo?.sessionStart ?? "";
+    sessionEndDateEditController.text =
+        model.sessionEnd ?? sessionInfo?.sessionEnd ?? "";
+    sessionPointOfContactEditController.text =
+        model.sessionContactPoint ?? sessionInfo?.sessionContactPoint ?? "";
+    sessionContactPhoneEditController.text =
+        model.mobile ?? sessionInfo?.mobile ?? "";
+    sessionCheckInLocationEditController.text =
+        model.sessionLocation ?? sessionInfo?.sessionLocation ?? "";
 
     showDialog(
       context: Get.context!,
@@ -1828,6 +1947,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         "Blacks (Shorts OK)",
                         "Tech Blacks",
                         "Dress Blacks",
+                        "Show Blacks"
                       ],
                       onChanged: (value) {
                         buildYourEventController.attireEdit.value = value ?? "";
@@ -2121,7 +2241,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               ListView.builder(
                   physics: const NeverScrollableScrollPhysics(),
                   shrinkWrap: true,
-                  itemCount: buildYourEventController.positionDataList.length,
+                  itemCount: buildYourEventController.positionDataList.isNotEmpty ? buildYourEventController.positionDataList.length : positionInfo?.positionData?.length,
                   itemBuilder: (context, index) {
                     PositionInfoDataModel model =
                         buildYourEventController.positionDataList[index];
@@ -2778,6 +2898,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                   "Blacks (Shorts OK)",
                   "Tech Blacks",
                   "Dress Blacks",
+                  "Show Blacks"
                 ],
                 onChanged: (value) {
                   buildYourEventController.attire.value = value ?? "";
@@ -2877,47 +2998,53 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
   DateTime selectedDatePosition = DateTime.now();
 
   Future<void> _selectDatePosition(BuildContext context, bool fromDate) async {
+    DateTime now = DateTime.now();
+    DateTime initialDate = now.isBefore(selectedDate) ? selectedDate : now;
+
     final DateTime? picked = await showDatePicker(
-        context: context,
-        initialDate: DateTime.now(),
-        firstDate: selectedDate,
-        lastDate: endDate);
+      context: context,
+      initialDate: initialDate,
+      firstDate: selectedDate,
+      lastDate: endDate,
+    );
+
     if (picked != null) {
       setState(() {
         selectedDatePosition = picked;
         if (fromDate) {
           positionStartDateController.text =
-              CustomWidgets.formattedStringDateYy(
-                  selectedDatePosition.toIso8601String());
+              CustomWidgets.formattedStringDateYy(selectedDatePosition.toIso8601String());
         } else {
           positionStartDateController.text =
-              CustomWidgets.formattedStringDateYy(
-                  selectedDatePosition.toIso8601String());
+              CustomWidgets.formattedStringDateYy(selectedDatePosition.toIso8601String());
         }
       });
     }
   }
 
+
   DateTime selectedDatePositionEdit = DateTime.now();
 
-  Future<void> _selectDatePositionEdit(
-      BuildContext context, bool fromDate) async {
+  Future<void> _selectDatePositionEdit(BuildContext context, bool fromDate) async {
+    DateTime now = DateTime.now();
+    DateTime initialDate = now.isBefore(selectedDate) ? selectedDate : now;
+
     final DateTime? picked = await showDatePicker(
-        context: context,
-        initialDate: DateTime.now(),
-        firstDate: selectedDate,
-        lastDate: endDate);
+      context: context,
+      initialDate: initialDate,
+      firstDate: selectedDate,
+      lastDate: endDate,
+    );
+
     if (picked != null && picked != selectedDatePositionEdit) {
       setState(() {
         selectedDatePositionEdit = picked;
         if (fromDate) {
           positionStartDateEditController.text =
-              CustomWidgets.formattedStringDateYy(
-                  selectedDatePositionEdit.toIso8601String());
+              CustomWidgets.formattedStringDateYy(selectedDatePositionEdit.toIso8601String());
         } else {
           positionStartDateEditController.text =
-              CustomWidgets.formattedStringDateYy(
-                  selectedDatePositionEdit.toIso8601String());
+              CustomWidgets.formattedStringDateYy(selectedDatePositionEdit.toIso8601String());
         }
       });
     }
@@ -3032,9 +3159,10 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
     };
 
     CustomWidgets.showLoader();
+
     await DioClient()
         .put(
-            "${ApiUrls.addPosition}/${buildYourEventController.sessionInfoModel.value.sId}",
+            "${ApiUrls.addPosition}/${buildYourEventController.sessionInfoModel.value.sId ?? eventInfo?.sId}",
             map)
         .then((value) async {
       Get.back();
@@ -3059,6 +3187,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               in (response.data?.session?.position ?? [])) {
             buildYourEventController.positionDataList
                 .addAll(positionData.positionData ?? []);
+            // Store data in GetStorage
+            Get.find<Storage>().storePositionInfo(positionData);
           }
 
           buildYourEventController.sessionIndex.value = 3;
@@ -3156,7 +3286,10 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     CustomText(
-                                      text: model.positionName ?? "",
+                                      text: model.positionName ??
+                                          positionInfo?.positionData?.first
+                                              .positionName ??
+                                          "",
                                       textColor: whiteColor,
                                       textSize: 10,
                                     ),
@@ -3868,6 +4001,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                             CustomText(
                               text: buildYourEventController
                                       .eventInfoModel.value.eventName ??
+                                  eventInfo?.eventName ??
                                   "",
                               textColor: whiteColor,
                               textSize: 10,
@@ -3885,6 +4019,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                             CustomText(
                               text: buildYourEventController
                                       .eventInfoModel.value.venueAddressLine1 ??
+                                  eventInfo?.venueAddressLine1 ??
                                   "",
                               textColor: whiteColor,
                               textSize: 10,
@@ -3909,6 +4044,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                 .eventInfoModel
                                                 .value
                                                 .eventStart ??
+                                            eventInfo?.eventStart ??
                                             "",
                                         textColor: whiteColor,
                                         textSize: 10,
@@ -3931,6 +4067,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                 .eventInfoModel
                                                 .value
                                                 .eventEnd ??
+                                            eventInfo?.eventEnd ??
                                             "",
                                         textColor: whiteColor,
                                         textSize: 10,
@@ -3979,7 +4116,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                       ),
                                       CustomText(
                                         text:
-                                            "${buildYourEventController.contactInfoModel.value.firstName ?? ""} ${buildYourEventController.contactInfoModel.value.lastName ?? ""}",
+                                            "${buildYourEventController.contactInfoModel.value.firstName ?? contactInfo?.firstName ?? ""} ${buildYourEventController.contactInfoModel.value.lastName ?? contactInfo?.lastName ?? ""}",
                                         textColor: whiteColor,
                                         textSize: 10,
                                         fontWeight: FontWeight.w400,
@@ -4001,6 +4138,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                       CustomText(
                                         text: buildYourEventController
                                                 .contactInfoModel.value.email ??
+                                            contactInfo?.email ??
                                             "",
                                         textColor: whiteColor,
                                         textSize: 10,
@@ -4032,6 +4170,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                 .contactInfoModel
                                                 .value
                                                 .mobile ??
+                                            contactInfo?.mobile ??
                                             "",
                                         textColor: whiteColor,
                                         textSize: 10,
@@ -4056,6 +4195,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                                 .contactInfoModel
                                                 .value
                                                 .company ??
+                                            contactInfo?.company ??
                                             "",
                                         textColor: whiteColor,
                                         textSize: 10,
@@ -4092,7 +4232,10 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         int positionCount = 0;
 
                         for (SessionPosition position in model.position ?? []) {
-                          positionCount += (position.positionData ?? []).length;
+                          positionCount += (position.positionData ??
+                                  sessionInfo?.position ??
+                                  [])
+                              .length;
                         }
 
                         return InkWell(
@@ -4122,7 +4265,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                   children: [
                                     Flexible(
                                       child: CustomText(
-                                        text: model.sessionName ?? "",
+                                        text: model.sessionName ??
+                                            sessionInfo?.sessionName ??
+                                            "",
                                         textColor: whiteColor,
                                         textSize: 13,
                                       ),
@@ -4154,7 +4299,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                                 ),
                                 CustomText(
                                   text:
-                                      "Start from ${model.sessionStart} - Ends at ${model.sessionEnd}",
+                                      "Start from ${model.sessionStart ?? sessionInfo?.sessionStart} - Ends at ${model.sessionEnd ?? sessionInfo?.sessionEnd}",
                                   textColor: whiteColor,
                                   fontWeight: FontWeight.w300,
                                   textSize: 9,
@@ -4229,9 +4374,10 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         Expanded(
                           child: CustomButton(
                             onTap: () {
-                              isCreatingEvent
+                              /*isCreatingEvent
                                   ? Get.back()
-                                  : pageController.jumpToPage(2);
+                                  :*/
+                              pageController.jumpToPage(2);
                             },
                             color: whiteColor,
                             title: 'Back',
@@ -4245,14 +4391,14 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                           child: InkWell(
                             onTap: () {
                               if (buildYourEventController
-                                  .sessionsList.isEmpty) {
+                                  .sessionsList.isEmpty && _isSessionInfoFilled() == false ) {
                                 CustomWidgets.errorSnackBar(
                                     content:
                                         "Please create one session and one position.");
                                 return;
                               }
                               if (buildYourEventController
-                                  .positionDataList.isEmpty) {
+                                  .positionDataList.isEmpty && _isPositionInfoFilled() == false) {
                                 CustomWidgets.errorSnackBar(
                                     content:
                                         "Please create one session and one position.");
@@ -4298,7 +4444,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
   hitSubmitEventApi() async {
     CustomWidgets.showLoader();
     await DioClient().patch(
-        "${ApiUrls.updateSubmittedKey}/${buildYourEventController.eventInfoModel.value.sId}",
+        "${ApiUrls.updateSubmittedKey}/${buildYourEventController.eventInfoModel.value.sId ?? eventInfo?.sId}",
         {}).then((value) async {
       Get.back();
       if (value != null) {
@@ -4308,7 +4454,8 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         );
         if (response.success ?? false) {
           Get.back();
-          Get.toNamed(Routes.thankYouScreen);
+          Get.find<Storage>().clearCreateEventInfo();
+          Get.toNamed(Routes.thankYouScreen, arguments: isCreatingEvent);
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }

@@ -75,7 +75,7 @@ class _CustomSearchableEventDropdownState
                     return Container(
                       height: containerHeight,
                       width: double.infinity,
-                      decoration: BoxDecoration(
+                      /*decoration: BoxDecoration(
                         image: DecorationImage(
                           image: const AssetImage("assets/images/ic_loginbg.png"),
                           fit: BoxFit.cover,
@@ -84,16 +84,16 @@ class _CustomSearchableEventDropdownState
                             BlendMode.darken,
                           ),
                         ),
-                      ),
+                      ),*/
                       child: ListView(
                         padding: EdgeInsets.zero,
                         shrinkWrap: true,
                         children: submittedEventsController
                             .filteredAllEventsOfClient
-                            .map((item) => /*ListTile(
+                            .map((item) => ListTile(
                             title: Text(
                               "${item.eventName ?? ''}${item.venue != null ? ' (${item.venue})' : ''}",
-                              style: TextStyle(
+                              style: const TextStyle(
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
@@ -103,8 +103,8 @@ class _CustomSearchableEventDropdownState
                               widget.onChanged(item);
                               _hideOverlay();
                             },
-                          )*/
-                        Padding(padding: EdgeInsets.all(4.0),
+                          )
+                        /*Padding(padding: EdgeInsets.all(4.0),
                         child: Container(
                           decoration: BoxDecoration(
                               borderRadius:
@@ -169,7 +169,7 @@ class _CustomSearchableEventDropdownState
                               ),
                             ),
                           ),
-                        ),))
+                        ),)*/)
                             .toList(),
                       ),
                     );

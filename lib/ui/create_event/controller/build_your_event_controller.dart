@@ -3,6 +3,7 @@ import 'package:showphaze/network/model/common_models/list_response.dart';
 import 'package:showphaze/network/model/contact_info_model.dart';
 import 'package:showphaze/network/model/position_info_model.dart';
 import 'package:showphaze/network/model/positions_model.dart';
+import 'package:showphaze/storage/get_storage.dart';
 
 import '../../../network/client/api_url.dart';
 import '../../../network/client/dio_client.dart';
@@ -44,9 +45,10 @@ class BuildYourEventController extends GetxController {
     if (!hideLoader) {
       CustomWidgets.showLoader();
     }
+    final eventInfo = Get.find<Storage>().restoreEventInfo();
     await DioClient()
         .get(
-            "${ApiUrls.getSessionsOfSpecificEvent}/${eventInfoModel.value.sId}")
+            "${ApiUrls.getSessionsOfSpecificEvent}/${eventInfoModel.value.sId ?? eventInfo?.sId ?? ""}")
         .then((value) {
       if (!hideLoader) {
         Get.back();

@@ -534,6 +534,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
               ),
               CustomStrokeBtn(
                   onTap: () {
+                    onboardingController.logOutApi();
                     Get.find<Storage>().clearData();
                     Get.offAllNamed(Routes.loginOptionScreen);
                   },
