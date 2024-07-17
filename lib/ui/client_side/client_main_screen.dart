@@ -1,8 +1,12 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:showphaze/ui/client_side/home/client_home_screen.dart';
 import 'package:showphaze/ui/client_side/message/message_screen.dart';
 import 'package:showphaze/ui/client_side/profile/client_profile_screen.dart';
 import 'package:showphaze/ui/client_side/request_logs/request_logs_screens.dart';
+import 'package:showphaze/ui/home/notification/controller/notification_controller.dart';
+import 'package:showphaze/ui/home/notification/notification_screen.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:sizer/sizer.dart';
 
@@ -19,7 +23,7 @@ class _ClientMainScreenState extends State<ClientMainScreen> {
   static final List<Widget> _widgetOptions = <Widget>[
     const ClientHomeScreen(),
     const RequestLogsScreen(),
-    const MessageScreen(),
+    const NotificationScreen(isClient: true),
     const ClientProfileScreen(),
   ];
 
@@ -54,14 +58,29 @@ class _ClientMainScreenState extends State<ClientMainScreen> {
   }
 }
 
-class CustomBottomNavigationBar extends StatelessWidget {
+class CustomBottomNavigationBar extends StatefulWidget {
   final int currentIndex;
   final ValueChanged<int> onItemTapped;
 
-  const CustomBottomNavigationBar({super.key,
+  const CustomBottomNavigationBar({
+    super.key,
     required this.currentIndex,
     required this.onItemTapped,
   });
+
+  @override
+  State<CustomBottomNavigationBar> createState() =>
+      _CustomBottomNavigationBarState();
+}
+
+class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
+  final notificationController = Get.put(NotificationController());
+
+  @override
+  void initState() {
+    super.initState();
+    notificationController.hitGetNotificationsApi();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -74,12 +93,13 @@ class CustomBottomNavigationBar extends StatelessWidget {
               child:
                   _buildNavItem("assets/images/ic_calender.png", 'Events', 0)),
           Expanded(
-              child: _buildNavItem("assets/images/ic_request_logs.png",
-                  'Logs Of Event', 1)),
+              child: _buildNavItem(
+                  "assets/images/ic_request_logs.png", 'Logs Of Event', 1)),
           // Expanded(
           //     child: _buildNavItem("assets/images/ic_mail.png", 'Message', 1)),
           Expanded(
-              child: _buildNavItem("assets/images/ic_mail.png", 'Message', 2)),
+              child: _buildNavItem(
+                  "assets/images/ic_notification.png", 'Notifications', 2)),
           Expanded(
               child:
                   _buildNavItem("assets/images/ic_profile.png", 'Profile', 3)),
@@ -89,31 +109,84 @@ class CustomBottomNavigationBar extends StatelessWidget {
   }
 
   Widget _buildNavItem(String icon, String label, int index) {
-    bool isSelected = currentIndex == index;
+    bool isSelected = widget.currentIndex == index;
     return InkWell(
-      onTap: () => onItemTapped(index),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        decoration: BoxDecoration(
-          color:
-              isSelected ? Colors.white.withOpacity(0.3) : Colors.transparent,
-          borderRadius: BorderRadius.circular(5),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+      onTap: () => widget.onItemTapped(index),
+      child: SizedBox(
+        height: 8.h,
+        width: 6.h,
+        child: Stack(
           children: [
-            Image(
-              image: AssetImage(icon),
-              height: 3.h,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 12,
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                decoration: BoxDecoration(
+                  color: isSelected
+                      ? Colors.white.withOpacity(0.3)
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Image(
+                      image: AssetImage(icon),
+                      height: 4.h,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      label,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
+            // Notification Count
+            if (index == 2)
+              Positioned(
+                top: 0,
+                right: 0,
+                child: Obx(() {
+                  int count =
+                      notificationController.unreadNotificationList.length;
+                  // formatted notification count with comma
+                  String formattedCount = count.toString().replaceAllMapped(
+                        RegExp(r"(\d{1,3})(?=(\d{3})+(?!\d))"),
+                        (Match m) => '${m[1]},',
+                      );
+
+                  return count > 0
+                      ? Container(
+                          margin: EdgeInsets.only(
+                            right: 5.w,
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5,
+                            vertical: 2,
+                          ),
+                          decoration: const BoxDecoration(
+                            color: Colors.red,
+                            borderRadius: BorderRadius.all(Radius.circular(90)),
+                          ),
+                          child: Text(
+                            formattedCount.toString(),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                            ),
+                          ),
+                        )
+                      : const SizedBox();
+                }),
+              ),
           ],
         ),
       ),
