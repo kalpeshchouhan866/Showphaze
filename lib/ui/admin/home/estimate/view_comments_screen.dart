@@ -1,5 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:showphaze/network/model/new_request_estimate_comment.dart';
+import 'package:showphaze/ui/client_side/home/controller/submitted_event_controller.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:sizer/sizer.dart';
@@ -16,12 +19,22 @@ class ViewCommentsScreen extends StatefulWidget {
 }
 
 class _ViewCommentsScreenState extends State<ViewCommentsScreen> {
+
+  final submittedEventsController = Get.put(SubmittedEventsController());
+  var commentEnable;
+
+  @override
+  void initState() {
+    commentEnable  = Get.arguments;
+    submittedEventsController.hitGetNewRequestEstimateCommentApi();
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: CustomWidgets.noAppBar(),
-      body: Container(
+      body: Obx(() => Container(
         height: double.infinity,
         decoration: BoxDecoration(
           image: DecorationImage(
@@ -50,11 +63,11 @@ class _ViewCommentsScreenState extends State<ViewCommentsScreen> {
               Container(
                 width: double.infinity,
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                 margin: const EdgeInsets.only(bottom: 5, top: 5),
                 decoration: BoxDecoration(
                     border:
-                        Border.all(color: whiteColor.withAlpha(30), width: 1.5),
+                    Border.all(color: whiteColor.withAlpha(30), width: 1.5),
                     borderRadius: BorderRadius.circular(5)),
                 child: Column(
                   children: [
@@ -81,43 +94,79 @@ class _ViewCommentsScreenState extends State<ViewCommentsScreen> {
               SizedBox(
                 height: 2.h,
               ),
+              Row(
+                mainAxisAlignment:
+                MainAxisAlignment.end,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.refresh),
+                    color: pinkColor,
+                    onPressed: () {
+                      // Define the refresh logic here
+                      submittedEventsController
+                          .hitGetNewRequestEstimateCommentApi();
+                    },
+                  ),
+                ],
+              ),
               Expanded(
                 child: Container(
                   width: double.infinity,
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                  const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                   margin: const EdgeInsets.only(bottom: 10),
                   decoration: BoxDecoration(
                       border: Border.all(color: pinkColor),
                       borderRadius: BorderRadius.circular(5)),
-                  child: ListView.builder(
-                      itemCount: 5,
+                  child:   submittedEventsController.newRequestEstimateCommentModel.isEmpty
+                      ? Center(
+                    child: CustomText(
+                      text: "No comments",
+                      textColor: whiteColor,
+                      fontWeight: FontWeight.w300,
+                      textSize: 13,
+                    ),
+                  )
+                      :  ListView.builder(
+                      itemCount:
+                      submittedEventsController
+                          .newRequestEstimateCommentModel
+                          .length,
                       shrinkWrap: true,
                       itemBuilder: (context, index) {
+                        EstimateChat
+                        sessionEstimateComment =
+                        submittedEventsController
+                            .newRequestEstimateCommentModel[
+                        index];
                         return Container(
                           padding: EdgeInsets.all(10),
                           margin: EdgeInsets.only(bottom: 10),
                           decoration: BoxDecoration(
-                            color: index.isOdd
+                            color: /*index.isOdd
                                 ? greenColor.withAlpha(40)
-                                : whiteColor.withAlpha(40),
+                                : whiteColor.withAlpha(40)*/whiteColor.withAlpha(40),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
                                 children: [
                                   Expanded(
                                       child: CustomText(
-                                    text: index.isOdd
-                                        ? "Admin Name"
-                                        : "Client Name",
-                                    textSize: 12,
-                                    textColor:
+                                        text: sessionEstimateComment
+                                            .name ??
+                                            "",
+                                        textSize: 12,
+                                        textColor:
                                         index.isOdd ? greenColor : whiteColor,
-                                  )),
+                                      )),
                                   CustomText(
-                                    text: "15 Jan, 2023",
+                                    text: CustomWidgets
+                                        .formattedStringDates(
+                                        sessionEstimateComment.createdAt ??
+                                            ""),
                                     textSize: 9,
                                     textColor:
                                     index.isOdd ? greenColor : whiteColor,
@@ -126,7 +175,9 @@ class _ViewCommentsScreenState extends State<ViewCommentsScreen> {
                                 ],
                               ),
                               CustomText(
-                                text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur faucibus venenatis tincidunt. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Donec vulputate bibendum nulla in viverra.",
+                                text: sessionEstimateComment
+                                    .comment ??
+                                    "",
                                 textSize: 9,
                                 textColor:
                                 index.isOdd ? greenColor : whiteColor,
@@ -141,14 +192,21 @@ class _ViewCommentsScreenState extends State<ViewCommentsScreen> {
                 height: 1.h,
               ),
               CustomTextField(
-                controller: TextEditingController(),
-                hintText: "Type here",
-                suffixIcon: "assets/images/ic_sent.png",
+                controller: submittedEventsController
+                    .commentTextController.value,
+                hintText: "Type your message here...",
+                suffixIcon:
+                "assets/images/ic_sent.png",
+                enabled: commentEnable,
+                onTapSurfix: () {
+                  submittedEventsController
+                      .hitAddNewEstimateCommentApi();
+                },
               )
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 }
