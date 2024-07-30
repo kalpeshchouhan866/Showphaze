@@ -1,11 +1,16 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:showphaze/network/client/api_url.dart';
+import 'package:showphaze/network/client/dio_client.dart';
 import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/routes/Routes.dart';
+import 'package:showphaze/storage/get_storage.dart';
+import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_button_icon.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
+import 'package:showphaze/widgets/phone_formatter.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../../widgets/colors.dart';
@@ -20,6 +25,8 @@ class AdminProfileScreen extends StatefulWidget {
 }
 
 class _AdminProfileScreenState extends State<AdminProfileScreen> {
+
+  OnboardingController onboardingController = Get.put(OnboardingController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -161,29 +168,44 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
               SizedBox(
                 height: 2.h,
               ),
-              Center(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      height: 2.5.h,
-                      width: 2.5.h,
-                      decoration: BoxDecoration(
-                          border: Border.all(color: pinkColor),
-                          borderRadius: BorderRadius.circular(4)),
-                    ),
-                    SizedBox(
-                      width: 2.w,
-                    ),
-                    CustomText(
-                      text: "2FA Login?",
-                      textColor: whiteColor,
-                      textSize: 14,
-                      fontWeight: FontWeight.w300,
-                    ),
-                  ],
+              InkWell(
+                onTap: () {
+                  bool isTwoFactor = onboardingController
+                      .userModel.value.isTwoFactorAuthentication ??
+                      false;
+                  hitTwoFactorApi(isTwoFactor ? false : true);
+                },
+                child: Center(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      (onboardingController
+                          .userModel.value.isTwoFactorAuthentication ??
+                          false)
+                          ? Image(
+                        image: const AssetImage(
+                            "assets/images/ic_pink_check_box.png"),
+                        height: 2.5.h,
+                      )
+                          : Container(
+                        height: 2.5.h,
+                        width: 2.5.h,
+                        decoration: BoxDecoration(
+                            border: Border.all(color: pinkColor),
+                            borderRadius: BorderRadius.circular(4)),
+                      ),
+                      SizedBox(
+                        width: 2.w,
+                      ),
+                      CustomText(
+                        text: "2FA Login?",
+                        textColor: whiteColor,
+                        textSize: 14,
+                        fontWeight: FontWeight.w300,
+                      ),
+                    ],
+                  ),
                 ),
               ),
               SizedBox(
@@ -208,7 +230,8 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                         ),
                         Expanded(
                           child: CustomText(
-                            text: "abc@xyz.com",
+                            text: onboardingController.userModel.value.email ??
+                                "",
                             textColor: whiteColor,
                             textSize: 11,
                             fontWeight: FontWeight.w300,
@@ -231,7 +254,14 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                         ),
                         Expanded(
                           child: CustomText(
-                            text: "12 Jan, 2023",
+                            text: onboardingController
+                                .userModel.value.createdAt !=
+                                null
+                                ? CustomWidgets.formattedStringDate(
+                                onboardingController
+                                    .userModel.value.createdAt ??
+                                    "")
+                                : "",
                             textColor: whiteColor,
                             textSize: 11,
                             fontWeight: FontWeight.w300,
@@ -254,7 +284,9 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                         ),
                         Expanded(
                           child: CustomText(
-                            text: "+123 456 7890",
+                            text: PhoneNumberFormatter.formattedPhoneNumber(
+                                onboardingController.userModel.value.mobile ??
+                                    ""),
                             textColor: whiteColor,
                             textSize: 11,
                             fontWeight: FontWeight.w300,
@@ -412,11 +444,48 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                         ),
                       ),
                     ],
-                  ))
+                  )),
+              SizedBox(
+                height: 2.h,
+              ),
+              CustomStrokeBtn(
+                  onTap: () {
+                    onboardingController.logOutApi();
+                    Get.find<Storage>().clearData();
+                    Get.offAllNamed(Routes.loginOptionScreen);
+                  },
+                  title: "LOGOUT"),
+              SizedBox(
+                height: 2.h,
+              ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  hitTwoFactorApi(bool isTwoFactorAuthentication) async {
+    onboardingController.userModel.value =
+        Get.find<Storage>().restoreUserData();
+
+    var map = {"isTwoFactorAuthentication": isTwoFactorAuthentication};
+
+    CustomWidgets.showLoader();
+
+    await DioClient()
+        .patch(ApiUrls.isTwoFactorAuthentication, map)
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        if (value.data["status"] == 200) {
+          onboardingController.userModel.value.isTwoFactorAuthentication =
+              isTwoFactorAuthentication;
+          Get.find<Storage>()
+              .storeUserData(onboardingController.userModel.value);
+          setState(() {});
+        }
+      }
+    });
   }
 }
