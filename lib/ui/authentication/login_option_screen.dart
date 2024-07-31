@@ -119,7 +119,17 @@ class _LoginOptionScreenState extends State<LoginOptionScreen> {
                           });
                         },
                         color: const Color(0xff00A4CC),
-                        title: "Client  Login")
+                        title: "Client  Login"),
+                    CustomButton(
+                        onTap: () {
+                          Get.toNamed(Routes.loginScreen, arguments: {
+                            "isFromAdmin": true,
+                            "isFromClient": true,
+                            "isFromBuildEvent": false
+                          });
+                        },
+                        color: pinkColor,
+                        title: "Admin  Login")
                   ],
                 ),
               ),

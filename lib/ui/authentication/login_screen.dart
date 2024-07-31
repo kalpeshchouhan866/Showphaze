@@ -41,10 +41,12 @@ class _LoginScreenState extends State<LoginScreen> {
   OnboardingController onboardingController = Get.put(OnboardingController());
 
   bool isFromClient = false;
+  bool isFromAdmin = false;
   bool isFromBuildEvent = false;
 
   @override
   Widget build(BuildContext context) {
+    isFromAdmin = Get.arguments["isFromAdmin"] ?? false;
     isFromClient = Get.arguments["isFromClient"] ?? false;
     isFromBuildEvent = Get.arguments["isFromBuildEvent"] ?? false;
     return Scaffold(
@@ -163,7 +165,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                     color: const Color(0xffD175B6),
                     title: isFromClient
-                        ? "Client Login".toUpperCase()
+                        ? isFromAdmin ? "Admin Login".toUpperCase() : "Client Login".toUpperCase()
                         : "Contractor Login".toUpperCase()),
                 SizedBox(
                   height: 2.h,
@@ -265,7 +267,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 Get.offAllNamed(Routes.clientMainScreen);
               }
             }
-          } else {
+          } else if((userModel.userRole ?? "") == "superAdmin"){
+            Get.offAllNamed(Routes.adminHomeScreen);
+          }
+          else {
             if (userModel.isTwoFactorAuthentication ?? false) {
               Get.toNamed(Routes.securityPinScreen, arguments: {
                 "userId": userModel.id,

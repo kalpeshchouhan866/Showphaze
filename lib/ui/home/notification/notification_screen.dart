@@ -6,9 +6,6 @@ import 'package:showphaze/ui/home/notification/controller/notification_controlle
 import 'package:showphaze/widgets/common_heading.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:sizer/sizer.dart';
-import 'package:swipe_refresh/swipe_refresh.dart';
-
-import '../../../network/model/notification_model.dart';
 import '../../../widgets/colors.dart';
 import '../../../widgets/custom_text.dart';
 import '../../../widgets/custom_widgets.dart';
@@ -196,7 +193,13 @@ class _NotificationScreenState extends State<NotificationScreen>
 
   commonListView(List<dynamic> list) {
     return Expanded(
-      child: ListView.builder(
+      child: RefreshIndicator(
+          backgroundColor: pinkColor,
+          color: whiteColor,
+          onRefresh: () async {
+            notificationController.hitGetNotificationsApi();
+          },
+          child: ListView.builder(
           shrinkWrap: true,
           itemCount: list.length,
           itemBuilder: (context, index) {
@@ -281,7 +284,7 @@ class _NotificationScreenState extends State<NotificationScreen>
                       ),
               ],
             );
-          }),
+          }) ),
     );
   }
 }

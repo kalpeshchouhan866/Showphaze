@@ -19,7 +19,7 @@ class ApiUrls {
   static String refreshTokenContractor = '${baseUrlV2}refreshTokenContractor';
 
   static String personalInfo = '${baseUrlV2}addPersonalInformation';
-  
+
   static String updateClient = '${baseUrlV1}updateClient';
 
   static String updateProfile = '${baseUrlV2}updateProfile';
@@ -123,6 +123,8 @@ class ApiUrls {
 
   static String updateSubmittedKey = '${baseUrlV1}updateSubmittedKey';
 
+  static String newEstimateRequest = '${baseUrlV1}newEstimateRequest';
+
   ///client urls Api
   static String login = '${baseUrlV1}login';
   static String getNewEventsForClients = '${baseUrlV1}getNewEventsForClients';
@@ -144,4 +146,30 @@ class ApiUrls {
 
   // Raffle Api
   static String triggerRaffleNotification = '${baseUrlV2}triggerRaffleNotification';
+
+
+  /// admin urls Api
+  static String getAllAdminUsers = '${baseUrlV1}getAllAdminUsers';
+  static String getAdminUser = '${baseUrlV1}getAdminUser';
+  static String getAllClients = '${baseUrlV1}getAllClients';
+  static String getClient = '${baseUrlV1}getClient';
+  static String getAllCoordinators = '${baseUrlV1}getAllCoordinators';
+  static String getCoordinator = '${baseUrlV1}getCoordinator';
+  static String addAdmin = '${baseUrlV1}addAdmin';
+  static String addCoordinator = '${baseUrlV1}addCoordinator';
+  static String updateAdminUser = '${baseUrlV1}updateAdminUser';
+  static String deleteAdminUser = '${baseUrlV1}deleteAdminUser';
+  static String deleteClient = '${baseUrlV1}deleteClient';
+  static String updateCoordinator = '${baseUrlV1}updateCoordinator';
+  static String deleteCoordinator = '${baseUrlV1}deleteCoordinator';
+  static String updateCoordinatorIsActive = '${baseUrlV1}updateCoordinatorIsActive';
+  static String updateAdminIsActive = '${baseUrlV1}updateAdminIsActive';
+  static String updateClientIsActive = '${baseUrlV1}updateClientIsActive';
+  static String getAssignedEventsOfCoordinator = '${baseUrlV1}getAssignedEventsOfCoordinator';
+  static String addClient = '${baseUrlV1}addClient';
+  static String getAllContractors = '${baseUrlV1}getAllContractors';
+  static String getContractor = '${baseUrlV1}getContractor';
+  static String updateContractorIsActive = '${baseUrlV1}updateContractorIsActive';
+  static String approveContractor = '${baseUrlV2}approveContractor';
+  static String deleteContractors = '${baseUrlV2}deleteContractor';
 }

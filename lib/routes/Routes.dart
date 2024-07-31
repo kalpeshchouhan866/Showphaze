@@ -41,6 +41,15 @@ class Routes {
   static const String adminClientChatScreen = "/adminClientChatScreen";
   static const String adminContractorChatScreen = "/adminContractorChatScreen";
   static const String messageSettingsScreen = "/messageSettingsScreen";
+  static const String drawerAdmin = "/drawer";
+  static const String adminProfileScreen = "/adminProfileScreen";
+  static const String adminUsersScreen = "/adminUsersScreen";
+  static const String adminUsersDetailsScreen = "/adminUsersDetailsScreen";
+  static const String adminClientsDetailsScreen = "/adminClientsDetailsScreen";
+  static const String adminCoordinatorsDetailsScreen = "/adminCoordinatorsDetailsScreen";
+  static const String adminContractorsDetailsScreen = "/adminContractorsDetailsScreen";
+  static const String adminContractor = "/adminContractor";
+  static const String adminPositions = "/adminPositions";
 
 
 ///Client Side

@@ -57,10 +57,15 @@ class EventData {
   Terms? terms;
   Tax? tax;
   dynamic estimatedProfit;
-  dynamic  estimateGrandTotal;
+  dynamic estimateGrandTotal;
   bool? approved;
   bool? clientApproved;
   bool? isRejected;
+  bool? isEstimateGenerated;
+  bool? isEventEditedAfterEstimate;
+  int? newEstimateRequestValue;
+  bool? isNewEstimateRequest;
+  bool? showContractorInitials;
 
   EventData({
     this.sId,
@@ -77,6 +82,11 @@ class EventData {
     this.approved,
     this.clientApproved,
     this.isRejected,
+    this.isEstimateGenerated,
+    this.isEventEditedAfterEstimate,
+    this.newEstimateRequestValue,
+    this.isNewEstimateRequest,
+    this.showContractorInitials,
   });
 
   EventData.fromJson(Map<String, dynamic> json) {
@@ -99,31 +109,41 @@ class EventData {
     approved = json['approved'];
     clientApproved = json['clientApproved'];
     isRejected = json['isRejected'];
+    isEstimateGenerated = json['isEstimateGenerated'];
+    isEventEditedAfterEstimate = json['isEventEditedAfterEstimate'];
+    newEstimateRequestValue = json['newEstimateRequestValue'];
+    isNewEstimateRequest = json['isNewEstimateRequest'];
+    showContractorInitials = json['showContractorInitials'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['eventName'] = this.eventName;
-    data['eventStart'] = this.eventStart;
-    data['eventEnd'] = this.eventEnd;
-    data['eventVenue'] = this.eventVenue;
-    data['location'] = this.location;
-    if (this.sessionsEstimate != null) {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['eventName'] = eventName;
+    data['eventStart'] = eventStart;
+    data['eventEnd'] = eventEnd;
+    data['eventVenue'] = eventVenue;
+    data['location'] = location;
+    if (sessionsEstimate != null) {
       data['sessionsEstimate'] =
-          this.sessionsEstimate!.map((v) => v.toJson()).toList();
+          sessionsEstimate!.map((v) => v.toJson()).toList();
     }
-    if (this.terms != null) {
-      data['terms'] = this.terms!.toJson();
+    if (terms != null) {
+      data['terms'] = terms!.toJson();
     }
-    if (this.tax != null) {
-      data['tax'] = this.tax!.toJson();
+    if (tax != null) {
+      data['tax'] = tax!.toJson();
     }
-    data['estimatedProfit'] = this.estimatedProfit;
-    data['estimateGrandTotal'] = this.estimateGrandTotal;
-    data['approved'] = this.approved;
-    data['clientApproved'] = this.clientApproved;
-    data['isRejected'] = this.isRejected;
+    data['estimatedProfit'] = estimatedProfit;
+    data['estimateGrandTotal'] = estimateGrandTotal;
+    data['approved'] = approved;
+    data['clientApproved'] = clientApproved;
+    data['isRejected'] = isRejected;
+    data['isEstimateGenerated'] = isEstimateGenerated;
+    data['isEventEditedAfterEstimate'] = isEventEditedAfterEstimate;
+    data['newEstimateRequestValue'] = newEstimateRequestValue;
+    data['isNewEstimateRequest'] = isNewEstimateRequest;
+    data['showContractorInitials'] = showContractorInitials;
     return data;
   }
 }

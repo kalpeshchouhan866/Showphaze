@@ -307,7 +307,7 @@ class CustomWidgets {
         // Assume the date is in 'yyyy-MM-dd' format without time
         inputDate = DateFormat('yyyy-MM-dd').parse(date);
       }
-      var outputFormat = DateFormat('MM/dd/yyyy');
+      var outputFormat = DateFormat('yyyy-MM-dd');
       var outputDate = outputFormat.format(inputDate);
       return outputDate;
     } catch (e) {
@@ -325,14 +325,14 @@ class CustomWidgets {
 
   static formattedStringDate(String date) {
     var inputDate = DateTime.parse(date);
-    var outputFormat = DateFormat('MM/dd/yyyy');
+    var outputFormat = DateFormat('MM/dd/yyy');
     var outputDate = outputFormat.format(inputDate);
     return outputDate;
   }
 
   static formattedStringDateYy(String date) {
     var inputDate = DateTime.parse(date);
-    var outputFormat = DateFormat('MM/dd/yyyy');
+    var outputFormat = DateFormat('yyyy-MM-dd');
     var outputDate = outputFormat.format(inputDate);
     return outputDate;
   }
@@ -349,14 +349,14 @@ class CustomWidgets {
 
   static formattedStringDate2(String date) {
     var inputDate = DateTime.parse(date);
-    var outputFormat = DateFormat('M.dd.yy');
+    var outputFormat = DateFormat('yyyy-MM-dd');
     var outputDate = outputFormat.format(inputDate);
     return outputDate;
   }
 
   static formattedStringDateTime(String date) {
     var inputDate = DateTime.parse(date);
-    var outputFormat = DateFormat('MM/dd/yyyy hh:mm a');
+    var outputFormat = DateFormat('yyyy-MM-dd hh:mm a');
     var outputDate = outputFormat.format(inputDate);
     return outputDate;
   }
@@ -368,11 +368,28 @@ class CustomWidgets {
     return outputDate;
   }
 
-  static formattedStringDateTimeWithFormatIOS(String date, String format) {
-    var inputDate = DateTime.parse(date).toLocal();
+/*  static formattedStringDateTimeWithFormatIOS(String date, String format) {
+    var inputFormat = DateFormat('yyyy-MM-dd');
+    var inputDate = inputFormat.parse(date).toLocal();
     var outputFormat = DateFormat(format);
     var outputDate = outputFormat.format(inputDate);
     return outputDate;
+  }*/
+
+  static String formattedStringDateTimeWithFormatIOS(String date, String format) {
+    try {
+      if (date.isEmpty) {
+        return '';
+      }
+      var inputFormat = DateFormat('yyyy-MM-dd');
+      var inputDate = inputFormat.parse(date).toLocal();
+      var outputFormat = DateFormat(format);
+      var outputDate = outputFormat.format(inputDate);
+      return outputDate;
+    } catch (e) {
+      print('Error parsing date: $e');
+      return '';
+    }
   }
 
   static formattedStringDateTimeWithFormat(String date, String format) {
@@ -397,6 +414,21 @@ class CustomWidgets {
     var outputFormat = DateFormat(format);
     var outputDate = outputFormat.format(localTime);
     return outputDate;
+  }
+
+  static String formatMobileNumber(String rawNumber) {
+    // Remove any non-digit characters from the raw number
+    String digitsOnly = rawNumber.replaceAll(RegExp(r'\D'), '');
+
+    // Check if the number of digits is correct
+    if (digitsOnly.length != 10) {
+      throw ArgumentError('Mobile number must contain exactly 10 digits');
+    }
+
+    // Format the number as XXX-XXX-XXXX
+    String formattedNumber = '${digitsOnly.substring(0, 3)}-${digitsOnly.substring(3, 6)}-${digitsOnly.substring(6)}';
+
+    return formattedNumber;
   }
 
   static String combineDateAndTime(String date, String timeString) {

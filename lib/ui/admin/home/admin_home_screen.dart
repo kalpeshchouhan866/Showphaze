@@ -56,7 +56,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen>
                             fontSize: isTab() ? 8.sp : 10.sp,
                             fontWeight: FontWeight.w500,
                             fontFamily: "Kanit"),
-                        dividerColor: Colors.transparent,
+                        dividerColor: pinkColor,
                         indicator: const BoxDecoration(
                           color: pinkColor,
                         ),

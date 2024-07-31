@@ -232,7 +232,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             Expanded(
                               child: CustomText(
                                 text: (onboardingController
-                                    .userModel.value.mailingAddress!.isNotEmpty) ?
+                                    .userModel.value.mailingAddress != null) ?
                                 onboardingController
                                         .userModel.value.mailingAddress.toString()
                                    : "N/A",

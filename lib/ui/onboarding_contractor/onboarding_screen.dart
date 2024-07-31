@@ -163,7 +163,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         height: 15.h,
                       ),
                     ),
-                    Obx(() {
+                    jumpToPage == 8 ? CustomText(
+                      text: "Add new Contractor".toUpperCase(),
+                      fontWeight: FontWeight.w400,
+                      textAlign: TextAlign.center,
+                      textColor: whiteColor,
+                      textSize: 14,
+                    ) : Obx(() {
                       String title = "";
                       String subTitle = "";
 
@@ -217,6 +223,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               ],
                             );
                     }),
+                    jumpToPage == 8 ? SizedBox(
+                      height: 2.h,
+                    ) : const SizedBox.shrink(),
                     Obx(() {
                       return onboardingController.pageIndex.value == 4
                           ? Container()
@@ -336,7 +345,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 height: 1.h,
               ),
               CustomText(
-                text: "Start shaping your professional profile!",
+                text: jumpToPage == 8 ? "Enter contractor Information" : "Start shaping your professional profile!",
                 fontWeight: FontWeight.w400,
                 textAlign: TextAlign.center,
                 textColor: whiteColor,
@@ -742,7 +751,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Get.back();
           },
           child: CustomText(
-            text: "Back To Login",
+            text: jumpToPage == 8 ? "Go Back" : "Back To Login",
             textSize: 12,
             underline: true,
             textColor: whiteColor,
@@ -1022,6 +1031,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               borderRadius: BorderRadius.circular(5)),
           child: Column(
             children: [
+              jumpToPage == 8 ? SizedBox(
+                height: 1.h,
+              ) : const SizedBox.shrink(),
+              CustomText(
+                text: jumpToPage == 8 ? "Contractor Professional Information" : "",
+                fontWeight: FontWeight.w400,
+                textAlign: TextAlign.center,
+                textColor: whiteColor,
+                textSize: 12,
+              ),
+              jumpToPage == 8 ? SizedBox(
+                height: 1.h,
+              ) : const SizedBox.shrink(),
               CustomTextField(
                 controller: listRolesController,
                 heading: "List roles worked.",
@@ -1154,6 +1176,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               borderRadius: BorderRadius.circular(5)),
           child: Column(
             children: [
+              jumpToPage == 8 ? SizedBox(
+                height: 1.h,
+              ) : const SizedBox.shrink(),
+              CustomText(
+                text: jumpToPage == 8 ? "Career & Goals" : "",
+                fontWeight: FontWeight.w400,
+                textAlign: TextAlign.center,
+                textColor: whiteColor,
+                textSize: 12,
+              ),
+              jumpToPage == 8 ? SizedBox(
+                height: 1.h,
+              ) : const SizedBox.shrink(),
               CustomTextField(
                 controller: tellUsCareerController,
                 heading: "Tell us about your career highlights",
@@ -1267,6 +1302,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 borderRadius: BorderRadius.circular(5)),
             child: Column(
               children: [
+                jumpToPage == 8 ? SizedBox(
+                  height: 1.h,
+                ) : const SizedBox.shrink(),
+                CustomText(
+                  text: jumpToPage == 8 ? "Experience" : "",
+                  fontWeight: FontWeight.w400,
+                  textAlign: TextAlign.center,
+                  textColor: whiteColor,
+                  textSize: 12,
+                ),
+                jumpToPage == 8 ? SizedBox(
+                  height: 1.h,
+                ) : const SizedBox.shrink(),
                 SizedBox(
                   height: 2.h,
                 ),
@@ -1566,7 +1614,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               color: const Color(0xff0087D1),
               title: isFromLogin
                   ? "Continue".toUpperCase()
-                  : "Log out".toUpperCase()),
+                  : jumpToPage == 8 ? "Save and Continue" : "Log out".toUpperCase()),
         ),
         SizedBox(
           height: 1.h,

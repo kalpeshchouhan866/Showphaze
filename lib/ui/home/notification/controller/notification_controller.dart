@@ -30,7 +30,7 @@ class NotificationController extends GetxController {
     isLoading.value = true;
     await DioClient()
         .get(
-            "${ApiUrls.getNotifications}${userModel.id ?? ""}?startDate=${startDate.value}&endDate=${endDate.value}")
+        "${ApiUrls.getNotifications}${userModel.id ?? ""}?startDate=${startDate.value}&endDate=${endDate.value}")
         .then((value) {
       isLoading.value = false;
       if (showLoader) {
@@ -41,7 +41,7 @@ class NotificationController extends GetxController {
         unreadNotificationList.clear();
         var response = ListResponse<NotificationModel>.fromJson(
           value.data,
-          (json) => NotificationModel.fromJson(json),
+              (json) => NotificationModel.fromJson(json),
         );
         if (response.success ?? false) {
           String previousDate = '';
@@ -49,9 +49,6 @@ class NotificationController extends GetxController {
             final DateTime? createdAtDate = DateTime.tryParse(notification.createdAt ?? '')?.toLocal();
             final currentDate = createdAtDate != null ? DateFormat('yyyy-MM-dd').format(createdAtDate) : '';
             if (currentDate != previousDate && currentDate.isNotEmpty) {
-              if (!(notification.read ?? false)) {
-                unreadNotificationList.add(currentDate);
-              }
               notificationList.add(currentDate);
               previousDate = currentDate;
             }
@@ -60,6 +57,7 @@ class NotificationController extends GetxController {
             }
             notificationList.add(notification);
           }
+          unreadNotificationList.assignAll(unreadNotificationList.toSet().toList());
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
