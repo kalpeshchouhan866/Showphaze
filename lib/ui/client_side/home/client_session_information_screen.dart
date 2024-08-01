@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -36,7 +38,7 @@ class ClientSessionInfoScreen extends StatefulWidget {
 
 class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
   final submittedEventsController = Get.put(SubmittedEventsController());
-  var sessionEstimate;
+  int? number;
 
   final buildYourEventController = Get.put(BuildYourEventController());
 
@@ -63,10 +65,13 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
 
   @override
   void initState() {
+    number = Get.arguments['number'];
+    log('Number: $number');
+    submittedEventsController.hitGetSpecificEventApi();
     super.initState();
     // Retrieve and parse arguments
     final arguments = Get.arguments;
-    sessionEstimate = arguments['number'] as int?;
+    number = arguments['number'] as int?;
     startDate = arguments['startDate'] as String?;
     endDates = arguments['endDate'] as String?;
 
@@ -101,96 +106,112 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                 height: 2.h,
               ),
               Obx(() => Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SizedBox(
-                    width: 150, // Adjust the width according to your design
-                    child: CustomText(
-                      text: _truncateText(submittedEventsController.eventName.value, 40),
-                      textColor: whiteColor,
-                      overflow: TextOverflow.ellipsis,
-                      textSize: 12.sp,
-                    ),
-                  ),
-                  SizedBox(width: 2.w),
-                  SizedBox(
-                    width: 150, // Adjust the width according to your design
-                    child: CustomText(
-                      text: "(${_truncateText(submittedEventsController.sessionName.value, 40)})",
-                      fontWeight: FontWeight.w300,
-                      textColor: greenColor,
-                      overflow: TextOverflow.ellipsis,
-                      textSize: 10.sp,
-                    ),
-                  ),
-                ],
-              )),
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: 150, // Adjust the width according to your design
+                        child: CustomText(
+                          text: _truncateText(
+                              submittedEventsController.eventName.value, 40),
+                          textColor: whiteColor,
+                          overflow: TextOverflow.ellipsis,
+                          textSize: 12.sp,
+                        ),
+                      ),
+                      SizedBox(width: 2.w),
+                      SizedBox(
+                        width: 150, // Adjust the width according to your design
+                        child: CustomText(
+                          text:
+                              "(${_truncateText(submittedEventsController.sessionName.value, 40)})",
+                          fontWeight: FontWeight.w300,
+                          textColor: greenColor,
+                          overflow: TextOverflow.ellipsis,
+                          textSize: 10.sp,
+                        ),
+                      ),
+                    ],
+                  )),
               SizedBox(
                 height: 1.h,
               ),
-              (sessionEstimate != 0 && sessionEstimate != 2 && sessionEstimate != 3) ? Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CustomText(
-                    text: "Session Estimate: ",
-                    textColor: whiteColor,
-                    textSize: 12.sp,
-                  ),
-                  CustomText(
-                    text: "\$$sessionEstimate",
-                    textColor: whiteColor,
-                    textSize: 12.sp,
-                  ),
-                ],
-              ) : const SizedBox.shrink(),
-              (submittedEventsController.specificPosition.isNotEmpty || sessionEstimate == 2) ? Row(
-                children: [
-                  CustomText(
-                    text: "Positions",
-                    textColor: whiteColor,
-                    textSize: 15,
-                  ),
-                  const Spacer(),
-                  InkWell(
-                    onTap: () {
-                      _addPositionDialog(startDate, endDates);
-                    },
-                    child: Container(
-                      height: 5.h,
-                      width: 5.h,
-                      margin: const EdgeInsets.only(
-                          bottom: 5),
-                      decoration: BoxDecoration(
-                        gradient:
-                        const LinearGradient(
-                            colors: [
-                              Color(0xFFFF00FF),
-                              Color(0xFF8F00FF),
-                            ],
-                            begin:
-                            FractionalOffset(
-                                0.0, 0.0),
-                            end: FractionalOffset(
-                                1.0, 0.0),
-                            stops: [0.0, 1.0],
-                            tileMode:
-                            TileMode.clamp),
-                        borderRadius:
-                        BorderRadius.circular(5),
-                        border: Border.all(
-                            color: whiteColor),
-                      ),
-                      child: const Center(
-                        child: Icon(
-                          Icons.add,
-                          color: whiteColor,
-                          size: 25,
+              (number != 2 && number != 3)
+                  ? Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CustomText(
+                          text: "Session Estimate: ",
+                          textColor: whiteColor,
+                          textSize: 12.sp,
                         ),
-                      ),
-                    ),
-                  )
-                ],
-              ) : const SizedBox.shrink(),
+                        Obx(() {
+                          double totalEstimate = submittedEventsController
+                              .specificPosition
+                              .map((e) {
+                            double timeDiff =
+                                e.timeIn != null && e.timeOut != null
+                                    ? calculateTimeDiff(
+                                        e.timeIn ?? "", e.timeOut ?? "")
+                                    : 0;
+                            double estimate =
+                                calcEstimate(e.terms, e.defaultRate, timeDiff);
+                            return estimate;
+                          }).fold(
+                                  0,
+                                  (previousValue, element) =>
+                                      previousValue + element);
+                          return CustomText(
+                            text: "\$${totalEstimate.toStringAsFixed(2)}",
+                            textColor: whiteColor,
+                            textSize: 12.sp,
+                          );
+                        })
+                      ],
+                    )
+                  : const SizedBox.shrink(),
+              (submittedEventsController.specificPosition.isNotEmpty ||
+                      number == 2)
+                  ? Row(
+                      children: [
+                        CustomText(
+                          text: "Positions",
+                          textColor: whiteColor,
+                          textSize: 15,
+                        ),
+                        const Spacer(),
+                        InkWell(
+                          onTap: () {
+                            _addPositionDialog(startDate, endDates);
+                          },
+                          child: Container(
+                            height: 5.h,
+                            width: 5.h,
+                            margin: const EdgeInsets.only(bottom: 5),
+                            decoration: BoxDecoration(
+                              gradient: const LinearGradient(
+                                  colors: [
+                                    Color(0xFFFF00FF),
+                                    Color(0xFF8F00FF),
+                                  ],
+                                  begin: FractionalOffset(0.0, 0.0),
+                                  end: FractionalOffset(1.0, 0.0),
+                                  stops: [0.0, 1.0],
+                                  tileMode: TileMode.clamp),
+                              borderRadius: BorderRadius.circular(5),
+                              border: Border.all(color: whiteColor),
+                            ),
+                            child: const Center(
+                              child: Icon(
+                                Icons.add,
+                                color: whiteColor,
+                                size: 25,
+                              ),
+                            ),
+                          ),
+                        )
+                      ],
+                    )
+                  : const SizedBox.shrink(),
               SizedBox(
                 height: 1.h,
               ),
@@ -202,17 +223,24 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                   return ListView.builder(
                     physics: const AlwaysScrollableScrollPhysics(),
                     shrinkWrap: true,
-                    itemCount: submittedEventsController.specificPosition.length,
+                    itemCount:
+                        submittedEventsController.specificPosition.length,
                     itemBuilder: (context, index) {
-                      PositionData? model = submittedEventsController.specificPosition[index];
+                      PositionData? model =
+                          submittedEventsController.specificPosition[index];
 
                       dynamic appliedRate = model.defaultRate;
-                      print('Applied Rate: $appliedRate ');
-                      double timeDiff = 12.0;
+                      log('Applied Rate: $appliedRate ');
+                      double timeDiff =
+                          model.timeIn != null && model.timeOut != null
+                              ? calculateTimeDiff(
+                                  model.timeIn ?? "", model.timeOut ?? "")
+                              : 0;
 
-                      double estimate = calcEstimate(model.terms, appliedRate, timeDiff);
-
-                      double vatAmounts = (model.defaultRate ?? 0).toDouble() * 10;
+                      double estimate =
+                          calcEstimate(model.terms, appliedRate, timeDiff);
+                      double vatAmounts =
+                          (model.defaultRate ?? 0).toDouble() * 10;
                       return Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(10),
@@ -230,114 +258,131 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                 model.isExpand = isExpand;
                                 submittedEventsController.specificPosition.refresh();
                               },
-                              child:*/ Row(
-                                children: [
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        CustomText(
-                                          text:  model.positionName ?? "N/a",
-                                          textColor: whiteColor,
-                                          textSize: 10,
-                                        ),
-                                        CustomText(
-                                          text: CustomWidgets.formattedStringDates(model.startDate ?? ""),
-                                          textColor: whiteColor,
-                                          textSize: 8,
-                                        ),
-                                        CustomText(
-                                          text:"${CustomWidgets.formattedStringTime(model.timeIn ?? "N/A")} - ${CustomWidgets.formattedStringTime(model.timeOut ?? "N/a")}",
-                                          textColor: whiteColor,
-                                          textSize: 8,
-                                        ),
-                                      ],
-                                    ),
+                              child:*/
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      CustomText(
+                                        text: model.positionName ?? "N/a",
+                                        textColor: whiteColor,
+                                        textSize: 10,
+                                      ),
+                                      CustomText(
+                                        text:
+                                            CustomWidgets.formattedStringDates(
+                                                model.startDate ?? ""),
+                                        textColor: whiteColor,
+                                        textSize: 8,
+                                      ),
+                                      CustomText(
+                                        text:
+                                            "${CustomWidgets.formattedStringTime(model.timeIn ?? "N/A")} - ${CustomWidgets.formattedStringTime(model.timeOut ?? "N/a")}",
+                                        textColor: whiteColor,
+                                        textSize: 8,
+                                      ),
+                                    ],
                                   ),
-                                  Expanded(
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.end,
-                                      children: [
-                                        (sessionEstimate == 2 || sessionEstimate == 3) ? Column(
-                                          children: [
-                                            Row(
+                                ),
+                                Expanded(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      (number == 2 || number == 3)
+                                          ? Column(
                                               children: [
-                                                CustomText(
-                                                  text: "Info: ",
-                                                  textColor: whiteColor.withAlpha(90),
-                                                  textSize: 8,
+                                                Row(
+                                                  children: [
+                                                    CustomText(
+                                                      text: "Info: ",
+                                                      textColor: whiteColor
+                                                          .withAlpha(90),
+                                                      textSize: 8,
+                                                    ),
+                                                    CustomText(
+                                                      text: model.selectOption
+                                                              ?.capitalizeFirst ??
+                                                          "",
+                                                      textColor: whiteColor,
+                                                      textSize: 8,
+                                                    ),
+                                                  ],
                                                 ),
-                                                CustomText(
-                                                  text: model.selectOption?.capitalizeFirst ?? "",
-                                                  textColor: whiteColor,
-                                                  textSize: 8,
+                                                Row(
+                                                  children: [
+                                                    CustomText(
+                                                      text: "Quantity: ",
+                                                      textColor: whiteColor
+                                                          .withAlpha(90),
+                                                      textSize: 8,
+                                                    ),
+                                                    CustomText(
+                                                      text: model.quantity
+                                                          .toString(),
+                                                      textColor: whiteColor,
+                                                      textSize: 8,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            )
+                                          : Column(
+                                              children: [
+                                                Row(
+                                                  children: [
+                                                    CustomText(
+                                                      text: "Complexity: ",
+                                                      textColor: whiteColor
+                                                          .withAlpha(90),
+                                                      textSize: 8,
+                                                    ),
+                                                    CustomText(
+                                                      text: model.complexity
+                                                              ?.capitalizeFirst ??
+                                                          "",
+                                                      textColor: whiteColor,
+                                                      textSize: 8,
+                                                    ),
+                                                  ],
+                                                ),
+                                                Row(
+                                                  children: [
+                                                    CustomText(
+                                                      text: "Attire: ",
+                                                      textColor: whiteColor
+                                                          .withAlpha(90),
+                                                      textSize: 8,
+                                                    ),
+                                                    CustomText(
+                                                      text: model.attire ?? "",
+                                                      textColor: whiteColor,
+                                                      textSize: 8,
+                                                    ),
+                                                  ],
+                                                ),
+                                                Row(
+                                                  children: [
+                                                    CustomText(
+                                                      text: "Info: ",
+                                                      textColor: whiteColor
+                                                          .withAlpha(90),
+                                                      textSize: 8,
+                                                    ),
+                                                    CustomText(
+                                                      text: model.selectOption
+                                                              ?.capitalizeFirst ??
+                                                          "",
+                                                      textColor: whiteColor,
+                                                      textSize: 8,
+                                                    ),
+                                                  ],
                                                 ),
                                               ],
                                             ),
-                                            Row(
-                                              children: [
-                                                CustomText(
-                                                  text: "Quantity: ",
-                                                  textColor: whiteColor.withAlpha(90),
-                                                  textSize: 8,
-                                                ),
-                                                CustomText(
-                                                  text: model.quantity.toString(),
-                                                  textColor: whiteColor,
-                                                  textSize: 8,
-                                                ),
-                                              ],
-                                            ),
-
-                                          ],
-                                        ) : Column(
-                                          children: [
-                                            Row(
-                                              children: [
-                                                CustomText(
-                                                  text: "Complexity: ",
-                                                  textColor: whiteColor.withAlpha(90),
-                                                  textSize: 8,
-                                                ),
-                                                CustomText(
-                                                  text: model.complexity?.capitalizeFirst ?? "",
-                                                  textColor: whiteColor,
-                                                  textSize: 8,
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              children: [
-                                                CustomText(
-                                                  text: "Attire: ",
-                                                  textColor: whiteColor.withAlpha(90),
-                                                  textSize: 8,
-                                                ),
-                                                CustomText(
-                                                  text: model.attire ?? "" ,
-                                                  textColor: whiteColor,
-                                                  textSize: 8,
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              children: [
-                                                CustomText(
-                                                  text: "Info: ",
-                                                  textColor: whiteColor.withAlpha(90),
-                                                  textSize: 8,
-                                                ),
-                                                CustomText(
-                                                  text: model.selectOption?.capitalizeFirst ?? "",
-                                                  textColor: whiteColor,
-                                                  textSize: 8,
-                                                ),
-                                              ],
-                                            ),
-
-                                          ],
-                                        ),
-                                       /* SizedBox(
+                                      /* SizedBox(
                                           width: 2.w,
                                         ),
                                         Transform.rotate(
@@ -347,129 +392,143 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                             height: 3.h,
                                           ),
                                         ),*/
-                                      ],
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 4.w,
-                                  ),
-                                  Row(
-                                    children: [
-                                      InkWell(
-                                        onTap: () {
-                                          _showUpdatePositionDialog(model, index);
-                                        },
-                                        child: Image(
-                                          image: const AssetImage(
-                                              "assets/images/ic_edit_admin.png"),
-                                          height: 4.25.h,
-                                        ),
-                                      ),
                                     ],
                                   ),
-                                ],
-                              ),
-                            (sessionEstimate != 0 && sessionEstimate != 2) ? Column(
-                              children: [
-                                Divider(
-                                  color: pinkColor,
-                                  height: 2.h,
                                 ),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    RichText(
-                                      text: TextSpan(
-                                        children: [
-                                          const TextSpan(
-                                            text: 'Rate: ',
-                                            style: TextStyle(
-                                              color: pinkColor,
-                                              fontSize: 10,
-                                              fontWeight: FontWeight.w400,
-                                            ),
-                                          ),
-                                          TextSpan(
-                                            text: "\$${model.defaultRate.toString()}",
-                                            style: const TextStyle(
-                                              color: whiteColor, // Set white color for the rest of the text
-                                              fontSize: 10,
-                                              fontWeight: FontWeight.w400,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      maxLines: 5,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    RichText(
-                                      text: TextSpan(
-                                        children: [
-                                          const TextSpan(
-                                            text: 'Estimate: ',
-                                            style: TextStyle(
-                                              color: pinkColor,
-                                              fontSize: 10,
-                                              fontWeight: FontWeight.w400,
-                                            ),
-                                          ),
-                                          TextSpan(
-                                            text: "\$${sessionEstimate == 3 ? vatAmounts : estimate}",
-                                            style: const TextStyle(
-                                              color: whiteColor, // Set white color for the rest of the text
-                                              fontSize: 10,
-                                              fontWeight: FontWeight.w400,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      maxLines: 5,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ],
-                                )
-                              ],
-                            )
-                            : sessionEstimate == 2 ? SizedBox.shrink() : Column(
-                              children: [
-                                Divider(
-                                  color: pinkColor,
-                                  height: 2.h,
+                                SizedBox(
+                                  width: 4.w,
                                 ),
                                 Row(
                                   children: [
-                                    Expanded(
-                                      child: RichText(
-                                        text: TextSpan(
-                                          children: [
-                                            const TextSpan(
-                                              text: 'Comments: ',
-                                              style: TextStyle(
-                                                color: pinkColor,
-                                                fontSize: 10,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                            ),
-                                            TextSpan(
-                                              text: model.additionalComments ?? "N/A",
-                                              style: const TextStyle(
-                                                color: whiteColor, // Set white color for the rest of the text
-                                                fontSize: 10,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        maxLines: 5,
-                                        overflow: TextOverflow.ellipsis,
+                                    InkWell(
+                                      onTap: () {
+                                        _showUpdatePositionDialog(model, index);
+                                      },
+                                      child: Image(
+                                        image: const AssetImage(
+                                            "assets/images/ic_edit_admin.png"),
+                                        height: 4.25.h,
                                       ),
                                     ),
                                   ],
-                                )
+                                ),
                               ],
-                            )
-                          /*  ),*/
-                           /* Visibility(
+                            ),
+                            (number != 2)
+                                ? Column(
+                                    children: [
+                                      Divider(
+                                        color: pinkColor,
+                                        height: 2.h,
+                                      ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          RichText(
+                                            text: TextSpan(
+                                              children: [
+                                                const TextSpan(
+                                                  text: 'Rate: ',
+                                                  style: TextStyle(
+                                                    color: pinkColor,
+                                                    fontSize: 10,
+                                                    fontWeight: FontWeight.w400,
+                                                  ),
+                                                ),
+                                                TextSpan(
+                                                  text:
+                                                      "\$${model.defaultRate.toString()}",
+                                                  style: const TextStyle(
+                                                    color:
+                                                        whiteColor, // Set white color for the rest of the text
+                                                    fontSize: 10,
+                                                    fontWeight: FontWeight.w400,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                            maxLines: 5,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          RichText(
+                                            text: TextSpan(
+                                              children: [
+                                                const TextSpan(
+                                                  text: 'Estimate: ',
+                                                  style: TextStyle(
+                                                    color: pinkColor,
+                                                    fontSize: 10,
+                                                    fontWeight: FontWeight.w400,
+                                                  ),
+                                                ),
+                                                TextSpan(
+                                                  text:
+                                                      "\$${number == 3 ? vatAmounts : estimate}",
+                                                  style: const TextStyle(
+                                                    color:
+                                                        whiteColor, // Set white color for the rest of the text
+                                                    fontSize: 10,
+                                                    fontWeight: FontWeight.w400,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                            maxLines: 5,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ],
+                                      )
+                                    ],
+                                  )
+                                : number == 2
+                                    ? SizedBox.shrink()
+                                    : Column(
+                                        children: [
+                                          Divider(
+                                            color: pinkColor,
+                                            height: 2.h,
+                                          ),
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                child: RichText(
+                                                  text: TextSpan(
+                                                    children: [
+                                                      const TextSpan(
+                                                        text: 'Comments: ',
+                                                        style: TextStyle(
+                                                          color: pinkColor,
+                                                          fontSize: 10,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                        ),
+                                                      ),
+                                                      TextSpan(
+                                                        text: model
+                                                                .additionalComments ??
+                                                            "N/A",
+                                                        style: const TextStyle(
+                                                          color:
+                                                              whiteColor, // Set white color for the rest of the text
+                                                          fontSize: 10,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  maxLines: 5,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                            ],
+                                          )
+                                        ],
+                                      )
+                            /*  ),*/
+                            /* Visibility(
                               visible: model.isExpand ?? false,
                               child: Column(
                                 children: [
@@ -827,7 +886,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                 ),
                 InkWell(
                   onTap: () {
-                    _selectDatePosition(context, true,startDate, endDates);
+                    _selectDatePosition(context, true, startDate, endDates);
                   },
                   child: CustomTextField(
                     heading: "Start Date  ",
@@ -846,31 +905,31 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                   children: [
                     Expanded(
                         child: InkWell(
-                          onTap: () {
-                            _selectTime(context, true);
-                          },
-                          child: CustomTextField(
-                              controller: timeInController,
-                              enabled: false,
-                              heading: "Time In ",
-                              hintText: "Select Time",
-                              suffixIcon: "assets/images/ic_white_clock.png"),
-                        )),
+                      onTap: () {
+                        _selectTime(context, true);
+                      },
+                      child: CustomTextField(
+                          controller: timeInController,
+                          enabled: false,
+                          heading: "Time In ",
+                          hintText: "Select Time",
+                          suffixIcon: "assets/images/ic_white_clock.png"),
+                    )),
                     SizedBox(
                       width: 3.w,
                     ),
                     Expanded(
                         child: InkWell(
-                          onTap: () {
-                            _selectTime(context, false);
-                          },
-                          child: CustomTextField(
-                              controller: timeEndController,
-                              heading: "Time End ",
-                              enabled: false,
-                              hintText: "Select Time",
-                              suffixIcon: "assets/images/ic_white_clock.png"),
-                        )),
+                      onTap: () {
+                        _selectTime(context, false);
+                      },
+                      child: CustomTextField(
+                          controller: timeEndController,
+                          heading: "Time End ",
+                          enabled: false,
+                          hintText: "Select Time",
+                          suffixIcon: "assets/images/ic_white_clock.png"),
+                    )),
                   ],
                 ),
                 SizedBox(
@@ -880,23 +939,23 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                   children: [
                     Expanded(
                         child: CustomTextField(
-                          controller: quantityController,
-                          heading: "Quantity",
-                          textInputType: TextInputType.number,
-                          hintText: "0",
-                        )),
+                      controller: quantityController,
+                      heading: "Quantity",
+                      textInputType: TextInputType.number,
+                      hintText: "0",
+                    )),
                     SizedBox(
                       width: 3.w,
                     ),
                     Expanded(
                         child: CustomDropdownButton(
-                          items: const ["None", "Low", "Medium", "High"],
-                          onChanged: (value) {
-                            buildYourEventController.complexity.value = value ?? "";
-                          },
-                          heading: "Complexity",
-                          selectedValue: buildYourEventController.complexity.value,
-                        )),
+                      items: const ["None", "Low", "Medium", "High"],
+                      onChanged: (value) {
+                        buildYourEventController.complexity.value = value ?? "";
+                      },
+                      heading: "Complexity",
+                      selectedValue: buildYourEventController.complexity.value,
+                    )),
                   ],
                 ),
                 SizedBox(
@@ -933,8 +992,8 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                   decoration: BoxDecoration(
                                       shape: BoxShape.circle,
                                       color: buildYourEventController
-                                          .radioOption.value ==
-                                          0
+                                                  .radioOption.value ==
+                                              0
                                           ? pinkColor
                                           : Colors.transparent),
                                 )),
@@ -943,9 +1002,10 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                               textSize: 12,
                               fontWeight: FontWeight.w300,
                               textColor:
-                              buildYourEventController.radioOption.value == 0
-                                  ? pinkColor
-                                  : whiteColor,
+                                  buildYourEventController.radioOption.value ==
+                                          0
+                                      ? pinkColor
+                                      : whiteColor,
                             )
                           ],
                         ),
@@ -974,8 +1034,8 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                   decoration: BoxDecoration(
                                       shape: BoxShape.circle,
                                       color: buildYourEventController
-                                          .radioOption.value ==
-                                          1
+                                                  .radioOption.value ==
+                                              1
                                           ? pinkColor
                                           : Colors.transparent),
                                 )),
@@ -984,9 +1044,10 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                               textSize: 12,
                               fontWeight: FontWeight.w300,
                               textColor:
-                              buildYourEventController.radioOption.value == 1
-                                  ? pinkColor
-                                  : whiteColor,
+                                  buildYourEventController.radioOption.value ==
+                                          1
+                                      ? pinkColor
+                                      : whiteColor,
                             )
                           ],
                         ),
@@ -1051,7 +1112,6 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
     );
   }
 
-
   DateTime selectedDate = DateTime.now();
 
   parseDateTime(String? dateTimeString) {
@@ -1067,9 +1127,11 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
       return null;
     }
   }
+
   DateTime selectedDatePosition = DateTime.now();
 
-  Future<void> _selectDatePosition(BuildContext context, bool fromDate, startDate, endDates) async {
+  Future<void> _selectDatePosition(
+      BuildContext context, bool fromDate, startDate, endDates) async {
     final DateTime? picked = await showDatePicker(
         context: context,
         initialDate: parseDateTime(startDate.toString()),
@@ -1125,7 +1187,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
         builder: (BuildContext? context, Widget? child) {
           return MediaQuery(
             data:
-            MediaQuery.of(context!).copyWith(alwaysUse24HourFormat: false),
+                MediaQuery.of(context!).copyWith(alwaysUse24HourFormat: false),
             child: child!,
           );
         });
@@ -1152,7 +1214,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
         builder: (BuildContext? context, Widget? child) {
           return MediaQuery(
             data:
-            MediaQuery.of(context!).copyWith(alwaysUse24HourFormat: false),
+                MediaQuery.of(context!).copyWith(alwaysUse24HourFormat: false),
             child: child!,
           );
         });
@@ -1211,7 +1273,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
     var map = {
       "positionId": buildYourEventController.positionData.value.sId ?? "",
       "positionName":
-      buildYourEventController.positionData.value.positionName ?? "",
+          buildYourEventController.positionData.value.positionName ?? "",
       "startDate": startDate,
       "timeIn": timeIn,
       "timeOut": timeOut,
@@ -1228,14 +1290,14 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
 
     await DioClient()
         .put(
-        "${ApiUrls.addPosition}/${submittedEventsController.sessionsList.first.sId ?? ""}",
-        map)
+            "${ApiUrls.addPosition}/${submittedEventsController.sessionsList.first.sId ?? ""}",
+            map)
         .then((value) async {
       Get.back();
       if (value != null) {
         var response = SingleResponse<PositionsInfoModel>.fromJson(
           value.data,
-              (json) => PositionsInfoModel.fromJson(json),
+          (json) => PositionsInfoModel.fromJson(json),
         );
         if ((response.message ?? "") == "Positions added successfully") {
           Get.back();
@@ -1251,7 +1313,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
           CustomWidgets.successSnackBar(content: "Position Added");
           buildYourEventController.positionDataList.clear();
           for (Position positionData
-          in (response.data?.session?.position ?? [])) {
+              in (response.data?.session?.position ?? [])) {
             buildYourEventController.positionDataList
                 .addAll(positionData.positionData ?? []);
           }
@@ -1266,7 +1328,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
 
   /// Edit position
   void _showUpdatePositionDialog(PositionData model, int index) {
-    positionStartDateEditController.text =  model.startDate ?? "";
+    positionStartDateEditController.text = model.startDate ?? "";
     timeInEditController.text =
         CustomWidgets.formattedStringTime(model.timeIn ?? "");
     timeEndEditController.text =
@@ -1350,31 +1412,31 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                   children: [
                     Expanded(
                         child: InkWell(
-                          onTap: () {
-                            _selectTimeEdit(context, true);
-                          },
-                          child: CustomTextField(
-                              controller: timeInEditController,
-                              enabled: false,
-                              heading: "Time In ",
-                              hintText: "Select Time",
-                              suffixIcon: "assets/images/ic_white_clock.png"),
-                        )),
+                      onTap: () {
+                        _selectTimeEdit(context, true);
+                      },
+                      child: CustomTextField(
+                          controller: timeInEditController,
+                          enabled: false,
+                          heading: "Time In ",
+                          hintText: "Select Time",
+                          suffixIcon: "assets/images/ic_white_clock.png"),
+                    )),
                     SizedBox(
                       width: 3.w,
                     ),
                     Expanded(
                         child: InkWell(
-                          onTap: () {
-                            _selectTimeEdit(context, false);
-                          },
-                          child: CustomTextField(
-                              controller: timeEndEditController,
-                              heading: "Time End ",
-                              enabled: false,
-                              hintText: "Select Time",
-                              suffixIcon: "assets/images/ic_white_clock.png"),
-                        )),
+                      onTap: () {
+                        _selectTimeEdit(context, false);
+                      },
+                      child: CustomTextField(
+                          controller: timeEndEditController,
+                          heading: "Time End ",
+                          enabled: false,
+                          hintText: "Select Time",
+                          suffixIcon: "assets/images/ic_white_clock.png"),
+                    )),
                   ],
                 ),
                 SizedBox(
@@ -1394,13 +1456,15 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                     ),*/
                     Expanded(
                         child: CustomDropdownButton(
-                          items: const ["None", "Low", "Medium", "High"],
-                          onChanged: (value) {
-                            buildYourEventController.complexityEdit.value = value ?? "";
-                          },
-                          heading: "Complexity",
-                          selectedValue: buildYourEventController.complexityEdit.value,
-                        )),
+                      items: const ["None", "Low", "Medium", "High"],
+                      onChanged: (value) {
+                        buildYourEventController.complexityEdit.value =
+                            value ?? "";
+                      },
+                      heading: "Complexity",
+                      selectedValue:
+                          buildYourEventController.complexityEdit.value,
+                    )),
                   ],
                 ),
                 SizedBox(
@@ -1437,8 +1501,8 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                   decoration: BoxDecoration(
                                       shape: BoxShape.circle,
                                       color: buildYourEventController
-                                          .radioOptionEdit.value ==
-                                          0
+                                                  .radioOptionEdit.value ==
+                                              0
                                           ? pinkColor
                                           : Colors.transparent),
                                 )),
@@ -1446,8 +1510,9 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                               text: "  Lunch Provided",
                               textSize: 12,
                               fontWeight: FontWeight.w300,
-                              textColor:
-                              buildYourEventController.radioOptionEdit.value == 0
+                              textColor: buildYourEventController
+                                          .radioOptionEdit.value ==
+                                      0
                                   ? pinkColor
                                   : whiteColor,
                             )
@@ -1478,8 +1543,8 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                   decoration: BoxDecoration(
                                       shape: BoxShape.circle,
                                       color: buildYourEventController
-                                          .radioOptionEdit.value ==
-                                          1
+                                                  .radioOptionEdit.value ==
+                                              1
                                           ? pinkColor
                                           : Colors.transparent),
                                 )),
@@ -1487,8 +1552,9 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                               text: "  1 Hour Walkaway",
                               textSize: 12,
                               fontWeight: FontWeight.w300,
-                              textColor:
-                              buildYourEventController.radioOptionEdit.value == 1
+                              textColor: buildYourEventController
+                                          .radioOptionEdit.value ==
+                                      1
                                   ? pinkColor
                                   : whiteColor,
                             )
@@ -1531,14 +1597,15 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                   children: [
                     Expanded(
                         child: CustomButton(
-                            onTap: () {
-                              Get.back();
-                              hitUpdatePositionApi(model, model.sId ?? "",
-                                  model.positionName ?? "", index);
-                            },
-                            color: pinkColor,
-                            title: "Update",
-                        textSize: 12,)),
+                      onTap: () {
+                        Get.back();
+                        hitUpdatePositionApi(model, model.sId ?? "",
+                            model.positionName ?? "", index);
+                      },
+                      color: pinkColor,
+                      title: "Update",
+                      textSize: 12,
+                    )),
                     SizedBox(
                       width: 4.w,
                     ),
@@ -1629,8 +1696,8 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
     CustomWidgets.showLoader();
     await DioClient()
         .put(
-        "${ApiUrls.updatePosition}/${submittedEventsController.sessionId.value}",
-        map)
+            "${ApiUrls.updatePosition}/${submittedEventsController.sessionId.value}",
+            map)
         .then((value) async {
       Get.back();
       if (value != null) {
@@ -1639,12 +1706,11 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
         };
         await DioClient()
             .patch(
-            "${ApiUrls.isEventEditedAfterEstimate}/${submittedEventsController.eventId.value}", map)
-            .then((value) {
-        });
+                "${ApiUrls.isEventEditedAfterEstimate}/${submittedEventsController.eventId.value}",
+                map)
+            .then((value) {});
         CustomWidgets.successSnackBar(content: "Position updated");
-        submittedEventsController.specificPosition
-            .refresh();
+        submittedEventsController.specificPosition.refresh();
         submittedEventsController.hitGetSpecificEventApi2(hideLoader: true);
       }
     });
@@ -1703,12 +1769,17 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                 var map = {
                                   "isEventEditedAfterEstimate": true,
                                 };
-                                await DioClient().patch(
-                                    "${ApiUrls.isEventEditedAfterEstimate}/${submittedEventsController.eventId.value}", map
-                                ).then((value) {});
-                                submittedEventsController.specificPosition.removeAt(index);
-                                submittedEventsController.specificPosition.refresh();
-                                submittedEventsController.hitGetSpecificEventApi2(hideLoader: true);
+                                await DioClient()
+                                    .patch(
+                                        "${ApiUrls.isEventEditedAfterEstimate}/${submittedEventsController.eventId.value}",
+                                        map)
+                                    .then((value) {});
+                                submittedEventsController.specificPosition
+                                    .removeAt(index);
+                                submittedEventsController.specificPosition
+                                    .refresh();
+                                submittedEventsController
+                                    .hitGetSpecificEventApi2(hideLoader: true);
                               }
                             }
                           });
@@ -1740,15 +1811,16 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
       ),
     );
   }
-
 }
 
 double calcEstimate(Terms terms, dynamic appliedRate, double timeDiff) {
-   int halfDay = terms.halfDayHours;
-   int fullDay = terms.fullDayHours;
-   int overTime = terms.overTimeHours;
+  double halfDay = terms.halfDayHours.toDouble();
+  double fullDay = terms.fullDayHours.toDouble();
+  double overTime = terms.overTimeHours.toDouble();
 
   double estimate = 0;
+
+  timeDiff = timeDiff / 60;
 
   if (timeDiff == 0) {
     timeDiff = fullDay.toDouble();
@@ -1764,13 +1836,24 @@ double calcEstimate(Terms terms, dynamic appliedRate, double timeDiff) {
     estimate = appliedRate * fullDay;
   } else if (timeDiff <= fullDay + overTime) {
     estimate = appliedRate * timeDiff / overTime - appliedRate;
-    print('Total: ${appliedRate * fullDay} + ${timeDiff - fullDay} * ${(appliedRate * 1.5)} ');
+    log('Total: ${appliedRate * fullDay} + ${timeDiff - fullDay} * ${(appliedRate * 1.5)} ');
   } else {
-    estimate = appliedRate * fullDay + overTime * (appliedRate * 1.5) + (timeDiff - fullDay - overTime) * (appliedRate * 2);
+    estimate = appliedRate * fullDay +
+        overTime * (appliedRate * 1.5) +
+        (timeDiff - fullDay - overTime) * (appliedRate * 2);
   }
 
   return estimate;
 }
+
+double calculateTimeDiff(String timeIn, String timeOut) {
+  DateTime inTime = DateTime.tryParse(timeIn) ?? DateTime.now();
+  DateTime outTime = DateTime.tryParse(timeOut) ?? DateTime.now();
+  double timeDiff = outTime.difference(inTime).inMinutes.toDouble().abs();
+  log('Time Diff: ${timeDiff / 60}');
+  return timeDiff;
+}
+
 String _truncateText(String text, int wordLimit) {
   List<String> words = text.split(' ');
   if (words.length > wordLimit) {
@@ -1778,8 +1861,3 @@ String _truncateText(String text, int wordLimit) {
   }
   return text;
 }
-
-
-
-
-
