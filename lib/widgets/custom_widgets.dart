@@ -435,7 +435,7 @@ class CustomWidgets {
   }
 
   static String formatMobileNumber(String? rawNumber) {
-    if (rawNumber == null || rawNumber.isEmpty) {
+    if (rawNumber == null || rawNumber.isEmpty || rawNumber == 'null') {
       throw ArgumentError('Mobile number cannot be null or empty');
     }
 
