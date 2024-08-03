@@ -12,6 +12,7 @@ import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/ui/admin/users/controller/user_admin_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_heading.dart';
+import 'package:showphaze/widgets/common_toolbar.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
 import 'package:showphaze/widgets/custom_text.dart';
@@ -70,7 +71,10 @@ class _UsersScreenState extends State<UsersScreen>
           ),
           child: Column(
             children: [
-              CommonHeading(),
+              CommonToolBar(),
+              SizedBox(
+                height: 1.h,
+              ),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 15),

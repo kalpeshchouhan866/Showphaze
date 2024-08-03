@@ -5,6 +5,7 @@ import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/ui/admin/positions/positions_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_heading.dart';
+import 'package:showphaze/widgets/common_toolbar.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
@@ -33,7 +34,10 @@ class _PositionsScreenState extends State<PositionsScreen> {
       backgroundColor: Colors.transparent,
       body: Column(
         children: [
-          CommonHeading(),
+          CommonToolBar(),
+          SizedBox(
+                height: 1.h,
+              ),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15),
