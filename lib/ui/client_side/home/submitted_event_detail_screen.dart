@@ -227,9 +227,13 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                         textSize: 11,
                                                       ),
                                                       CustomText(
-                                                        text: model.eventData
-                                                                ?.eventStart ??
-                                                            "",
+                                                        text: CustomWidgets
+                                                            .formattedStringDateTimeWithFormatIOS(
+                                                          model.eventData
+                                                              ?.eventStart ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        ),
                                                         textColor: whiteColor,
                                                         textSize: 12,
                                                       ),
@@ -246,9 +250,13 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                         textSize: 11,
                                                       ),
                                                       CustomText(
-                                                        text: model.eventData
-                                                                ?.eventEnd ??
-                                                            "",
+                                                        text: CustomWidgets
+                                                            .formattedStringDateTimeWithFormatIOS(
+                                                          model.eventData
+                                                              ?.eventEnd ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        ),
                                                         textColor: whiteColor,
                                                         textSize: 12,
 
@@ -986,7 +994,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                            const Spacer(),
                                             InkWell(
                                               onTap: () {
-                                                _showAddSessionDialog();
+                                                _showAddSessionDialog(model.eventData?.eventStart, model.eventData?.eventEnd);
                                               },
                                               child: Container(
                                                 height: 5.h,
@@ -1038,12 +1046,14 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                 onTap: () {
                                                   submittedEventsController
                                                       .sessionId.value = sessionModel.sId ?? "";
-                                                  if(sessionModel.positionsCount != 0){
-                                                    Get.toNamed(Routes
-                                                        .clientSessionInfoScreen, arguments: 2);
-                                                  }
-                                                  /*submittedEventsController.setCurrentSessionIndex(index);
-                                                  submittedEventsController.hitGetSpecificEventApi2(hideLoader: true, sessionList: sessionModel.sId);*/
+                                                  Get.toNamed(
+                                                    Routes.clientSessionInfoScreen,
+                                                    arguments: {
+                                                      'startDate': sessionModel.sessionStart,
+                                                      'endDate': sessionModel.sessionEnd,
+                                                      "number" : 2
+                                                    }, // Sending DateTime range
+                                                  );
                                                 },
                                                 child: /*Obx(() {*/
                                                   //bool isSelected = submittedEventsController.currentSessionIndex.value == index;
@@ -1101,7 +1111,15 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                         ),
                                                         CustomText(
                                                           text:
-                                                          "Start from ${sessionModel.sessionStart} - Ends at ${sessionModel.sessionEnd}",
+                                                          "Start from ${CustomWidgets
+                                                              .formattedStringDateTimeWithFormatIOS(
+                                                            sessionModel.sessionStart ?? "",
+                                                            "MM/dd/yyyy",
+                                                          )} - Ends at ${CustomWidgets
+                                                              .formattedStringDateTimeWithFormatIOS(
+                                                            sessionModel.sessionEnd ?? "",
+                                                            "MM/dd/yyyy",
+                                                          )}",
                                                           textColor: whiteColor,
                                                           fontWeight:
                                                           FontWeight.w300,
@@ -1114,7 +1132,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                           children: [
                                                             InkWell(
                                                               onTap: () {
-                                                                _showEditDialog(sessionModel);
+                                                                _showEditDialog(sessionModel, model.eventData?.eventStart, model.eventData?.eventEnd);
                                                               },
                                                               child: Image(
                                                                 image: const AssetImage(
@@ -1863,7 +1881,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
     );
   }
 
-  void _showEditDialog(SessionInfoModel model) {
+  void _showEditDialog(SessionInfoModel model, startDate, endDates) {
     sessionNameEditController.text =
         model.sessionName ??  "";
     sessionStartDateEditController.text =
@@ -1918,7 +1936,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                     Expanded(
                         child: InkWell(
                           onTap: () {
-                            _selectDateEditSession(context, true);
+                            _selectDateEditSession(context, true, startDate, endDates);
                           },
                           child: CustomTextField(
                               enabled: false,
@@ -1933,7 +1951,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                     Expanded(
                         child: InkWell(
                           onTap: () {
-                            _selectDateEditSession(context, false);
+                            _selectDateEditSession(context, false, startDate, endDates);
                           },
                           child: CustomTextField(
                               enabled: false,
@@ -2079,12 +2097,12 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
   DateTime selectedDateEditSession = DateTime.now();
 
   Future<void> _selectDateEditSession(
-      BuildContext context, bool fromDate) async {
+      BuildContext context, bool fromDate, startDate, endDates) async {
     final DateTime? picked = await showDatePicker(
         context: context,
-        initialDate: DateTime.now(),
-        firstDate: selectedDate,
-        lastDate: endDate);
+        initialDate: parseDateTime(startDate.toString()),
+        firstDate: parseDateTime(startDate.toString()),
+        lastDate: parseDateTime(endDates.toString()));
     if (picked != null && picked != selectedDateEditSession) {
       setState(() {
         selectedDateEditSession = picked;
@@ -2101,7 +2119,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
     }
   }
 
-  void _showAddSessionDialog() {
+  void _showAddSessionDialog(startDate, endDates) {
     showDialog(
       context: Get.context!,
       builder: (_) => AlertDialog(
@@ -2149,7 +2167,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                     Expanded(
                       child: InkWell(
                         onTap: () {
-                          _selectDateSession(context, true);
+                          _selectDateSession(context, true, startDate, endDates);
                         },
                         child: CustomTextField(
                           heading: "Session Start  ",
@@ -2168,7 +2186,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                     Expanded(
                       child: InkWell(
                         onTap: () {
-                          _selectDateSession(context, false);
+                          _selectDateSession(context, false, startDate, endDates);
                         },
                         child: CustomTextField(
                           heading: "Session End ",
@@ -2250,19 +2268,31 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
     );
   }
 
-  DateTime selectedDate = DateTime.now();
-  DateTime endDate = DateTime.now();
+  parseDateTime(String? dateTimeString) {
+    if (dateTimeString == null || dateTimeString.isEmpty) {
+      return null; // Return null if the input is null or empty
+    }
+
+    try {
+      return DateTime.parse(dateTimeString);
+    } catch (e) {
+      // Handle parsing errors, e.g., log the error or return null
+      print('Error parsing date: $e');
+      return null;
+    }
+  }
+
 
 
   DateTime selectedDateSession = DateTime.now();
   DateTime selectedDateSessionEnd = DateTime.now();
 
-  Future<void> _selectDateSession(BuildContext context, bool fromDate) async {
+  Future<void> _selectDateSession(BuildContext context, bool fromDate, startDate, endDates) async {
     final DateTime? picked = await showDatePicker(
         context: context,
-        initialDate: DateTime.now(),
-        firstDate: selectedDate,
-        lastDate: endDate);
+        initialDate: parseDateTime(startDate.toString()),
+        firstDate: parseDateTime(startDate.toString()),
+        lastDate: parseDateTime(endDates.toString()));
     if (picked != null) {
       setState(() {
         if (fromDate) {
@@ -2310,9 +2340,9 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
     }
 
     String startDate = DateFormat('yyyy-MM-dd').format(
-        DateFormat('MM/dd/yyyy').parse(sessionStartDateController.text.trim()));
+        DateFormat('yyyy-MM-dd').parse(sessionStartDateController.text.trim()));
     String endDate = DateFormat('yyyy-MM-dd').format(
-        DateFormat('MM/dd/yyyy').parse(sessionEndDateController.text.trim()));
+        DateFormat('yyyy-MM-dd').parse(sessionEndDateController.text.trim()));
 
     var map = {
       "sessionName": sessionNameController.text.trim(),
@@ -2333,7 +2363,14 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
               (json) => SessionInfoModel.fromJson(json),
         );
         if (response.success ?? false) {
+          sessionNameController.text = "";
+          startDate = "";
+          endDate = "";
+          sessionPointOfContact.text = "";
+          sessionContactPhoneController.text = "";
+          sessionCheckInLocation.text = "";
           Get.back();
+          submittedEventsController.hitGetSessionsApi();
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }

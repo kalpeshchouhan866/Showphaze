@@ -276,10 +276,10 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                           children: [
                                                             CustomText(
                                                               text: CustomWidgets
-                                                                  .formattedStringTime(
-                                                                  model
-                                                                      .eventStart ??
-                                                                      ""),
+                                                                  .formattedStringDateTimeWithFormatIOS(
+                                                                model.eventStart ?? "",
+                                                                "MM/dd/yyyy",
+                                                              ),
                                                               textColor: whiteColor,
                                                               fontWeight:
                                                               FontWeight.w500,
@@ -287,10 +287,10 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                             ),
                                                             CustomText(
                                                               text: CustomWidgets
-                                                                  .formattedStringTime(
-                                                                  model
-                                                                      .eventEnd ??
-                                                                      ""),
+                                                                  .formattedStringDateTimeWithFormatIOS(
+                                                                model.eventEnd ?? "",
+                                                                "MM/dd/yyyy",
+                                                              ),
                                                               textColor: whiteColor,
                                                               fontWeight:
                                                               FontWeight.w500,
@@ -478,37 +478,32 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                               ),
                                                               Column(
                                                                 mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .end,
+                                                                MainAxisAlignment.end,
                                                                 crossAxisAlignment:
                                                                 CrossAxisAlignment
                                                                     .end,
                                                                 children: [
                                                                   CustomText(
                                                                     text: CustomWidgets
-                                                                        .formattedStringTime(
-                                                                        model
-                                                                            .eventStart ??
-                                                                            ""),
-                                                                    textColor:
-                                                                    whiteColor,
+                                                                        .formattedStringDateTimeWithFormatIOS(
+                                                                      model.eventStart ?? "",
+                                                                      "MM/dd/yyyy",
+                                                                    ),
+                                                                    textColor: whiteColor,
                                                                     fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                    textSize: 9,
+                                                                    FontWeight.w500,
+                                                                    textSize: 10,
                                                                   ),
                                                                   CustomText(
                                                                     text: CustomWidgets
-                                                                        .formattedStringTime(
-                                                                        model
-                                                                            .eventEnd ??
-                                                                            ""),
-                                                                    textColor:
-                                                                    whiteColor,
+                                                                        .formattedStringDateTimeWithFormatIOS(
+                                                                      model.eventEnd ?? "",
+                                                                      "MM/dd/yyyy",
+                                                                    ),
+                                                                    textColor: whiteColor,
                                                                     fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                    textSize: 9,
+                                                                    FontWeight.w500,
+                                                                    textSize: 10,
                                                                   ),
                                                                 ],
                                                               ),
@@ -520,8 +515,9 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                     height: 1.h,
                                                   ),
                                                   Row(
+                                                    mainAxisAlignment: MainAxisAlignment.center,
                                                     children: [
-                                                      GestureDetector(
+                                                      /*GestureDetector(
                                                         onTap: () async {
                                                           // Hide all other tooltips
                                                           _controllers.forEach((key, controller) {
@@ -570,10 +566,10 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                             height: 24.0, // Adjust according to your design
                                                           ),
                                                         ),
-                                                      ),
+                                                      ),*/
                                                       CustomText(
                                                         text:
-                                                        "   Review & Approve Estimate",
+                                                        "Review & Approve Estimate",
                                                         textColor: whiteColor,
                                                         fontWeight: FontWeight
                                                             .w400,

@@ -1,5 +1,4 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,14 +6,8 @@ import 'package:get/get.dart';
 import 'package:showphaze/routes/RouteGenerator.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/storage/get_storage.dart';
-import 'package:showphaze/ui/admin/home/new_request/event_deatil_screen.dart';
-import 'package:showphaze/ui/authentication/splash_screen.dart';
-import 'package:showphaze/widgets/colors.dart';
-import 'package:showphaze/widgets/my_upgrade_alert.dart';
 import 'package:sizer/sizer.dart';
-
 import 'network/notifications_services.dart';
-import 'package:upgrader/upgrader.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

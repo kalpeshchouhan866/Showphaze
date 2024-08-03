@@ -88,7 +88,7 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
                               Get.back();
                             });
                             if (index == 0) {
-                              // Action for Positions
+                              Get.toNamed(Routes.adminPositions);
                             } else if (index == 1) {
                               Get.toNamed(Routes.adminContractor);
                             } else if (index == 2) {

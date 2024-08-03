@@ -58,11 +58,21 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
   final attireEditController = TextEditingController();
   final additionalEditCommentController = TextEditingController();
 
+  String? startDate;
+  String? endDates;
+
   @override
   void initState() {
-    sessionEstimate = Get.arguments;
-    submittedEventsController.hitGetSpecificEventApi();
     super.initState();
+    // Retrieve and parse arguments
+    final arguments = Get.arguments;
+    sessionEstimate = arguments['number'] as int?;
+    startDate = arguments['startDate'] as String?;
+    endDates = arguments['endDate'] as String?;
+
+    // Example usage: calling API or other methods
+    submittedEventsController.hitGetSpecificEventApi();
+    onboardingController.hitGetPositionsApi();
   }
 
   @override
@@ -127,7 +137,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                     textSize: 12.sp,
                   ),
                   CustomText(
-                    text: "\$${sessionEstimate.toStringAsFixed(2)}",
+                    text: "\$$sessionEstimate",
                     textColor: whiteColor,
                     textSize: 12.sp,
                   ),
@@ -143,7 +153,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                   const Spacer(),
                   InkWell(
                     onTap: () {
-                      _addPositionDialog();
+                      _addPositionDialog(startDate, endDates);
                     },
                     child: Container(
                       height: 5.h,
@@ -770,7 +780,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
   }
 
   /// Position Logic
-  void _addPositionDialog() {
+  void _addPositionDialog(startDate, endDates) {
     showDialog(
       context: Get.context!,
       builder: (_) => AlertDialog(
@@ -817,7 +827,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                 ),
                 InkWell(
                   onTap: () {
-                    _selectDatePosition(context, true);
+                    _selectDatePosition(context, true,startDate, endDates);
                   },
                   child: CustomTextField(
                     heading: "Start Date  ",
@@ -1043,16 +1053,28 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
 
 
   DateTime selectedDate = DateTime.now();
-  DateTime endDate = DateTime.now();
 
+  parseDateTime(String? dateTimeString) {
+    if (dateTimeString == null || dateTimeString.isEmpty) {
+      return null; // Return null if the input is null or empty
+    }
+
+    try {
+      return DateTime.parse(dateTimeString);
+    } catch (e) {
+      // Handle parsing errors, e.g., log the error or return null
+      print('Error parsing date: $e');
+      return null;
+    }
+  }
   DateTime selectedDatePosition = DateTime.now();
 
-  Future<void> _selectDatePosition(BuildContext context, bool fromDate) async {
+  Future<void> _selectDatePosition(BuildContext context, bool fromDate, startDate, endDates) async {
     final DateTime? picked = await showDatePicker(
         context: context,
-        initialDate: DateTime.now(),
-        firstDate: selectedDate,
-        lastDate: endDate);
+        initialDate: parseDateTime(startDate.toString()),
+        firstDate: parseDateTime(startDate.toString()),
+        lastDate: parseDateTime(endDates.toString()));
     if (picked != null) {
       setState(() {
         selectedDatePosition = picked;
@@ -1072,12 +1094,12 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
   DateTime selectedDatePositionEdit = DateTime.now();
 
   Future<void> _selectDatePositionEdit(
-      BuildContext context, bool fromDate) async {
+      BuildContext context, bool fromDate, startDate, endDates) async {
     final DateTime? picked = await showDatePicker(
         context: context,
-        initialDate: DateTime.now(),
-        firstDate: selectedDate,
-        lastDate: endDate);
+        initialDate: parseDateTime(startDate.toString()),
+        firstDate: parseDateTime(startDate.toString()),
+        lastDate: parseDateTime(endDates.toString()));
     if (picked != null && picked != selectedDatePositionEdit) {
       setState(() {
         selectedDatePositionEdit = picked;
@@ -1179,7 +1201,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
     //   CustomWidgets.errorSnackBar(content: "Please enter additional comment");
     //   return;
     // }
-    String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
+    String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('yyyy-MM-dd')
         .parse(positionStartDateController.text.trim()));
     String timeIn = CustomWidgets.combineDateAndTime(
         startDate, timeInController.text.toString());
@@ -1309,7 +1331,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                 ),
                 InkWell(
                   onTap: () {
-                    _selectDatePositionEdit(context, true);
+                    _selectDatePositionEdit(context, true, startDate, endDates);
                   },
                   child: CustomTextField(
                     heading: "Start Date  ",

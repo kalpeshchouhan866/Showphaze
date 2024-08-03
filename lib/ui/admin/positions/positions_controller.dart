@@ -4,19 +4,20 @@ import 'package:showphaze/network/client/api_url.dart';
 import 'package:showphaze/network/client/dio_client.dart';
 import 'package:showphaze/network/model/admin_model/contractor.dart';
 import 'package:showphaze/network/model/admin_model/cordinators.dart';
+import 'package:showphaze/network/model/admin_model/positions.dart';
 import 'package:showphaze/network/model/common_models/list_response.dart';
 import 'package:showphaze/network/model/common_models/single_model.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 
 class SubmitPositions extends GetxController{
 
-  var getAllContractorsList = <Contractor>[].obs;
-  var getAllContractorsSearchList = <Contractor>[].obs;
-  var getAllContractorsListSearchEnable = false.obs;
+  var getAllPositionsList = <Position>[].obs;
+  var getAllPositionsSearchList = <Position>[].obs;
+  var getAllPositionsListSearchEnable = false.obs;
 
-  var getAllContractorsModel = Contractor().obs;
+  var getAllPositionsModel = Position().obs;
 
-  hitGetAllContractorsApi({String search = ''}) async {
+  hitGetAllPositionsApi({String search = ''}) async {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       CustomWidgets.showLoader();
     });
@@ -28,19 +29,20 @@ class SubmitPositions extends GetxController{
     } else {
       url = "${ApiUrls.fetchPositions}?search=$search";
     }
-    getAllContractorsSearchList.clear();
+    getAllPositionsSearchList.clear();
     await DioClient().get(url).then((value) {
       Get.back();
       if (value != null) {
-        var response = ListResponse<Contractor>.fromJson(
+        var response = SingleResponse<PositionData>.fromJson(
           value.data,
-              (json) => Contractor.fromJson(json),
+              (json) => PositionData.fromJson(json),
         );
         if (response.success ?? false) {
+          PositionData model = response.data ?? PositionData();
           if(search.isEmpty){
-            getAllContractorsList.value = response.data ?? [];
+            getAllPositionsList.value = model.positions ?? [];
           } else {
-            getAllContractorsSearchList.value = response.data ?? [];
+            getAllPositionsSearchList.value = model.positions ?? [];
           }
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
@@ -50,21 +52,21 @@ class SubmitPositions extends GetxController{
     });
   }
 
-  hitGetContractorsById({dynamic Id = ''}) async {
+  hitGetPositionsById({dynamic Id = ''}) async {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       CustomWidgets.showLoader();
     });
     await DioClient()
-        .get("${ApiUrls.getContractor}/${Id}")
+        .get("${ApiUrls.fetchPositionById}/${Id}")
         .then((value) {
       Get.back();
       if (value != null) {
-        var response = SingleResponse<Contractor>.fromJson(
+        var response = SingleResponse<Position>.fromJson(
           value.data,
-              (json) => Contractor.fromJson(json),
+              (json) => Position.fromJson(json),
         );
         if (response.success ?? false) {
-          getAllContractorsModel.value = response.data ?? Contractor();
+          getAllPositionsModel.value = response.data ?? Position();
 
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
@@ -73,12 +75,12 @@ class SubmitPositions extends GetxController{
     });
   }
 
-  hitDeleteContractorsInfoApi({Id}) async {
+  hitDeletePositionsInfoApi({Id}) async {
     CustomWidgets.showLoader();
-    await DioClient().patch("${ApiUrls.deleteContractors}/$Id",{},).then((value) {
+    await DioClient().patch("${ApiUrls.positionDelete}/$Id",{},).then((value) {
       Get.back();
       Get.back(result: 'hit api');
-      hitGetAllContractorsApi();
+      hitGetAllPositionsApi();
     });
   }
 

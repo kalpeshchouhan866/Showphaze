@@ -67,7 +67,9 @@ class _SplashScreenState extends State<SplashScreen> {
       if (token.isNotEmpty) {
         if ((userModel.userRole ?? "") == "client") {
           Get.offAllNamed(Routes.clientMainScreen);
-        } else {
+        } else if ((userModel.userRole ?? "") == "superAdmin") {
+          Get.offAllNamed(Routes.adminHomeScreen);
+        }else {
           if (!(userModel.isRoleInformationAdded ?? false)) {
             Get.offAllNamed(Routes.onboardingScreen,
                 arguments: {"isFromLogin": true, "page": 1});

@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:showphaze/ui/admin/admin_main_screen.dart';
+import 'package:showphaze/ui/admin/contractors/contractors_details_screen.dart';
+import 'package:showphaze/ui/admin/contractors/contractors_screen.dart';
 import 'package:showphaze/ui/admin/drawer/message_settings_screen.dart';
 import 'package:showphaze/ui/admin/home/estimate/estimate_detail_screen.dart';
 import 'package:showphaze/ui/admin/home/estimate/view_comments_screen.dart';
 import 'package:showphaze/ui/admin/home/new_request/admin_postion_screen.dart';
 import 'package:showphaze/ui/admin/message/admin_contractor_chat_screen.dart';
 import 'package:showphaze/ui/admin/notification/admin_notification_screen.dart';
+import 'package:showphaze/ui/admin/positions/positions_details_screen.dart';
+import 'package:showphaze/ui/admin/positions/positions_screen.dart';
+import 'package:showphaze/ui/admin/users/user_screen.dart';
+import 'package:showphaze/ui/admin/users/users_details/client_details_screen.dart';
+import 'package:showphaze/ui/admin/users/users_details/coordinators_details_screen.dart';
+import 'package:showphaze/ui/admin/users/users_details/user_details_screen.dart';
 import 'package:showphaze/ui/authentication/change_passswod_screen.dart';
 import 'package:showphaze/ui/authentication/delete_account_screen.dart';
 import 'package:showphaze/ui/authentication/login_screen.dart';
@@ -150,22 +158,22 @@ class RouteGenerator {
 
       ///Admin side screens
       case Routes.adminHomeScreen:
-        widgetScreen = AdminMainScreen();
+        widgetScreen = const AdminMainScreen();
         break;
       case Routes.eventDetailScreen:
-        widgetScreen = EventDetailScreen();
+        widgetScreen = const EventDetailScreen();
         break;
       case Routes.adminPositionScreen:
-        widgetScreen = AdminPositionScreen();
+        widgetScreen = const AdminPositionScreen();
         break;
       case Routes.estimateDetailScreen:
-        widgetScreen = EstimateDetailScreen();
+        widgetScreen = const EstimateDetailScreen();
         break;
       case Routes.viewCommentsScreen:
-        widgetScreen = ViewCommentsScreen();
+        widgetScreen = const ViewCommentsScreen();
         break;
       case Routes.adminNotificationScreen:
-        widgetScreen = AdminNotificationScreen();
+        widgetScreen = const AdminNotificationScreen();
         break;
       case Routes.adminEventChatScreen:
         widgetScreen = const AdminEventChatScreen();
@@ -182,6 +190,31 @@ class RouteGenerator {
       case Routes.mapScreen:
         widgetScreen = MapScreen();
         break;
+      case Routes.adminContractor:
+        widgetScreen = const ContractorsScreen();
+        break;
+      case Routes.adminUsersScreen:
+        widgetScreen = const UsersScreen();
+        break;
+      case Routes.adminCoordinatorsDetailsScreen:
+        widgetScreen = const CoordinatorsDetailsScreen();
+        break;
+      case Routes.adminUsersDetailsScreen:
+        widgetScreen = const UserDetailsScreen();
+        break;
+      case Routes.adminClientsDetailsScreen:
+        widgetScreen = const ClientsDetailsScreen();
+        break;
+      case Routes.adminContractorsDetailsScreen:
+        widgetScreen = const ContractorsDetailsScreen();
+        break;
+      case Routes.adminPositions:
+        widgetScreen = const PositionsScreen();
+        break;
+      case Routes.adminPositionsDetailsScreen:
+        widgetScreen = const PositionsDetailsScreen();
+        break;
+
       default:
         widgetScreen = _errorRoute();
     }

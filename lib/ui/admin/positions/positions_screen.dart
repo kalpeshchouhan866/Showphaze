@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:showphaze/network/model/admin_model/contractor.dart';
-import 'package:showphaze/network/model/admin_model/cordinators.dart';
+import 'package:showphaze/network/model/admin_model/positions.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/ui/admin/positions/positions_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
@@ -24,7 +23,7 @@ class _PositionsScreenState extends State<PositionsScreen> {
 
   @override
   void initState() {
-    submittedPositionsController.hitGetAllContractorsApi();
+    submittedPositionsController.hitGetAllPositionsApi();
     super.initState();
   }
   @override
@@ -41,7 +40,7 @@ class _PositionsScreenState extends State<PositionsScreen> {
               child: Column(
                 children: [
                   CustomText(
-                    text: "Contractors",
+                    text: "Positions",
                     textColor: whiteColor,
                   ),
                   SizedBox(
@@ -55,14 +54,14 @@ class _PositionsScreenState extends State<PositionsScreen> {
                           onSumbit: (value) {
                             if ((value ?? "").isNotEmpty) {
                               submittedPositionsController
-                                  .getAllContractorsListSearchEnable
+                                  .getAllPositionsListSearchEnable
                                   .value = true;
                               submittedPositionsController
-                                  .hitGetAllContractorsApi(
+                                  .hitGetAllPositionsApi(
                                   search: value ?? "");
                             } else {
                               submittedPositionsController
-                                  .getAllContractorsListSearchEnable
+                                  .getAllPositionsListSearchEnable
                                   .value = false;
                             }
                             return null;
@@ -71,7 +70,7 @@ class _PositionsScreenState extends State<PositionsScreen> {
                             if ((value ?? "").isNotEmpty) {
                             } else {
                               submittedPositionsController
-                                  .getAllContractorsListSearchEnable
+                                  .getAllPositionsListSearchEnable
                                   .value = false;
                             }
                             return null;
@@ -85,8 +84,7 @@ class _PositionsScreenState extends State<PositionsScreen> {
                       ),
                       InkWell(
                         onTap: () {
-                          Get.toNamed(Routes.onboardingScreen,
-                              arguments: {"isFromLogin": false, "page": 8});
+
                         },
                         child: Container(
                           height: 5.5.h,
@@ -132,24 +130,24 @@ class _PositionsScreenState extends State<PositionsScreen> {
   /// Admin Common List
   commonList() {
     return Expanded(child: Obx(() {
-      List<Contractor> getAllAdminUserData =
-      submittedPositionsController.getAllContractorsListSearchEnable.value
-          ? submittedPositionsController.getAllContractorsSearchList
-          : submittedPositionsController.getAllContractorsList;
+      List<Position> getAllAdminUserData =
+      submittedPositionsController.getAllPositionsListSearchEnable.value
+          ? submittedPositionsController.getAllPositionsSearchList
+          : submittedPositionsController.getAllPositionsList;
       return RefreshIndicator(
         backgroundColor: pinkColor,
         color: whiteColor,
         onRefresh: () async {
-          await submittedPositionsController.hitGetAllContractorsApi();
+          await submittedPositionsController.hitGetAllPositionsApi();
         },
         child: ListView.builder(
             shrinkWrap: true,
             itemCount: getAllAdminUserData.length,
             itemBuilder: (context, index) {
-              Contractor model = getAllAdminUserData[index];
+              Position model = getAllAdminUserData[index];
               return InkWell(
                 onTap: () {
-                  Get.toNamed(Routes.adminContractorsDetailsScreen, arguments: model);
+                  Get.toNamed(Routes.adminPositionsDetailsScreen, arguments: model);
                 },
                 child: Container(
                   padding:
@@ -169,7 +167,7 @@ class _PositionsScreenState extends State<PositionsScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               CustomText(
-                                text: "${model.firstName ?? "N/A"} ${model.lastName ?? "N/A"}",
+                                text: "${model.positionName}",
                                 textAlign: TextAlign.center,
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w300,
@@ -177,7 +175,7 @@ class _PositionsScreenState extends State<PositionsScreen> {
                                 maxlines: 1,
                               ),
                               CustomText(
-                                text: "Position 12",
+                                text: "Default Rate: \$${model.defaultRate}",
                                 textAlign: TextAlign.center,
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w300,
@@ -191,21 +189,13 @@ class _PositionsScreenState extends State<PositionsScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               CustomText(
-                                text: model.email ?? "N/A",
+                                text: "Contractors: ${model.contractorCount}",
                                 textAlign: TextAlign.center,
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w300,
                                 textSize: 9,
                                 maxlines: 1,
                               ),
-                              CustomText(
-                                text: model.mobile ?? "N/A",
-                                textAlign: TextAlign.center,
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w300,
-                                textSize: 9,
-                                maxlines: 1,
-                              )
                             ],
                           )),
                       SizedBox(width: 2.w),

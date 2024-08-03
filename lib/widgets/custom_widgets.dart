@@ -416,11 +416,15 @@ class CustomWidgets {
     return outputDate;
   }
 
-  static String formatMobileNumber(String rawNumber) {
+  static String formatMobileNumber(String? rawNumber) {
+    if (rawNumber == null || rawNumber.isEmpty) {
+      throw ArgumentError('Mobile number cannot be null or empty');
+    }
+
     // Remove any non-digit characters from the raw number
     String digitsOnly = rawNumber.replaceAll(RegExp(r'\D'), '');
 
-    // Check if the number of digits is correct
+    // Check if the number of digits is exactly 10
     if (digitsOnly.length != 10) {
       throw ArgumentError('Mobile number must contain exactly 10 digits');
     }
@@ -430,6 +434,8 @@ class CustomWidgets {
 
     return formattedNumber;
   }
+
+
 
   static String combineDateAndTime(String date, String timeString) {
 // Parse date

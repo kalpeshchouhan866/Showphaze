@@ -50,6 +50,8 @@ class Routes {
   static const String adminContractorsDetailsScreen = "/adminContractorsDetailsScreen";
   static const String adminContractor = "/adminContractor";
   static const String adminPositions = "/adminPositions";
+  static const String adminPositionsDetailsScreen = "/adminPositionsDetailsScreen";
+
 
 
 ///Client Side

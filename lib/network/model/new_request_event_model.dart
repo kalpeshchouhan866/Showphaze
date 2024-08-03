@@ -136,8 +136,14 @@ class Events {
     markEventComplete = json['markEventComplete'];
     eventTimezone = json['eventTimezone'];
     jobNumber = json['jobNumber'];
-    estimate = json['estimate'] != null ? List<String>.from(json['estimate']) : null;
-    estimateChat = json['estimateChat'] != null ? List<String>.from(json['estimateChat']) : null;
+    estimate = json['estimate'] != null
+        ? List<String>.from(
+        (json['estimate'] as List).map((item) => item.toString()))
+        : null;
+    estimateChat = json['estimateChat'] != null
+        ? List<String>.from(
+        (json['estimateChat'] as List).map((item) => item.toString()))
+        : null;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     iV = json['__v'];
@@ -305,7 +311,7 @@ class ClientDetail {
         json['emailNotificationPreference'])
         : null;
     sId = json['_id'];
-    eventId = json['eventId'].cast<String>();
+    eventId = json['eventId'];
     firstName = json['firstName'];
     lastName = json['lastName'];
     email = json['email'];

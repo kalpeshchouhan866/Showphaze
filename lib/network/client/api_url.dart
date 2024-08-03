@@ -172,4 +172,7 @@ class ApiUrls {
   static String updateContractorIsActive = '${baseUrlV1}updateContractorIsActive';
   static String approveContractor = '${baseUrlV2}approveContractor';
   static String deleteContractors = '${baseUrlV2}deleteContractor';
+  static String fetchPositionById = '${baseUrlV1}fetchPositionById';
+  static String positionDelete = '${baseUrlV1}positionDelete';
+
 }

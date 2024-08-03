@@ -21,11 +21,24 @@ class ViewCommentsScreen extends StatefulWidget {
 class _ViewCommentsScreenState extends State<ViewCommentsScreen> {
 
   final submittedEventsController = Get.put(SubmittedEventsController());
-  var commentEnable;
+  String? eventName;
+  String? startDate;
+  String? endDate;
+  bool commentEnable = false;
 
   @override
   void initState() {
-    commentEnable  = Get.arguments;
+    super.initState();
+
+    // Retrieve and parse arguments
+    final arguments = Get.arguments as Map<String, dynamic>?;
+
+    if (arguments != null) {
+      eventName = arguments['eventName'] as String?;
+      startDate = arguments['startDate'] as String?;
+      endDate = arguments['endDate'] as String?;
+      commentEnable = arguments['isViewComments'] as bool? ?? false;
+    }
     submittedEventsController.hitGetNewRequestEstimateCommentApi();
     super.initState();
   }
@@ -72,7 +85,7 @@ class _ViewCommentsScreenState extends State<ViewCommentsScreen> {
                 child: Column(
                   children: [
                     CustomText(
-                      text: "Event Name (Session Name)",
+                      text: "Event Name $eventName",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                     ),
@@ -83,7 +96,10 @@ class _ViewCommentsScreenState extends State<ViewCommentsScreen> {
                       textSize: 13,
                     ),
                     CustomText(
-                      text: "Jan 14, 2024 12:00 pm - 2:30 pm",
+                      text: CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                          startDate ??
+                              "",
+                          "MM/dd/yyyy hh:mm a"),
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                       textSize: 11,

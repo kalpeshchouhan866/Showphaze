@@ -32,7 +32,7 @@ class Contractor {
   final String? profileImage;
   final String? createdAt;
   final String? updatedAt;
-  final String? v;
+  final int? v;
   final String? certificatesAccreditations;
   final String? preferredPiecesOfGear;
   final String? rolesWorked;
@@ -117,12 +117,18 @@ class Contractor {
       isRoleInformationAdded: json['isRoleInformationAdded'] as bool?,
       isNewContractor: json['isNewContractor'] as bool?,
       deviceToken: (json['deviceToken'] as List?)?.map((e) => e as String).toList(),
-      preferredPositions: (json['preferredPositions'] as List?)?.map((e) => e as String).toList(),
+      preferredPositions: (json['preferredPositions'] as List<dynamic>?)
+          ?.map((e) {
+        if (e is Map<String, dynamic>) {
+          return e['position'] as String? ?? '';
+        }
+        return '';
+      }).toList() ?? [],
       roleExperience: (json['roleExperience'] as List?)?.map((e) => RoleExperience.fromJson(e as Map<String, dynamic>)).toList(),
       profileImage: json['profileImage'] as String?,
       createdAt: json['createdAt'] as String?,
       updatedAt: json['updatedAt'] as String?,
-      v: json['__v'] as String?,
+      v: json['__v'],
       certificatesAccreditations: json['certificatesAccreditations'] as String?,
       preferredPiecesOfGear: json['preferredPiecesOfGear'] as String?,
       rolesWorked: json['rolesWorked'] as String?,

@@ -113,7 +113,7 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
     return InkWell(
       onTap: () => widget.onItemTapped(index),
       child: SizedBox(
-        height: 8.h,
+        height: 9.h,
         width: 6.h,
         child: Stack(
           children: [
@@ -137,12 +137,12 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
                       image: AssetImage(icon),
                       height: 4.h,
                     ),
-                    const SizedBox(height: 4),
+                    SizedBox(height: 1.h),
                     Text(
                       label,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: 10,
                       ),
                     ),
                   ],

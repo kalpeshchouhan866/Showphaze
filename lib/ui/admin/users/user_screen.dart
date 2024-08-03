@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:showphaze/network/client/api_url.dart';
 import 'package:showphaze/network/client/dio_client.dart';
 import 'package:showphaze/network/model/admin_model/admin_user.dart';
-import 'package:showphaze/network/model/common_models/list_response.dart';
 import 'package:showphaze/network/model/common_models/single_model.dart';
 import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/network/notifications_services.dart';
@@ -904,6 +903,7 @@ class _UsersScreenState extends State<UsersScreen>
                   controller: phoneController,
                   heading: "Phone Number",
                   hintText: "Type here",
+                  textInputType: TextInputType.phone,
                   textInputAction: TextInputAction.next,
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
@@ -1058,6 +1058,7 @@ class _UsersScreenState extends State<UsersScreen>
                   controller: phoneController,
                   heading: "Phone Number",
                   hintText: "Type here",
+                  textInputType: TextInputType.phone,
                   textInputAction: TextInputAction.next,
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
@@ -1218,6 +1219,7 @@ class _UsersScreenState extends State<UsersScreen>
                   controller: phoneController,
                   heading: "Phone Number",
                   hintText: "Type here",
+                  textInputType: TextInputType.phone,
                   textInputAction: TextInputAction.next,
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
