@@ -338,7 +338,7 @@ class CustomWidgets {
   }
 
   static formattedStringTime(String date) {
-    if(!date.contains("T")){
+    if (!date.contains("T")) {
       return date;
     }
     var inputDate = DateTime.parse(date).toLocal();
@@ -376,12 +376,13 @@ class CustomWidgets {
     return outputDate;
   }*/
 
-  static String formattedStringDateTimeWithFormatIOS(String date, String format) {
+  static String formattedStringDateTimeWithFormatIOS(
+      String date, String format) {
     try {
       if (date.isEmpty) {
         return '';
       }
-      var inputFormat = DateFormat('yyyy-MM-dd');
+      var inputFormat = DateFormat('yyyy-MM-ddTHH:mm:ss.SSSZ');
       var inputDate = inputFormat.parse(date).toLocal();
       var outputFormat = DateFormat(format);
       var outputDate = outputFormat.format(inputDate);
@@ -430,12 +431,11 @@ class CustomWidgets {
     }
 
     // Format the number as XXX-XXX-XXXX
-    String formattedNumber = '${digitsOnly.substring(0, 3)}-${digitsOnly.substring(3, 6)}-${digitsOnly.substring(6)}';
+    String formattedNumber =
+        '${digitsOnly.substring(0, 3)}-${digitsOnly.substring(3, 6)}-${digitsOnly.substring(6)}';
 
     return formattedNumber;
   }
-
-
 
   static String combineDateAndTime(String date, String timeString) {
 // Parse date
@@ -543,5 +543,4 @@ class CustomWidgets {
 
     return data.size.shortestSide >= 600;
   }
-
 }
