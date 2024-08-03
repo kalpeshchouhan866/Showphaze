@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
@@ -105,10 +106,35 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
 
                 final sessionsEstimate =
                     model.eventData?.sessionsEstimate ?? [];
-
-                double totalEstimate = sessionsEstimate.fold(0.0,
-                    (sum, session) => sum + (session.estimateSession ?? 0.0));
-                num vatPercentage = model.eventData?.tax?.taxValue ?? 0.0;
+                double totalEstimate = submittedEventsController.sessionsList
+                        .map((session) {
+                      double sessionTotalEstimate =
+                          session.position?.first.positionData?.map((e) {
+                                double timeDiff =
+                                    (e.timeIn != null && e.timeOut != null)
+                                        ? calculateTimeDiff(
+                                            e.timeIn ?? "", e.timeOut ?? "")
+                                        : 0;
+                                double estimate = calcEstimate(
+                                    model.eventData?.terms ?? Terms(),
+                                    e.defaultRate,
+                                    timeDiff);
+                                return estimate;
+                              }).fold(
+                                  0,
+                                  (previousValue, element) =>
+                                      (previousValue ?? 0) + element) ??
+                              0;
+                      return sessionTotalEstimate;
+                    }).fold(
+                            0,
+                            (previousValue, element) =>
+                                (previousValue ?? 0) + element) ??
+                    0;
+                // double totalEstimate = 0.0;
+                String taxName = model.eventData?.tax?.taxName ?? "";
+                double vatPercentage =
+                    model.eventData?.tax?.taxValue?.toDouble() ?? 0;
                 double vatAmount = (totalEstimate * vatPercentage) / 100;
                 double grandTotal = totalEstimate + vatAmount;
                 return submittedEventsController.isLoading.value
@@ -170,72 +196,99 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        (model.eventData?.isEventEditedAfterEstimate == true && model.eventData?.isNewEstimateRequest == false) ?
-                                        Container(
-                                          width: double.infinity,
-                                          padding: const EdgeInsets.all(4),
-                                          margin: const EdgeInsets.only(bottom: 4),
-                                          decoration: BoxDecoration(
-                                            color: pinkColor,
-                                            border: Border.all(color: pinkColor),
-                                            borderRadius: BorderRadius.circular(5),
-                                          ),
-                                          child: RichText(
-                                            text: TextSpan(
-                                              children: [
-                                                TextSpan(
-                                                  text: 'This event has been edited after generation of this estimate. You can request a fresh estimate from ',
-                                                  style: TextStyle(
-                                                    color: whiteColor,
-                                                    fontSize: 11.sp,
-                                                    fontWeight: FontWeight.w400,
+                                        (model.eventData?.isEventEditedAfterEstimate ==
+                                                    true &&
+                                                model.eventData
+                                                        ?.isNewEstimateRequest ==
+                                                    false)
+                                            ? Container(
+                                                width: double.infinity,
+                                                padding:
+                                                    const EdgeInsets.all(4),
+                                                margin: const EdgeInsets.only(
+                                                    bottom: 4),
+                                                decoration: BoxDecoration(
+                                                  color: pinkColor,
+                                                  border: Border.all(
+                                                      color: pinkColor),
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
+                                                ),
+                                                child: RichText(
+                                                  text: TextSpan(
+                                                    children: [
+                                                      TextSpan(
+                                                        text:
+                                                            'This event has been edited after generation of this estimate. You can request a fresh estimate from ',
+                                                        style: TextStyle(
+                                                          color: whiteColor,
+                                                          fontSize: 11.sp,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                        ),
+                                                      ),
+                                                      WidgetSpan(
+                                                        alignment:
+                                                            PlaceholderAlignment
+                                                                .baseline,
+                                                        baseline: TextBaseline
+                                                            .alphabetic,
+                                                        child: InkWell(
+                                                          onTap: () async {
+                                                            var map = {
+                                                              "isNewEstimateRequest":
+                                                                  true,
+                                                            };
+                                                            await DioClient()
+                                                                .patch(
+                                                                    "${ApiUrls.newEstimateRequest}/${submittedEventsController.eventId.value}",
+                                                                    map)
+                                                                .then((value) {
+                                                              submittedEventsController
+                                                                  .sessionsList
+                                                                  .refresh();
+                                                              submittedEventsController
+                                                                  .hitGetActionRequiredDetailApi(
+                                                                      sId);
+                                                            });
+                                                          },
+                                                          child: CustomText(
+                                                            text: "here",
+                                                            textColor:
+                                                                whiteColor,
+                                                            textSize: 11.sp,
+                                                            underline: true,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
                                                   ),
                                                 ),
-                                                WidgetSpan(
-                                                  alignment: PlaceholderAlignment.baseline,
-                                                  baseline: TextBaseline.alphabetic,
-                                                  child: InkWell(
-                                                    onTap: () async{
-                                                      var map = {
-                                                        "isNewEstimateRequest": true,
-                                                      };
-                                                      await DioClient()
-                                                          .patch(
-                                                          "${ApiUrls.newEstimateRequest}/${submittedEventsController.eventId.value}", map)
-                                                          .then((value) {
-                                                        submittedEventsController.sessionsList
-                                                            .refresh();
-                                                        submittedEventsController.hitGetActionRequiredDetailApi(sId);
-                                                      });
-                                                    },
-                                                    child: CustomText(
-                                                      text: "here",
-                                                      textColor: whiteColor,
-                                                      textSize: 11.sp,
-                                                      underline: true,
-                                                    ),
-                                                  ),
+                                              )
+                                            : SizedBox.shrink(),
+                                        model.eventData?.isNewEstimateRequest ==
+                                                true
+                                            ? Container(
+                                                width: double.infinity,
+                                                padding:
+                                                    const EdgeInsets.all(4),
+                                                margin: const EdgeInsets.only(
+                                                    bottom: 4),
+                                                decoration: BoxDecoration(
+                                                  color: pinkColor,
+                                                  border: Border.all(
+                                                      color: pinkColor),
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
                                                 ),
-                                              ],
-                                            ),
-                                          ),
-                                        ) : SizedBox.shrink(),
-
-                                        model.eventData?.isNewEstimateRequest == true ? Container(
-                                          width: double.infinity,
-                                          padding: const EdgeInsets.all(4),
-                                          margin: const EdgeInsets.only(bottom: 4),
-                                          decoration: BoxDecoration(
-                                            color: pinkColor,
-                                            border: Border.all(color: pinkColor),
-                                            borderRadius: BorderRadius.circular(5),
-                                          ),
-                                          child: CustomText(
-                                            text: "Request for new estimate has been sent.",
-                                            textColor: whiteColor,
-                                            textSize: 7.sp,
-                                          ),
-                                        ) : SizedBox.shrink(),
+                                                child: CustomText(
+                                                  text:
+                                                      "Request for new estimate has been sent.",
+                                                  textColor: whiteColor,
+                                                  textSize: 7.sp,
+                                                ),
+                                              )
+                                            : SizedBox.shrink(),
                                         SizedBox(
                                           height: 1.h,
                                         ),
@@ -306,9 +359,10 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       CustomText(
                                                         text: CustomWidgets
                                                             .formattedStringDateTimeWithFormatIOS(
-                                                            model.eventData?.eventStart??
-                                                                "",
-                                                            "MM/dd/yyyy"),
+                                                                model.eventData
+                                                                        ?.eventStart ??
+                                                                    "",
+                                                                "MM/dd/yyyy"),
                                                         textColor: whiteColor,
                                                         textSize: 12,
                                                       ),
@@ -327,9 +381,10 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       CustomText(
                                                         text: CustomWidgets
                                                             .formattedStringDateTimeWithFormatIOS(
-                                                            model.eventData?.eventEnd??
-                                                                "",
-                                                            "MM/dd/yyyy"),
+                                                                model.eventData
+                                                                        ?.eventEnd ??
+                                                                    "",
+                                                                "MM/dd/yyyy"),
                                                         textColor: whiteColor,
                                                         textSize: 12,
                                                       ),
@@ -431,182 +486,217 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                         SizedBox(
                                           height: 1.h,
                                         ),
-                                        submittedEventsController.sessionsList.isNotEmpty  ? Row(
-                                          children: [
-                                            CustomText(
-                                              text: "Sessions",
-                                              textColor: whiteColor,
-                                              textSize: 15,
-                                            ),
-                                            const Spacer(),
-                                            InkWell(
-                                              onTap: () {
-                                                _showAddSessionDialog(model.eventData?.eventStart, model.eventData?.eventEnd);
-                                              },
-                                              child: Container(
-                                                height: 5.h,
-                                                width: 5.h,
-                                                margin: const EdgeInsets.only(
-                                                    bottom: 5),
-                                                decoration: BoxDecoration(
-                                                  gradient:
-                                                  const LinearGradient(
-                                                      colors: [
-                                                        Color(0xFFFF00FF),
-                                                        Color(0xFF8F00FF),
-                                                      ],
-                                                      begin:
-                                                      FractionalOffset(
-                                                          0.0, 0.0),
-                                                      end: FractionalOffset(
-                                                          1.0, 0.0),
-                                                      stops: [0.0, 1.0],
-                                                      tileMode:
-                                                      TileMode.clamp),
-                                                  borderRadius:
-                                                  BorderRadius.circular(5),
-                                                  border: Border.all(
-                                                      color: whiteColor),
-                                                ),
-                                                child: const Center(
-                                                  child: Icon(
-                                                    Icons.add,
-                                                    color: whiteColor,
-                                                    size: 25,
+                                        submittedEventsController
+                                                .sessionsList.isNotEmpty
+                                            ? Row(
+                                                children: [
+                                                  CustomText(
+                                                    text: "Sessions",
+                                                    textColor: whiteColor,
+                                                    textSize: 15,
                                                   ),
-                                                ),
-                                              ),
-                                            )
-                                          ],
-                                        ) : const SizedBox.shrink(),
+                                                  const Spacer(),
+                                                  InkWell(
+                                                    onTap: () {
+                                                      _showAddSessionDialog(
+                                                          model.eventData
+                                                              ?.eventStart,
+                                                          model.eventData
+                                                              ?.eventEnd);
+                                                    },
+                                                    child: Container(
+                                                      height: 5.h,
+                                                      width: 5.h,
+                                                      margin:
+                                                          const EdgeInsets.only(
+                                                              bottom: 5),
+                                                      decoration: BoxDecoration(
+                                                        gradient:
+                                                            const LinearGradient(
+                                                                colors: [
+                                                                  Color(
+                                                                      0xFFFF00FF),
+                                                                  Color(
+                                                                      0xFF8F00FF),
+                                                                ],
+                                                                begin:
+                                                                    FractionalOffset(
+                                                                        0.0,
+                                                                        0.0),
+                                                                end:
+                                                                    FractionalOffset(
+                                                                        1.0,
+                                                                        0.0),
+                                                                stops: [
+                                                                  0.0,
+                                                                  1.0
+                                                                ],
+                                                                tileMode:
+                                                                    TileMode
+                                                                        .clamp),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(5),
+                                                        border: Border.all(
+                                                            color: whiteColor),
+                                                      ),
+                                                      child: const Center(
+                                                        child: Icon(
+                                                          Icons.add,
+                                                          color: whiteColor,
+                                                          size: 25,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  )
+                                                ],
+                                              )
+                                            : const SizedBox.shrink(),
                                         SizedBox(
                                           height: 1.h,
                                         ),
                                         ListView.builder(
                                             shrinkWrap: true,
                                             physics:
-                                            const NeverScrollableScrollPhysics(),
-                                            itemCount: submittedEventsController.sessionsList.length,
+                                                const NeverScrollableScrollPhysics(),
+                                            itemCount: submittedEventsController
+                                                .sessionsList.length,
                                             itemBuilder: (context, index) {
-                                              SessionInfoModel? sessionModel = submittedEventsController.sessionsList[index];
+                                              SessionInfoModel? sessionModel =
+                                                  submittedEventsController
+                                                      .sessionsList[index];
                                               return InkWell(
                                                 onTap: () {
                                                   submittedEventsController
-                                                      .sessionId.value = sessionModel.sId ?? "";
-                                                  Get.toNamed(Routes
-                                                      .clientSessionInfoScreen,  arguments: {
-                                                    'startDate': sessionModel.sessionStart,
-                                                    'endDate': sessionModel.sessionEnd,
-                                                    'number': 2,
-                                                  },);
+                                                          .sessionId.value =
+                                                      sessionModel.sId ?? "";
+                                                  Get.toNamed(
+                                                    Routes
+                                                        .clientSessionInfoScreen,
+                                                    arguments: {
+                                                      'startDate': sessionModel
+                                                          .sessionStart,
+                                                      'endDate': sessionModel
+                                                          .sessionEnd,
+                                                      'number': 2,
+                                                    },
+                                                  );
                                                   /*submittedEventsController.setCurrentSessionIndex(index);
                                                   submittedEventsController.hitGetSpecificEventApi2(hideLoader: true, sessionList: sessionModel.sId);*/
                                                 },
                                                 child: /*Obx(() {*/
-                                                  //bool isSelected = submittedEventsController.currentSessionIndex.value == index;
-                                                  /*return*/ Container(
-                                                    width: double.infinity,
-                                                    padding: const EdgeInsets.all(15),
-                                                    margin: const EdgeInsets.only(
-                                                        bottom: 15),
-                                                    decoration: BoxDecoration(
-                                                        color: /*isSelected ? pinkColor :*/ Colors.transparent,
-                                                        border: Border.all(
-                                                            color: pinkColor),
-                                                        borderRadius:
-                                                        BorderRadius.circular(
-                                                            5)),
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                      CrossAxisAlignment
-                                                          .start,
-                                                      children: [
-                                                        Row(
-                                                          children: [
-                                                            SizedBox(
-                                                              width: 40.w,
-                                                              child: CustomText(
-                                                                text: sessionModel
-                                                                    .sessionName ??
-                                                                    "",
-                                                                textColor:
-                                                                whiteColor,
-                                                                overflow: TextOverflow.ellipsis,
-                                                                textSize: 13,
-                                                              ),
+                                                    //bool isSelected = submittedEventsController.currentSessionIndex.value == index;
+                                                    /*return*/ Container(
+                                                  width: double.infinity,
+                                                  padding:
+                                                      const EdgeInsets.all(15),
+                                                  margin: const EdgeInsets.only(
+                                                      bottom: 15),
+                                                  decoration: BoxDecoration(
+                                                      color: /*isSelected ? pinkColor :*/
+                                                          Colors.transparent,
+                                                      border: Border.all(
+                                                          color: pinkColor),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              5)),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Row(
+                                                        children: [
+                                                          SizedBox(
+                                                            width: 40.w,
+                                                            child: CustomText(
+                                                              text: sessionModel
+                                                                      .sessionName ??
+                                                                  "",
+                                                              textColor:
+                                                                  whiteColor,
+                                                              overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
+                                                              textSize: 13,
                                                             ),
-                                                            Image(
+                                                          ),
+                                                          Image(
+                                                            image: const AssetImage(
+                                                                "assets/images/ic_star.png"),
+                                                            height: 2.h,
+                                                          ),
+                                                          SizedBox(
+                                                            width: 2.w,
+                                                          ),
+                                                          CustomText(
+                                                            text:
+                                                                "${sessionModel.positionsCount} Positions",
+                                                            textColor: /*isSelected ? whiteColor :*/
+                                                                pinkColor,
+                                                            fontWeight:
+                                                                FontWeight.w300,
+                                                            textSize: 12,
+                                                          )
+                                                        ],
+                                                      ),
+                                                      SizedBox(
+                                                        height: 1.h,
+                                                      ),
+                                                      CustomText(
+                                                        text:
+                                                            "Start from ${CustomWidgets.formattedStringDateTimeWithFormatIOS(sessionModel.sessionStart ?? "", "MM/dd/yyyy")} - Ends at ${CustomWidgets.formattedStringDateTimeWithFormatIOS(sessionModel.sessionEnd ?? "", "MM/dd/yyyy")}",
+                                                        textColor: whiteColor,
+                                                        fontWeight:
+                                                            FontWeight.w300,
+                                                        textSize: 10,
+                                                      ),
+                                                      SizedBox(
+                                                        height: 1.5.h,
+                                                      ),
+                                                      Row(
+                                                        children: [
+                                                          InkWell(
+                                                            onTap: () {
+                                                              _showEditDialog(
+                                                                  sessionModel,
+                                                                  model
+                                                                      .eventData
+                                                                      ?.eventStart,
+                                                                  model
+                                                                      .eventData
+                                                                      ?.eventEnd);
+                                                            },
+                                                            child: Image(
                                                               image: const AssetImage(
-                                                                  "assets/images/ic_star.png"),
-                                                              height: 2.h,
+                                                                  "assets/images/ic_edit_admin.png"),
+                                                              height: 4.25.h,
                                                             ),
-                                                            SizedBox(
-                                                              width: 2.w,
+                                                          ),
+                                                          SizedBox(
+                                                            width: 4.w,
+                                                          ),
+                                                          InkWell(
+                                                            onTap: () {
+                                                              _showDialogSessionDelete(
+                                                                  sessionModel,
+                                                                  index);
+                                                            },
+                                                            child: Image(
+                                                              image: const AssetImage(
+                                                                  "assets/images/ic_delete_admin.png"),
+                                                              height: 4.2.h,
                                                             ),
-                                                            CustomText(
-                                                              text:
-                                                              "${sessionModel.positionsCount} Positions",
-                                                              textColor: /*isSelected ? whiteColor :*/ pinkColor,
-                                                              fontWeight:
-                                                              FontWeight.w300,
-                                                              textSize: 12,
-                                                            )
-                                                          ],
-                                                        ),
-                                                        SizedBox(
-                                                          height: 1.h,
-                                                        ),
-                                                        CustomText(
-                                                          text: "Start from ${CustomWidgets
-                                                              .formattedStringDateTimeWithFormatIOS(
-                                                              sessionModel.sessionStart ??
-                                                                  "",
-                                                              "MM/dd/yyyy")} - Ends at ${CustomWidgets
-                                                              .formattedStringDateTimeWithFormatIOS(
-                                                              sessionModel.sessionEnd ??
-                                                                  "",
-                                                              "MM/dd/yyyy")}",
-                                                          textColor: whiteColor,
-                                                          fontWeight: FontWeight.w300,
-                                                          textSize: 10,
-                                                        ),
-                                                        SizedBox(
-                                                          height: 1.5.h,
-                                                        ),
-                                                        Row(
-                                                          children: [
-                                                            InkWell(
-                                                              onTap: () {
-                                                                _showEditDialog(sessionModel, model.eventData?.eventStart, model.eventData?.eventEnd);
-                                                              },
-                                                              child: Image(
-                                                                image: const AssetImage(
-                                                                    "assets/images/ic_edit_admin.png"),
-                                                                height: 4.25.h,
-                                                              ),
-                                                            ),
-                                                            SizedBox(
-                                                              width: 4.w,
-                                                            ),
-                                                            InkWell(
-                                                              onTap: () {
-                                                                _showDialogSessionDelete(sessionModel, index);
-                                                              },
-                                                              child: Image(
-                                                                image: const AssetImage(
-                                                                    "assets/images/ic_delete_admin.png"),
-                                                                height: 4.2.h,
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ],
-                                                    ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ],
                                                   ),
-                                               /* }),*/
+                                                ),
+                                                /* }),*/
                                               );
                                             }),
-                                      /*  submittedEventsController.specificPosition.isNotEmpty ? Row(
+                                        /*  submittedEventsController.specificPosition.isNotEmpty ? Row(
                                           children: [
                                             CustomText(
                                               text: "Positions",
@@ -820,72 +910,99 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        (model.eventData?.isEventEditedAfterEstimate == true && model.eventData?.isNewEstimateRequest == false) ?
-                                        Container(
-                                          width: double.infinity,
-                                          padding: const EdgeInsets.all(4),
-                                          margin: const EdgeInsets.only(bottom: 4),
-                                          decoration: BoxDecoration(
-                                            color: pinkColor,
-                                            border: Border.all(color: pinkColor),
-                                            borderRadius: BorderRadius.circular(5),
-                                          ),
-                                          child: RichText(
-                                            text: TextSpan(
-                                              children: [
-                                                TextSpan(
-                                                  text: 'This event has been edited after generation of this estimate. You can request a fresh estimate from  ',
-                                                  style: TextStyle(
-                                                    color: whiteColor,
-                                                    fontSize: 11.sp,
-                                                    fontWeight: FontWeight.w400,
+                                        (model.eventData?.isEventEditedAfterEstimate ==
+                                                    true &&
+                                                model.eventData
+                                                        ?.isNewEstimateRequest ==
+                                                    false)
+                                            ? Container(
+                                                width: double.infinity,
+                                                padding:
+                                                    const EdgeInsets.all(4),
+                                                margin: const EdgeInsets.only(
+                                                    bottom: 4),
+                                                decoration: BoxDecoration(
+                                                  color: pinkColor,
+                                                  border: Border.all(
+                                                      color: pinkColor),
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
+                                                ),
+                                                child: RichText(
+                                                  text: TextSpan(
+                                                    children: [
+                                                      TextSpan(
+                                                        text:
+                                                            'This event has been edited after generation of this estimate. You can request a fresh estimate from  ',
+                                                        style: TextStyle(
+                                                          color: whiteColor,
+                                                          fontSize: 11.sp,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                        ),
+                                                      ),
+                                                      WidgetSpan(
+                                                        alignment:
+                                                            PlaceholderAlignment
+                                                                .baseline,
+                                                        baseline: TextBaseline
+                                                            .alphabetic,
+                                                        child: InkWell(
+                                                          onTap: () async {
+                                                            var map = {
+                                                              "isNewEstimateRequest":
+                                                                  true,
+                                                            };
+                                                            await DioClient()
+                                                                .patch(
+                                                                    "${ApiUrls.newEstimateRequest}/${submittedEventsController.eventId.value}",
+                                                                    map)
+                                                                .then((value) {
+                                                              submittedEventsController
+                                                                  .sessionsList
+                                                                  .refresh();
+                                                              submittedEventsController
+                                                                  .hitGetActionRequiredDetailApi(
+                                                                      sId);
+                                                            });
+                                                          },
+                                                          child: CustomText(
+                                                            text: "here",
+                                                            textColor:
+                                                                whiteColor,
+                                                            textSize: 11.sp,
+                                                            underline: true,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
                                                   ),
                                                 ),
-                                                WidgetSpan(
-                                                  alignment: PlaceholderAlignment.baseline,
-                                                  baseline: TextBaseline.alphabetic,
-                                                  child: InkWell(
-                                                    onTap: () async{
-                                                      var map = {
-                                                        "isNewEstimateRequest": true,
-                                                      };
-                                                      await DioClient()
-                                                          .patch(
-                                                          "${ApiUrls.newEstimateRequest}/${submittedEventsController.eventId.value}", map)
-                                                          .then((value) {
-                                                        submittedEventsController.sessionsList
-                                                            .refresh();
-                                                        submittedEventsController.hitGetActionRequiredDetailApi(sId);
-                                                      });
-                                                    },
-                                                    child: CustomText(
-                                                      text: "here",
-                                                      textColor: whiteColor,
-                                                      textSize: 11.sp,
-                                                      underline: true,
-                                                    ),
-                                                  ),
+                                              )
+                                            : SizedBox.shrink(),
+                                        model.eventData?.isNewEstimateRequest ==
+                                                true
+                                            ? Container(
+                                                width: double.infinity,
+                                                padding:
+                                                    const EdgeInsets.all(4),
+                                                margin: const EdgeInsets.only(
+                                                    bottom: 4),
+                                                decoration: BoxDecoration(
+                                                  color: pinkColor,
+                                                  border: Border.all(
+                                                      color: pinkColor),
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
                                                 ),
-                                              ],
-                                            ),
-                                          ),
-                                        ) : SizedBox.shrink(),
-
-                                        model.eventData?.isNewEstimateRequest == true ? Container(
-                                          width: double.infinity,
-                                          padding: const EdgeInsets.all(4),
-                                          margin: const EdgeInsets.only(bottom: 4),
-                                          decoration: BoxDecoration(
-                                            color: pinkColor,
-                                            border: Border.all(color: pinkColor),
-                                            borderRadius: BorderRadius.circular(5),
-                                          ),
-                                          child: CustomText(
-                                            text: "Request for new estimate has been sent.",
-                                            textColor: whiteColor,
-                                            textSize: 7.sp,
-                                          ),
-                                        ) : SizedBox.shrink(),
+                                                child: CustomText(
+                                                  text:
+                                                      "Request for new estimate has been sent.",
+                                                  textColor: whiteColor,
+                                                  textSize: 7.sp,
+                                                ),
+                                              )
+                                            : SizedBox.shrink(),
                                         SizedBox(
                                           height: 1.h,
                                         ),
@@ -954,11 +1071,12 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                         textSize: 11,
                                                       ),
                                                       CustomText(
-                                                        text:CustomWidgets
+                                                        text: CustomWidgets
                                                             .formattedStringDateTimeWithFormatIOS(
-                                                            model.eventData?.eventStart??
-                                                                "",
-                                                            "MM/dd/yyyy"),
+                                                                model.eventData
+                                                                        ?.eventStart ??
+                                                                    "",
+                                                                "MM/dd/yyyy"),
                                                         textColor: whiteColor,
                                                         textSize: 12,
                                                       ),
@@ -977,9 +1095,10 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       CustomText(
                                                         text: CustomWidgets
                                                             .formattedStringDateTimeWithFormatIOS(
-                                                            model.eventData?.eventEnd??
-                                                                "",
-                                                            "MM/dd/yyyy"),
+                                                                model.eventData
+                                                                        ?.eventEnd ??
+                                                                    "",
+                                                                "MM/dd/yyyy"),
                                                         textColor: whiteColor,
                                                         textSize: 12,
                                                       ),
@@ -1129,86 +1248,116 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                         SizedBox(
                                           height: 1.h,
                                         ),
-                                    ListView.builder(
-                                      shrinkWrap: true,
-                                      physics: const NeverScrollableScrollPhysics(),
-                                      itemCount: submittedEventsController.sessionsList.length,
-                                      itemBuilder: (context, index) {
-                                        SessionInfoModel sessionModel = submittedEventsController.sessionsList[index];
-                                        double totalEstimate = sessionsEstimate.fold(0.0, (sum, session) => sum + (session.estimateSession ?? 0.0));
-                                        num vatPercentage = model.eventData?.tax?.taxValue ?? 0.0;
-                                        double vatAmount = (totalEstimate * vatPercentage) / 100;
-                                        double grandTotal = totalEstimate + vatAmount;
+                                        ListView.builder(
+                                          shrinkWrap: true,
+                                          physics:
+                                              const NeverScrollableScrollPhysics(),
+                                          itemCount: submittedEventsController
+                                              .sessionsList.length,
+                                          itemBuilder: (context, index) {
+                                            SessionInfoModel sessionModel =
+                                                submittedEventsController
+                                                    .sessionsList[index];
+                                            double totalEstimate =
+                                                sessionsEstimate.fold(
+                                                    0.0,
+                                                    (sum, session) =>
+                                                        sum +
+                                                        (session.estimateSession ??
+                                                            0.0));
+                                            num vatPercentage = model
+                                                    .eventData?.tax?.taxValue ??
+                                                0.0;
+                                            double vatAmount = (totalEstimate *
+                                                    vatPercentage) /
+                                                100;
+                                            double grandTotal =
+                                                totalEstimate + vatAmount;
 
-                                        return InkWell(
-                                          onTap: () {
-                                            submittedEventsController.sessionId.value = sessionModel.sId ?? "";
-                                            Get.toNamed(Routes
-                                                .clientSessionInfoScreen,  arguments: {
-                                              'startDate': sessionModel.sessionStart,
-                                              'endDate': sessionModel.sessionEnd,
-                                              'number': 0,
-                                            },);
-                                           /* Get.toNamed(
+                                            return InkWell(
+                                              onTap: () {
+                                                submittedEventsController
+                                                        .sessionId.value =
+                                                    sessionModel.sId ?? "";
+                                                Get.toNamed(
+                                                  Routes
+                                                      .clientSessionInfoScreen,
+                                                  arguments: {
+                                                    'startDate': sessionModel
+                                                        .sessionStart,
+                                                    'endDate':
+                                                        sessionModel.sessionEnd,
+                                                    'number': 0,
+                                                  },
+                                                );
+                                                /* Get.toNamed(
                                               Routes.clientSessionInfoScreen,
                                               arguments: grandTotal,
                                             );*/
-                                          },
-                                          child: Container(
-                                            width: double.infinity,
-                                            padding: const EdgeInsets.all(15),
-                                            margin: const EdgeInsets.only(bottom: 15),
-                                            decoration: BoxDecoration(
-                                              color: Colors.transparent, // Adjust based on your logic
-                                              border: Border.all(color: pinkColor),
-                                              borderRadius: BorderRadius.circular(5),
-                                            ),
-                                            child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              children: [
-                                                Row(
+                                              },
+                                              child: Container(
+                                                width: double.infinity,
+                                                padding:
+                                                    const EdgeInsets.all(15),
+                                                margin: const EdgeInsets.only(
+                                                    bottom: 15),
+                                                decoration: BoxDecoration(
+                                                  color: Colors
+                                                      .transparent, // Adjust based on your logic
+                                                  border: Border.all(
+                                                      color: pinkColor),
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
+                                                ),
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
                                                   children: [
-                                                    SizedBox(
-                                                      width: 40.w,
-                                                      child: CustomText(
-                                                        text: sessionModel.sessionName ?? "",
-                                                        textColor: whiteColor,
-                                                        overflow: TextOverflow.ellipsis,
-                                                        textSize: 13,
-                                                      ),
+                                                    Row(
+                                                      children: [
+                                                        SizedBox(
+                                                          width: 40.w,
+                                                          child: CustomText(
+                                                            text: sessionModel
+                                                                    .sessionName ??
+                                                                "",
+                                                            textColor:
+                                                                whiteColor,
+                                                            overflow:
+                                                                TextOverflow
+                                                                    .ellipsis,
+                                                            textSize: 13,
+                                                          ),
+                                                        ),
+                                                        Image(
+                                                          image: const AssetImage(
+                                                              "assets/images/ic_star.png"),
+                                                          height: 2.h,
+                                                        ),
+                                                        SizedBox(
+                                                          width: 2.w,
+                                                        ),
+                                                        CustomText(
+                                                          text:
+                                                              "${sessionModel.positionsCount} Positions",
+                                                          textColor: pinkColor,
+                                                          fontWeight:
+                                                              FontWeight.w300,
+                                                          textSize: 12,
+                                                        ),
+                                                      ],
                                                     ),
-                                                    Image(
-                                                      image: const AssetImage("assets/images/ic_star.png"),
-                                                      height: 2.h,
-                                                    ),
-                                                    SizedBox(
-                                                      width: 2.w,
-                                                    ),
+                                                    SizedBox(height: 1.h),
                                                     CustomText(
-                                                      text: "${sessionModel.positionsCount} Positions",
-                                                      textColor: pinkColor,
-                                                      fontWeight: FontWeight.w300,
-                                                      textSize: 12,
+                                                      text:
+                                                          "Start from ${CustomWidgets.formattedStringDateTimeWithFormatIOS(sessionModel.sessionStart ?? "", "MM/dd/yyyy")} - Ends at ${CustomWidgets.formattedStringDateTimeWithFormatIOS(sessionModel.sessionEnd ?? "", "MM/dd/yyyy")}",
+                                                      textColor: whiteColor,
+                                                      fontWeight:
+                                                          FontWeight.w300,
+                                                      textSize: 10,
                                                     ),
-                                                  ],
-                                                ),
-                                                SizedBox(height: 1.h),
-                                                CustomText(
-                                                  text: "Start from ${CustomWidgets
-                                                      .formattedStringDateTimeWithFormatIOS(
-                                                       sessionModel.sessionStart ??
-                                                          "",
-                                                      "MM/dd/yyyy")} - Ends at ${CustomWidgets
-                                                      .formattedStringDateTimeWithFormatIOS(
-                                                      sessionModel.sessionEnd ??
-                                                          "",
-                                                      "MM/dd/yyyy")}",
-                                                  textColor: whiteColor,
-                                                  fontWeight: FontWeight.w300,
-                                                  textSize: 10,
-                                                ),
-                                                SizedBox(height: 1.5.h),
-                                              /*  Text(
+                                                    SizedBox(height: 1.5.h),
+                                                    /*  Text(
                                                   "\$${grandTotal.toStringAsFixed(2)}",
                                                   textAlign: TextAlign.center,
                                                   style: TextStyle(
@@ -1216,13 +1365,13 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                     fontSize: 16.sp,
                                                   ),
                                                 ),*/
-                                              ],
-                                            ),
-                                          ),
-                                        );
-                                      },
-                                    ),
-                                       /* ListView.builder(
+                                                  ],
+                                                ),
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                        /* ListView.builder(
                                             shrinkWrap: true,
                                             physics:
                                                 const NeverScrollableScrollPhysics(),
@@ -1455,27 +1604,73 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                   physics:
                                                       const NeverScrollableScrollPhysics(),
                                                   itemCount:
-                                                      sessionsEstimate.length,
+                                                      submittedEventsController
+                                                          .sessionsList.length,
                                                   itemBuilder:
                                                       (context, index) {
-                                                    SessionEstimate
-                                                        sessionEstimateModel =
-                                                        sessionsEstimate[index];
+                                                    SessionInfoModel
+                                                        sessionModel =
+                                                        submittedEventsController
+                                                                .sessionsList[
+                                                            index];
+
+                                                    double sessionTotalEstimate = sessionModel
+                                                            .position
+                                                            ?.first
+                                                            .positionData
+                                                            ?.map((e) {
+                                                          double timeDiff = (e
+                                                                          .timeIn !=
+                                                                      null &&
+                                                                  e.timeOut !=
+                                                                      null)
+                                                              ? calculateTimeDiff(
+                                                                  e.timeIn ??
+                                                                      "",
+                                                                  e.timeOut ??
+                                                                      "")
+                                                              : 0;
+                                                          double estimate =
+                                                              calcEstimate(
+                                                                  model.eventData
+                                                                          ?.terms ??
+                                                                      Terms(),
+                                                                  e.defaultRate,
+                                                                  timeDiff);
+                                                          return estimate;
+                                                        }).fold(
+                                                                0,
+                                                                (previousValue,
+                                                                        element) =>
+                                                                    (previousValue ??
+                                                                        0) +
+                                                                    element) ??
+                                                        0;
+                                                    // setState(() {
+                                                    totalEstimate +=
+                                                        sessionTotalEstimate;
+                                                    // });
                                                     return InkWell(
                                                       onTap: () {
                                                         submittedEventsController
                                                                 .sessionId
                                                                 .value =
-                                                            sessionEstimateModel
-                                                                    .sId ??
+                                                            sessionModel.sId ??
                                                                 "";
-                                                        Get.toNamed(Routes
-                                                            .clientSessionInfoScreen,  arguments: {
-                                                          'startDate': model.eventData?.eventStart,
-                                                          'endDate': model.eventData?.eventEnd,
-                                                          'number': 0,
-                                                        },);
-                                                       /* Get.toNamed(
+                                                        Get.toNamed(
+                                                          Routes
+                                                              .clientSessionInfoScreen,
+                                                          arguments: {
+                                                            'startDate': model
+                                                                .eventData
+                                                                ?.eventStart,
+                                                            'endDate': model
+                                                                .eventData
+                                                                ?.eventEnd,
+                                                            'number': 0,
+                                                          },
+                                                        );
+                                                        /* Get.toNamed(
                                                             Routes
                                                                 .clientSessionInfoScreen,
                                                             arguments:
@@ -1486,9 +1681,8 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                           Expanded(
                                                             flex: 2,
                                                             child: CustomText(
-                                                              text: model
-                                                                      .eventData
-                                                                      ?.eventName ??
+                                                              text: sessionModel
+                                                                      .sessionName ??
                                                                   "N/A",
                                                               textColor:
                                                                   whiteColor,
@@ -1503,7 +1697,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                           Expanded(
                                                             child: CustomText(
                                                               text:
-                                                                  "+ \$${sessionEstimateModel.estimateSession ?? "N/A"}",
+                                                                  "+ \$${sessionTotalEstimate.toStringAsFixed(2)}",
                                                               textColor:
                                                                   whiteColor,
                                                               textAlign:
@@ -1562,7 +1756,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       flex: 2,
                                                       child: CustomText(
                                                         text:
-                                                            "VAT ($vatPercentage%):",
+                                                            "$taxName ($vatPercentage%):",
                                                         textColor: whiteColor,
                                                         textAlign:
                                                             TextAlign.end,
@@ -1674,17 +1868,23 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                         ),
                                         InkWell(
                                           onTap: () {
-                                            Get.toNamed(Routes.viewCommentsScreen, arguments: {
-                                              'eventName': model.eventData?.eventName,
-                                              'startDate': model.eventData?.eventStart,
-                                              'endDate': model.eventData?.eventEnd,
-                                              'isViewComments': true,
-                                            },);
+                                            Get.toNamed(
+                                              Routes.viewCommentsScreen,
+                                              arguments: {
+                                                'eventName':
+                                                    model.eventData?.eventName,
+                                                'startDate':
+                                                    model.eventData?.eventStart,
+                                                'endDate':
+                                                    model.eventData?.eventEnd,
+                                                'isViewComments': true,
+                                              },
+                                            );
                                           },
                                           child: SizedBox(
                                             height: 5.5.h,
                                             child: Container(
-                                              decoration:  BoxDecoration(
+                                              decoration: BoxDecoration(
                                                 border: Border.all(
                                                   color: whiteColor,
                                                   width: 2.0, // Border width
@@ -1765,10 +1965,14 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                               children: [
                                                 Expanded(child: commonList()),
                                                 Align(
-                                                  alignment: Alignment.bottomCenter,
+                                                  alignment:
+                                                      Alignment.bottomCenter,
                                                   child: CustomButton(
                                                     onTap: () async {
-                                                      FilePickerResult? result = await FilePicker.platform.pickFiles(
+                                                      FilePickerResult? result =
+                                                          await FilePicker
+                                                              .platform
+                                                              .pickFiles(
                                                         type: FileType.custom,
                                                         allowMultiple: false,
                                                         allowedExtensions: [
@@ -1790,9 +1994,16 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       );
 
                                                       if (result != null) {
-                                                        File file = File(result.files.single.path ?? "");
+                                                        File file = File(result
+                                                                .files
+                                                                .single
+                                                                .path ??
+                                                            "");
 
-                                                        String fileType = file.path.split('.').last;
+                                                        String fileType = file
+                                                            .path
+                                                            .split('.')
+                                                            .last;
 
                                                         print(fileType);
 
@@ -1800,44 +2011,66 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                             fileType != "pdf" &&
                                                             fileType != "xls" &&
                                                             fileType != "doc" &&
-                                                            fileType != "docx" &&
+                                                            fileType !=
+                                                                "docx" &&
                                                             fileType != "txt" &&
-                                                            fileType != "word" &&
+                                                            fileType !=
+                                                                "word" &&
                                                             fileType != "mp4" &&
                                                             fileType != "avi" &&
                                                             fileType != "mov" &&
                                                             fileType != "mp3" &&
                                                             fileType != "wav" &&
                                                             fileType != "aac" &&
-                                                            fileType != "flac") {
-                                                          CustomWidgets.errorSnackBar(
-                                                              content: "Please upload only excel, word, text, pdf, video, and audio files");
+                                                            fileType !=
+                                                                "flac") {
+                                                          CustomWidgets
+                                                              .errorSnackBar(
+                                                                  content:
+                                                                      "Please upload only excel, word, text, pdf, video, and audio files");
                                                           return;
                                                         }
 
-                                                        Dio.FormData formData = Dio.FormData.fromMap({
-                                                          "files": Dio.MultipartFile.fromFileSync(
+                                                        Dio.FormData formData =
+                                                            Dio.FormData
+                                                                .fromMap({
+                                                          "files":
+                                                              Dio.MultipartFile
+                                                                  .fromFileSync(
                                                             file.path,
-                                                            filename: file.path.split('/').last,
+                                                            filename: file.path
+                                                                .split('/')
+                                                                .last,
                                                           ),
                                                         });
-                                                        CustomWidgets.showLoader();
+                                                        CustomWidgets
+                                                            .showLoader();
                                                         await DioClient()
                                                             .patchMultipartApi(
-                                                            "${ApiUrls.uploadScheduleFiles}/${submittedEventsController.eventId.value}",
-                                                            formData)
+                                                                "${ApiUrls.uploadScheduleFiles}/${submittedEventsController.eventId.value}",
+                                                                formData)
                                                             .then((value) {
                                                           Get.back();
                                                           if (value != null) {
-                                                            var response = SingleResponse<ContentModel>.fromJson(
+                                                            var response =
+                                                                SingleResponse<
+                                                                    ContentModel>.fromJson(
                                                               value.data,
-                                                                  (json) => ContentModel.fromJson(json),
+                                                              (json) =>
+                                                                  ContentModel
+                                                                      .fromJson(
+                                                                          json),
                                                             );
-                                                            if (response.success ?? false) {
-                                                              submittedEventsController.hitGetScheduleApi();
+                                                            if (response
+                                                                    .success ??
+                                                                false) {
+                                                              submittedEventsController
+                                                                  .hitGetScheduleApi();
                                                             } else {
                                                               CustomWidgets.errorSnackBar(
-                                                                  content: response.message.toString());
+                                                                  content: response
+                                                                      .message
+                                                                      .toString());
                                                             }
                                                           }
                                                         });
@@ -1853,10 +2086,14 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                               children: [
                                                 Expanded(child: commonList1()),
                                                 Align(
-                                                  alignment: Alignment.bottomCenter,
+                                                  alignment:
+                                                      Alignment.bottomCenter,
                                                   child: CustomButton(
                                                     onTap: () async {
-                                                      FilePickerResult? result = await FilePicker.platform.pickFiles(
+                                                      FilePickerResult? result =
+                                                          await FilePicker
+                                                              .platform
+                                                              .pickFiles(
                                                         type: FileType.custom,
                                                         allowMultiple: false,
                                                         allowedExtensions: [
@@ -1878,9 +2115,16 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       );
 
                                                       if (result != null) {
-                                                        File file = File(result.files.single.path ?? "");
+                                                        File file = File(result
+                                                                .files
+                                                                .single
+                                                                .path ??
+                                                            "");
 
-                                                        String fileType = file.path.split('.').last;
+                                                        String fileType = file
+                                                            .path
+                                                            .split('.')
+                                                            .last;
 
                                                         print(fileType);
 
@@ -1888,44 +2132,66 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                             fileType != "pdf" &&
                                                             fileType != "xls" &&
                                                             fileType != "doc" &&
-                                                            fileType != "docx" &&
+                                                            fileType !=
+                                                                "docx" &&
                                                             fileType != "txt" &&
-                                                            fileType != "word" &&
+                                                            fileType !=
+                                                                "word" &&
                                                             fileType != "mp4" &&
                                                             fileType != "avi" &&
                                                             fileType != "mov" &&
                                                             fileType != "mp3" &&
                                                             fileType != "wav" &&
                                                             fileType != "aac" &&
-                                                            fileType != "flac") {
-                                                          CustomWidgets.errorSnackBar(
-                                                              content: "Please upload only excel, word, text, pdf, video, and audio files");
+                                                            fileType !=
+                                                                "flac") {
+                                                          CustomWidgets
+                                                              .errorSnackBar(
+                                                                  content:
+                                                                      "Please upload only excel, word, text, pdf, video, and audio files");
                                                           return;
                                                         }
 
-                                                        Dio.FormData formData = Dio.FormData.fromMap({
-                                                          "files": Dio.MultipartFile.fromFileSync(
+                                                        Dio.FormData formData =
+                                                            Dio.FormData
+                                                                .fromMap({
+                                                          "files":
+                                                              Dio.MultipartFile
+                                                                  .fromFileSync(
                                                             file.path,
-                                                            filename: file.path.split('/').last,
+                                                            filename: file.path
+                                                                .split('/')
+                                                                .last,
                                                           ),
                                                         });
-                                                        CustomWidgets.showLoader();
+                                                        CustomWidgets
+                                                            .showLoader();
                                                         await DioClient()
                                                             .patchMultipartApi(
-                                                            "${ApiUrls.uploadContentFiles}/${submittedEventsController.eventId.value}",
-                                                            formData)
+                                                                "${ApiUrls.uploadContentFiles}/${submittedEventsController.eventId.value}",
+                                                                formData)
                                                             .then((value) {
                                                           Get.back();
                                                           if (value != null) {
-                                                            var response = SingleResponse<ContentModel>.fromJson(
+                                                            var response =
+                                                                SingleResponse<
+                                                                    ContentModel>.fromJson(
                                                               value.data,
-                                                                  (json) => ContentModel.fromJson(json),
+                                                              (json) =>
+                                                                  ContentModel
+                                                                      .fromJson(
+                                                                          json),
                                                             );
-                                                            if (response.success ?? false) {
-                                                              submittedEventsController.hitGetContentApi();
+                                                            if (response
+                                                                    .success ??
+                                                                false) {
+                                                              submittedEventsController
+                                                                  .hitGetContentApi();
                                                             } else {
                                                               CustomWidgets.errorSnackBar(
-                                                                  content: response.message.toString());
+                                                                  content: response
+                                                                      .message
+                                                                      .toString());
                                                             }
                                                           }
                                                         });
@@ -2079,6 +2345,47 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
     );
   }
 
+  double calcEstimate(Terms terms, dynamic appliedRate, double timeDiff) {
+    double halfDay = terms.halfDayHours?.toDouble() ?? 0;
+    double fullDay = terms.fullDayHours?.toDouble() ?? 0;
+    double overTime = terms.overTimeHours?.toDouble() ?? 0;
+
+    double estimate = 0;
+
+    timeDiff = timeDiff / 60;
+
+    if (timeDiff == 0) {
+      timeDiff = fullDay.toDouble();
+    }
+
+    if (halfDay == 0 || fullDay == 0 || overTime == 0) {
+      return 0;
+    }
+
+    if (timeDiff <= halfDay) {
+      estimate = appliedRate * halfDay;
+    } else if (timeDiff <= fullDay) {
+      estimate = appliedRate * fullDay;
+    } else if (timeDiff <= fullDay + overTime) {
+      estimate = appliedRate * timeDiff / overTime - appliedRate;
+      log('Total: ${appliedRate * fullDay} + ${timeDiff - fullDay} * ${(appliedRate * 1.5)} ');
+    } else {
+      estimate = appliedRate * fullDay +
+          overTime * (appliedRate * 1.5) +
+          (timeDiff - fullDay - overTime) * (appliedRate * 2);
+    }
+
+    return estimate;
+  }
+
+  double calculateTimeDiff(String timeIn, String timeOut) {
+    DateTime inTime = DateTime.tryParse(timeIn) ?? DateTime.now();
+    DateTime outTime = DateTime.tryParse(timeOut) ?? DateTime.now();
+    double timeDiff = outTime.difference(inTime).inMinutes.toDouble().abs();
+    log('Time Diff: ${timeDiff / 60}');
+    return timeDiff;
+  }
+
   commonList() {
     return Obx(() => submittedEventsController.scheduleList.isNotEmpty
         ? ListView.builder(
@@ -2110,17 +2417,23 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                     children: [
                       Image(
                         image: AssetImage(
-                          fileName.contains(".doc") || fileName.contains(".docx")
+                          fileName.contains(".doc") ||
+                                  fileName.contains(".docx")
                               ? "assets/images/ic_doc.png"
                               : fileName.contains(".pdf")
-                              ? "assets/images/ic_pdf.png"
-                              : fileName.contains(".txt")
-                              ? "assets/images/ic_txt.png"
-                              : fileName.contains(".mp4") || fileName.contains(".avi") || fileName.contains(".mov")
-                              ? "assets/images/ic_video.png"
-                              : fileName.contains(".mp3") || fileName.contains(".wav") || fileName.contains(".aac") || fileName.contains(".flac")
-                              ? "assets/images/ic_audio.png"
-                              : "assets/images/ic_excel.png",
+                                  ? "assets/images/ic_pdf.png"
+                                  : fileName.contains(".txt")
+                                      ? "assets/images/ic_txt.png"
+                                      : fileName.contains(".mp4") ||
+                                              fileName.contains(".avi") ||
+                                              fileName.contains(".mov")
+                                          ? "assets/images/ic_video.png"
+                                          : fileName.contains(".mp3") ||
+                                                  fileName.contains(".wav") ||
+                                                  fileName.contains(".aac") ||
+                                                  fileName.contains(".flac")
+                                              ? "assets/images/ic_audio.png"
+                                              : "assets/images/ic_excel.png",
                         ),
                         height: 4.h,
                       ),
@@ -2180,7 +2493,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
               return InkWell(
                 onTap: () {
                   submittedEventsController.index.value = index;
-                 // Get.toNamed(Routes.contentDetailScreen);
+                  // Get.toNamed(Routes.contentDetailScreen);
                 },
                 onLongPress: () => _showDialog(contentModel, index, 2),
                 child: Container(
@@ -2198,17 +2511,23 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                     children: [
                       Image(
                         image: AssetImage(
-                          fileName.contains(".doc") || fileName.contains(".docx")
+                          fileName.contains(".doc") ||
+                                  fileName.contains(".docx")
                               ? "assets/images/ic_doc.png"
                               : fileName.contains(".pdf")
-                              ? "assets/images/ic_pdf.png"
-                              : fileName.contains(".txt")
-                              ? "assets/images/ic_txt.png"
-                              : fileName.contains(".mp4") || fileName.contains(".avi") || fileName.contains(".mov")
-                              ? "assets/images/ic_video.png"
-                              : fileName.contains(".mp3") || fileName.contains(".wav") || fileName.contains(".aac") || fileName.contains(".flac")
-                              ? "assets/images/ic_audio.png"
-                              : "assets/images/ic_excel.png",
+                                  ? "assets/images/ic_pdf.png"
+                                  : fileName.contains(".txt")
+                                      ? "assets/images/ic_txt.png"
+                                      : fileName.contains(".mp4") ||
+                                              fileName.contains(".avi") ||
+                                              fileName.contains(".mov")
+                                          ? "assets/images/ic_video.png"
+                                          : fileName.contains(".mp3") ||
+                                                  fileName.contains(".wav") ||
+                                                  fileName.contains(".aac") ||
+                                                  fileName.contains(".flac")
+                                              ? "assets/images/ic_audio.png"
+                                              : "assets/images/ic_excel.png",
                         ),
                         height: 4.h,
                       ),
@@ -2424,7 +2743,8 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                       Get.back();
                       if (value != null) {
                         if (value.statusCode == 200) {
-                          submittedEventsController.sessionsList.removeAt(index);
+                          submittedEventsController.sessionsList
+                              .removeAt(index);
                           submittedEventsController.sessionsList.refresh();
                           submittedEventsController.hitGetSessionsApi(
                             hideLoader: true,
@@ -2444,27 +2764,18 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
     );
   }
 
-  void _showEditDialog(SessionInfoModel model, dynamic startDate, dynamic endDate) {
-    sessionNameEditController.text =
-        model.sessionName ??  "";
+  void _showEditDialog(
+      SessionInfoModel model, dynamic startDate, dynamic endDate) {
+    sessionNameEditController.text = model.sessionName ?? "";
     sessionStartDateEditController.text =
-        CustomWidgets
-            .formattedStringDateTimeWithFormatIOS(
-            model.sessionStart ??
-                "",
-            "yyyy-MM-dd");
+        CustomWidgets.formattedStringDateTimeWithFormatIOS(
+            model.sessionStart ?? "", "yyyy-MM-dd");
     sessionEndDateEditController.text =
-        CustomWidgets
-            .formattedStringDateTimeWithFormatIOS(
-            model.sessionEnd ??
-                "",
-            "yyyy-MM-dd");
-    sessionPointOfContactEditController.text =
-        model.sessionContactPoint ?? "";
-    sessionContactPhoneEditController.text =
-        model.mobile ??  "";
-    sessionCheckInLocationEditController.text =
-        model.sessionLocation ??  "";
+        CustomWidgets.formattedStringDateTimeWithFormatIOS(
+            model.sessionEnd ?? "", "yyyy-MM-dd");
+    sessionPointOfContactEditController.text = model.sessionContactPoint ?? "";
+    sessionContactPhoneEditController.text = model.mobile ?? "";
+    sessionCheckInLocationEditController.text = model.sessionLocation ?? "";
     showDialog(
       context: Get.context!,
       builder: (_) => AlertDialog(
@@ -2506,31 +2817,33 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                   children: [
                     Expanded(
                         child: InkWell(
-                          onTap: () {
-                            _selectDateEditSession(context, true, startDate, endDate);
-                          },
-                          child: CustomTextField(
-                              enabled: false,
-                              controller: sessionStartDateEditController,
-                              heading: "Session Start",
-                              hintText: "Select Date",
-                              suffixIcon: "assets/images/ic_calender.png"),
-                        )),
+                      onTap: () {
+                        _selectDateEditSession(
+                            context, true, startDate, endDate);
+                      },
+                      child: CustomTextField(
+                          enabled: false,
+                          controller: sessionStartDateEditController,
+                          heading: "Session Start",
+                          hintText: "Select Date",
+                          suffixIcon: "assets/images/ic_calender.png"),
+                    )),
                     SizedBox(
                       width: 3.w,
                     ),
                     Expanded(
                         child: InkWell(
-                          onTap: () {
-                            _selectDateEditSession(context, false, startDate, endDate);
-                          },
-                          child: CustomTextField(
-                              enabled: false,
-                              controller: sessionEndDateEditController,
-                              heading: "Session End",
-                              hintText: "Select Date",
-                              suffixIcon: "assets/images/ic_calender.png"),
-                        )),
+                      onTap: () {
+                        _selectDateEditSession(
+                            context, false, startDate, endDate);
+                      },
+                      child: CustomTextField(
+                          enabled: false,
+                          controller: sessionEndDateEditController,
+                          heading: "Session End",
+                          hintText: "Select Date",
+                          suffixIcon: "assets/images/ic_calender.png"),
+                    )),
                   ],
                 ),
                 SizedBox(
@@ -2571,8 +2884,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                   height: 5.h,
                   child: Row(
                     children: [
-
-    Expanded(
+                      Expanded(
                         child: CustomButton(
                           onTap: () {
                             hitUpdateSessionApi(model);
@@ -2586,11 +2898,11 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                       ),
                       Expanded(
                           child: CustomStrokeBtn(
-                            onTap: () {
-                              Get.back();
-                            },
-                            title: 'Cancel',
-                          ))
+                        onTap: () {
+                          Get.back();
+                        },
+                        title: 'Cancel',
+                      ))
                     ],
                   ),
                 )
@@ -2653,7 +2965,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
       if (value != null) {
         var response = SingleResponse<SessionInfoModel>.fromJson(
           value.data,
-              (json) => SessionInfoModel.fromJson(json),
+          (json) => SessionInfoModel.fromJson(json),
         );
         if (response.success ?? false) {
           var map = {
@@ -2661,12 +2973,11 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
           };
           await DioClient()
               .patch(
-              "${ApiUrls.isEventEditedAfterEstimate}/${submittedEventsController.eventId.value}", map)
-              .then((value) {
-          });
+                  "${ApiUrls.isEventEditedAfterEstimate}/${submittedEventsController.eventId.value}",
+                  map)
+              .then((value) {});
           Get.back();
-          submittedEventsController.sessionsList
-              .refresh();
+          submittedEventsController.sessionsList.refresh();
           submittedEventsController.hitGetSessionsApi();
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
@@ -2682,13 +2993,14 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
     return format.parse(dateTime);
   }
 
-  Future<void> _selectDateEditSession(
-      BuildContext context, bool fromDate, dynamic startDate, dynamic endDate) async {
+  Future<void> _selectDateEditSession(BuildContext context, bool fromDate,
+      dynamic startDate, dynamic endDate) async {
     DateTime now = DateTime.now();
 
     final DateTime? picked = await showDatePicker(
         context: context,
-        initialDate: selectedDate == now ? now : parseTime(startDate.toString()),
+        initialDate:
+            selectedDate == now ? now : parseTime(startDate.toString()),
         firstDate: selectedDate == now ? now : parseTime(startDate.toString()),
         lastDate: parseTime(endDate.toString()));
     if (picked != null && picked != selectedDateEditSession) {
@@ -2774,7 +3086,8 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                     Expanded(
                       child: InkWell(
                         onTap: () {
-                          _selectDateSession(context, false, startDate, endDate);
+                          _selectDateSession(
+                              context, false, startDate, endDate);
                         },
                         child: CustomTextField(
                           heading: "Session End ",
@@ -2862,7 +3175,8 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
   DateTime selectedDateSession = DateTime.now();
   DateTime selectedDateSessionEnd = DateTime.now();
 
-  Future<void> _selectDateSession(BuildContext context, bool fromDate, dynamic startDate, dynamic endDate) async {
+  Future<void> _selectDateSession(BuildContext context, bool fromDate,
+      dynamic startDate, dynamic endDate) async {
     final DateTime? picked = await showDatePicker(
         context: context,
         initialDate: parseTime(startDate.toString()),
@@ -2935,7 +3249,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
       if (value != null) {
         var response = SingleResponse<SessionInfoModel>.fromJson(
           value.data,
-              (json) => SessionInfoModel.fromJson(json),
+          (json) => SessionInfoModel.fromJson(json),
         );
         if (response.success ?? false) {
           sessionNameController.text = "";
@@ -2945,8 +3259,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
           sessionContactPhoneController.text = "";
           sessionCheckInLocation.text = "";
           Get.back();
-          submittedEventsController.sessionsList
-              .refresh();
+          submittedEventsController.sessionsList.refresh();
           submittedEventsController.hitGetSessionsApi();
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
