@@ -200,91 +200,94 @@ class _NotificationScreenState extends State<NotificationScreen>
             notificationController.hitGetNotificationsApi();
           },
           child: ListView.builder(
-          shrinkWrap: true,
-          itemCount: list.length,
-          itemBuilder: (context, index) {
-            final notificationModel = list[index];
-            return Column(
-              children: [
-                notificationModel is String
-                    ? Column(
-                        children: [
-                          SizedBox(
-                            height: 2.h,
-                          ),
-                          CustomText(
-                            text: notificationModel.toString().isNotEmpty
-                                ? CustomWidgets
-                                    .formattedStringDateTimeWithFormatIOS(
-                                        notificationModel, "MM/dd/yyyy")
-                                : "",
-                            textAlign: TextAlign.end,
-                            textColor: whiteColor,
-                            fontWeight: FontWeight.w300,
-                            textSize: 9,
-                          ),
-                        ],
-                      )
-                    : Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 15, vertical: 15),
-                        margin: const EdgeInsets.only(top: 10),
-                        decoration: BoxDecoration(
-                            color: (notificationModel.read ?? false)
-                                ? whiteColor.withAlpha(30)
-                                : greenColor.withAlpha(80),
-                            border: Border.all(
-                                color: whiteColor.withAlpha(30), width: 1.5),
-                            borderRadius: BorderRadius.circular(5)),
-                        child: Row(
-                          children: [
-                            Image(
-                              image: const AssetImage(
-                                  "assets/images/ic_calender.png"),
-                              height: 4.5.h,
-                            ),
-                            SizedBox(
-                              width: 3.w,
-                            ),
-                            Expanded(
-                                child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+              shrinkWrap: true,
+              itemCount: list.length,
+              itemBuilder: (context, index) {
+                final notificationModel = list[index];
+                return Column(
+                  children: [
+                    notificationModel is String
+                        ? Column(
+                            children: [
+                              SizedBox(
+                                height: 2.h,
+                              ),
+                              CustomText(
+                                text: notificationModel.toString().isNotEmpty
+                                    ? CustomWidgets
+                                        .formattedStringDateTimeWithFormatIOS(
+                                            notificationModel, "MM/dd/yyyy")
+                                    : "",
+                                textAlign: TextAlign.end,
+                                textColor: whiteColor,
+                                fontWeight: FontWeight.w300,
+                                textSize: 9,
+                              ),
+                            ],
+                          )
+                        : Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 15, vertical: 15),
+                            margin: const EdgeInsets.only(top: 10),
+                            decoration: BoxDecoration(
+                                color: (notificationModel.read ?? false)
+                                    ? whiteColor.withAlpha(30)
+                                    : greenColor.withAlpha(80),
+                                border: Border.all(
+                                    color: whiteColor.withAlpha(30),
+                                    width: 1.5),
+                                borderRadius: BorderRadius.circular(5)),
+                            child: Row(
                               children: [
-                                CustomText(
-                                  text:
-                                      notificationModel.notificationTitle ?? "",
-                                  textColor: whiteColor,
-                                  fontWeight: FontWeight.w500,
-                                  textSize: 10,
+                                Image(
+                                  image: const AssetImage(
+                                      "assets/images/ic_calender.png"),
+                                  height: 4.5.h,
                                 ),
-                                CustomText(
-                                  text: notificationModel
-                                          .notificationDescription ??
-                                      '',
-                                  textColor: whiteColor,
-                                  fontWeight: FontWeight.w300,
-                                  textSize: 10,
+                                SizedBox(
+                                  width: 3.w,
                                 ),
-                                CustomText(
-                                  text: notificationModel.createdAt != null
-                                      ? CustomWidgets
-                                          .formattedStringDateTimeWithFormatIOS(
-                                              notificationModel.createdAt ?? "",
-                                              "MM/dd/yyyy - hh:mm a")
-                                      : '',
-                                  textAlign: TextAlign.end,
-                                  textColor: whiteColor,
-                                  fontWeight: FontWeight.w300,
-                                  textSize: 9,
-                                ),
+                                Expanded(
+                                    child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    CustomText(
+                                      text:
+                                          notificationModel.notificationTitle ??
+                                              "",
+                                      textColor: whiteColor,
+                                      fontWeight: FontWeight.w500,
+                                      textSize: 10,
+                                    ),
+                                    CustomText(
+                                      text: notificationModel
+                                              .notificationDescription ??
+                                          '',
+                                      textColor: whiteColor,
+                                      fontWeight: FontWeight.w300,
+                                      textSize: 10,
+                                    ),
+                                    CustomText(
+                                      text: notificationModel.createdAt != null
+                                          ? CustomWidgets
+                                              .formattedStringDateTimeWithFormatIOSNotification(
+                                                  notificationModel.createdAt ??
+                                                      "",
+                                                  "MM/dd/yyyy - hh:mm a")
+                                          : '',
+                                      textAlign: TextAlign.end,
+                                      textColor: whiteColor,
+                                      fontWeight: FontWeight.w300,
+                                      textSize: 9,
+                                    ),
+                                  ],
+                                ))
                               ],
-                            ))
-                          ],
-                        ),
-                      ),
-              ],
-            );
-          }) ),
+                            ),
+                          ),
+                  ],
+                );
+              })),
     );
   }
 }

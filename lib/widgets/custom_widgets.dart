@@ -382,6 +382,23 @@ class CustomWidgets {
       if (date.isEmpty) {
         return '';
       }
+      var inputFormat = DateFormat('yyyy-MM-dd');
+      var inputDate = inputFormat.parse(date).toLocal();
+      var outputFormat = DateFormat(format);
+      var outputDate = outputFormat.format(inputDate);
+      return outputDate;
+    } catch (e) {
+      print('Error parsing date: $e');
+      return '';
+    }
+  }
+
+  static String formattedStringDateTimeWithFormatIOSNotification(
+      String date, String format) {
+    try {
+      if (date.isEmpty) {
+        return '';
+      }
       var inputFormat = DateFormat('yyyy-MM-ddTHH:mm:ss.SSSZ');
       var inputDate = inputFormat.parse(date).toLocal();
       var outputFormat = DateFormat(format);
