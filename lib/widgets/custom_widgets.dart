@@ -399,8 +399,8 @@ class CustomWidgets {
       if (date.isEmpty) {
         return '';
       }
-      var inputFormat = DateFormat('yyyy-MM-ddTHH:mm:ss.SSSZ');
-      var inputDate = inputFormat.parse(date).toLocal();
+      // var inputFormat = DateFormat('yyyy-MM-ddTHH:mm:ss.SSSZ');
+      var inputDate = DateTime.parse(date).toLocal();
       var outputFormat = DateFormat(format);
       var outputDate = outputFormat.format(inputDate);
       return outputDate;
