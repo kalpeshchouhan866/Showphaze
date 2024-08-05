@@ -1834,15 +1834,15 @@ double calcEstimate(Terms terms, dynamic appliedRate, double timeDiff) {
     estimate = appliedRate * halfDay;
   } else if (timeDiff <= fullDay) {
     estimate = appliedRate * fullDay;
-  } else if (timeDiff <= fullDay + overTime) {
-    estimate = appliedRate * timeDiff / overTime - appliedRate;
-    log('Total: ${appliedRate * fullDay} + ${timeDiff - fullDay} * ${(appliedRate * 1.5)} ');
+  } else if (timeDiff <= (fullDay + overTime)) {
+    estimate =
+        (appliedRate * fullDay) + ((timeDiff - fullDay) * (appliedRate * 1.5));
   } else {
-    estimate = appliedRate * fullDay +
+    estimate = (appliedRate * fullDay) +
         overTime * (appliedRate * 1.5) +
         (timeDiff - fullDay - overTime) * (appliedRate * 2);
   }
-
+  log('Estimate: $estimate');
   return estimate;
 }
 

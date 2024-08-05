@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:showphaze/network/model/content_model.dart';
 import 'package:showphaze/network/model/event_logs_model.dart';
 import 'package:showphaze/network/model/new_request_estimate_comment.dart';
+import 'package:showphaze/network/model/position_info_data_model.dart';
 import 'package:showphaze/network/model/session_info_model.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:flutter/widgets.dart';
@@ -108,28 +109,32 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                     model.eventData?.sessionsEstimate ?? [];
                 double totalEstimate = submittedEventsController.sessionsList
                         .map((session) {
-                      double sessionTotalEstimate =
-                          session.position?.first.positionData?.map((e) {
-                                double timeDiff =
-                                    (e.timeIn != null && e.timeOut != null)
-                                        ? calculateTimeDiff(
-                                            e.timeIn ?? "", e.timeOut ?? "")
-                                        : 0;
-                                double estimate = calcEstimate(
-                                    model.eventData?.terms ?? Terms(),
-                                    e.defaultRate,
-                                    timeDiff);
-                                return estimate;
-                              }).fold(
-                                  0,
-                                  (previousValue, element) =>
-                                      (previousValue ?? 0) + element) ??
-                              0;
-                      return sessionTotalEstimate;
+                      return session.position?.map((a) {
+                            return a.positionData?.map((e) {
+                                  double timeDiff =
+                                      (e.timeIn != null && e.timeOut != null)
+                                          ? calculateTimeDiff(
+                                              e.timeIn ?? "", e.timeOut ?? "")
+                                          : 0;
+                                  double estimate = calcEstimate(
+                                      model.eventData?.terms ?? Terms(),
+                                      e.defaultRate,
+                                      timeDiff);
+                                  return estimate;
+                                }).fold(
+                                    0.0,
+                                    (previousValue, element) =>
+                                        (previousValue) + element) ??
+                                0;
+                          }).fold(
+                              0.0,
+                              (previousValue, element) =>
+                                  (previousValue) + element) ??
+                          0;
                     }).fold(
-                            0,
+                            0.0,
                             (previousValue, element) =>
-                                (previousValue ?? 0) + element) ??
+                                (previousValue ?? 0.0) + element) ??
                     0;
                 // double totalEstimate = 0.0;
                 String taxName = model.eventData?.tax?.taxName ?? "";
@@ -1614,38 +1619,44 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                                 .sessionsList[
                                                             index];
 
-                                                    double sessionTotalEstimate = sessionModel
-                                                            .position
-                                                            ?.first
-                                                            .positionData
-                                                            ?.map((e) {
-                                                          double timeDiff = (e
-                                                                          .timeIn !=
-                                                                      null &&
-                                                                  e.timeOut !=
-                                                                      null)
-                                                              ? calculateTimeDiff(
-                                                                  e.timeIn ??
-                                                                      "",
-                                                                  e.timeOut ??
-                                                                      "")
-                                                              : 0;
-                                                          double estimate =
-                                                              calcEstimate(
-                                                                  model.eventData
-                                                                          ?.terms ??
-                                                                      Terms(),
-                                                                  e.defaultRate,
-                                                                  timeDiff);
-                                                          return estimate;
-                                                        }).fold(
-                                                                0,
+                                                    double
+                                                        sessionTotalEstimate =
+                                                        sessionModel.position?.map(
+                                                                (a) {
+                                                              return a.positionData?.map(
+                                                                  (e) {
+                                                                double timeDiff = (e.timeIn !=
+                                                                            null &&
+                                                                        e.timeOut !=
+                                                                            null)
+                                                                    ? calculateTimeDiff(
+                                                                        e.timeIn ??
+                                                                            "",
+                                                                        e.timeOut ??
+                                                                            "")
+                                                                    : 0;
+                                                                double estimate = calcEstimate(
+                                                                    model.eventData
+                                                                            ?.terms ??
+                                                                        Terms(),
+                                                                    e.defaultRate,
+                                                                    timeDiff);
+                                                                return estimate;
+                                                              }).fold(
+                                                                  0.0,
+                                                                  (previousValue,
+                                                                          element) =>
+                                                                      (previousValue) +
+                                                                      element);
+                                                            }).fold(
+                                                                0.0,
                                                                 (previousValue,
                                                                         element) =>
                                                                     (previousValue ??
                                                                         0) +
-                                                                    element) ??
-                                                        0;
+                                                                    (element ??
+                                                                        0)) ??
+                                                            0;
                                                     // setState(() {
                                                     totalEstimate +=
                                                         sessionTotalEstimate;
@@ -2366,15 +2377,15 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
       estimate = appliedRate * halfDay;
     } else if (timeDiff <= fullDay) {
       estimate = appliedRate * fullDay;
-    } else if (timeDiff <= fullDay + overTime) {
-      estimate = appliedRate * timeDiff / overTime - appliedRate;
-      log('Total: ${appliedRate * fullDay} + ${timeDiff - fullDay} * ${(appliedRate * 1.5)} ');
+    } else if (timeDiff <= (fullDay + overTime)) {
+      estimate = (appliedRate * fullDay) +
+          ((timeDiff - fullDay) * (appliedRate * 1.5));
     } else {
-      estimate = appliedRate * fullDay +
+      estimate = (appliedRate * fullDay) +
           overTime * (appliedRate * 1.5) +
           (timeDiff - fullDay - overTime) * (appliedRate * 2);
     }
-
+    log('Estimate: $estimate');
     return estimate;
   }
 
