@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -106,690 +107,1272 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                 final sessionsEstimate =
                     model.eventData?.sessionsEstimate ?? [];
 
-                double totalEstimate = sessionsEstimate.fold(0.0,
-                        (sum, session) => sum + (session.estimateSession ?? 0.0));
+                double totalEstimate = submittedEventsController.sessionsList
+                        .map((session) {
+                      return session.position?.map((a) {
+                            return a.positionData?.map((e) {
+                                  double timeDiff =
+                                      (e.timeIn != null && e.timeOut != null)
+                                          ? calculateTimeDiff(
+                                              e.timeIn ?? "", e.timeOut ?? "")
+                                          : 0;
+                                  double estimate = calcEstimate(
+                                      model.eventData?.terms ?? Terms(),
+                                      e.defaultRate,
+                                      timeDiff);
+                                  return estimate;
+                                }).fold(
+                                    0.0,
+                                    (previousValue, element) =>
+                                        (previousValue) + element) ??
+                                0;
+                          }).fold(
+                              0.0,
+                              (previousValue, element) =>
+                                  (previousValue) + element) ??
+                          0;
+                    }).fold(
+                            0.0,
+                            (previousValue, element) =>
+                                (previousValue ?? 0.0) + element) ??
+                    0;
+                String taxName = model.eventData?.tax?.taxName ?? "";
                 num vatPercentage = model.eventData?.tax?.taxValue ?? 0.0;
                 double vatAmount = (totalEstimate * vatPercentage) / 100;
                 double grandTotal = totalEstimate + vatAmount;
                 return submittedEventsController.isLoading.value
                     ? CustomWidgets.showScreenLoader()
                     : Expanded(
-                  child: Column(
-                    children: [
-                      Container(
-                        height: 5.5.h,
-                        decoration: BoxDecoration(
-                            border: Border.all(color: pinkColor, width: 2),
-                            borderRadius: BorderRadius.circular(5)),
-                        child: TabBar(
-                            indicatorSize: TabBarIndicatorSize.tab,
-                            labelStyle: TextStyle(
-                                fontSize: isTab() ? 8.sp : 8.5.sp,
-                                fontWeight: FontWeight.w500,
-                                fontFamily: "Kanit"),
-                            dividerColor: Colors.transparent,
-                            indicator: const BoxDecoration(
-                              color: pinkColor,
-                            ),
-                            labelColor: whiteColor,
-                            unselectedLabelColor: whiteColor,
-                            controller: tabController,
-                            tabs: const [
-                              Tab(
-                                text: 'Event Detail',
-                              ),
-                              Tab(
-                                text: 'Approved \nEstimate',
-                              ),
-                              Tab(
-                                text: 'Sessions',
-                              ),
-                              Tab(
-                                text: 'Resources',
-                              ),
-                              Tab(
-                                text: 'Event \nlogs',
-                              ),
-                            ]),
-                      ),
-                      SizedBox(
-                        height: 2.h,
-                      ),
-                      Expanded(
-                          child: TabBarView(
-                              physics: const NeverScrollableScrollPhysics(),
-                              controller: tabController,
-                              children: [
-                                SingleChildScrollView(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      CustomText(
-                                        text: "Event Information",
-                                        textColor: whiteColor,
-                                        textSize: 15,
-                                      ),
-                                      SizedBox(
-                                        height: 0.5.h,
-                                      ),
-                                      Container(
-                                        width: double.infinity,
-                                        decoration: BoxDecoration(
-                                            border: Border.all(color: pinkColor),
-                                            borderRadius: BorderRadius.circular(5)),
-                                        padding: const EdgeInsets.all(15),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            CustomText(
-                                              text: "Event Name:",
-                                              textColor: pinkColor,
-                                              textSize: 11,
-                                            ),
-                                            CustomText(
-                                              text: model
-                                                  .eventData?.eventName ??
-                                                  "",
-                                              textColor: whiteColor,
-                                              textSize: 12,
-                                            ),
-                                            SizedBox(
-                                              height: 0.5.h,
-                                            ),
-                                            CustomText(
-                                              text: "Venue Address: ",
-                                              textColor: pinkColor,
-                                              textSize: 11,
-                                            ),
-                                            CustomText(
-                                              text: model.eventData
-                                                  ?.location ??
-                                                  "",
-                                              textColor: whiteColor,
-                                              textSize: 12,
-                                            ),
-                                            SizedBox(
-                                              height: 0.5.h,
-                                            ),
-                                            Divider(
-                                              color: pinkColor,
-                                              height: 2.h,
-                                            ),
-                                            Row(
-                                              children: [
-                                                Expanded(
-                                                    child: Row(
-                                                      children: [
-                                                        CustomText(
-                                                          text: "Start: ",
-                                                          textColor: pinkColor,
-                                                          textSize: 11,
-                                                        ),
-                                                        CustomText(
-                                                          text: CustomWidgets
-                                                              .formattedStringDateTimeWithFormatIOS(
-                                                            model.eventData
-                                                                ?.eventStart ??
-                                                                "",
-                                                            "MM/dd/yyyy",
-                                                          ),
-                                                          textColor: whiteColor,
-                                                          textSize: 12,
-                                                        ),
-                                                      ],
-                                                    )),
-                                                Expanded(
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                      MainAxisAlignment.end,
-                                                      children: [
-                                                        CustomText(
-                                                          text: "Ends: ",
-                                                          textColor: pinkColor,
-                                                          textSize: 11,
-                                                        ),
-                                                        CustomText(
-                                                          text: CustomWidgets
-                                                              .formattedStringDateTimeWithFormatIOS(
-                                                            model.eventData
-                                                                ?.eventEnd ??
-                                                                "",
-                                                            "MM/dd/yyyy",
-                                                          ),
-                                                          textColor: whiteColor,
-                                                          textSize: 12,
-                                                        ),
-                                                      ],
-                                                    ))
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        height: 1.h,
-                                      ),
-                                      CustomText(
-                                        text: "Contact Information",
-                                        textColor: whiteColor,
-                                        textSize: 15,
-                                      ),
-                                      SizedBox(
-                                        height: 0.5.h,
-                                      ),
-                                      Container(
-                                          width: double.infinity,
-                                          decoration: BoxDecoration(
-                                              border: Border.all(color: pinkColor),
-                                              borderRadius: BorderRadius.circular(5)),
-                                          padding: const EdgeInsets.all(15),
-                                          child: Column(
-                                              crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                              children: [
-                                                CustomText(
-                                                  text: "First Name:",
-                                                  textColor: pinkColor,
-                                                  textSize: 11,
-                                                ),
-                                                CustomText(
-                                                  text: model.contactInformationData
-                                                      ?.firstName ??
-                                                      "N/A",
-                                                  textColor: whiteColor,
-                                                  textSize: 12,
-                                                ),
-                                                SizedBox(
-                                                  height: 0.5.h,
-                                                ),
-                                                CustomText(
-                                                  text: "Last Name:",
-                                                  textColor: pinkColor,
-                                                  textSize: 11,
-                                                ),
-                                                CustomText(
-                                                  text: model.contactInformationData
-                                                      ?.lastName ??
-                                                      "N/A",
-                                                  textColor: whiteColor,
-                                                  textSize: 12,
-                                                ),
-                                                SizedBox(
-                                                  height: 1.h,
-                                                ),
-                                                Row(
-                                                  children: [
-                                                    Expanded(
-                                                        child: Row(
-                                                          children: [
-                                                            CustomText(
-                                                              text: "Start: ",
-                                                              textColor: pinkColor,
-                                                              textSize: 11,
-                                                            ),
-                                                            CustomText(
-                                                              text: CustomWidgets
-                                                                  .formattedStringDateTimeWithFormatIOS(
-                                                                model.eventData
-                                                                    ?.eventStart ??
-                                                                    "",
-                                                                "MM/dd/yyyy",
-                                                              ),
-                                                              textColor: whiteColor,
-                                                              textSize: 12,
-                                                            ),
-                                                          ],
-                                                        )),
-                                                    Expanded(
-                                                        child: Row(
-                                                          mainAxisAlignment:
-                                                          MainAxisAlignment.start,
-                                                          children: [
-                                                            CustomText(
-                                                              text: "Ends: ",
-                                                              textColor: pinkColor,
-                                                              textSize: 11,
-                                                            ),
-                                                            CustomText(
-                                                              text: CustomWidgets
-                                                                  .formattedStringDateTimeWithFormatIOS(
-                                                                model.eventData
-                                                                    ?.eventEnd ??
-                                                                    "",
-                                                                "MM/dd/yyyy",
-                                                              ),
-                                                              textColor: whiteColor,
-                                                              textSize: 12,
-                                                            ),
-                                                          ],
-                                                        ))
-                                                  ],
-                                                ),
-                                                SizedBox(
-                                                  height: 1.h,
-                                                ),
-                                                CustomText(
-                                                  text: "Company Name: ",
-                                                  textColor: pinkColor,
-                                                  textSize: 11,
-                                                ),
-                                                CustomText(
-                                                  text:model.contactInformationData
-                                                      ?.company ??
-                                                      "N/A",
-                                                  textColor: whiteColor,
-                                                  textSize: 12,
-                                                ),
-                                              ])),
-                                      SizedBox(
-                                        height: 1.h,
-                                      ),
-                                      submittedEventsController.sessionsList.isNotEmpty  ? Row(
-                                        children: [
-                                          CustomText(
-                                            text: "Sessions",
-                                            textColor: whiteColor,
-                                            textSize: 15,
-                                          ),
-                                          const Spacer(),
-                                          InkWell(
-                                            onTap: () {
-                                              _showAddSessionDialog(model.eventData?.eventStart, model.eventData?.eventEnd);
-                                            },
-                                            child: Container(
-                                              height: 5.h,
-                                              width: 5.h,
-                                              margin: const EdgeInsets.only(
-                                                  bottom: 5),
-                                              decoration: BoxDecoration(
-                                                gradient:
-                                                const LinearGradient(
-                                                    colors: [
-                                                      Color(0xFFFF00FF),
-                                                      Color(0xFF8F00FF),
-                                                    ],
-                                                    begin:
-                                                    FractionalOffset(
-                                                        0.0, 0.0),
-                                                    end: FractionalOffset(
-                                                        1.0, 0.0),
-                                                    stops: [0.0, 1.0],
-                                                    tileMode:
-                                                    TileMode.clamp),
-                                                borderRadius:
-                                                BorderRadius.circular(5),
-                                                border: Border.all(
-                                                    color: whiteColor),
-                                              ),
-                                              child: const Center(
-                                                child: Icon(
-                                                  Icons.add,
-                                                  color: whiteColor,
-                                                  size: 25,
-                                                ),
-                                              ),
-                                            ),
-                                          )
-                                        ],
-                                      ) : const SizedBox.shrink(),
-                                      SizedBox(
-                                        height: 1.h,
-                                      ),
-                                      ListView.builder(
-                                          shrinkWrap: true,
-                                          physics:
-                                          const NeverScrollableScrollPhysics(),
-                                          itemCount: submittedEventsController.sessionsList.length,
-                                          itemBuilder: (context, index) {
-                                            SessionInfoModel? sessionModel = submittedEventsController.sessionsList[index];
-                                            return InkWell(
-                                              onTap: () {
-                                                submittedEventsController
-                                                    .sessionId.value = sessionModel.sId ?? "";
-                                                Get.toNamed(
-                                                  Routes.clientSessionInfoScreen,
-                                                  arguments: {
-                                                    'startDate': sessionModel.sessionStart,
-                                                    'endDate': sessionModel.sessionEnd,
-                                                    "number" : 2
-                                                  }, // Sending DateTime range
-                                                );
-                                              },
-                                              child: /*Obx(() {*/
-                                              //bool isSelected = submittedEventsController.currentSessionIndex.value == index;
-                                              /*return*/ Container(
-                                                width: double.infinity,
-                                                padding: const EdgeInsets.all(15),
-                                                margin: const EdgeInsets.only(
-                                                    bottom: 15),
-                                                decoration: BoxDecoration(
-                                                    color: /*isSelected ? pinkColor :*/ Colors.transparent,
-                                                    border: Border.all(
-                                                        color: pinkColor),
-                                                    borderRadius:
-                                                    BorderRadius.circular(
-                                                        5)),
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                  CrossAxisAlignment
-                                                      .start,
-                                                  children: [
-                                                    Row(
-                                                      children: [
-                                                        SizedBox(
-                                                          width: 40.w,
-                                                          child: CustomText(
-                                                            text: sessionModel
-                                                                .sessionName ??
-                                                                "",
-                                                            textColor:
-                                                            whiteColor,
-                                                            overflow: TextOverflow.ellipsis,
-                                                            textSize: 13,
-                                                          ),
-                                                        ),
-                                                        Image(
-                                                          image: const AssetImage(
-                                                              "assets/images/ic_star.png"),
-                                                          height: 2.h,
-                                                        ),
-                                                        SizedBox(
-                                                          width: 2.w,
-                                                        ),
-                                                        CustomText(
-                                                          text:
-                                                          "${sessionModel.positionsCount} Positions",
-                                                          textColor: /*isSelected ? whiteColor :*/ pinkColor,
-                                                          fontWeight:
-                                                          FontWeight.w300,
-                                                          textSize: 12,
-                                                        )
-                                                      ],
-                                                    ),
-                                                    SizedBox(
-                                                      height: 1.h,
-                                                    ),
-                                                    CustomText(
-                                                      text:
-                                                      "Start from ${CustomWidgets
-                                                          .formattedStringDateTimeWithFormatIOS(
-                                                        sessionModel.sessionStart ?? "",
-                                                        "MM/dd/yyyy",
-                                                      )} - Ends at ${CustomWidgets
-                                                          .formattedStringDateTimeWithFormatIOS(
-                                                        sessionModel.sessionEnd ?? "",
-                                                        "MM/dd/yyyy",
-                                                      )}",
-                                                      textColor: whiteColor,
-                                                      fontWeight:
-                                                      FontWeight.w300,
-                                                      textSize: 10,
-                                                    ),
-                                                    SizedBox(
-                                                      height: 1.5.h,
-                                                    ),
-                                                    Row(
-                                                      children: [
-                                                        InkWell(
-                                                          onTap: () {
-                                                            _showEditDialog(sessionModel, model.eventData?.eventStart, model.eventData?.eventEnd);
-                                                          },
-                                                          child: Image(
-                                                            image: const AssetImage(
-                                                                "assets/images/ic_edit_admin.png"),
-                                                            height: 4.25.h,
-                                                          ),
-                                                        ),
-                                                        SizedBox(
-                                                          width: 4.w,
-                                                        ),
-                                                        InkWell(
-                                                          onTap: () {
-                                                           // _showDialog(sessionModel, index);
-                                                          },
-                                                          child: Image(
-                                                            image: const AssetImage(
-                                                                "assets/images/ic_delete_admin.png"),
-                                                            height: 4.2.h,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                              /* }),*/
-                                            );
-                                          }),
-                                    ],
+                        child: Column(
+                          children: [
+                            Container(
+                              height: 5.5.h,
+                              decoration: BoxDecoration(
+                                  border:
+                                      Border.all(color: pinkColor, width: 2),
+                                  borderRadius: BorderRadius.circular(5)),
+                              child: TabBar(
+                                  indicatorSize: TabBarIndicatorSize.tab,
+                                  labelStyle: TextStyle(
+                                      fontSize: isTab() ? 8.sp : 8.5.sp,
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: "Kanit"),
+                                  dividerColor: Colors.transparent,
+                                  indicator: const BoxDecoration(
+                                    color: pinkColor,
                                   ),
-                                ),
-                                SingleChildScrollView(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                  labelColor: whiteColor,
+                                  unselectedLabelColor: whiteColor,
+                                  controller: tabController,
+                                  tabs: const [
+                                    Tab(
+                                      text: 'Event Detail',
+                                    ),
+                                    Tab(
+                                      text: 'Approved \nEstimate',
+                                    ),
+                                    Tab(
+                                      text: 'Sessions',
+                                    ),
+                                    Tab(
+                                      text: 'Resources',
+                                    ),
+                                    Tab(
+                                      text: 'Event \nlogs',
+                                    ),
+                                  ]),
+                            ),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            Expanded(
+                                child: TabBarView(
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    controller: tabController,
                                     children: [
-                                      CustomText(
-                                        text: "Event Information",
-                                        textColor: whiteColor,
-                                        textSize: 15,
-                                      ),
-                                      SizedBox(
-                                        height: 0.5.h,
-                                      ),
-                                      Container(
-                                        width: double.infinity,
-                                        decoration: BoxDecoration(
-                                            border: Border.all(color: pinkColor),
-                                            borderRadius: BorderRadius.circular(5)),
-                                        padding: const EdgeInsets.all(15),
-                                        child: Column(
-                                          crossAxisAlignment:
+                                  SingleChildScrollView(
+                                    child: Column(
+                                      crossAxisAlignment:
                                           CrossAxisAlignment.start,
-                                          children: [
-                                            CustomText(
-                                              text: "Event Name:",
-                                              textColor: pinkColor,
-                                              textSize: 11,
-                                            ),
-                                            CustomText(
-                                              text: model
-                                                  .eventData?.eventName ??
-                                                  "",
-                                              textColor: whiteColor,
-                                              textSize: 12,
-                                            ),
-                                            SizedBox(
-                                              height: 0.5.h,
-                                            ),
-                                            CustomText(
-                                              text: "Venue Address: ",
-                                              textColor: pinkColor,
-                                              textSize: 11,
-                                            ),
-                                            CustomText(
-                                              text:model
-                                                  .eventData?.location ??
-                                                  "",
-                                              textColor: whiteColor,
-                                              textSize: 12,
-                                            ),
-                                            SizedBox(
-                                              height: 0.5.h,
-                                            ),
-                                            Divider(
-                                              color: pinkColor,
-                                              height: 2.h,
-                                            ),
-                                            Row(
-                                              children: [
-                                                Expanded(
-                                                    child: Row(
-                                                      children: [
-                                                        CustomText(
-                                                          text: "Start: ",
-                                                          textColor: pinkColor,
-                                                          textSize: 11,
-                                                        ),
-                                                        CustomText(
-                                                          text: CustomWidgets
-                                                              .formattedStringDateTimeWithFormatIOS(
-                                                            model.eventData
-                                                                ?.eventStart ??
-                                                                "",
-                                                            "MM/dd/yyyy",
-                                                          ),
-                                                          textColor: whiteColor,
-                                                          textSize: 12,
-                                                        ),
-                                                      ],
-                                                    )),
-                                                Expanded(
-                                                    child: Row(
-                                                      mainAxisAlignment:
-                                                      MainAxisAlignment.end,
-                                                      children: [
-                                                        CustomText(
-                                                          text: "Ends: ",
-                                                          textColor: pinkColor,
-                                                          textSize: 11,
-                                                        ),
-                                                        CustomText(
-                                                          text: CustomWidgets
-                                                              .formattedStringDateTimeWithFormatIOS(
-                                                            model.eventData
-                                                                ?.eventEnd ??
-                                                                "",
-                                                            "MM/dd/yyyy",
-                                                          ),
-                                                          textColor: whiteColor,
-                                                          textSize: 12,
-                                                        ),
-                                                      ],
-                                                    ))
-                                              ],
-                                            ),
-                                          ],
+                                      children: [
+                                        CustomText(
+                                          text: "Event Information",
+                                          textColor: whiteColor,
+                                          textSize: 15,
                                         ),
-                                      ),
-                                      SizedBox(
-                                        height: 1.h,
-                                      ),
-                                      CustomText(
-                                        text: "Contact Information",
-                                        textColor: whiteColor,
-                                        textSize: 15,
-                                      ),
-                                      SizedBox(
-                                        height: 0.5.h,
-                                      ),
-                                      Container(
+                                        SizedBox(
+                                          height: 0.5.h,
+                                        ),
+                                        Container(
                                           width: double.infinity,
                                           decoration: BoxDecoration(
-                                              border: Border.all(color: pinkColor),
-                                              borderRadius: BorderRadius.circular(5)),
+                                              border:
+                                                  Border.all(color: pinkColor),
+                                              borderRadius:
+                                                  BorderRadius.circular(5)),
                                           padding: const EdgeInsets.all(15),
                                           child: Column(
-                                              crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                              children: [
-                                                CustomText(
-                                                  text: "First Name:",
-                                                  textColor: pinkColor,
-                                                  textSize: 11,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              CustomText(
+                                                text: "Event Name:",
+                                                textColor: pinkColor,
+                                                textSize: 11,
+                                              ),
+                                              CustomText(
+                                                text: model
+                                                        .eventData?.eventName ??
+                                                    "",
+                                                textColor: whiteColor,
+                                                textSize: 12,
+                                              ),
+                                              SizedBox(
+                                                height: 0.5.h,
+                                              ),
+                                              CustomText(
+                                                text: "Venue Address: ",
+                                                textColor: pinkColor,
+                                                textSize: 11,
+                                              ),
+                                              CustomText(
+                                                text:
+                                                    model.eventData?.location ??
+                                                        "",
+                                                textColor: whiteColor,
+                                                textSize: 12,
+                                              ),
+                                              SizedBox(
+                                                height: 0.5.h,
+                                              ),
+                                              Divider(
+                                                color: pinkColor,
+                                                height: 2.h,
+                                              ),
+                                              Row(
+                                                children: [
+                                                  Expanded(
+                                                      child: Row(
+                                                    children: [
+                                                      CustomText(
+                                                        text: "Start: ",
+                                                        textColor: pinkColor,
+                                                        textSize: 11,
+                                                      ),
+                                                      CustomText(
+                                                        text: CustomWidgets
+                                                            .formattedStringDateTimeWithFormatIOS(
+                                                          model.eventData
+                                                                  ?.eventStart ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        ),
+                                                        textColor: whiteColor,
+                                                        textSize: 12,
+                                                      ),
+                                                    ],
+                                                  )),
+                                                  Expanded(
+                                                      child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment.end,
+                                                    children: [
+                                                      CustomText(
+                                                        text: "Ends: ",
+                                                        textColor: pinkColor,
+                                                        textSize: 11,
+                                                      ),
+                                                      CustomText(
+                                                        text: CustomWidgets
+                                                            .formattedStringDateTimeWithFormatIOS(
+                                                          model.eventData
+                                                                  ?.eventEnd ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        ),
+                                                        textColor: whiteColor,
+                                                        textSize: 12,
+                                                      ),
+                                                    ],
+                                                  ))
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          height: 1.h,
+                                        ),
+                                        CustomText(
+                                          text: "Contact Information",
+                                          textColor: whiteColor,
+                                          textSize: 15,
+                                        ),
+                                        SizedBox(
+                                          height: 0.5.h,
+                                        ),
+                                        Container(
+                                            width: double.infinity,
+                                            decoration: BoxDecoration(
+                                                border: Border.all(
+                                                    color: pinkColor),
+                                                borderRadius:
+                                                    BorderRadius.circular(5)),
+                                            padding: const EdgeInsets.all(15),
+                                            child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  CustomText(
+                                                    text: "First Name:",
+                                                    textColor: pinkColor,
+                                                    textSize: 11,
+                                                  ),
+                                                  CustomText(
+                                                    text: model
+                                                            .contactInformationData
+                                                            ?.firstName ??
+                                                        "N/A",
+                                                    textColor: whiteColor,
+                                                    textSize: 12,
+                                                  ),
+                                                  SizedBox(
+                                                    height: 0.5.h,
+                                                  ),
+                                                  CustomText(
+                                                    text: "Last Name:",
+                                                    textColor: pinkColor,
+                                                    textSize: 11,
+                                                  ),
+                                                  CustomText(
+                                                    text: model
+                                                            .contactInformationData
+                                                            ?.lastName ??
+                                                        "N/A",
+                                                    textColor: whiteColor,
+                                                    textSize: 12,
+                                                  ),
+                                                  SizedBox(
+                                                    height: 1.h,
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                          child: Row(
+                                                        children: [
+                                                          CustomText(
+                                                            text: "Start: ",
+                                                            textColor:
+                                                                pinkColor,
+                                                            textSize: 11,
+                                                          ),
+                                                          CustomText(
+                                                            text: CustomWidgets
+                                                                .formattedStringDateTimeWithFormatIOS(
+                                                              model.eventData
+                                                                      ?.eventStart ??
+                                                                  "",
+                                                              "MM/dd/yyyy",
+                                                            ),
+                                                            textColor:
+                                                                whiteColor,
+                                                            textSize: 12,
+                                                          ),
+                                                        ],
+                                                      )),
+                                                      Expanded(
+                                                          child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          CustomText(
+                                                            text: "Ends: ",
+                                                            textColor:
+                                                                pinkColor,
+                                                            textSize: 11,
+                                                          ),
+                                                          CustomText(
+                                                            text: CustomWidgets
+                                                                .formattedStringDateTimeWithFormatIOS(
+                                                              model.eventData
+                                                                      ?.eventEnd ??
+                                                                  "",
+                                                              "MM/dd/yyyy",
+                                                            ),
+                                                            textColor:
+                                                                whiteColor,
+                                                            textSize: 12,
+                                                          ),
+                                                        ],
+                                                      ))
+                                                    ],
+                                                  ),
+                                                  SizedBox(
+                                                    height: 1.h,
+                                                  ),
+                                                  CustomText(
+                                                    text: "Company Name: ",
+                                                    textColor: pinkColor,
+                                                    textSize: 11,
+                                                  ),
+                                                  CustomText(
+                                                    text: model
+                                                            .contactInformationData
+                                                            ?.company ??
+                                                        "N/A",
+                                                    textColor: whiteColor,
+                                                    textSize: 12,
+                                                  ),
+                                                ])),
+                                        SizedBox(
+                                          height: 1.h,
+                                        ),
+                                        submittedEventsController
+                                                .sessionsList.isNotEmpty
+                                            ? Row(
+                                                children: [
+                                                  CustomText(
+                                                    text: "Sessions",
+                                                    textColor: whiteColor,
+                                                    textSize: 15,
+                                                  ),
+                                                  const Spacer(),
+                                                  InkWell(
+                                                    onTap: () {
+                                                      _showAddSessionDialog(
+                                                          model.eventData
+                                                              ?.eventStart,
+                                                          model.eventData
+                                                              ?.eventEnd);
+                                                    },
+                                                    child: Container(
+                                                      height: 5.h,
+                                                      width: 5.h,
+                                                      margin:
+                                                          const EdgeInsets.only(
+                                                              bottom: 5),
+                                                      decoration: BoxDecoration(
+                                                        gradient:
+                                                            const LinearGradient(
+                                                                colors: [
+                                                                  Color(
+                                                                      0xFFFF00FF),
+                                                                  Color(
+                                                                      0xFF8F00FF),
+                                                                ],
+                                                                begin:
+                                                                    FractionalOffset(
+                                                                        0.0,
+                                                                        0.0),
+                                                                end:
+                                                                    FractionalOffset(
+                                                                        1.0,
+                                                                        0.0),
+                                                                stops: [
+                                                                  0.0,
+                                                                  1.0
+                                                                ],
+                                                                tileMode:
+                                                                    TileMode
+                                                                        .clamp),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(5),
+                                                        border: Border.all(
+                                                            color: whiteColor),
+                                                      ),
+                                                      child: const Center(
+                                                        child: Icon(
+                                                          Icons.add,
+                                                          color: whiteColor,
+                                                          size: 25,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  )
+                                                ],
+                                              )
+                                            : const SizedBox.shrink(),
+                                        SizedBox(
+                                          height: 1.h,
+                                        ),
+                                        ListView.builder(
+                                            shrinkWrap: true,
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
+                                            itemCount: submittedEventsController
+                                                .sessionsList.length,
+                                            itemBuilder: (context, index) {
+                                              SessionInfoModel? sessionModel =
+                                                  submittedEventsController
+                                                      .sessionsList[index];
+                                              return InkWell(
+                                                onTap: () {
+                                                  submittedEventsController
+                                                          .sessionId.value =
+                                                      sessionModel.sId ?? "";
+                                                  Get.toNamed(
+                                                    Routes
+                                                        .clientSessionInfoScreen,
+                                                    arguments: {
+                                                      'startDate': sessionModel
+                                                          .sessionStart,
+                                                      'endDate': sessionModel
+                                                          .sessionEnd,
+                                                      "number": 2
+                                                    }, // Sending DateTime range
+                                                  );
+                                                },
+                                                child: /*Obx(() {*/
+                                                    //bool isSelected = submittedEventsController.currentSessionIndex.value == index;
+                                                    /*return*/ Container(
+                                                  width: double.infinity,
+                                                  padding:
+                                                      const EdgeInsets.all(15),
+                                                  margin: const EdgeInsets.only(
+                                                      bottom: 15),
+                                                  decoration: BoxDecoration(
+                                                      color: /*isSelected ? pinkColor :*/
+                                                          Colors.transparent,
+                                                      border: Border.all(
+                                                          color: pinkColor),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              5)),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Row(
+                                                        children: [
+                                                          SizedBox(
+                                                            width: 40.w,
+                                                            child: CustomText(
+                                                              text: sessionModel
+                                                                      .sessionName ??
+                                                                  "",
+                                                              textColor:
+                                                                  whiteColor,
+                                                              overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
+                                                              textSize: 13,
+                                                            ),
+                                                          ),
+                                                          Image(
+                                                            image: const AssetImage(
+                                                                "assets/images/ic_star.png"),
+                                                            height: 2.h,
+                                                          ),
+                                                          SizedBox(
+                                                            width: 2.w,
+                                                          ),
+                                                          CustomText(
+                                                            text:
+                                                                "${sessionModel.positionsCount} Positions",
+                                                            textColor: /*isSelected ? whiteColor :*/
+                                                                pinkColor,
+                                                            fontWeight:
+                                                                FontWeight.w300,
+                                                            textSize: 12,
+                                                          )
+                                                        ],
+                                                      ),
+                                                      SizedBox(
+                                                        height: 1.h,
+                                                      ),
+                                                      CustomText(
+                                                        text:
+                                                            "Start from ${CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                          sessionModel
+                                                                  .sessionStart ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        )} - Ends at ${CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                          sessionModel
+                                                                  .sessionEnd ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        )}",
+                                                        textColor: whiteColor,
+                                                        fontWeight:
+                                                            FontWeight.w300,
+                                                        textSize: 10,
+                                                      ),
+                                                      SizedBox(
+                                                        height: 1.5.h,
+                                                      ),
+                                                      Row(
+                                                        children: [
+                                                          InkWell(
+                                                            onTap: () {
+                                                              _showEditDialog(
+                                                                  sessionModel,
+                                                                  model
+                                                                      .eventData
+                                                                      ?.eventStart,
+                                                                  model
+                                                                      .eventData
+                                                                      ?.eventEnd);
+                                                            },
+                                                            child: Image(
+                                                              image: const AssetImage(
+                                                                  "assets/images/ic_edit_admin.png"),
+                                                              height: 4.25.h,
+                                                            ),
+                                                          ),
+                                                          SizedBox(
+                                                            width: 4.w,
+                                                          ),
+                                                          InkWell(
+                                                            onTap: () {
+                                                              // _showDialog(sessionModel, index);
+                                                            },
+                                                            child: Image(
+                                                              image: const AssetImage(
+                                                                  "assets/images/ic_delete_admin.png"),
+                                                              height: 4.2.h,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ],
+                                                  ),
                                                 ),
-                                                CustomText(
-                                                  text: model.contactInformationData
-                                                      ?.firstName ??
-                                                      "N/A",
-                                                  textColor: whiteColor,
-                                                  textSize: 12,
+                                                /* }),*/
+                                              );
+                                            }),
+                                      ],
+                                    ),
+                                  ),
+                                  SingleChildScrollView(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        CustomText(
+                                          text: "Event Information",
+                                          textColor: whiteColor,
+                                          textSize: 15,
+                                        ),
+                                        SizedBox(
+                                          height: 0.5.h,
+                                        ),
+                                        Container(
+                                          width: double.infinity,
+                                          decoration: BoxDecoration(
+                                              border:
+                                                  Border.all(color: pinkColor),
+                                              borderRadius:
+                                                  BorderRadius.circular(5)),
+                                          padding: const EdgeInsets.all(15),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              CustomText(
+                                                text: "Event Name:",
+                                                textColor: pinkColor,
+                                                textSize: 11,
+                                              ),
+                                              CustomText(
+                                                text: model
+                                                        .eventData?.eventName ??
+                                                    "",
+                                                textColor: whiteColor,
+                                                textSize: 12,
+                                              ),
+                                              SizedBox(
+                                                height: 0.5.h,
+                                              ),
+                                              CustomText(
+                                                text: "Venue Address: ",
+                                                textColor: pinkColor,
+                                                textSize: 11,
+                                              ),
+                                              CustomText(
+                                                text:
+                                                    model.eventData?.location ??
+                                                        "",
+                                                textColor: whiteColor,
+                                                textSize: 12,
+                                              ),
+                                              SizedBox(
+                                                height: 0.5.h,
+                                              ),
+                                              Divider(
+                                                color: pinkColor,
+                                                height: 2.h,
+                                              ),
+                                              Row(
+                                                children: [
+                                                  Expanded(
+                                                      child: Row(
+                                                    children: [
+                                                      CustomText(
+                                                        text: "Start: ",
+                                                        textColor: pinkColor,
+                                                        textSize: 11,
+                                                      ),
+                                                      CustomText(
+                                                        text: CustomWidgets
+                                                            .formattedStringDateTimeWithFormatIOS(
+                                                          model.eventData
+                                                                  ?.eventStart ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        ),
+                                                        textColor: whiteColor,
+                                                        textSize: 12,
+                                                      ),
+                                                    ],
+                                                  )),
+                                                  Expanded(
+                                                      child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment.end,
+                                                    children: [
+                                                      CustomText(
+                                                        text: "Ends: ",
+                                                        textColor: pinkColor,
+                                                        textSize: 11,
+                                                      ),
+                                                      CustomText(
+                                                        text: CustomWidgets
+                                                            .formattedStringDateTimeWithFormatIOS(
+                                                          model.eventData
+                                                                  ?.eventEnd ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        ),
+                                                        textColor: whiteColor,
+                                                        textSize: 12,
+                                                      ),
+                                                    ],
+                                                  ))
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          height: 1.h,
+                                        ),
+                                        CustomText(
+                                          text: "Contact Information",
+                                          textColor: whiteColor,
+                                          textSize: 15,
+                                        ),
+                                        SizedBox(
+                                          height: 0.5.h,
+                                        ),
+                                        Container(
+                                            width: double.infinity,
+                                            decoration: BoxDecoration(
+                                                border: Border.all(
+                                                    color: pinkColor),
+                                                borderRadius:
+                                                    BorderRadius.circular(5)),
+                                            padding: const EdgeInsets.all(15),
+                                            child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  CustomText(
+                                                    text: "First Name:",
+                                                    textColor: pinkColor,
+                                                    textSize: 11,
+                                                  ),
+                                                  CustomText(
+                                                    text: model
+                                                            .contactInformationData
+                                                            ?.firstName ??
+                                                        "N/A",
+                                                    textColor: whiteColor,
+                                                    textSize: 12,
+                                                  ),
+                                                  SizedBox(
+                                                    height: 0.5.h,
+                                                  ),
+                                                  CustomText(
+                                                    text: "Last Name:",
+                                                    textColor: pinkColor,
+                                                    textSize: 11,
+                                                  ),
+                                                  CustomText(
+                                                    text: model
+                                                            .contactInformationData
+                                                            ?.lastName ??
+                                                        "N/A",
+                                                    textColor: whiteColor,
+                                                    textSize: 12,
+                                                  ),
+                                                  SizedBox(
+                                                    height: 1.h,
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                          child: Row(
+                                                        children: [
+                                                          CustomText(
+                                                            text: "Start: ",
+                                                            textColor:
+                                                                pinkColor,
+                                                            textSize: 11,
+                                                          ),
+                                                          CustomText(
+                                                            text: CustomWidgets
+                                                                .formattedStringDateTimeWithFormatIOS(
+                                                              model.eventData
+                                                                      ?.eventStart ??
+                                                                  "",
+                                                              "MM/dd/yyyy",
+                                                            ),
+                                                            textColor:
+                                                                whiteColor,
+                                                            textSize: 12,
+                                                          ),
+                                                        ],
+                                                      )),
+                                                      Expanded(
+                                                          child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          CustomText(
+                                                            text: "Ends: ",
+                                                            textColor:
+                                                                pinkColor,
+                                                            textSize: 11,
+                                                          ),
+                                                          CustomText(
+                                                            text: CustomWidgets
+                                                                .formattedStringDateTimeWithFormatIOS(
+                                                              model.eventData
+                                                                      ?.eventEnd ??
+                                                                  "",
+                                                              "MM/dd/yyyy",
+                                                            ),
+                                                            textColor:
+                                                                whiteColor,
+                                                            textSize: 12,
+                                                          ),
+                                                        ],
+                                                      ))
+                                                    ],
+                                                  ),
+                                                  SizedBox(
+                                                    height: 1.h,
+                                                  ),
+                                                  CustomText(
+                                                    text: "Company Name: ",
+                                                    textColor: pinkColor,
+                                                    textSize: 11,
+                                                  ),
+                                                  CustomText(
+                                                    text: model
+                                                            .contactInformationData
+                                                            ?.company ??
+                                                        "N/A",
+                                                    textColor: whiteColor,
+                                                    textSize: 12,
+                                                  ),
+                                                ])),
+                                        SizedBox(
+                                          height: 1.h,
+                                        ),
+                                        CustomText(
+                                          text: "Sessions",
+                                          textColor: whiteColor,
+                                          textSize: 15,
+                                        ),
+                                        SizedBox(
+                                          height: 0.5.h,
+                                        ),
+                                        ListView.builder(
+                                            shrinkWrap: true,
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
+                                            itemCount: submittedEventsController
+                                                .sessionsList.length,
+                                            itemBuilder: (context, index) {
+                                              SessionInfoModel? sessionModel =
+                                                  submittedEventsController
+                                                      .sessionsList[index];
+                                              return InkWell(
+                                                onTap: () {
+                                                  submittedEventsController
+                                                          .sessionId.value =
+                                                      sessionModel.sId ?? "";
+                                                  Get.toNamed(
+                                                    Routes
+                                                        .clientSessionInfoScreen,
+                                                    arguments: {
+                                                      'startDate': sessionModel
+                                                          .sessionStart,
+                                                      'endDate': sessionModel
+                                                          .sessionEnd,
+                                                      "number": 3
+                                                    }, // Sending DateTime range
+                                                  );
+                                                },
+                                                child: /*Obx(() {*/
+                                                    //bool isSelected = submittedEventsController.currentSessionIndex.value == index;
+                                                    /*return*/ Container(
+                                                  width: double.infinity,
+                                                  padding:
+                                                      const EdgeInsets.all(15),
+                                                  margin: const EdgeInsets.only(
+                                                      bottom: 15),
+                                                  decoration: BoxDecoration(
+                                                      color: /*isSelected ? pinkColor :*/
+                                                          Colors.transparent,
+                                                      border: Border.all(
+                                                          color: pinkColor),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              5)),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Row(
+                                                        children: [
+                                                          SizedBox(
+                                                            width: 40.w,
+                                                            child: CustomText(
+                                                              text: sessionModel
+                                                                      .sessionName ??
+                                                                  "",
+                                                              textColor:
+                                                                  whiteColor,
+                                                              overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
+                                                              textSize: 13,
+                                                            ),
+                                                          ),
+                                                          Image(
+                                                            image: const AssetImage(
+                                                                "assets/images/ic_star.png"),
+                                                            height: 2.h,
+                                                          ),
+                                                          SizedBox(
+                                                            width: 2.w,
+                                                          ),
+                                                          CustomText(
+                                                            text:
+                                                                "${sessionModel.positionsCount} Positions",
+                                                            textColor: /*isSelected ? whiteColor :*/
+                                                                pinkColor,
+                                                            fontWeight:
+                                                                FontWeight.w300,
+                                                            textSize: 12,
+                                                          )
+                                                        ],
+                                                      ),
+                                                      SizedBox(
+                                                        height: 1.h,
+                                                      ),
+                                                      CustomText(
+                                                        text:
+                                                            "Start from ${CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                          sessionModel
+                                                                  .sessionStart ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        )} - Ends at ${CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                          sessionModel
+                                                                  .sessionEnd ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        )}",
+                                                        textColor: whiteColor,
+                                                        fontWeight:
+                                                            FontWeight.w300,
+                                                        textSize: 10,
+                                                      ),
+                                                    ],
+                                                  ),
                                                 ),
-                                                SizedBox(
-                                                  height: 0.5.h,
-                                                ),
-                                                CustomText(
-                                                  text: "Last Name:",
-                                                  textColor: pinkColor,
-                                                  textSize: 11,
-                                                ),
-                                                CustomText(
-                                                  text: model.contactInformationData
-                                                      ?.lastName ??
-                                                      "N/A",
-                                                  textColor: whiteColor,
-                                                  textSize: 12,
-                                                ),
-                                                SizedBox(
-                                                  height: 1.h,
-                                                ),
-                                                Row(
-                                                  children: [
-                                                    Expanded(
+                                                /* }),*/
+                                              );
+                                            }),
+                                        SizedBox(
+                                          height: 1.h,
+                                        ),
+                                        Container(
+                                            width: double.infinity,
+                                            padding: const EdgeInsets.all(10),
+                                            margin: const EdgeInsets.only(
+                                                bottom: 15),
+                                            decoration: BoxDecoration(
+                                                color: whiteColor.withAlpha(30),
+                                                borderRadius:
+                                                    BorderRadius.circular(5)),
+                                            child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 2,
+                                                        child: CustomText(
+                                                          text:
+                                                              "Half day hours:",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        width: 1.w,
+                                                      ),
+                                                      Expanded(
+                                                        child: CustomText(
+                                                          text:
+                                                              "${model.eventData?.terms?.halfDayHours} Hours",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 2,
+                                                        child: CustomText(
+                                                          text:
+                                                              "Full day hours:",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        width: 1.w,
+                                                      ),
+                                                      Expanded(
+                                                        child: CustomText(
+                                                          text:
+                                                              "${model.eventData?.terms?.fullDayHours} Hours",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 2,
+                                                        child: CustomText(
+                                                          text:
+                                                              "Overtime hours (after full day):",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        width: 1.w,
+                                                      ),
+                                                      Expanded(
+                                                        child: CustomText(
+                                                          text:
+                                                              "${model.eventData?.terms?.overTimeHours} Hours",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 2,
+                                                        child: CustomText(
+                                                          text:
+                                                              "Double time hours:",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        width: 1.w,
+                                                      ),
+                                                      Expanded(
+                                                        child: CustomText(
+                                                          text: "",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ])),
+                                        Container(
+                                            width: double.infinity,
+                                            padding: const EdgeInsets.all(10),
+                                            margin: const EdgeInsets.only(
+                                                bottom: 15),
+                                            decoration: BoxDecoration(
+                                                color: whiteColor.withAlpha(30),
+                                                borderRadius:
+                                                    BorderRadius.circular(5)),
+                                            child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  ListView.builder(
+                                                    shrinkWrap: true,
+                                                    physics:
+                                                        const NeverScrollableScrollPhysics(),
+                                                    itemCount:
+                                                        submittedEventsController
+                                                            .sessionsList
+                                                            .length,
+                                                    itemBuilder:
+                                                        (context, index) {
+                                                      SessionInfoModel
+                                                          sessionModel =
+                                                          submittedEventsController
+                                                                  .sessionsList[
+                                                              index];
+
+                                                      double
+                                                          sessionTotalEstimate =
+                                                          sessionModel.position?.map(
+                                                                  (a) {
+                                                                return a.positionData?.map(
+                                                                    (e) {
+                                                                  double timeDiff = (e
+                                                                                  .timeIn !=
+                                                                              null &&
+                                                                          e.timeOut !=
+                                                                              null)
+                                                                      ? calculateTimeDiff(
+                                                                          e.timeIn ??
+                                                                              "",
+                                                                          e.timeOut ??
+                                                                              "")
+                                                                      : 0;
+                                                                  double estimate = calcEstimate(
+                                                                      model.eventData
+                                                                              ?.terms ??
+                                                                          Terms(),
+                                                                      e.defaultRate,
+                                                                      timeDiff);
+                                                                  return estimate;
+                                                                }).fold(
+                                                                    0.0,
+                                                                    (previousValue,
+                                                                            element) =>
+                                                                        (previousValue) +
+                                                                        element);
+                                                              }).fold(
+                                                                  0.0,
+                                                                  (previousValue,
+                                                                          element) =>
+                                                                      (previousValue ??
+                                                                          0) +
+                                                                      (element ??
+                                                                          0)) ??
+                                                              0;
+                                                      // setState(() {
+                                                      totalEstimate +=
+                                                          sessionTotalEstimate;
+                                                      // });
+                                                      return InkWell(
+                                                        onTap: () {
+                                                          submittedEventsController
+                                                                  .sessionId
+                                                                  .value =
+                                                              sessionModel
+                                                                      .sId ??
+                                                                  "";
+                                                          Get.toNamed(
+                                                            Routes
+                                                                .clientSessionInfoScreen,
+                                                            arguments: {
+                                                              'startDate': model
+                                                                  .eventData
+                                                                  ?.eventStart,
+                                                              'endDate': model
+                                                                  .eventData
+                                                                  ?.eventEnd,
+                                                              'number': 0,
+                                                            },
+                                                          );
+                                                          /* Get.toNamed(
+                                                            Routes
+                                                                .clientSessionInfoScreen,
+                                                            arguments:
+                                                                grandTotal);*/
+                                                        },
                                                         child: Row(
                                                           children: [
-                                                            CustomText(
-                                                              text: "Start: ",
-                                                              textColor: pinkColor,
-                                                              textSize: 11,
-                                                            ),
-                                                            CustomText(
-                                                              text: CustomWidgets
-                                                                  .formattedStringDateTimeWithFormatIOS(
-                                                                model.eventData
-                                                                    ?.eventStart ??
-                                                                    "",
-                                                                "MM/dd/yyyy",
+                                                            Expanded(
+                                                              flex: 2,
+                                                              child: CustomText(
+                                                                text: sessionModel
+                                                                        .sessionName ??
+                                                                    "N/A",
+                                                                textColor:
+                                                                    whiteColor,
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .end,
+                                                                textSize: 10,
                                                               ),
-                                                              textColor: whiteColor,
-                                                              textSize: 12,
+                                                            ),
+                                                            SizedBox(
+                                                              width: 1.w,
+                                                            ),
+                                                            Expanded(
+                                                              child: CustomText(
+                                                                text:
+                                                                    "+ \$${sessionTotalEstimate.toStringAsFixed(2)}",
+                                                                textColor:
+                                                                    whiteColor,
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .end,
+                                                                textSize: 10,
+                                                              ),
                                                             ),
                                                           ],
-                                                        )),
-                                                    Expanded(
-                                                        child: Row(
-                                                          mainAxisAlignment:
-                                                          MainAxisAlignment.start,
-                                                          children: [
-                                                            CustomText(
-                                                              text: "Ends: ",
-                                                              textColor: pinkColor,
-                                                              textSize: 11,
-                                                            ),
-                                                            CustomText(
-                                                              text: CustomWidgets
-                                                                  .formattedStringDateTimeWithFormatIOS(
-                                                                model.eventData
-                                                                    ?.eventEnd ??
-                                                                    "",
-                                                                "MM/dd/yyyy",
-                                                              ),
-                                                              textColor: whiteColor,
-                                                              textSize: 12,
-                                                            ),
-                                                          ],
-                                                        ))
-                                                  ],
-                                                ),
-                                                SizedBox(
-                                                  height: 1.h,
-                                                ),
-                                                CustomText(
-                                                  text: "Company Name: ",
-                                                  textColor: pinkColor,
-                                                  textSize: 11,
-                                                ),
-                                                CustomText(
-                                                  text:model.contactInformationData
-                                                      ?.company ??
-                                                      "N/A",
-                                                  textColor: whiteColor,
-                                                  textSize: 12,
-                                                ),
-                                              ])),
-                                      SizedBox(
-                                        height: 1.h,
-                                      ),
+                                                        ),
+                                                      );
+                                                    },
+                                                  ),
+                                                  SizedBox(
+                                                    height: 1.h,
+                                                  ),
+                                                  Align(
+                                                    alignment:
+                                                        Alignment.centerRight,
+                                                    child: SizedBox(
+                                                        width: 30.w,
+                                                        child: const Divider()),
+                                                  ),
+                                                  SizedBox(
+                                                    height: 1.h,
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 2,
+                                                        child: CustomText(
+                                                          text: "Total:",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        width: 1.w,
+                                                      ),
+                                                      Expanded(
+                                                        child: CustomText(
+                                                          text:
+                                                              "+ \$${totalEstimate.toStringAsFixed(2)}",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 2,
+                                                        child: CustomText(
+                                                          text:
+                                                              "$taxName ($vatPercentage%):",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        width: 1.w,
+                                                      ),
+                                                      Expanded(
+                                                        child: CustomText(
+                                                          text:
+                                                              "+\$ ${vatAmount.toStringAsFixed(2)}",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 10,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  SizedBox(
+                                                    height: 1.h,
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 2,
+                                                        child: CustomText(
+                                                          text: "Grand Total:",
+                                                          textColor: whiteColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 15,
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        width: 1.w,
+                                                      ),
+                                                      Expanded(
+                                                        child: CustomText(
+                                                          text:
+                                                              "\$${grandTotal.toStringAsFixed(2)}",
+                                                          textColor: pinkColor,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          textSize: 15,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ])),
+                                      ],
+                                    ),
+                                  ),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
                                       CustomText(
                                         text: "Sessions",
                                         textColor: whiteColor,
@@ -798,869 +1381,554 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                                       SizedBox(
                                         height: 0.5.h,
                                       ),
-                                      ListView.builder(
-                                          shrinkWrap: true,
-                                          physics:
-                                          const NeverScrollableScrollPhysics(),
-                                          itemCount: submittedEventsController.sessionsList.length,
-                                          itemBuilder: (context, index) {
-                                            SessionInfoModel? sessionModel = submittedEventsController.sessionsList[index];
-                                            return InkWell(
-                                              onTap: () {
-                                                submittedEventsController
-                                                    .sessionId.value = sessionModel.sId ?? "";
-                                                Get.toNamed(
-                                                  Routes.clientSessionInfoScreen,
-                                                  arguments: {
-                                                    'startDate': sessionModel.sessionStart,
-                                                    'endDate': sessionModel.sessionEnd,
-                                                    "number" : 3
-                                                  }, // Sending DateTime range
-                                                );
-                                              },
-                                              child: /*Obx(() {*/
-                                              //bool isSelected = submittedEventsController.currentSessionIndex.value == index;
-                                              /*return*/ Container(
-                                                width: double.infinity,
-                                                padding: const EdgeInsets.all(15),
-                                                margin: const EdgeInsets.only(
-                                                    bottom: 15),
-                                                decoration: BoxDecoration(
-                                                    color: /*isSelected ? pinkColor :*/ Colors.transparent,
-                                                    border: Border.all(
-                                                        color: pinkColor),
-                                                    borderRadius:
-                                                    BorderRadius.circular(
-                                                        5)),
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                  CrossAxisAlignment
-                                                      .start,
-                                                  children: [
-                                                    Row(
-                                                      children: [
-                                                        SizedBox(
-                                                          width: 40.w,
-                                                          child: CustomText(
-                                                            text: sessionModel
-                                                                .sessionName ??
-                                                                "",
-                                                            textColor:
-                                                            whiteColor,
-                                                            overflow: TextOverflow.ellipsis,
-                                                            textSize: 13,
+                                      Expanded(
+                                        child: ListView.builder(
+                                            shrinkWrap: true,
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
+                                            itemCount: submittedEventsController
+                                                .sessionsList.length,
+                                            itemBuilder: (context, index) {
+                                              SessionInfoModel? sessionModel =
+                                                  submittedEventsController
+                                                      .sessionsList[index];
+                                              return InkWell(
+                                                onTap: () {
+                                                  submittedEventsController
+                                                          .sessionId.value =
+                                                      sessionModel.sId ?? "";
+                                                  Get.toNamed(
+                                                    Routes
+                                                        .clientSessionInfoScreen,
+                                                    arguments: {
+                                                      'startDate': sessionModel
+                                                          .sessionStart,
+                                                      'endDate': sessionModel
+                                                          .sessionEnd,
+                                                      "number": 4
+                                                    }, // Sending DateTime range
+                                                  );
+                                                },
+                                                child: /*Obx(() {*/
+                                                    //bool isSelected = submittedEventsController.currentSessionIndex.value == index;
+                                                    /*return*/ Container(
+                                                  width: double.infinity,
+                                                  padding:
+                                                      const EdgeInsets.all(15),
+                                                  margin: const EdgeInsets.only(
+                                                      bottom: 15),
+                                                  decoration: BoxDecoration(
+                                                      color: /*isSelected ? pinkColor :*/
+                                                          Colors.transparent,
+                                                      border: Border.all(
+                                                          color: pinkColor),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              5)),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Row(
+                                                        children: [
+                                                          SizedBox(
+                                                            width: 40.w,
+                                                            child: CustomText(
+                                                              text: sessionModel
+                                                                      .sessionName ??
+                                                                  "",
+                                                              textColor:
+                                                                  whiteColor,
+                                                              overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
+                                                              textSize: 13,
+                                                            ),
                                                           ),
-                                                        ),
-                                                        Image(
-                                                          image: const AssetImage(
-                                                              "assets/images/ic_star.png"),
-                                                          height: 2.h,
-                                                        ),
-                                                        SizedBox(
-                                                          width: 2.w,
-                                                        ),
-                                                        CustomText(
-                                                          text:
-                                                          "${sessionModel.positionsCount} Positions",
-                                                          textColor: /*isSelected ? whiteColor :*/ pinkColor,
-                                                          fontWeight:
-                                                          FontWeight.w300,
-                                                          textSize: 12,
-                                                        )
-                                                      ],
-                                                    ),
-                                                    SizedBox(
-                                                      height: 1.h,
-                                                    ),
-                                                    CustomText(
-                                                      text:
-                                                      "Start from ${CustomWidgets
-                                                          .formattedStringDateTimeWithFormatIOS(
-                                                        sessionModel.sessionStart ?? "",
-                                                        "MM/dd/yyyy",
-                                                      )} - Ends at ${CustomWidgets
-                                                          .formattedStringDateTimeWithFormatIOS(
-                                                        sessionModel.sessionEnd ?? "",
-                                                        "MM/dd/yyyy",
-                                                      )}",
-                                                      textColor: whiteColor,
-                                                      fontWeight:
-                                                      FontWeight.w300,
-                                                      textSize: 10,
-                                                    ),
-                                                  ],
+                                                          Image(
+                                                            image: const AssetImage(
+                                                                "assets/images/ic_star.png"),
+                                                            height: 2.h,
+                                                          ),
+                                                          SizedBox(
+                                                            width: 2.w,
+                                                          ),
+                                                          CustomText(
+                                                            text:
+                                                                "${sessionModel.positionsCount} Positions",
+                                                            textColor: /*isSelected ? whiteColor :*/
+                                                                pinkColor,
+                                                            fontWeight:
+                                                                FontWeight.w300,
+                                                            textSize: 12,
+                                                          )
+                                                        ],
+                                                      ),
+                                                      SizedBox(
+                                                        height: 1.h,
+                                                      ),
+                                                      CustomText(
+                                                        text:
+                                                            "Start from ${CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                          sessionModel
+                                                                  .sessionStart ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        )} - Ends at ${CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                          sessionModel
+                                                                  .sessionEnd ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        )}",
+                                                        textColor: whiteColor,
+                                                        fontWeight:
+                                                            FontWeight.w300,
+                                                        textSize: 10,
+                                                      ),
+                                                    ],
+                                                  ),
                                                 ),
-                                              ),
-                                              /* }),*/
-                                            );
-                                          }),
-                                      SizedBox(
-                                        height: 1.h,
+                                                /* }),*/
+                                              );
+                                            }),
                                       ),
-                                      Container(
-                                          width: double.infinity,
-                                          padding: const EdgeInsets.all(10),
-                                          margin: const EdgeInsets.only(bottom: 15),
-                                          decoration: BoxDecoration(
-                                              color: whiteColor.withAlpha(30),
-                                              borderRadius: BorderRadius.circular(5)),
-                                          child: Column(
-                                              crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                              children: [
-                                                Row(
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 2,
-                                                      child: CustomText(
-                                                        text: "Half day hours:",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 1.w,
-                                                    ),
-                                                    Expanded(
-                                                      child: CustomText(
-                                                        text: "4 Hours",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                Row(
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 2,
-                                                      child: CustomText(
-                                                        text: "Full day hours:",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 1.w,
-                                                    ),
-                                                    Expanded(
-                                                      child: CustomText(
-                                                        text: "4 Hours",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                Row(
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 2,
-                                                      child: CustomText(
-                                                        text:
-                                                        "Overtime hours (after full day):",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 1.w,
-                                                    ),
-                                                    Expanded(
-                                                      child: CustomText(
-                                                        text: "4 Hours",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                Row(
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 2,
-                                                      child: CustomText(
-                                                        text: "Double time hours:",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 1.w,
-                                                    ),
-                                                    Expanded(
-                                                      child: CustomText(
-                                                        text: "4 Hours",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ])),
-                                      Container(
-                                          width: double.infinity,
-                                          padding: const EdgeInsets.all(10),
-                                          margin: const EdgeInsets.only(bottom: 15),
-                                          decoration: BoxDecoration(
-                                              color: whiteColor.withAlpha(30),
-                                              borderRadius: BorderRadius.circular(5)),
-                                          child: Column(
-                                              crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                              children: [
-                                                Row(
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 2,
-                                                      child: CustomText(
-                                                        text:
-                                                        "Meeting Room 1 (sub total):",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 1.w,
-                                                    ),
-                                                    Expanded(
-                                                      child: CustomText(
-                                                        text: "+ \$20,000.00",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                Row(
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 2,
-                                                      child: CustomText(
-                                                        text:
-                                                        "Meeting Room 2 (sub total):",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 1.w,
-                                                    ),
-                                                    Expanded(
-                                                      child: CustomText(
-                                                        text: "+ \$20,000.00",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                Row(
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 2,
-                                                      child: CustomText(
-                                                        text:
-                                                        "Meeting Room 3 (sub total):",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 1.w,
-                                                    ),
-                                                    Expanded(
-                                                      child: CustomText(
-                                                        text: "+ \$20,000.00",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                SizedBox(
-                                                  height: 1.h,
-                                                ),
-                                                Align(
-                                                  alignment: Alignment.centerRight,
-                                                  child: SizedBox(
-                                                      width: 30.w, child: const Divider()),
-                                                ),
-                                                SizedBox(
-                                                  height: 1.h,
-                                                ),
-                                                Row(
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 2,
-                                                      child: CustomText(
-                                                        text: "Total:",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 1.w,
-                                                    ),
-                                                    Expanded(
-                                                      child: CustomText(
-                                                        text: "+ \$60,000.00",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                Row(
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 2,
-                                                      child: CustomText(
-                                                        text: "VAT (tax):",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 1.w,
-                                                    ),
-                                                    Expanded(
-                                                      child: CustomText(
-                                                        text: "+ 10%(\$ 600.00)",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 10,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                SizedBox(
-                                                  height: 1.h,
-                                                ),
-                                                Row(
-                                                  children: [
-                                                    Expanded(
-                                                      flex: 2,
-                                                      child: CustomText(
-                                                        text: "Grand Total:",
-                                                        textColor: whiteColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 15,
-                                                      ),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 1.w,
-                                                    ),
-                                                    Expanded(
-                                                      child: CustomText(
-                                                        text: "\$60,600.00",
-                                                        textColor: pinkColor,
-                                                        textAlign: TextAlign.end,
-                                                        textSize: 15,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ])),
                                     ],
                                   ),
-                                ),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    CustomText(
-                                      text: "Sessions",
-                                      textColor: whiteColor,
-                                      textSize: 15,
-                                    ),
-                                    SizedBox(
-                                      height: 0.5.h,
-                                    ),
-                                    Expanded(
-                                      child: ListView.builder(
-                                          shrinkWrap: true,
-                                          physics:
-                                          const NeverScrollableScrollPhysics(),
-                                          itemCount: submittedEventsController.sessionsList.length,
-                                          itemBuilder: (context, index) {
-                                            SessionInfoModel? sessionModel = submittedEventsController.sessionsList[index];
-                                            return InkWell(
-                                              onTap: () {
-                                                submittedEventsController
-                                                    .sessionId.value = sessionModel.sId ?? "";
-                                                Get.toNamed(
-                                                  Routes.clientSessionInfoScreen,
-                                                  arguments: {
-                                                    'startDate': sessionModel.sessionStart,
-                                                    'endDate': sessionModel.sessionEnd,
-                                                    "number" : 4
-                                                  }, // Sending DateTime range
-                                                );
-                                              },
-                                              child: /*Obx(() {*/
-                                              //bool isSelected = submittedEventsController.currentSessionIndex.value == index;
-                                              /*return*/ Container(
-                                                width: double.infinity,
-                                                padding: const EdgeInsets.all(15),
-                                                margin: const EdgeInsets.only(
-                                                    bottom: 15),
-                                                decoration: BoxDecoration(
-                                                    color: /*isSelected ? pinkColor :*/ Colors.transparent,
-                                                    border: Border.all(
-                                                        color: pinkColor),
-                                                    borderRadius:
-                                                    BorderRadius.circular(
-                                                        5)),
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                  CrossAxisAlignment
-                                                      .start,
-                                                  children: [
-                                                    Row(
-                                                      children: [
-                                                        SizedBox(
-                                                          width: 40.w,
-                                                          child: CustomText(
-                                                            text: sessionModel
-                                                                .sessionName ??
-                                                                "",
-                                                            textColor:
-                                                            whiteColor,
-                                                            overflow: TextOverflow.ellipsis,
-                                                            textSize: 13,
-                                                          ),
-                                                        ),
-                                                        Image(
-                                                          image: const AssetImage(
-                                                              "assets/images/ic_star.png"),
-                                                          height: 2.h,
-                                                        ),
-                                                        SizedBox(
-                                                          width: 2.w,
-                                                        ),
-                                                        CustomText(
-                                                          text:
-                                                          "${sessionModel.positionsCount} Positions",
-                                                          textColor: /*isSelected ? whiteColor :*/ pinkColor,
-                                                          fontWeight:
-                                                          FontWeight.w300,
-                                                          textSize: 12,
-                                                        )
-                                                      ],
-                                                    ),
-                                                    SizedBox(
-                                                      height: 1.h,
-                                                    ),
-                                                    CustomText(
-                                                      text:
-                                                      "Start from ${CustomWidgets
-                                                          .formattedStringDateTimeWithFormatIOS(
-                                                        sessionModel.sessionStart ?? "",
-                                                        "MM/dd/yyyy",
-                                                      )} - Ends at ${CustomWidgets
-                                                          .formattedStringDateTimeWithFormatIOS(
-                                                        sessionModel.sessionEnd ?? "",
-                                                        "MM/dd/yyyy",
-                                                      )}",
-                                                      textColor: whiteColor,
-                                                      fontWeight:
-                                                      FontWeight.w300,
-                                                      textSize: 10,
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                              /* }),*/
-                                            );
-                                          }),
-                                    ),
-                                  ],
-                                ),
-                                ConstrainedBox(
-                                    constraints: BoxConstraints(
-                                      minHeight:
-                                      MediaQuery.of(context).size.height,
-                                    ),
-                                    child: IntrinsicHeight(
-                                        child: Column(children: [
-                                          Container(
-                                            height: 5.5.h,
-                                            decoration: BoxDecoration(
-                                                border: Border.all(
-                                                    color: pinkColor, width: 2),
-                                                borderRadius:
-                                                BorderRadius.circular(5)),
-                                            child: TabBar(
-                                                indicatorSize:
-                                                TabBarIndicatorSize.tab,
-                                                labelStyle: TextStyle(
-                                                    fontSize:
-                                                    isTab() ? 8.sp : 10.sp,
-                                                    fontWeight: FontWeight.w500,
-                                                    fontFamily: "Kanit"),
-                                                dividerColor: Colors.transparent,
-                                                indicator: const BoxDecoration(
-                                                  color: pinkColor,
-                                                ),
-                                                labelColor: whiteColor,
-                                                unselectedLabelColor: whiteColor,
-                                                controller: tabController1,
-                                                onTap: (index) {
-                                                  if (index == 0) {
-                                                    submittedEventsController
-                                                        .hitGetScheduleApi();
-                                                  } else {
-                                                    submittedEventsController
-                                                        .hitGetContentApi();
-                                                  }
-                                                },
-                                                tabs: const [
-                                                  Tab(
-                                                    text: 'Schedule/Run of Show',
-                                                  ),
-                                                  Tab(
-                                                    text: 'Content',
-                                                  ),
-                                                ]),
-                                          ),
-                                          SizedBox(
-                                            height: 2.h,
-                                          ),
-                                          Expanded(
-                                              child: TabBarView(
-                                                physics:
-                                                const NeverScrollableScrollPhysics(),
-                                                controller: tabController1,
-                                                children: [
-                                                  Column(
-                                                    children: [
-                                                      Expanded(child: commonList()),
-                                                      Align(
-                                                        alignment: Alignment.bottomCenter,
-                                                        child: CustomButton(
-                                                          onTap: () async {
-                                                            FilePickerResult? result = await FilePicker.platform.pickFiles(
-                                                              type: FileType.custom,
-                                                              allowMultiple: false,
-                                                              allowedExtensions: [
-                                                                "xlsx",
-                                                                "pdf",
-                                                                "xls",
-                                                                "doc",
-                                                                "docx",
-                                                                "txt",
-                                                                "word",
-                                                                "mp4",
-                                                                "avi",
-                                                                "mov",
-                                                                "mp3",
-                                                                "wav",
-                                                                "aac",
-                                                                "flac"
-                                                              ],
-                                                            );
-
-                                                            if (result != null) {
-                                                              File file = File(result.files.single.path ?? "");
-
-                                                              String fileType = file.path.split('.').last;
-
-                                                              print(fileType);
-
-                                                              if (fileType != "xlsx" &&
-                                                                  fileType != "pdf" &&
-                                                                  fileType != "xls" &&
-                                                                  fileType != "doc" &&
-                                                                  fileType != "docx" &&
-                                                                  fileType != "txt" &&
-                                                                  fileType != "word" &&
-                                                                  fileType != "mp4" &&
-                                                                  fileType != "avi" &&
-                                                                  fileType != "mov" &&
-                                                                  fileType != "mp3" &&
-                                                                  fileType != "wav" &&
-                                                                  fileType != "aac" &&
-                                                                  fileType != "flac") {
-                                                                CustomWidgets.errorSnackBar(
-                                                                    content: "Please upload only excel, word, text, pdf, video, and audio files");
-                                                                return;
-                                                              }
-
-                                                              Dio.FormData formData = Dio.FormData.fromMap({
-                                                                "files": Dio.MultipartFile.fromFileSync(
-                                                                  file.path,
-                                                                  filename: file.path.split('/').last,
-                                                                ),
-                                                              });
-                                                              CustomWidgets.showLoader();
-                                                              await DioClient()
-                                                                  .patchMultipartApi(
-                                                                  "${ApiUrls.uploadScheduleFiles}/${submittedEventsController.eventId.value}",
-                                                                  formData)
-                                                                  .then((value) {
-                                                                Get.back();
-                                                                if (value != null) {
-                                                                  var response = SingleResponse<ContentModel>.fromJson(
-                                                                    value.data,
-                                                                        (json) => ContentModel.fromJson(json),
-                                                                  );
-                                                                  if (response.success ?? false) {
-                                                                    submittedEventsController.hitGetScheduleApi();
-                                                                  } else {
-                                                                    CustomWidgets.errorSnackBar(
-                                                                        content: response.message.toString());
-                                                                  }
-                                                                }
-                                                              });
-                                                            }
-                                                          },
-                                                          color: greenColor,
-                                                          title: 'Upload Document',
-                                                        ),
-                                                      )
-                                                    ],
-                                                  ),
-                                                  Column(
-                                                    children: [
-                                                      Expanded(child: commonList1()),
-                                                      Align(
-                                                        alignment: Alignment.bottomCenter,
-                                                        child: CustomButton(
-                                                          onTap: () async {
-                                                            FilePickerResult? result = await FilePicker.platform.pickFiles(
-                                                              type: FileType.custom,
-                                                              allowMultiple: false,
-                                                              allowedExtensions: [
-                                                                "xlsx",
-                                                                "pdf",
-                                                                "xls",
-                                                                "doc",
-                                                                "docx",
-                                                                "txt",
-                                                                "word",
-                                                                "mp4",
-                                                                "avi",
-                                                                "mov",
-                                                                "mp3",
-                                                                "wav",
-                                                                "aac",
-                                                                "flac"
-                                                              ],
-                                                            );
-
-                                                            if (result != null) {
-                                                              File file = File(result.files.single.path ?? "");
-
-                                                              String fileType = file.path.split('.').last;
-
-                                                              print(fileType);
-
-                                                              if (fileType != "xlsx" &&
-                                                                  fileType != "pdf" &&
-                                                                  fileType != "xls" &&
-                                                                  fileType != "doc" &&
-                                                                  fileType != "docx" &&
-                                                                  fileType != "txt" &&
-                                                                  fileType != "word" &&
-                                                                  fileType != "mp4" &&
-                                                                  fileType != "avi" &&
-                                                                  fileType != "mov" &&
-                                                                  fileType != "mp3" &&
-                                                                  fileType != "wav" &&
-                                                                  fileType != "aac" &&
-                                                                  fileType != "flac") {
-                                                                CustomWidgets.errorSnackBar(
-                                                                    content: "Please upload only excel, word, text, pdf, video, and audio files");
-                                                                return;
-                                                              }
-
-                                                              Dio.FormData formData = Dio.FormData.fromMap({
-                                                                "files": Dio.MultipartFile.fromFileSync(
-                                                                  file.path,
-                                                                  filename: file.path.split('/').last,
-                                                                ),
-                                                              });
-                                                              CustomWidgets.showLoader();
-                                                              await DioClient()
-                                                                  .patchMultipartApi(
-                                                                  "${ApiUrls.uploadContentFiles}/${submittedEventsController.eventId.value}",
-                                                                  formData)
-                                                                  .then((value) {
-                                                                Get.back();
-                                                                if (value != null) {
-                                                                  var response = SingleResponse<ContentModel>.fromJson(
-                                                                    value.data,
-                                                                        (json) => ContentModel.fromJson(json),
-                                                                  );
-                                                                  if (response.success ?? false) {
-                                                                    submittedEventsController.hitGetContentApi();
-                                                                  } else {
-                                                                    CustomWidgets.errorSnackBar(
-                                                                        content: response.message.toString());
-                                                                  }
-                                                                }
-                                                              });
-                                                            }
-                                                          },
-                                                          color: greenColor,
-                                                          title: 'Upload Document',
-                                                        ),
-                                                      )
-                                                    ],
-                                                  )
-                                                ],
-                                              )),
-                                        ]))),
-                                Expanded(
-                                  child: Obx(() {
-                                    return (submittedEventsController
-                                        .actionRequiredEventLogsList
-                                        .isEmpty)
-                                        ? Center(
-                                      child: CustomText(
-                                        text: "No Logs Found",
-                                        textColor: whiteColor,
+                                  ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        minHeight:
+                                            MediaQuery.of(context).size.height,
                                       ),
-                                    )
-                                        : ListView.builder(
-                                        shrinkWrap: true,
-                                        itemCount: submittedEventsController
-                                            .actionRequiredEventLogsList
-                                            .length,
-                                        itemBuilder: (context, index) {
-                                          EventLogsModel model =
-                                          submittedEventsController
-                                              .actionRequiredEventLogsList[
-                                          index];
-                                          return Container(
-                                              padding: const EdgeInsets
-                                                  .symmetric(
-                                                  horizontal: 10,
-                                                  vertical: 5),
-                                              margin: const EdgeInsets.only(
-                                                  bottom: 10),
-                                              decoration: BoxDecoration(
-                                                  color:
-                                                  index
-                                                      .isEven
-                                                      ? whiteColor
-                                                      .withAlpha(30)
-                                                      : Colors
-                                                      .transparent,
-                                                  border: Border.all(
-                                                      color: whiteColor
-                                                          .withAlpha(30),
-                                                      width: 1.5),
-                                                  borderRadius:
-                                                  BorderRadius.circular(
-                                                      5)),
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                CrossAxisAlignment
-                                                    .start,
-                                                children: [
-                                                  CustomText(
-                                                    text: model.eventName ??
-                                                        "",
-                                                    textColor: whiteColor,
-                                                    fontWeight:
-                                                    FontWeight.w300,
-                                                    textSize: 12,
+                                      child: IntrinsicHeight(
+                                          child: Column(children: [
+                                        Container(
+                                          height: 5.5.h,
+                                          decoration: BoxDecoration(
+                                              border: Border.all(
+                                                  color: pinkColor, width: 2),
+                                              borderRadius:
+                                                  BorderRadius.circular(5)),
+                                          child: TabBar(
+                                              indicatorSize:
+                                                  TabBarIndicatorSize.tab,
+                                              labelStyle: TextStyle(
+                                                  fontSize:
+                                                      isTab() ? 8.sp : 10.sp,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontFamily: "Kanit"),
+                                              dividerColor: Colors.transparent,
+                                              indicator: const BoxDecoration(
+                                                color: pinkColor,
+                                              ),
+                                              labelColor: whiteColor,
+                                              unselectedLabelColor: whiteColor,
+                                              controller: tabController1,
+                                              onTap: (index) {
+                                                if (index == 0) {
+                                                  submittedEventsController
+                                                      .hitGetScheduleApi();
+                                                } else {
+                                                  submittedEventsController
+                                                      .hitGetContentApi();
+                                                }
+                                              },
+                                              tabs: const [
+                                                Tab(
+                                                  text: 'Schedule/Run of Show',
+                                                ),
+                                                Tab(
+                                                  text: 'Content',
+                                                ),
+                                              ]),
+                                        ),
+                                        SizedBox(
+                                          height: 2.h,
+                                        ),
+                                        Expanded(
+                                            child: TabBarView(
+                                          physics:
+                                              const NeverScrollableScrollPhysics(),
+                                          controller: tabController1,
+                                          children: [
+                                            Column(
+                                              children: [
+                                                Expanded(child: commonList()),
+                                                Align(
+                                                  alignment:
+                                                      Alignment.bottomCenter,
+                                                  child: CustomButton(
+                                                    onTap: () async {
+                                                      FilePickerResult? result =
+                                                          await FilePicker
+                                                              .platform
+                                                              .pickFiles(
+                                                        type: FileType.custom,
+                                                        allowMultiple: false,
+                                                        allowedExtensions: [
+                                                          "xlsx",
+                                                          "pdf",
+                                                          "xls",
+                                                          "doc",
+                                                          "docx",
+                                                          "txt",
+                                                          "word",
+                                                          "mp4",
+                                                          "avi",
+                                                          "mov",
+                                                          "mp3",
+                                                          "wav",
+                                                          "aac",
+                                                          "flac"
+                                                        ],
+                                                      );
+
+                                                      if (result != null) {
+                                                        File file = File(result
+                                                                .files
+                                                                .single
+                                                                .path ??
+                                                            "");
+
+                                                        String fileType = file
+                                                            .path
+                                                            .split('.')
+                                                            .last;
+
+                                                        print(fileType);
+
+                                                        if (fileType != "xlsx" &&
+                                                            fileType != "pdf" &&
+                                                            fileType != "xls" &&
+                                                            fileType != "doc" &&
+                                                            fileType !=
+                                                                "docx" &&
+                                                            fileType != "txt" &&
+                                                            fileType !=
+                                                                "word" &&
+                                                            fileType != "mp4" &&
+                                                            fileType != "avi" &&
+                                                            fileType != "mov" &&
+                                                            fileType != "mp3" &&
+                                                            fileType != "wav" &&
+                                                            fileType != "aac" &&
+                                                            fileType !=
+                                                                "flac") {
+                                                          CustomWidgets
+                                                              .errorSnackBar(
+                                                                  content:
+                                                                      "Please upload only excel, word, text, pdf, video, and audio files");
+                                                          return;
+                                                        }
+
+                                                        Dio.FormData formData =
+                                                            Dio.FormData
+                                                                .fromMap({
+                                                          "files":
+                                                              Dio.MultipartFile
+                                                                  .fromFileSync(
+                                                            file.path,
+                                                            filename: file.path
+                                                                .split('/')
+                                                                .last,
+                                                          ),
+                                                        });
+                                                        CustomWidgets
+                                                            .showLoader();
+                                                        await DioClient()
+                                                            .patchMultipartApi(
+                                                                "${ApiUrls.uploadScheduleFiles}/${submittedEventsController.eventId.value}",
+                                                                formData)
+                                                            .then((value) {
+                                                          Get.back();
+                                                          if (value != null) {
+                                                            var response =
+                                                                SingleResponse<
+                                                                    ContentModel>.fromJson(
+                                                              value.data,
+                                                              (json) =>
+                                                                  ContentModel
+                                                                      .fromJson(
+                                                                          json),
+                                                            );
+                                                            if (response
+                                                                    .success ??
+                                                                false) {
+                                                              submittedEventsController
+                                                                  .hitGetScheduleApi();
+                                                            } else {
+                                                              CustomWidgets.errorSnackBar(
+                                                                  content: response
+                                                                      .message
+                                                                      .toString());
+                                                            }
+                                                          }
+                                                        });
+                                                      }
+                                                    },
+                                                    color: greenColor,
+                                                    title: 'Upload Document',
                                                   ),
-                                                  CustomText(
-                                                    text:
-                                                    model.description ??
-                                                        "",
-                                                    textColor: whiteColor,
-                                                    fontWeight:
-                                                    FontWeight.w300,
-                                                    textSize: 10,
+                                                )
+                                              ],
+                                            ),
+                                            Column(
+                                              children: [
+                                                Expanded(child: commonList1()),
+                                                Align(
+                                                  alignment:
+                                                      Alignment.bottomCenter,
+                                                  child: CustomButton(
+                                                    onTap: () async {
+                                                      FilePickerResult? result =
+                                                          await FilePicker
+                                                              .platform
+                                                              .pickFiles(
+                                                        type: FileType.custom,
+                                                        allowMultiple: false,
+                                                        allowedExtensions: [
+                                                          "xlsx",
+                                                          "pdf",
+                                                          "xls",
+                                                          "doc",
+                                                          "docx",
+                                                          "txt",
+                                                          "word",
+                                                          "mp4",
+                                                          "avi",
+                                                          "mov",
+                                                          "mp3",
+                                                          "wav",
+                                                          "aac",
+                                                          "flac"
+                                                        ],
+                                                      );
+
+                                                      if (result != null) {
+                                                        File file = File(result
+                                                                .files
+                                                                .single
+                                                                .path ??
+                                                            "");
+
+                                                        String fileType = file
+                                                            .path
+                                                            .split('.')
+                                                            .last;
+
+                                                        print(fileType);
+
+                                                        if (fileType != "xlsx" &&
+                                                            fileType != "pdf" &&
+                                                            fileType != "xls" &&
+                                                            fileType != "doc" &&
+                                                            fileType !=
+                                                                "docx" &&
+                                                            fileType != "txt" &&
+                                                            fileType !=
+                                                                "word" &&
+                                                            fileType != "mp4" &&
+                                                            fileType != "avi" &&
+                                                            fileType != "mov" &&
+                                                            fileType != "mp3" &&
+                                                            fileType != "wav" &&
+                                                            fileType != "aac" &&
+                                                            fileType !=
+                                                                "flac") {
+                                                          CustomWidgets
+                                                              .errorSnackBar(
+                                                                  content:
+                                                                      "Please upload only excel, word, text, pdf, video, and audio files");
+                                                          return;
+                                                        }
+
+                                                        Dio.FormData formData =
+                                                            Dio.FormData
+                                                                .fromMap({
+                                                          "files":
+                                                              Dio.MultipartFile
+                                                                  .fromFileSync(
+                                                            file.path,
+                                                            filename: file.path
+                                                                .split('/')
+                                                                .last,
+                                                          ),
+                                                        });
+                                                        CustomWidgets
+                                                            .showLoader();
+                                                        await DioClient()
+                                                            .patchMultipartApi(
+                                                                "${ApiUrls.uploadContentFiles}/${submittedEventsController.eventId.value}",
+                                                                formData)
+                                                            .then((value) {
+                                                          Get.back();
+                                                          if (value != null) {
+                                                            var response =
+                                                                SingleResponse<
+                                                                    ContentModel>.fromJson(
+                                                              value.data,
+                                                              (json) =>
+                                                                  ContentModel
+                                                                      .fromJson(
+                                                                          json),
+                                                            );
+                                                            if (response
+                                                                    .success ??
+                                                                false) {
+                                                              submittedEventsController
+                                                                  .hitGetContentApi();
+                                                            } else {
+                                                              CustomWidgets.errorSnackBar(
+                                                                  content: response
+                                                                      .message
+                                                                      .toString());
+                                                            }
+                                                          }
+                                                        });
+                                                      }
+                                                    },
+                                                    color: greenColor,
+                                                    title: 'Upload Document',
                                                   ),
-                                                  SizedBox(
-                                                    height: 1.h,
-                                                  ),
-                                                  Row(
-                                                    children: [
-                                                      CustomText(
-                                                        text: model
-                                                            .actionByUserName ??
-                                                            '',
-                                                        textColor:
-                                                        greenColor,
-                                                        fontWeight:
-                                                        FontWeight.w300,
-                                                        textSize: 8,
-                                                      ),
-                                                      Expanded(
-                                                        child: Row(
-                                                          crossAxisAlignment:
+                                                )
+                                              ],
+                                            )
+                                          ],
+                                        )),
+                                      ]))),
+                                  Expanded(
+                                    child: Obx(() {
+                                      return (submittedEventsController
+                                              .actionRequiredEventLogsList
+                                              .isEmpty)
+                                          ? Center(
+                                              child: CustomText(
+                                                text: "No Logs Found",
+                                                textColor: whiteColor,
+                                              ),
+                                            )
+                                          : ListView.builder(
+                                              shrinkWrap: true,
+                                              itemCount: submittedEventsController
+                                                  .actionRequiredEventLogsList
+                                                  .length,
+                                              itemBuilder: (context, index) {
+                                                EventLogsModel model =
+                                                    submittedEventsController
+                                                            .actionRequiredEventLogsList[
+                                                        index];
+                                                return Container(
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                        horizontal: 10,
+                                                        vertical: 5),
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                            bottom: 10),
+                                                    decoration: BoxDecoration(
+                                                        color: index.isEven
+                                                            ? whiteColor
+                                                                .withAlpha(30)
+                                                            : Colors
+                                                                .transparent,
+                                                        border: Border.all(
+                                                            color: whiteColor
+                                                                .withAlpha(30),
+                                                            width: 1.5),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(5)),
+                                                    child: Column(
+                                                      crossAxisAlignment:
                                                           CrossAxisAlignment
                                                               .start,
-                                                          mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .end,
+                                                      children: [
+                                                        CustomText(
+                                                          text:
+                                                              model.eventName ??
+                                                                  "",
+                                                          textColor: whiteColor,
+                                                          fontWeight:
+                                                              FontWeight.w300,
+                                                          textSize: 12,
+                                                        ),
+                                                        CustomText(
+                                                          text: model
+                                                                  .description ??
+                                                              "",
+                                                          textColor: whiteColor,
+                                                          fontWeight:
+                                                              FontWeight.w300,
+                                                          textSize: 10,
+                                                        ),
+                                                        SizedBox(
+                                                          height: 1.h,
+                                                        ),
+                                                        Row(
                                                           children: [
                                                             CustomText(
-                                                              text:
-                                                              'Activity Time:  ',
+                                                              text: model
+                                                                      .actionByUserName ??
+                                                                  '',
                                                               textColor:
-                                                              whiteColor
-                                                                  .withAlpha(
-                                                                  90),
+                                                                  greenColor,
                                                               fontWeight:
-                                                              FontWeight
-                                                                  .w300,
-                                                              textSize: 9,
+                                                                  FontWeight
+                                                                      .w300,
+                                                              textSize: 8,
                                                             ),
-                                                            CustomText(
-                                                              text: model.activityTime !=
-                                                                  null
-                                                                  ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                                                  model.activityTime ??
-                                                                      "",
-                                                                  "hh:mm a MM/dd/yyyy")
-                                                                  : '10:12 am jan 20, 2024',
-                                                              textAlign:
-                                                              TextAlign
-                                                                  .end,
-                                                              textColor:
-                                                              whiteColor,
-                                                              fontWeight:
-                                                              FontWeight
-                                                                  .w300,
-                                                              textSize: 9,
+                                                            Expanded(
+                                                              child: Row(
+                                                                crossAxisAlignment:
+                                                                    CrossAxisAlignment
+                                                                        .start,
+                                                                mainAxisAlignment:
+                                                                    MainAxisAlignment
+                                                                        .end,
+                                                                children: [
+                                                                  CustomText(
+                                                                    text:
+                                                                        'Activity Time:  ',
+                                                                    textColor: whiteColor
+                                                                        .withAlpha(
+                                                                            90),
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w300,
+                                                                    textSize: 9,
+                                                                  ),
+                                                                  CustomText(
+                                                                    text: model.activityTime !=
+                                                                            null
+                                                                        ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                                            model.activityTime ??
+                                                                                "",
+                                                                            "hh:mm a MM/dd/yyyy")
+                                                                        : '10:12 am jan 20, 2024',
+                                                                    textAlign:
+                                                                        TextAlign
+                                                                            .end,
+                                                                    textColor:
+                                                                        whiteColor,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w300,
+                                                                    textSize: 9,
+                                                                  ),
+                                                                ],
+                                                              ),
                                                             ),
                                                           ],
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  )
-                                                ],
-                                              ));
-                                        });
-                                  }),
-                                )
-                              ]))
-                    ],
-                  ),
-                );
+                                                        )
+                                                      ],
+                                                    ));
+                                              });
+                                    }),
+                                  )
+                                ]))
+                          ],
+                        ),
+                      );
               })
             ],
           ),
@@ -1723,18 +1991,12 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
   }
 
   void _showEditDialog(SessionInfoModel model, startDate, endDates) {
-    sessionNameEditController.text =
-        model.sessionName ??  "";
-    sessionStartDateEditController.text =
-        model.sessionStart ??  "";
-    sessionEndDateEditController.text =
-        model.sessionEnd ??  "";
-    sessionPointOfContactEditController.text =
-        model.sessionContactPoint ?? "";
-    sessionContactPhoneEditController.text =
-        model.mobile ??  "";
-    sessionCheckInLocationEditController.text =
-        model.sessionLocation ??  "";
+    sessionNameEditController.text = model.sessionName ?? "";
+    sessionStartDateEditController.text = model.sessionStart ?? "";
+    sessionEndDateEditController.text = model.sessionEnd ?? "";
+    sessionPointOfContactEditController.text = model.sessionContactPoint ?? "";
+    sessionContactPhoneEditController.text = model.mobile ?? "";
+    sessionCheckInLocationEditController.text = model.sessionLocation ?? "";
     showDialog(
       context: Get.context!,
       builder: (_) => AlertDialog(
@@ -1776,31 +2038,33 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                   children: [
                     Expanded(
                         child: InkWell(
-                          onTap: () {
-                            _selectDateEditSession(context, true, startDate, endDates);
-                          },
-                          child: CustomTextField(
-                              enabled: false,
-                              controller: sessionStartDateEditController,
-                              heading: "Session Start",
-                              hintText: "Select Date",
-                              suffixIcon: "assets/images/ic_calender.png"),
-                        )),
+                      onTap: () {
+                        _selectDateEditSession(
+                            context, true, startDate, endDates);
+                      },
+                      child: CustomTextField(
+                          enabled: false,
+                          controller: sessionStartDateEditController,
+                          heading: "Session Start",
+                          hintText: "Select Date",
+                          suffixIcon: "assets/images/ic_calender.png"),
+                    )),
                     SizedBox(
                       width: 3.w,
                     ),
                     Expanded(
                         child: InkWell(
-                          onTap: () {
-                            _selectDateEditSession(context, false, startDate, endDates);
-                          },
-                          child: CustomTextField(
-                              enabled: false,
-                              controller: sessionEndDateEditController,
-                              heading: "Session End",
-                              hintText: "Select Date",
-                              suffixIcon: "assets/images/ic_calender.png"),
-                        )),
+                      onTap: () {
+                        _selectDateEditSession(
+                            context, false, startDate, endDates);
+                      },
+                      child: CustomTextField(
+                          enabled: false,
+                          controller: sessionEndDateEditController,
+                          heading: "Session End",
+                          hintText: "Select Date",
+                          suffixIcon: "assets/images/ic_calender.png"),
+                    )),
                   ],
                 ),
                 SizedBox(
@@ -1854,11 +2118,11 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                       ),
                       Expanded(
                           child: CustomStrokeBtn(
-                            onTap: () {
-                              Get.back();
-                            },
-                            title: 'Cancel',
-                          ))
+                        onTap: () {
+                          Get.back();
+                        },
+                        title: 'Cancel',
+                      ))
                     ],
                   ),
                 )
@@ -1921,12 +2185,11 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
       if (value != null) {
         var response = SingleResponse<SessionInfoModel>.fromJson(
           value.data,
-              (json) => SessionInfoModel.fromJson(json),
+          (json) => SessionInfoModel.fromJson(json),
         );
         if (response.success ?? false) {
           Get.back();
-          submittedEventsController.sessionsList
-              .refresh();
+          submittedEventsController.sessionsList.refresh();
           submittedEventsController.hitGetSessionsApi();
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
@@ -2008,7 +2271,8 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                     Expanded(
                       child: InkWell(
                         onTap: () {
-                          _selectDateSession(context, true, startDate, endDates);
+                          _selectDateSession(
+                              context, true, startDate, endDates);
                         },
                         child: CustomTextField(
                           heading: "Session Start  ",
@@ -2027,7 +2291,8 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                     Expanded(
                       child: InkWell(
                         onTap: () {
-                          _selectDateSession(context, false, startDate, endDates);
+                          _selectDateSession(
+                              context, false, startDate, endDates);
                         },
                         child: CustomTextField(
                           heading: "Session End ",
@@ -2109,6 +2374,47 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
     );
   }
 
+  double calcEstimate(Terms terms, dynamic appliedRate, double timeDiff) {
+    double halfDay = terms.halfDayHours?.toDouble() ?? 0;
+    double fullDay = terms.fullDayHours?.toDouble() ?? 0;
+    double overTime = terms.overTimeHours?.toDouble() ?? 0;
+
+    double estimate = 0;
+
+    timeDiff = timeDiff / 60;
+
+    if (timeDiff == 0) {
+      timeDiff = fullDay.toDouble();
+    }
+
+    if (halfDay == 0 || fullDay == 0 || overTime == 0) {
+      return 0;
+    }
+
+    if (timeDiff <= halfDay) {
+      estimate = appliedRate * halfDay;
+    } else if (timeDiff <= fullDay) {
+      estimate = appliedRate * fullDay;
+    } else if (timeDiff <= (fullDay + overTime)) {
+      estimate = (appliedRate * fullDay) +
+          ((timeDiff - fullDay) * (appliedRate * 1.5));
+    } else {
+      estimate = (appliedRate * fullDay) +
+          overTime * (appliedRate * 1.5) +
+          (timeDiff - fullDay - overTime) * (appliedRate * 2);
+    }
+    log('Estimate: $estimate');
+    return estimate;
+  }
+
+  double calculateTimeDiff(String timeIn, String timeOut) {
+    DateTime inTime = DateTime.tryParse(timeIn) ?? DateTime.now();
+    DateTime outTime = DateTime.tryParse(timeOut) ?? DateTime.now();
+    double timeDiff = outTime.difference(inTime).inMinutes.toDouble().abs();
+    log('Time Diff: ${timeDiff / 60}');
+    return timeDiff;
+  }
+
   parseDateTime(String? dateTimeString) {
     if (dateTimeString == null || dateTimeString.isEmpty) {
       return null; // Return null if the input is null or empty
@@ -2123,12 +2429,11 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
     }
   }
 
-
-
   DateTime selectedDateSession = DateTime.now();
   DateTime selectedDateSessionEnd = DateTime.now();
 
-  Future<void> _selectDateSession(BuildContext context, bool fromDate, startDate, endDates) async {
+  Future<void> _selectDateSession(
+      BuildContext context, bool fromDate, startDate, endDates) async {
     final DateTime? picked = await showDatePicker(
         context: context,
         initialDate: parseDateTime(startDate.toString()),
@@ -2201,7 +2506,7 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
       if (value != null) {
         var response = SingleResponse<SessionInfoModel>.fromJson(
           value.data,
-              (json) => SessionInfoModel.fromJson(json),
+          (json) => SessionInfoModel.fromJson(json),
         );
         if (response.success ?? false) {
           sessionNameController.text = "";
@@ -2222,160 +2527,174 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
   commonList() {
     return Obx(() => submittedEventsController.scheduleList.isNotEmpty
         ? ListView.builder(
-      shrinkWrap: true,
-      itemCount: submittedEventsController.scheduleList.length,
-      itemBuilder: (context, index) {
-        ContentModel contentModel =
-        submittedEventsController.scheduleList[index];
-        String fileName = contentModel.fileName ?? "";
+            shrinkWrap: true,
+            itemCount: submittedEventsController.scheduleList.length,
+            itemBuilder: (context, index) {
+              ContentModel contentModel =
+                  submittedEventsController.scheduleList[index];
+              String fileName = contentModel.fileName ?? "";
 
-        return InkWell(
-          onTap: () {
-            submittedEventsController.showDownloadDialog(contentModel);
-          },
-          onLongPress: () => _showDialogDelete(contentModel, index, 1),
-          child: Container(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            margin: const EdgeInsets.only(bottom: 10),
-            decoration: BoxDecoration(
-              color: index.isEven
-                  ? whiteColor.withAlpha(30)
-                  : Colors.transparent,
-              border:
-              Border.all(color: whiteColor.withAlpha(30), width: 1.5),
-              borderRadius: BorderRadius.circular(5),
-            ),
-            child: Row(
-              children: [
-                Image(
-                  image: AssetImage(
-                    fileName.contains(".doc") || fileName.contains(".docx")
-                        ? "assets/images/ic_doc.png"
-                        : fileName.contains(".pdf")
-                        ? "assets/images/ic_pdf.png"
-                        : fileName.contains(".txt")
-                        ? "assets/images/ic_txt.png"
-                        : fileName.contains(".mp4") || fileName.contains(".avi") || fileName.contains(".mov")
-                        ? "assets/images/ic_video.png"
-                        : fileName.contains(".mp3") || fileName.contains(".wav") || fileName.contains(".aac") || fileName.contains(".flac")
-                        ? "assets/images/ic_audio.png"
-                        : "assets/images/ic_excel.png",
+              return InkWell(
+                onTap: () {
+                  submittedEventsController.showDownloadDialog(contentModel);
+                },
+                onLongPress: () => _showDialogDelete(contentModel, index, 1),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                  margin: const EdgeInsets.only(bottom: 10),
+                  decoration: BoxDecoration(
+                    color: index.isEven
+                        ? whiteColor.withAlpha(30)
+                        : Colors.transparent,
+                    border:
+                        Border.all(color: whiteColor.withAlpha(30), width: 1.5),
+                    borderRadius: BorderRadius.circular(5),
                   ),
-                  height: 4.h,
-                ),
-                SizedBox(
-                  width: 4.w,
-                ),
-                Expanded(
-                  child: CustomText(
-                    text: contentModel.fileName ?? '',
-                    textAlign: TextAlign.start,
-                    textColor: whiteColor,
-                    fontWeight: FontWeight.w500,
-                    textSize: 10,
+                  child: Row(
+                    children: [
+                      Image(
+                        image: AssetImage(
+                          fileName.contains(".doc") ||
+                                  fileName.contains(".docx")
+                              ? "assets/images/ic_doc.png"
+                              : fileName.contains(".pdf")
+                                  ? "assets/images/ic_pdf.png"
+                                  : fileName.contains(".txt")
+                                      ? "assets/images/ic_txt.png"
+                                      : fileName.contains(".mp4") ||
+                                              fileName.contains(".avi") ||
+                                              fileName.contains(".mov")
+                                          ? "assets/images/ic_video.png"
+                                          : fileName.contains(".mp3") ||
+                                                  fileName.contains(".wav") ||
+                                                  fileName.contains(".aac") ||
+                                                  fileName.contains(".flac")
+                                              ? "assets/images/ic_audio.png"
+                                              : "assets/images/ic_excel.png",
+                        ),
+                        height: 4.h,
+                      ),
+                      SizedBox(
+                        width: 4.w,
+                      ),
+                      Expanded(
+                        child: CustomText(
+                          text: contentModel.fileName ?? '',
+                          textAlign: TextAlign.start,
+                          textColor: whiteColor,
+                          fontWeight: FontWeight.w500,
+                          textSize: 10,
+                        ),
+                      ),
+                      Expanded(
+                        child: CustomText(
+                          text: contentModel.uploadDate != null
+                              ? "Added: " +
+                                  CustomWidgets
+                                      .formattedStringDateTimeWithFormatIOS(
+                                          contentModel.uploadDate ?? "",
+                                          "dd MMM, yyyy")
+                              : '',
+                          textAlign: TextAlign.end,
+                          textColor: whiteColor,
+                          fontWeight: FontWeight.w500,
+                          textSize: 10,
+                        ),
+                      )
+                    ],
                   ),
                 ),
-                Expanded(
-                  child: CustomText(
-                    text: contentModel.uploadDate != null
-                        ? "Added: " +
-                        CustomWidgets
-                            .formattedStringDateTimeWithFormatIOS(
-                            contentModel.uploadDate ?? "",
-                            "dd MMM, yyyy")
-                        : '',
-                    textAlign: TextAlign.end,
-                    textColor: whiteColor,
-                    fontWeight: FontWeight.w500,
-                    textSize: 10,
-                  ),
-                )
-              ],
-            ),
-          ),
-        );
-      },
-    )
+              );
+            },
+          )
         : Center(
-      child: CustomText(
-        text: "No Files uploaded",
-        textColor: whiteColor,
-        fontWeight: FontWeight.w500,
-        textSize: 12,
-        textAlign: TextAlign.center,
-      ),
-    ));
+            child: CustomText(
+              text: "No Files uploaded",
+              textColor: whiteColor,
+              fontWeight: FontWeight.w500,
+              textSize: 12,
+              textAlign: TextAlign.center,
+            ),
+          ));
   }
 
   commonList1() {
-    return submittedEventsController.contentList.isNotEmpty ? ListView.builder(
-        shrinkWrap: true,
-        itemCount: submittedEventsController.contentList.length,
-        itemBuilder: (context, index) {
-          ContentModel contentModel =
-          submittedEventsController.contentList[index];
-          String fileName = contentModel.fileName ?? "";
-          return InkWell(
-            onTap: () {
-              submittedEventsController.index.value = index;
-              //Get.toNamed(Routes.contentDetailScreen);
-            },
-            onLongPress: () => _showDialogDelete(contentModel, index, 2),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-              margin: const EdgeInsets.only(bottom: 10),
-              decoration: BoxDecoration(
-                  color: index.isEven
-                      ? whiteColor.withAlpha(30)
-                      : Colors.transparent,
-                  border:
-                  Border.all(color: whiteColor.withAlpha(30), width: 1.5),
-                  borderRadius: BorderRadius.circular(5)),
-              child: Row(
-                children: [
-                  Image(
-                    image: AssetImage(
-                      fileName.contains(".doc") || fileName.contains(".docx")
-                          ? "assets/images/ic_doc.png"
-                          : fileName.contains(".pdf")
-                          ? "assets/images/ic_pdf.png"
-                          : fileName.contains(".txt")
-                          ? "assets/images/ic_txt.png"
-                          : fileName.contains(".mp4") || fileName.contains(".avi") || fileName.contains(".mov")
-                          ? "assets/images/ic_video.png"
-                          : fileName.contains(".mp3") || fileName.contains(".wav") || fileName.contains(".aac") || fileName.contains(".flac")
-                          ? "assets/images/ic_audio.png"
-                          : "assets/images/ic_excel.png",
-                    ),
-                    height: 4.h,
+    return submittedEventsController.contentList.isNotEmpty
+        ? ListView.builder(
+            shrinkWrap: true,
+            itemCount: submittedEventsController.contentList.length,
+            itemBuilder: (context, index) {
+              ContentModel contentModel =
+                  submittedEventsController.contentList[index];
+              String fileName = contentModel.fileName ?? "";
+              return InkWell(
+                onTap: () {
+                  submittedEventsController.index.value = index;
+                  //Get.toNamed(Routes.contentDetailScreen);
+                },
+                onLongPress: () => _showDialogDelete(contentModel, index, 2),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                  margin: const EdgeInsets.only(bottom: 10),
+                  decoration: BoxDecoration(
+                      color: index.isEven
+                          ? whiteColor.withAlpha(30)
+                          : Colors.transparent,
+                      border: Border.all(
+                          color: whiteColor.withAlpha(30), width: 1.5),
+                      borderRadius: BorderRadius.circular(5)),
+                  child: Row(
+                    children: [
+                      Image(
+                        image: AssetImage(
+                          fileName.contains(".doc") ||
+                                  fileName.contains(".docx")
+                              ? "assets/images/ic_doc.png"
+                              : fileName.contains(".pdf")
+                                  ? "assets/images/ic_pdf.png"
+                                  : fileName.contains(".txt")
+                                      ? "assets/images/ic_txt.png"
+                                      : fileName.contains(".mp4") ||
+                                              fileName.contains(".avi") ||
+                                              fileName.contains(".mov")
+                                          ? "assets/images/ic_video.png"
+                                          : fileName.contains(".mp3") ||
+                                                  fileName.contains(".wav") ||
+                                                  fileName.contains(".aac") ||
+                                                  fileName.contains(".flac")
+                                              ? "assets/images/ic_audio.png"
+                                              : "assets/images/ic_excel.png",
+                        ),
+                        height: 4.h,
+                      ),
+                      SizedBox(
+                        width: 4.w,
+                      ),
+                      Expanded(
+                        child: CustomText(
+                          text: contentModel.fileName ?? '',
+                          textAlign: TextAlign.start,
+                          textColor: whiteColor,
+                          fontWeight: FontWeight.w500,
+                          textSize: 10,
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(
-                    width: 4.w,
-                  ),
-                  Expanded(
-                    child: CustomText(
-                      text: contentModel.fileName ?? '',
-                      textAlign: TextAlign.start,
-                      textColor: whiteColor,
-                      fontWeight: FontWeight.w500,
-                      textSize: 10,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              );
+            })
+        : Center(
+            child: CustomText(
+              text: "No Files uploaded",
+              textColor: whiteColor,
+              fontWeight: FontWeight.w500,
+              textSize: 12,
+              textAlign: TextAlign.center,
             ),
           );
-        })
-        : Center(
-      child: CustomText(
-        text: "No Files uploaded",
-        textColor: whiteColor,
-        fontWeight: FontWeight.w500,
-        textSize: 12,
-        textAlign: TextAlign.center,
-      ),
-    );
   }
 
   void _showDialogDelete(ContentModel contentModel, index, dialog) {
@@ -2417,15 +2736,21 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                   Expanded(
                       child: CustomButton(
                           onTap: () {
-                            dialog == 1 ?
-                            submittedEventsController.hitGetScheduleDeleteApi(contentId: contentModel.sId.toString())
-                                : submittedEventsController.hitContentDeleteApi(contentId: contentModel.sId.toString());
-                          }, color: redColor, title: "Delete")),
+                            dialog == 1
+                                ? submittedEventsController
+                                    .hitGetScheduleDeleteApi(
+                                        contentId: contentModel.sId.toString())
+                                : submittedEventsController.hitContentDeleteApi(
+                                    contentId: contentModel.sId.toString());
+                          },
+                          color: redColor,
+                          title: "Delete")),
                   SizedBox(
                     width: 4.w,
                   ),
                   Expanded(
-                      child: CustomStrokeBtn(onTap: () => Get.back(), title: "Cancel"))
+                      child: CustomStrokeBtn(
+                          onTap: () => Get.back(), title: "Cancel"))
                 ],
               )
             ],

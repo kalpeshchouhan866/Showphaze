@@ -1263,21 +1263,21 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                             SessionInfoModel sessionModel =
                                                 submittedEventsController
                                                     .sessionsList[index];
-                                            double totalEstimate =
-                                                sessionsEstimate.fold(
-                                                    0.0,
-                                                    (sum, session) =>
-                                                        sum +
-                                                        (session.estimateSession ??
-                                                            0.0));
-                                            num vatPercentage = model
-                                                    .eventData?.tax?.taxValue ??
-                                                0.0;
-                                            double vatAmount = (totalEstimate *
-                                                    vatPercentage) /
-                                                100;
-                                            double grandTotal =
-                                                totalEstimate + vatAmount;
+                                            // double totalEstimate =
+                                            //     sessionsEstimate.fold(
+                                            //         0.0,
+                                            //         (sum, session) =>
+                                            //             sum +
+                                            //             (session.estimateSession ??
+                                            //                 0.0));
+                                            // num vatPercentage = model
+                                            //         .eventData?.tax?.taxValue ??
+                                            //     0.0;
+                                            // double vatAmount = (totalEstimate *
+                                            //         vatPercentage) /
+                                            //     100;
+                                            // double grandTotal =
+                                            //     totalEstimate + vatAmount;
 
                                             return InkWell(
                                               onTap: () {
@@ -1581,7 +1581,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                       ),
                                                       Expanded(
                                                         child: CustomText(
-                                                          text: "4 Hours",
+                                                          text: "",
                                                           textColor: whiteColor,
                                                           textAlign:
                                                               TextAlign.end,
