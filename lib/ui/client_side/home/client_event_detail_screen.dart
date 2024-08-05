@@ -1234,7 +1234,7 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                                                               'endDate': model
                                                                   .eventData
                                                                   ?.eventEnd,
-                                                              'number': 0,
+                                                              'number': 3,
                                                             },
                                                           );
                                                           /* Get.toNamed(
