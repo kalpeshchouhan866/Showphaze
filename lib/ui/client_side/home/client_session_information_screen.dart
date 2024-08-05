@@ -179,36 +179,38 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                           textSize: 15,
                         ),
                         const Spacer(),
-                        InkWell(
-                          onTap: () {
-                            _addPositionDialog(startDate, endDates);
-                          },
-                          child: Container(
-                            height: 5.h,
-                            width: 5.h,
-                            margin: const EdgeInsets.only(bottom: 5),
-                            decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                  colors: [
-                                    Color(0xFFFF00FF),
-                                    Color(0xFF8F00FF),
-                                  ],
-                                  begin: FractionalOffset(0.0, 0.0),
-                                  end: FractionalOffset(1.0, 0.0),
-                                  stops: [0.0, 1.0],
-                                  tileMode: TileMode.clamp),
-                              borderRadius: BorderRadius.circular(5),
-                              border: Border.all(color: whiteColor),
-                            ),
-                            child: const Center(
-                              child: Icon(
-                                Icons.add,
-                                color: whiteColor,
-                                size: 25,
-                              ),
-                            ),
-                          ),
-                        )
+                        (number == 3)
+                            ? const SizedBox()
+                            : InkWell(
+                                onTap: () {
+                                  _addPositionDialog(startDate, endDates);
+                                },
+                                child: Container(
+                                  height: 5.h,
+                                  width: 5.h,
+                                  margin: const EdgeInsets.only(bottom: 5),
+                                  decoration: BoxDecoration(
+                                    gradient: const LinearGradient(
+                                        colors: [
+                                          Color(0xFFFF00FF),
+                                          Color(0xFF8F00FF),
+                                        ],
+                                        begin: FractionalOffset(0.0, 0.0),
+                                        end: FractionalOffset(1.0, 0.0),
+                                        stops: [0.0, 1.0],
+                                        tileMode: TileMode.clamp),
+                                    borderRadius: BorderRadius.circular(5),
+                                    border: Border.all(color: whiteColor),
+                                  ),
+                                  child: const Center(
+                                    child: Icon(
+                                      Icons.add,
+                                      color: whiteColor,
+                                      size: 25,
+                                    ),
+                                  ),
+                                ),
+                              )
                       ],
                     )
                   : const SizedBox.shrink(),
@@ -395,23 +397,26 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                     ],
                                   ),
                                 ),
-                                SizedBox(
-                                  width: 4.w,
-                                ),
-                                Row(
-                                  children: [
-                                    InkWell(
-                                      onTap: () {
-                                        _showUpdatePositionDialog(model, index);
-                                      },
-                                      child: Image(
-                                        image: const AssetImage(
-                                            "assets/images/ic_edit_admin.png"),
-                                        height: 4.25.h,
+                                if (number != 3)
+                                  SizedBox(
+                                    width: 4.w,
+                                  ),
+                                if (number != 3)
+                                  Row(
+                                    children: [
+                                      InkWell(
+                                        onTap: () {
+                                          _showUpdatePositionDialog(
+                                              model, index);
+                                        },
+                                        child: Image(
+                                          image: const AssetImage(
+                                              "assets/images/ic_edit_admin.png"),
+                                          height: 4.25.h,
+                                        ),
                                       ),
-                                    ),
-                                  ],
-                                ),
+                                    ],
+                                  ),
                               ],
                             ),
                             (number != 2)
@@ -463,8 +468,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                                   ),
                                                 ),
                                                 TextSpan(
-                                                  text:
-                                                      "\$${number == 3 ? vatAmounts : estimate}",
+                                                  text: "\$$estimate",
                                                   style: const TextStyle(
                                                     color:
                                                         whiteColor, // Set white color for the rest of the text
