@@ -56,6 +56,16 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
   final sessionContactPhoneEditController = TextEditingController();
   final sessionCheckInLocationEditController = TextEditingController();
 
+  void initializeData() {
+    final String sId = Get.arguments as String;
+    submittedEventsController.hitGetActionRequiredDetailApi(sId);
+    submittedEventsController.hitGetSessionsApi();
+    submittedEventsController.hitGetScheduleApi();
+    submittedEventsController.hitGetActionRequiredEventLogsApi();
+    setState(() {});
+    log("Data initialized");
+  }
+
   @override
   void initState() {
     tabController = TabController(length: 5, vsync: this);
@@ -72,6 +82,8 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
     tabController1.addListener(() {
       setState(() {});
     });
+
+    initializeData();
     super.initState();
   }
 
