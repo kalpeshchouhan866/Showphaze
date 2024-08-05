@@ -1796,135 +1796,133 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                                           ],
                                         )),
                                       ]))),
-                                  Expanded(
-                                    child: Obx(() {
-                                      return (submittedEventsController
-                                              .actionRequiredEventLogsList
-                                              .isEmpty)
-                                          ? Center(
-                                              child: CustomText(
-                                                text: "No Logs Found",
-                                                textColor: whiteColor,
-                                              ),
-                                            )
-                                          : ListView.builder(
-                                              shrinkWrap: true,
-                                              itemCount: submittedEventsController
-                                                  .actionRequiredEventLogsList
-                                                  .length,
-                                              itemBuilder: (context, index) {
-                                                EventLogsModel model =
-                                                    submittedEventsController
-                                                            .actionRequiredEventLogsList[
-                                                        index];
-                                                return Container(
-                                                    padding: const EdgeInsets
-                                                        .symmetric(
-                                                        horizontal: 10,
-                                                        vertical: 5),
-                                                    margin:
-                                                        const EdgeInsets.only(
-                                                            bottom: 10),
-                                                    decoration: BoxDecoration(
-                                                        color: index.isEven
-                                                            ? whiteColor
-                                                                .withAlpha(30)
-                                                            : Colors
-                                                                .transparent,
-                                                        border: Border.all(
-                                                            color: whiteColor
-                                                                .withAlpha(30),
-                                                            width: 1.5),
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(5)),
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        CustomText(
-                                                          text:
-                                                              model.eventName ??
-                                                                  "",
-                                                          textColor: whiteColor,
-                                                          fontWeight:
-                                                              FontWeight.w300,
-                                                          textSize: 12,
-                                                        ),
-                                                        CustomText(
-                                                          text: model
-                                                                  .description ??
-                                                              "",
-                                                          textColor: whiteColor,
-                                                          fontWeight:
-                                                              FontWeight.w300,
-                                                          textSize: 10,
-                                                        ),
-                                                        SizedBox(
-                                                          height: 1.h,
-                                                        ),
-                                                        Row(
-                                                          children: [
-                                                            CustomText(
-                                                              text: model
-                                                                      .actionByUserName ??
-                                                                  '',
-                                                              textColor:
-                                                                  greenColor,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w300,
-                                                              textSize: 8,
+                                  Obx(() {
+                                    return (submittedEventsController
+                                            .actionRequiredEventLogsList
+                                            .isEmpty)
+                                        ? Center(
+                                            child: CustomText(
+                                              text: "No Logs Found",
+                                              textColor: whiteColor,
+                                            ),
+                                          )
+                                        : ListView.builder(
+                                            shrinkWrap: true,
+                                            itemCount: submittedEventsController
+                                                .actionRequiredEventLogsList
+                                                .length,
+                                            itemBuilder: (context, index) {
+                                              EventLogsModel model =
+                                                  submittedEventsController
+                                                          .actionRequiredEventLogsList[
+                                                      index];
+                                              return Container(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 10,
+                                                      vertical: 5),
+                                                  margin: const EdgeInsets.only(
+                                                      bottom: 10),
+                                                  decoration: BoxDecoration(
+                                                      color:
+                                                          index
+                                                                  .isEven
+                                                              ? whiteColor
+                                                                  .withAlpha(30)
+                                                              : Colors
+                                                                  .transparent,
+                                                      border: Border.all(
+                                                          color: whiteColor
+                                                              .withAlpha(30),
+                                                          width: 1.5),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              5)),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      CustomText(
+                                                        text: model.eventName ??
+                                                            "",
+                                                        textColor: whiteColor,
+                                                        fontWeight:
+                                                            FontWeight.w300,
+                                                        textSize: 12,
+                                                      ),
+                                                      CustomText(
+                                                        text:
+                                                            model.description ??
+                                                                "",
+                                                        textColor: whiteColor,
+                                                        fontWeight:
+                                                            FontWeight.w300,
+                                                        textSize: 10,
+                                                      ),
+                                                      SizedBox(
+                                                        height: 1.h,
+                                                      ),
+                                                      Row(
+                                                        children: [
+                                                          CustomText(
+                                                            text: model
+                                                                    .actionByUserName ??
+                                                                '',
+                                                            textColor:
+                                                                greenColor,
+                                                            fontWeight:
+                                                                FontWeight.w300,
+                                                            textSize: 8,
+                                                          ),
+                                                          Expanded(
+                                                            child: Row(
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .start,
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .end,
+                                                              children: [
+                                                                CustomText(
+                                                                  text:
+                                                                      'Activity Time:  ',
+                                                                  textColor:
+                                                                      whiteColor
+                                                                          .withAlpha(
+                                                                              90),
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w300,
+                                                                  textSize: 9,
+                                                                ),
+                                                                CustomText(
+                                                                  text: model.activityTime !=
+                                                                          null
+                                                                      ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                                          model.activityTime ??
+                                                                              "",
+                                                                          "hh:mm a MM/dd/yyyy")
+                                                                      : '10:12 am jan 20, 2024',
+                                                                  textAlign:
+                                                                      TextAlign
+                                                                          .end,
+                                                                  textColor:
+                                                                      whiteColor,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w300,
+                                                                  textSize: 9,
+                                                                ),
+                                                              ],
                                                             ),
-                                                            Expanded(
-                                                              child: Row(
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .start,
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .end,
-                                                                children: [
-                                                                  CustomText(
-                                                                    text:
-                                                                        'Activity Time:  ',
-                                                                    textColor: whiteColor
-                                                                        .withAlpha(
-                                                                            90),
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w300,
-                                                                    textSize: 9,
-                                                                  ),
-                                                                  CustomText(
-                                                                    text: model.activityTime !=
-                                                                            null
-                                                                        ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                                                            model.activityTime ??
-                                                                                "",
-                                                                            "hh:mm a MM/dd/yyyy")
-                                                                        : '10:12 am jan 20, 2024',
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .end,
-                                                                    textColor:
-                                                                        whiteColor,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w300,
-                                                                    textSize: 9,
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        )
-                                                      ],
-                                                    ));
-                                              });
-                                    }),
-                                  )
+                                                          ),
+                                                        ],
+                                                      )
+                                                    ],
+                                                  ));
+                                            });
+                                  })
                                 ]))
                           ],
                         ),
