@@ -123,13 +123,16 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
     venueZipCodeController.text = eventInfo?.venueZipCode ?? "";
 
     sessionNameController.text = sessionInfo?.sessionName ?? "";
-    sessionStartDateController.text = CustomWidgets.formattedStringDated(sessionInfo?.sessionStart ?? "");
-    sessionEndDateController.text = CustomWidgets.formattedStringDated(sessionInfo?.sessionEnd ?? "");
+    sessionStartDateController.text =
+        CustomWidgets.formattedStringDated(sessionInfo?.sessionStart ?? "");
+    sessionEndDateController.text =
+        CustomWidgets.formattedStringDated(sessionInfo?.sessionEnd ?? "");
     sessionPointOfContact.text = sessionInfo?.sessionContactPoint ?? "";
     sessionContactPhoneController.text = sessionInfo?.mobile ?? "";
     sessionCheckInLocation.text = sessionInfo?.sessionLocation ?? "";
 
-    positionStartDateController.text = CustomWidgets.formattedStringDated(positionInfo?.positionData?.first.startDate ?? "");
+    positionStartDateController.text = CustomWidgets.formattedStringDated(
+        positionInfo?.positionData?.first.startDate ?? "");
     timeInController.text = CustomWidgets.formattedStringTime(
         positionInfo?.positionData?.first.timeIn ?? "");
     timeEndController.text = CustomWidgets.formattedStringTime(
@@ -226,7 +229,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                 onPressed: () {
                   Get.find<Storage>().clearCreateEventInfo();
                   Navigator.of(context).pop(true);
-                  },
+                },
                 child: const Text('Yes'),
               ),
             ],
@@ -832,9 +835,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
     String startDate = DateFormat('yyyy-MM-dd').format(
-        DateFormat('MM/dd/yyyy').parse(startDateController.text.trim()));
+        DateFormat('yyyy-MM-dd').parse(startDateController.text.trim()));
     String endDate = DateFormat('yyyy-MM-dd')
-        .format(DateFormat('MM/dd/yyyy').parse(endDateController.text.trim()));
+        .format(DateFormat('yyyy-MM-dd').parse(endDateController.text.trim()));
 
     final contactInfo = Get.find<Storage>().restoreContactInfo();
 
@@ -2241,7 +2244,10 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
               ListView.builder(
                   physics: const NeverScrollableScrollPhysics(),
                   shrinkWrap: true,
-                  itemCount: buildYourEventController.positionDataList.isNotEmpty ? buildYourEventController.positionDataList.length : positionInfo?.positionData?.length,
+                  itemCount:
+                      buildYourEventController.positionDataList.isNotEmpty
+                          ? buildYourEventController.positionDataList.length
+                          : positionInfo?.positionData?.length,
                   itemBuilder: (context, index) {
                     PositionInfoDataModel model =
                         buildYourEventController.positionDataList[index];
@@ -3013,19 +3019,21 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         selectedDatePosition = picked;
         if (fromDate) {
           positionStartDateController.text =
-              CustomWidgets.formattedStringDateYy(selectedDatePosition.toIso8601String());
+              CustomWidgets.formattedStringDateYy(
+                  selectedDatePosition.toIso8601String());
         } else {
           positionStartDateController.text =
-              CustomWidgets.formattedStringDateYy(selectedDatePosition.toIso8601String());
+              CustomWidgets.formattedStringDateYy(
+                  selectedDatePosition.toIso8601String());
         }
       });
     }
   }
 
-
   DateTime selectedDatePositionEdit = DateTime.now();
 
-  Future<void> _selectDatePositionEdit(BuildContext context, bool fromDate) async {
+  Future<void> _selectDatePositionEdit(
+      BuildContext context, bool fromDate) async {
     DateTime now = DateTime.now();
     DateTime initialDate = now.isBefore(selectedDate) ? selectedDate : now;
 
@@ -3041,10 +3049,12 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         selectedDatePositionEdit = picked;
         if (fromDate) {
           positionStartDateEditController.text =
-              CustomWidgets.formattedStringDateYy(selectedDatePositionEdit.toIso8601String());
+              CustomWidgets.formattedStringDateYy(
+                  selectedDatePositionEdit.toIso8601String());
         } else {
           positionStartDateEditController.text =
-              CustomWidgets.formattedStringDateYy(selectedDatePositionEdit.toIso8601String());
+              CustomWidgets.formattedStringDateYy(
+                  selectedDatePositionEdit.toIso8601String());
         }
       });
     }
@@ -3135,7 +3145,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
     //   CustomWidgets.errorSnackBar(content: "Please enter additional comment");
     //   return;
     // }
-    String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
+    String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('yyyy-MM-dd')
         .parse(positionStartDateController.text.trim()));
     String timeIn = CustomWidgets.combineDateAndTime(
         startDate, timeInController.text.toString());
@@ -4391,14 +4401,16 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                           child: InkWell(
                             onTap: () {
                               if (buildYourEventController
-                                  .sessionsList.isEmpty && _isSessionInfoFilled() == false ) {
+                                      .sessionsList.isEmpty &&
+                                  _isSessionInfoFilled() == false) {
                                 CustomWidgets.errorSnackBar(
                                     content:
                                         "Please create one session and one position.");
                                 return;
                               }
                               if (buildYourEventController
-                                  .positionDataList.isEmpty && _isPositionInfoFilled() == false) {
+                                      .positionDataList.isEmpty &&
+                                  _isPositionInfoFilled() == false) {
                                 CustomWidgets.errorSnackBar(
                                     content:
                                         "Please create one session and one position.");
