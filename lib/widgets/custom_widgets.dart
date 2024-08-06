@@ -349,7 +349,7 @@ class CustomWidgets {
 
   static formattedStringDate2(String date) {
     var inputDate = DateTime.parse(date);
-    var outputFormat = DateFormat('yyyy-MM-dd');
+    var outputFormat = DateFormat('MM/dd/yyyy');
     var outputDate = outputFormat.format(inputDate);
     return outputDate;
   }
