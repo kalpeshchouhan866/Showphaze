@@ -64,6 +64,7 @@ class PositionData {
   final String? afterSecondBreakIn;
   final String? oT;
   final String? dT;
+  final String? mealPenalty;
   final Terms terms;
 
   PositionData({
@@ -95,6 +96,7 @@ class PositionData {
     this.afterSecondBreakIn,
     this.oT,
     this.dT,
+    this.mealPenalty,
     required this.terms,
   });
 
@@ -129,6 +131,7 @@ class PositionData {
       afterSecondBreakIn: json['afterSecondBreakIn'],
       oT: json['oT'],
       dT: json['dT'],
+      mealPenalty: json['mealPenalty'],
       terms: Terms.fromJson(json['terms'] ?? {}),  // Handle null terms
     );
   }
@@ -162,6 +165,7 @@ class PositionData {
       'afterSecondBreakIn': afterSecondBreakIn,
       'oT': oT,
       'dT': dT,
+      'mealPenalty': mealPenalty,
       'terms': terms.toJson(),
     };
   }

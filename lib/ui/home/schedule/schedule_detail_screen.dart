@@ -210,30 +210,26 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                               child: Column(
                                                 children: [
                                                   CustomText(
-                                                    text: ((model.startDate !=
+                                                    text: ("${model.startDate !=
                                                                 null
                                                             ? CustomWidgets
                                                                 .formattedStringDateTimeWithFormatIOS(
                                                                     model.startDate ??
                                                                         "",
                                                                     "MM/dd/yyyy")
-                                                            : "") +
-                                                        " " +
-                                                        (model.timeIn != null
+                                                            : ""} ${model.timeIn != null
                                                             ? CustomWidgets
                                                                 .formattedStringDateTimeWithFormatIOS(
                                                                     model.timeIn ??
                                                                         "",
                                                                     "hh:mm a")
-                                                            : "") +
-                                                        " - " +
-                                                        (model.timeOut != null
+                                                            : ""} - ${model.timeOut != null
                                                             ? CustomWidgets
                                                                 .formattedStringDateTimeWithFormatIOS(
                                                                     model.timeOut ??
                                                                         "",
                                                                     "hh:mm a")
-                                                            : "")),
+                                                            : ""}"),
                                                     textAlign: TextAlign.end,
                                                     textColor: whiteColor,
                                                     fontWeight: FontWeight.w400,

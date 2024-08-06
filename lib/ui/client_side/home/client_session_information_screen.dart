@@ -135,7 +135,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
               SizedBox(
                 height: 1.h,
               ),
-              (number != 2 && number != 3)
+              (number != 2 && number != 3 && number != 4)
                   ? Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -179,7 +179,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                           textSize: 15,
                         ),
                         const Spacer(),
-                        (number == 3)
+                        (number == 3 || number == 4)
                             ? const SizedBox()
                             : InkWell(
                                 onTap: () {
@@ -293,9 +293,47 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.end,
                                     children: [
-                                      (number == 2 || number == 3)
+                                      (number == 2 ||
+                                              number == 3 ||
+                                              number == 4)
                                           ? Column(
                                               children: [
+                                                if (number == 4)
+                                                  Row(
+                                                    children: [
+                                                      CustomText(
+                                                        text: "Complexity: ",
+                                                        textColor: whiteColor
+                                                            .withAlpha(90),
+                                                        textSize: 8,
+                                                      ),
+                                                      CustomText(
+                                                        text: model.complexity
+                                                                ?.capitalizeFirst ??
+                                                            "",
+                                                        textColor: whiteColor,
+                                                        textSize: 8,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                if (number == 4)
+                                                  Row(
+                                                    children: [
+                                                      CustomText(
+                                                        text: "Attire: ",
+                                                        textColor: whiteColor
+                                                            .withAlpha(90),
+                                                        textSize: 8,
+                                                      ),
+                                                      CustomText(
+                                                        text: model.attire
+                                                                ?.capitalizeFirst ??
+                                                            "",
+                                                        textColor: whiteColor,
+                                                        textSize: 8,
+                                                      ),
+                                                    ],
+                                                  ),
                                                 Row(
                                                   children: [
                                                     CustomText(
@@ -313,22 +351,23 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                                     ),
                                                   ],
                                                 ),
-                                                Row(
-                                                  children: [
-                                                    CustomText(
-                                                      text: "Quantity: ",
-                                                      textColor: whiteColor
-                                                          .withAlpha(90),
-                                                      textSize: 8,
-                                                    ),
-                                                    CustomText(
-                                                      text: model.quantity
-                                                          .toString(),
-                                                      textColor: whiteColor,
-                                                      textSize: 8,
-                                                    ),
-                                                  ],
-                                                ),
+                                                if (number != 4)
+                                                  Row(
+                                                    children: [
+                                                      CustomText(
+                                                        text: "Quantity: ",
+                                                        textColor: whiteColor
+                                                            .withAlpha(90),
+                                                        textSize: 8,
+                                                      ),
+                                                      CustomText(
+                                                        text: model.quantity
+                                                            .toString(),
+                                                        textColor: whiteColor,
+                                                        textSize: 8,
+                                                      ),
+                                                    ],
+                                                  ),
                                               ],
                                             )
                                           : Column(
@@ -397,11 +436,11 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                     ],
                                   ),
                                 ),
-                                if (number != 3)
+                                if (number != 3 && number != 4)
                                   SizedBox(
                                     width: 4.w,
                                   ),
-                                if (number != 3)
+                                if (number != 3 && number != 4)
                                   Row(
                                     children: [
                                       InkWell(
@@ -419,7 +458,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                   ),
                               ],
                             ),
-                            (number != 2)
+                            (number != 2 && number != 4)
                                 ? Column(
                                     children: [
                                       Divider(
@@ -485,8 +524,8 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                       )
                                     ],
                                   )
-                                : number == 2
-                                    ? SizedBox.shrink()
+                                : number == 2 || number == 4
+                                    ? const SizedBox.shrink()
                                     : Column(
                                         children: [
                                           Divider(
@@ -530,7 +569,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                             ],
                                           )
                                         ],
-                                      )
+                                      ),
                             /*  ),*/
                             /* Visibility(
                               visible: model.isExpand ?? false,
@@ -573,6 +612,257 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                 ],
                               ),
                             ),*/
+                            (number == 4)
+                                ? Column(
+                                    children: [
+                                      Divider(
+                                        color: pinkColor,
+                                        height: 3.h,
+                                      ),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Row(
+                                              children: [
+                                                CustomText(
+                                                  text: "Actual Start: ",
+                                                  textColor: greenColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                                CustomText(
+                                                  text: model.actualStart !=
+                                                          null
+                                                      ? CustomWidgets
+                                                          .formattedStringDateTimeWithFormatIOS(
+                                                              model.actualStart ??
+                                                                  "",
+                                                              "hh:mm a")
+                                                      : "N/A",
+                                                  textColor: whiteColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Row(
+                                              children: [
+                                                CustomText(
+                                                  text: "Actual End: ",
+                                                  textColor: greenColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                                CustomText(
+                                                  text: model.actualEnd != null
+                                                      ? CustomWidgets
+                                                          .formattedStringDateTimeWithFormatIOS(
+                                                              model.actualEnd ??
+                                                                  "",
+                                                              "hh:mm a")
+                                                      : "N/A",
+                                                  textColor: whiteColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Divider(
+                                        color: pinkColor,
+                                        height: 3.h,
+                                      ),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Row(
+                                              children: [
+                                                CustomText(
+                                                  text: "OT: ",
+                                                  textColor: pinkColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                                CustomText(
+                                                  text: model.oT ?? "N/A",
+                                                  textColor: whiteColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.end,
+                                              children: [
+                                                CustomText(
+                                                  text: "DT: ",
+                                                  textColor: pinkColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                                CustomText(
+                                                  text: model.dT ?? "N/A",
+                                                  textColor: whiteColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          Expanded(
+                                            flex: 2,
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.end,
+                                              children: [
+                                                CustomText(
+                                                  text: "Meal Penalty: ",
+                                                  textColor: pinkColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                                CustomText(
+                                                  text: model.mealPenalty ??
+                                                      "N/A",
+                                                  textColor: whiteColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Divider(
+                                        color: pinkColor,
+                                        height: 3.h,
+                                      ),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Row(
+                                              children: [
+                                                CustomText(
+                                                  text: "1st Break: ",
+                                                  textColor: pinkColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                                CustomText(
+                                                  text:
+                                                      model.firstBreak ?? "N/A",
+                                                  textColor: whiteColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Row(
+                                              children: [
+                                                CustomText(
+                                                  text: "In: ",
+                                                  textColor: pinkColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                                CustomText(
+                                                  text:
+                                                      model.afterFirstBreakIn ??
+                                                          "N/A",
+                                                  textColor: whiteColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Divider(
+                                        color: pinkColor,
+                                        height: 3.h,
+                                      ),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Row(
+                                              children: [
+                                                CustomText(
+                                                  text: "2nd Break: ",
+                                                  textColor: pinkColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                                CustomText(
+                                                  text: model.secondBreak ??
+                                                      "N/A",
+                                                  textColor: whiteColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Row(
+                                              children: [
+                                                CustomText(
+                                                  text: "In: ",
+                                                  textColor: pinkColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                                CustomText(
+                                                  text: model
+                                                          .afterSecondBreakIn ??
+                                                      "N/A",
+                                                  textColor: whiteColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Divider(
+                                        color: pinkColor,
+                                        height: 3.h,
+                                      ),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Row(
+                                              children: [
+                                                CustomText(
+                                                  text: "Notes: ",
+                                                  textColor: greenColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                                CustomText(
+                                                  text: model.notes ?? "N/A",
+                                                  textColor: whiteColor,
+                                                  textSize: 11,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      )
+                                    ],
+                                  )
+                                : const SizedBox(),
                           ],
                         ),
                       );
