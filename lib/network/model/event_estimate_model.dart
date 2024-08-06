@@ -75,54 +75,59 @@ class EventsEstimate {
 
   EventsEstimate(
       {this.terms,
-        this.tax,
-        this.sId,
-        this.contactInformationId,
-        this.sessionId,
-        this.assignedCoordinatorId,
-        this.assignedContractorId,
-        this.eventName,
-        this.eventStart,
-        this.eventEnd,
-        this.venue,
-        this.poNumber,
-        this.venueAddressLine1,
-        this.venueAddressLine2,
-        this.venueCity,
-        this.venueState,
-        this.venueZipCode,
-        this.approved,
-        this.isRejected,
-        this.clientApproved,
-        this.submitted,
-        this.isDeleted,
-        this.isEstimateGenerated,
-        this.isEventEditedAfterEstimate,
-        this.newEstimateRequestValue,
-        this.isNewEstimateRequest,
-        this.showContractorInitials,
-        this.markEventComplete,
-        this.eventTimezone,
-        this.jobNumber,
-        this.estimate,
-        this.estimateChat,
-        this.createdAt,
-        this.updatedAt,
-        this.iV,
-        this.userId,
-        this.estimatedProfit,
-        this.grandTotalEstimate,
-        this.contactInformation,
-        this.clientDetail});
+      this.tax,
+      this.sId,
+      this.contactInformationId,
+      this.sessionId,
+      this.assignedCoordinatorId,
+      this.assignedContractorId,
+      this.eventName,
+      this.eventStart,
+      this.eventEnd,
+      this.venue,
+      this.poNumber,
+      this.venueAddressLine1,
+      this.venueAddressLine2,
+      this.venueCity,
+      this.venueState,
+      this.venueZipCode,
+      this.approved,
+      this.isRejected,
+      this.clientApproved,
+      this.submitted,
+      this.isDeleted,
+      this.isEstimateGenerated,
+      this.isEventEditedAfterEstimate,
+      this.newEstimateRequestValue,
+      this.isNewEstimateRequest,
+      this.showContractorInitials,
+      this.markEventComplete,
+      this.eventTimezone,
+      this.jobNumber,
+      this.estimate,
+      this.estimateChat,
+      this.createdAt,
+      this.updatedAt,
+      this.iV,
+      this.userId,
+      this.estimatedProfit,
+      this.grandTotalEstimate,
+      this.contactInformation,
+      this.clientDetail});
 
   EventsEstimate.fromJson(Map<String, dynamic> json) {
     terms = json['terms'] != null ? new Terms.fromJson(json['terms']) : null;
     tax = json['tax'] != null ? new Tax.fromJson(json['tax']) : null;
     sId = json['_id'];
     contactInformationId = json['contactInformationId'];
-    sessionId = json['sessionId'] != null ? List<String>.from(json['sessionId']) : null;
-    assignedCoordinatorId = json['assignedCoordinatorId'] != null ? List<String>.from(json['assignedCoordinatorId']) : null;
-    assignedContractorId = json['assignedContractorId'] != null ? List<String>.from(json['assignedContractorId']) : null;
+    sessionId =
+        json['sessionId'] != null ? List<String>.from(json['sessionId']) : null;
+    assignedCoordinatorId = json['assignedCoordinatorId'] != null
+        ? List<String>.from(json['assignedCoordinatorId'])
+        : null;
+    assignedContractorId = json['assignedContractorId'] != null
+        ? List<String>.from(json['assignedContractorId'])
+        : null;
     eventName = json['eventName'];
     eventStart = json['eventStart'];
     eventEnd = json['eventEnd'];
@@ -236,11 +241,11 @@ class EstimateChats {
 
   EstimateChats(
       {this.comment,
-        this.name,
-        this.clientId,
-        this.sId,
-        this.createdAt,
-        this.updatedAt});
+      this.name,
+      this.clientId,
+      this.sId,
+      this.createdAt,
+      this.updatedAt});
 
   EstimateChats.fromJson(Map<String, dynamic> json) {
     comment = json['comment'];
@@ -306,14 +311,14 @@ class Tax {
 
 class Estimate {
   String? sessionId;
-  int? estimateSession;
+  String? estimateSession;
   String? sId;
 
   Estimate({this.sessionId, this.estimateSession, this.sId});
 
   Estimate.fromJson(Map<String, dynamic> json) {
     sessionId = json['sessionId'];
-    estimateSession = json['estimateSession'];
+    estimateSession = json['estimateSession'].toString();
     sId = json['_id'];
   }
 
@@ -341,16 +346,16 @@ class ContactInformation {
 
   ContactInformation(
       {this.sId,
-        this.firstName,
-        this.lastName,
-        this.mobile,
-        this.email,
-        this.company,
-        this.isDeleted,
-        this.createdAt,
-        this.updatedAt,
-        this.iV,
-        this.eventId});
+      this.firstName,
+      this.lastName,
+      this.mobile,
+      this.email,
+      this.company,
+      this.isDeleted,
+      this.createdAt,
+      this.updatedAt,
+      this.iV,
+      this.eventId});
 
   ContactInformation.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];

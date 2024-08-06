@@ -787,12 +787,12 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
       setState(() {
         if (fromDate) {
           selectedDate = picked;
-          startDateController.text = CustomWidgets.formattedStringDateYy(
-              selectedDate.toIso8601String());
+          startDateController.text =
+              CustomWidgets.formattedStringDate(selectedDate.toIso8601String());
         } else {
           endDate = picked;
           endDateController.text =
-              CustomWidgets.formattedStringDateYy(endDate.toIso8601String());
+              CustomWidgets.formattedStringDate(endDate.toIso8601String());
         }
       });
     }
@@ -835,9 +835,9 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
     String startDate = DateFormat('yyyy-MM-dd').format(
-        DateFormat('yyyy-MM-dd').parse(startDateController.text.trim()));
+        DateFormat('MM/dd/yyyy').parse(startDateController.text.trim()));
     String endDate = DateFormat('yyyy-MM-dd')
-        .format(DateFormat('yyyy-MM-dd').parse(endDateController.text.trim()));
+        .format(DateFormat('MM/dd/yyyy').parse(endDateController.text.trim()));
 
     final contactInfo = Get.find<Storage>().restoreContactInfo();
 
@@ -1154,11 +1154,11 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
       setState(() {
         if (fromDate) {
           selectedDateSession = picked;
-          sessionStartDateController.text = CustomWidgets.formattedStringDateYy(
+          sessionStartDateController.text = CustomWidgets.formattedStringDate(
               selectedDateSession.toIso8601String());
         } else {
           selectedDateSessionEnd = picked;
-          sessionEndDateController.text = CustomWidgets.formattedStringDateYy(
+          sessionEndDateController.text = CustomWidgets.formattedStringDate(
               selectedDateSessionEnd.toIso8601String());
         }
       });
