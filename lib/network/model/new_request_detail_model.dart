@@ -6,24 +6,24 @@ class NewRequestDetailModel {
 
   NewRequestDetailModel(
       {this.eventData,
-        this.coordinatorData,
-        this.contactInformationData,
-        this.sessionData});
+      this.coordinatorData,
+      this.contactInformationData,
+      this.sessionData});
 
   NewRequestDetailModel.fromJson(Map<String, dynamic> json) {
     eventData = json['eventData'] != null
-        ?  EventData.fromJson(json['eventData'])
+        ? EventData.fromJson(json['eventData'])
         : null;
     coordinatorData = json['coordinatorData'] != null
-        ?  CoordinatorData.fromJson(json['coordinatorData'])
+        ? CoordinatorData.fromJson(json['coordinatorData'])
         : null;
     contactInformationData = json['contactInformationData'] != null
-        ?  ContactInformationData.fromJson(json['contactInformationData'])
+        ? ContactInformationData.fromJson(json['contactInformationData'])
         : null;
     if (json['sessionData'] != null) {
       sessionData = <SessionData>[];
       json['sessionData'].forEach((v) {
-        sessionData!.add( SessionData.fromJson(v));
+        sessionData!.add(SessionData.fromJson(v));
       });
     }
   }
@@ -150,14 +150,14 @@ class EventData {
 
 class SessionEstimate {
   String? sessionId;
-  int? estimateSession;
+  String? estimateSession;
   String? sId;
 
   SessionEstimate({this.sessionId, this.estimateSession, this.sId});
 
   SessionEstimate.fromJson(Map<String, dynamic> json) {
     sessionId = json['sessionId'];
-    estimateSession = json['estimateSession'];
+    estimateSession = json['estimateSession'].toString();
     sId = json['_id'];
   }
 
@@ -246,11 +246,11 @@ class ContactInformationData {
 
   ContactInformationData(
       {this.sId,
-        this.firstName,
-        this.lastName,
-        this.mobile,
-        this.email,
-        this.company});
+      this.firstName,
+      this.lastName,
+      this.mobile,
+      this.email,
+      this.company});
 
   ContactInformationData.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -284,17 +284,17 @@ class SessionData {
   String? sessionLocation;
   bool? isDeleted;
 
-
-  SessionData(
-      {this.sId,
-        this.sessionName,
-        this.sessionStart,
-        this.sessionEnd,
-        this.positionsCount,
-        this.sessionContactPoint,
-        this.mobile,
-        this.sessionLocation,
-        this.isDeleted,});
+  SessionData({
+    this.sId,
+    this.sessionName,
+    this.sessionStart,
+    this.sessionEnd,
+    this.positionsCount,
+    this.sessionContactPoint,
+    this.mobile,
+    this.sessionLocation,
+    this.isDeleted,
+  });
 
   SessionData.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];

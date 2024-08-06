@@ -20,7 +20,8 @@ import '../../../widgets/colors.dart';
 import '../../../widgets/custom_text.dart';
 
 class ClientHomeScreen extends StatefulWidget {
-  const ClientHomeScreen({super.key});
+  int? tabIndex;
+  ClientHomeScreen({super.key, this.tabIndex});
 
   @override
   State<ClientHomeScreen> createState() => _ClientHomeScreenState();
@@ -59,6 +60,18 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
       setState(() {});
     });
     submittedEventsController.hitGetNewRequestApi();
+    if (widget.tabIndex != null) {
+      tabController.index = widget.tabIndex ?? 0;
+      if (widget.tabIndex == 0) {
+        submittedEventsController.hitGetNewRequestApi();
+      }
+      if (widget.tabIndex == 1) {
+        submittedEventsController.hitGetActionRequiredApi();
+      }
+      if (widget.tabIndex == 2) {
+        submittedEventsController.hitGetEventsApi();
+      }
+    }
     super.initState();
   }
 
@@ -131,393 +144,378 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                           physics: const NeverScrollableScrollPhysics(),
                           controller: tabController,
                           children: [
-                            Column(
-                              children: [
-                                SizedBox(
-                                  height: 1.h,
-                                ),
-                                CustomTextField(
-                                  controller: TextEditingController(),
-                                  onSumbit: (value) {
-                                    if ((value ?? "").isNotEmpty) {
-                                      submittedEventsController
-                                          .newRequestSearchEnable.value = true;
-                                      submittedEventsController
-                                          .hitGetNewRequestSearchApi(
-                                          value ?? "");
-                                    } else {
-                                      submittedEventsController
-                                          .newRequestSearchEnable.value = false;
-                                    }
-                                    return null;
-                                  },
-                                  onChanged: (value) {
-                                    if ((value ?? "").isNotEmpty) {} else {
-                                      submittedEventsController
-                                          .newRequestSearchEnable.value = false;
-                                    }
-                                    return null;
-                                  },
-                                  textInputAction: TextInputAction.search,
-                                  hintText: "Type here to search an event...",
-                                  prefixIcon: "assets/images/ic_search.png",
-                                ),
-                                SizedBox(
-                                  height: 1.h,
-                                ),
-                                Expanded(child: Obx(() {
-                                  List<Events> newRequestList =
-                                  submittedEventsController
-                                      .newRequestSearchEnable.value
-                                      ? submittedEventsController
-                                      .newRequestSearchList
-                                      : submittedEventsController
-                                      .newRequestList;
-                                  return ListView.builder(
-                                      shrinkWrap: true,
-                                      itemCount: newRequestList.length,
-                                      itemBuilder: (context, index) {
-                                        Events model = newRequestList[index];
-                                        return InkWell(
-                                          onTap: () {
-                                            submittedEventsController
-                                                .eventId.value =
-                                                model.sId ?? "";
-                                            Get.toNamed(
-                                                Routes
-                                                    .submittedEventDetailScreen);
-                                          },
-                                          onLongPress: () {
-                                            submittedEventsController
-                                                .eventId.value =
-                                                model.sId ?? "";
-                                            _showDialogNewRequest(model, index, 1);
-                                          },
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 10, vertical: 10),
-                                            margin:
-                                            const EdgeInsets.only(bottom: 10),
-                                            decoration: BoxDecoration(
-                                                color: index.isOdd
-                                                    ? whiteColor.withAlpha(30)
-                                                    : Colors.transparent,
-                                                border: Border.all(
-                                                    color: whiteColor.withAlpha(
-                                                        30),
-                                                    width: 1.5),
-                                                borderRadius:
-                                                BorderRadius.circular(5)),
-                                            child: Row(
-                                              children: [
-                                                Expanded(
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                      children: [
-                                                        CustomText(
-                                                          text: model
-                                                              .eventName ?? "",
-                                                          textColor: whiteColor,
-                                                          fontWeight: FontWeight
-                                                              .w400,
-                                                          textSize: 12,
-                                                        ),
-                                                        CustomText(
-                                                          text: model.venue ??
-                                                              "",
-                                                          textColor: whiteColor,
-                                                          fontWeight: FontWeight
-                                                              .w300,
-                                                          textSize: 10,
-                                                        ),
-                                                      ],
-                                                    )),
-                                                Expanded(
-                                                    child: Row(
-                                                      crossAxisAlignment:
-                                                      CrossAxisAlignment.end,
-                                                      mainAxisAlignment:
-                                                      MainAxisAlignment.end,
-                                                      children: [
-                                                        Column(
-                                                          mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .start,
-                                                          crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                          children: [
-                                                            CustomText(
-                                                              text: "Start Date:",
-                                                              textColor: whiteColor,
-                                                              fontWeight:
-                                                              FontWeight.w300,
-                                                              textSize: 9,
-                                                            ),
-                                                            CustomText(
-                                                              text: "End Date:",
-                                                              textColor: whiteColor,
-                                                              fontWeight:
-                                                              FontWeight.w300,
-                                                              textSize: 9,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        SizedBox(
-                                                          width: 2.w,
-                                                        ),
-                                                        Column(
-                                                          mainAxisAlignment:
-                                                          MainAxisAlignment.end,
-                                                          crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .end,
-                                                          children: [
-                                                            CustomText(
-                                                              text: CustomWidgets
-                                                                  .formattedStringDateTimeWithFormatIOS(
-                                                                model.eventStart ?? "",
-                                                                "MM/dd/yyyy",
-                                                              ),
-                                                              textColor: whiteColor,
-                                                              fontWeight:
-                                                              FontWeight.w500,
-                                                              textSize: 10,
-                                                            ),
-                                                            CustomText(
-                                                              text: CustomWidgets
-                                                                  .formattedStringDateTimeWithFormatIOS(
-                                                                model.eventEnd ?? "",
-                                                                "MM/dd/yyyy",
-                                                              ),
-                                                              textColor: whiteColor,
-                                                              fontWeight:
-                                                              FontWeight.w500,
-                                                              textSize: 10,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ],
-                                                    ))
-                                              ],
-                                            ),
-                                          ),
-                                        );
-                                      });
-                                })),
-                                CustomStrokeBtn(
-                                    onTap: () =>
-                                        Get.toNamed(Routes.buildYourEventScreen,
-                                            arguments: true),
-                                    title: "Create Event"),
-                                SizedBox(
-                                  height: 1.h,
-                                ),
-                              ],
+                        Column(
+                          children: [
+                            SizedBox(
+                              height: 1.h,
                             ),
-                            Column(
-                              children: [
-                                SizedBox(
-                                  height: 1.h,
-                                ),
-                                CustomTextField(
-                                  controller: TextEditingController(),
-                                  onSumbit: (value) {
-                                    if ((value ?? "").isNotEmpty) {
-                                      submittedEventsController
-                                          .actionRequiredSearchEnable.value =
-                                      true;
-                                      submittedEventsController
-                                          .hitGetActionRequiredSearchApi(
+                            CustomTextField(
+                              controller: TextEditingController(),
+                              onSumbit: (value) {
+                                if ((value ?? "").isNotEmpty) {
+                                  submittedEventsController
+                                      .newRequestSearchEnable.value = true;
+                                  submittedEventsController
+                                      .hitGetNewRequestSearchApi(value ?? "");
+                                } else {
+                                  submittedEventsController
+                                      .newRequestSearchEnable.value = false;
+                                }
+                                return null;
+                              },
+                              onChanged: (value) {
+                                if ((value ?? "").isNotEmpty) {
+                                } else {
+                                  submittedEventsController
+                                      .newRequestSearchEnable.value = false;
+                                }
+                                return null;
+                              },
+                              textInputAction: TextInputAction.search,
+                              hintText: "Type here to search an event...",
+                              prefixIcon: "assets/images/ic_search.png",
+                            ),
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                            Expanded(child: Obx(() {
+                              List<Events> newRequestList =
+                                  submittedEventsController
+                                          .newRequestSearchEnable.value
+                                      ? submittedEventsController
+                                          .newRequestSearchList
+                                      : submittedEventsController
+                                          .newRequestList;
+                              return ListView.builder(
+                                  shrinkWrap: true,
+                                  itemCount: newRequestList.length,
+                                  itemBuilder: (context, index) {
+                                    Events model = newRequestList[index];
+                                    return InkWell(
+                                      onTap: () {
+                                        submittedEventsController
+                                            .eventId.value = model.sId ?? "";
+                                        Get.toNamed(
+                                            Routes.submittedEventDetailScreen);
+                                      },
+                                      onLongPress: () {
+                                        submittedEventsController
+                                            .eventId.value = model.sId ?? "";
+                                        _showDialogNewRequest(model, index, 1);
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 10, vertical: 10),
+                                        margin:
+                                            const EdgeInsets.only(bottom: 10),
+                                        decoration: BoxDecoration(
+                                            color: index.isOdd
+                                                ? whiteColor.withAlpha(30)
+                                                : Colors.transparent,
+                                            border: Border.all(
+                                                color: whiteColor.withAlpha(30),
+                                                width: 1.5),
+                                            borderRadius:
+                                                BorderRadius.circular(5)),
+                                        child: Row(
+                                          children: [
+                                            Expanded(
+                                                child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                CustomText(
+                                                  text: model.eventName ?? "",
+                                                  textColor: whiteColor,
+                                                  fontWeight: FontWeight.w400,
+                                                  textSize: 12,
+                                                ),
+                                                CustomText(
+                                                  text: model.venue ?? "",
+                                                  textColor: whiteColor,
+                                                  fontWeight: FontWeight.w300,
+                                                  textSize: 10,
+                                                ),
+                                              ],
+                                            )),
+                                            Expanded(
+                                                child: Row(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.end,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.end,
+                                              children: [
+                                                Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.start,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    CustomText(
+                                                      text: "Start Date:",
+                                                      textColor: whiteColor,
+                                                      fontWeight:
+                                                          FontWeight.w300,
+                                                      textSize: 9,
+                                                    ),
+                                                    CustomText(
+                                                      text: "End Date:",
+                                                      textColor: whiteColor,
+                                                      fontWeight:
+                                                          FontWeight.w300,
+                                                      textSize: 9,
+                                                    ),
+                                                  ],
+                                                ),
+                                                SizedBox(
+                                                  width: 2.w,
+                                                ),
+                                                Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.end,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.end,
+                                                  children: [
+                                                    CustomText(
+                                                      text: CustomWidgets
+                                                          .formattedStringDateTimeWithFormatIOS(
+                                                        model.eventStart ?? "",
+                                                        "MM/dd/yyyy",
+                                                      ),
+                                                      textColor: whiteColor,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      textSize: 10,
+                                                    ),
+                                                    CustomText(
+                                                      text: CustomWidgets
+                                                          .formattedStringDateTimeWithFormatIOS(
+                                                        model.eventEnd ?? "",
+                                                        "MM/dd/yyyy",
+                                                      ),
+                                                      textColor: whiteColor,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      textSize: 10,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ))
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  });
+                            })),
+                            CustomStrokeBtn(
+                                onTap: () => Get.toNamed(
+                                    Routes.buildYourEventScreen,
+                                    arguments: true),
+                                title: "Create Event"),
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                          ],
+                        ),
+                        Column(
+                          children: [
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                            CustomTextField(
+                              controller: TextEditingController(),
+                              onSumbit: (value) {
+                                if ((value ?? "").isNotEmpty) {
+                                  submittedEventsController
+                                      .actionRequiredSearchEnable.value = true;
+                                  submittedEventsController
+                                      .hitGetActionRequiredSearchApi(
                                           value ?? "");
-                                    } else {
-                                      submittedEventsController
-                                          .actionRequiredSearchEnable.value =
-                                      false;
-                                    }
-                                    return null;
-                                  },
-                                  onChanged: (value) {
-                                    if ((value ?? "").isNotEmpty) {} else {
-                                      submittedEventsController
-                                          .actionRequiredSearchEnable.value =
-                                      false;
-                                    }
-                                    return null;
-                                  },
-                                  textInputAction: TextInputAction.search,
-                                  hintText: "Type here to search an event...",
-                                  prefixIcon: "assets/images/ic_search.png",
-                                ),
-                                SizedBox(
-                                  height: 1.h,
-                                ),
-                                Expanded(
-                                  child: Obx(() {
-                                    List<EventsEstimate> actionRequiredList =
+                                } else {
+                                  submittedEventsController
+                                      .actionRequiredSearchEnable.value = false;
+                                }
+                                return null;
+                              },
+                              onChanged: (value) {
+                                if ((value ?? "").isNotEmpty) {
+                                } else {
+                                  submittedEventsController
+                                      .actionRequiredSearchEnable.value = false;
+                                }
+                                return null;
+                              },
+                              textInputAction: TextInputAction.search,
+                              hintText: "Type here to search an event...",
+                              prefixIcon: "assets/images/ic_search.png",
+                            ),
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                            Expanded(
+                              child: Obx(() {
+                                List<EventsEstimate> actionRequiredList =
                                     submittedEventsController
-                                        .actionRequiredSearchEnable.value
+                                            .actionRequiredSearchEnable.value
                                         ? submittedEventsController
-                                        .actionRequiredSearchList
+                                            .actionRequiredSearchList
                                         : submittedEventsController
-                                        .actionRequiredList;
-                                    return ListView.builder(
-                                        shrinkWrap: true,
-                                        itemCount: actionRequiredList.length,
-                                        itemBuilder: (context, index) {
-                                          // Get or create the controller for the current index
-                                          if (!_controllers.containsKey(index)) {
-                                            _controllers[index] = SuperTooltipController();
-                                          }
-                                          final SuperTooltipController _controller = _controllers[index]!;
-                                          EventsEstimate model =
+                                            .actionRequiredList;
+                                return ListView.builder(
+                                    shrinkWrap: true,
+                                    itemCount: actionRequiredList.length,
+                                    itemBuilder: (context, index) {
+                                      // Get or create the controller for the current index
+                                      if (!_controllers.containsKey(index)) {
+                                        _controllers[index] =
+                                            SuperTooltipController();
+                                      }
+                                      final SuperTooltipController _controller =
+                                          _controllers[index]!;
+                                      EventsEstimate model =
                                           actionRequiredList[index];
-                                          return InkWell(
-                                            onTap: () {
-                                              submittedEventsController
-                                                  .eventId.value =
-                                                  model.sId ?? "";
+                                      return InkWell(
+                                        onTap: () {
+                                          submittedEventsController
+                                              .eventId.value = model.sId ?? "";
 
-                                              Get.toNamed(
-                                                  Routes
-                                                      .actionRequireDetailScreen,
-                                                  arguments: model.sId ?? "");
-                                            },
-                                            onLongPress: () {
-                                              submittedEventsController
-                                                  .eventId.value =
-                                                  model.sId ?? "";
-                                              _showDialogActionRequest(model, index, 1);
-                                            },
-                                            child: Container(
-                                              padding: const EdgeInsets
-                                                  .symmetric(
-                                                  horizontal: 10, vertical: 10),
-                                              margin:
+                                          Get.toNamed(
+                                              Routes.actionRequireDetailScreen,
+                                              arguments: model.sId ?? "");
+                                        },
+                                        onLongPress: () {
+                                          submittedEventsController
+                                              .eventId.value = model.sId ?? "";
+                                          _showDialogActionRequest(
+                                              model, index, 1);
+                                        },
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 10, vertical: 10),
+                                          margin:
                                               const EdgeInsets.only(bottom: 10),
-                                              decoration: BoxDecoration(
-                                                  color: index.isOdd
-                                                      ? whiteColor.withAlpha(30)
-                                                      : Colors.transparent,
-                                                  border: Border.all(
-                                                      color:
+                                          decoration: BoxDecoration(
+                                              color: index.isOdd
+                                                  ? whiteColor.withAlpha(30)
+                                                  : Colors.transparent,
+                                              border: Border.all(
+                                                  color:
                                                       whiteColor.withAlpha(30),
-                                                      width: 1.5),
-                                                  borderRadius:
+                                                  width: 1.5),
+                                              borderRadius:
                                                   BorderRadius.circular(5)),
-                                              child: Column(
+                                          child: Column(
+                                            children: [
+                                              Row(
                                                 children: [
-                                                  Row(
+                                                  Expanded(
+                                                      child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
                                                     children: [
-                                                      Expanded(
-                                                          child: Column(
-                                                            crossAxisAlignment:
+                                                      CustomText(
+                                                        text: model.eventName ??
+                                                            "",
+                                                        textColor: whiteColor,
+                                                        fontWeight:
+                                                            FontWeight.w300,
+                                                        textSize: 12,
+                                                      ),
+                                                      CustomText(
+                                                        text: model.venue ?? "",
+                                                        textColor: whiteColor,
+                                                        fontWeight:
+                                                            FontWeight.w300,
+                                                        textSize: 10,
+                                                      ),
+                                                    ],
+                                                  )),
+                                                  Expanded(
+                                                      child: Row(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment.end,
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment.end,
+                                                    children: [
+                                                      Column(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        crossAxisAlignment:
                                                             CrossAxisAlignment
                                                                 .start,
-                                                            children: [
-                                                              CustomText(
-                                                                text: model
-                                                                    .eventName ??
-                                                                    "",
-                                                                textColor: whiteColor,
-                                                                fontWeight:
+                                                        children: [
+                                                          CustomText(
+                                                            text: "Start Date:",
+                                                            textColor:
+                                                                whiteColor,
+                                                            fontWeight:
                                                                 FontWeight.w300,
-                                                                textSize: 12,
-                                                              ),
-                                                              CustomText(
-                                                                text: model
-                                                                    .venue ??
-                                                                    "",
-                                                                textColor: whiteColor,
-                                                                fontWeight:
+                                                            textSize: 8,
+                                                          ),
+                                                          CustomText(
+                                                            text: "End Date:",
+                                                            textColor:
+                                                                whiteColor,
+                                                            fontWeight:
                                                                 FontWeight.w300,
-                                                                textSize: 10,
-                                                              ),
-                                                            ],
-                                                          )),
-                                                      Expanded(
-                                                          child: Row(
-                                                            crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .end,
-                                                            mainAxisAlignment:
+                                                            textSize: 8,
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      SizedBox(
+                                                        width: 2.w,
+                                                      ),
+                                                      Column(
+                                                        mainAxisAlignment:
                                                             MainAxisAlignment
                                                                 .end,
-                                                            children: [
-                                                              Column(
-                                                                mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .start,
-                                                                crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                                children: [
-                                                                  CustomText(
-                                                                    text: "Start Date:",
-                                                                    textColor:
-                                                                    whiteColor,
-                                                                    fontWeight:
-                                                                    FontWeight
-                                                                        .w300,
-                                                                    textSize: 8,
-                                                                  ),
-                                                                  CustomText(
-                                                                    text: "End Date:",
-                                                                    textColor:
-                                                                    whiteColor,
-                                                                    fontWeight:
-                                                                    FontWeight
-                                                                        .w300,
-                                                                    textSize: 8,
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                              SizedBox(
-                                                                width: 2.w,
-                                                              ),
-                                                              Column(
-                                                                mainAxisAlignment:
-                                                                MainAxisAlignment.end,
-                                                                crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .end,
-                                                                children: [
-                                                                  CustomText(
-                                                                    text: CustomWidgets
-                                                                        .formattedStringDateTimeWithFormatIOS(
-                                                                      model.eventStart ?? "",
-                                                                      "MM/dd/yyyy",
-                                                                    ),
-                                                                    textColor: whiteColor,
-                                                                    fontWeight:
-                                                                    FontWeight.w500,
-                                                                    textSize: 10,
-                                                                  ),
-                                                                  CustomText(
-                                                                    text: CustomWidgets
-                                                                        .formattedStringDateTimeWithFormatIOS(
-                                                                      model.eventEnd ?? "",
-                                                                      "MM/dd/yyyy",
-                                                                    ),
-                                                                    textColor: whiteColor,
-                                                                    fontWeight:
-                                                                    FontWeight.w500,
-                                                                    textSize: 10,
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                            ],
-                                                          ))
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .end,
+                                                        children: [
+                                                          CustomText(
+                                                            text: CustomWidgets
+                                                                .formattedStringDateTimeWithFormatIOS(
+                                                              model.eventStart ??
+                                                                  "",
+                                                              "MM/dd/yyyy",
+                                                            ),
+                                                            textColor:
+                                                                whiteColor,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            textSize: 10,
+                                                          ),
+                                                          CustomText(
+                                                            text: CustomWidgets
+                                                                .formattedStringDateTimeWithFormatIOS(
+                                                              model.eventEnd ??
+                                                                  "",
+                                                              "MM/dd/yyyy",
+                                                            ),
+                                                            textColor:
+                                                                whiteColor,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            textSize: 10,
+                                                          ),
+                                                        ],
+                                                      ),
                                                     ],
-                                                  ),
-                                                  SizedBox(
-                                                    height: 1.h,
-                                                  ),
-                                                  Row(
-                                                    mainAxisAlignment: MainAxisAlignment.center,
-                                                    children: [
-                                                      /*GestureDetector(
+                                                  ))
+                                                ],
+                                              ),
+                                              SizedBox(
+                                                height: 1.h,
+                                              ),
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  /*GestureDetector(
                                                         onTap: () async {
                                                           // Hide all other tooltips
                                                           _controllers.forEach((key, controller) {
@@ -567,245 +565,231 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                                                           ),
                                                         ),
                                                       ),*/
-                                                      CustomText(
-                                                        text:
+                                                  CustomText(
+                                                    text:
                                                         "Review & Approve Estimate",
-                                                        textColor: whiteColor,
-                                                        fontWeight: FontWeight
-                                                            .w400,
-                                                        textSize: 11,
-                                                      ),
-                                                    ],
-                                                  )
+                                                    textColor: whiteColor,
+                                                    fontWeight: FontWeight.w400,
+                                                    textSize: 11,
+                                                  ),
                                                 ],
-                                              ),
-                                            ),
-                                          );
-                                        });
-                                  }),
-                                ),
-                                CustomStrokeBtn(
-                                    onTap: () =>
-                                        Get.toNamed(Routes.buildYourEventScreen,
-                                            arguments: true),
-                                    title: "Create Event"),
-                                SizedBox(
-                                  height: 1.h,
-                                ),
-                              ],
+                                              )
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    });
+                              }),
                             ),
-                            Column(
-                              children: [
-                                SizedBox(
-                                  height: 1.h,
-                                ),
-                                CustomTextField(
-                                  controller: TextEditingController(),
-                                  onSumbit: (value) {
-                                    if ((value ?? "").isNotEmpty) {
-                                      submittedEventsController
-                                          .eventsSearchEnable.value = true;
-                                      submittedEventsController
-                                          .hitGetEventsSearchApi(value ?? "");
-                                    } else {
-                                      submittedEventsController
-                                          .eventsSearchEnable.value = false;
-                                    }
-                                    return null;
-                                  },
-                                  onChanged: (value) {
-                                    if ((value ?? "").isNotEmpty) {} else {
-                                      submittedEventsController
-                                          .eventsSearchEnable.value = false;
-                                    }
-                                    return null;
-                                  },
-                                  textInputAction: TextInputAction.search,
-                                  hintText: "Type here to search an event...",
-                                  prefixIcon: "assets/images/ic_search.png",
-                                ),
-                                SizedBox(
-                                  height: 1.h,
-                                ),
-                                Expanded(
-                                  child: Obx(() {
-                                    List<EventsEstimate> eventsList =
+                            CustomStrokeBtn(
+                                onTap: () => Get.toNamed(
+                                    Routes.buildYourEventScreen,
+                                    arguments: true),
+                                title: "Create Event"),
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                          ],
+                        ),
+                        Column(
+                          children: [
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                            CustomTextField(
+                              controller: TextEditingController(),
+                              onSumbit: (value) {
+                                if ((value ?? "").isNotEmpty) {
+                                  submittedEventsController
+                                      .eventsSearchEnable.value = true;
+                                  submittedEventsController
+                                      .hitGetEventsSearchApi(value ?? "");
+                                } else {
+                                  submittedEventsController
+                                      .eventsSearchEnable.value = false;
+                                }
+                                return null;
+                              },
+                              onChanged: (value) {
+                                if ((value ?? "").isNotEmpty) {
+                                } else {
+                                  submittedEventsController
+                                      .eventsSearchEnable.value = false;
+                                }
+                                return null;
+                              },
+                              textInputAction: TextInputAction.search,
+                              hintText: "Type here to search an event...",
+                              prefixIcon: "assets/images/ic_search.png",
+                            ),
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                            Expanded(
+                              child: Obx(() {
+                                List<EventsEstimate> eventsList =
                                     submittedEventsController
-                                        .eventsSearchEnable.value
+                                            .eventsSearchEnable.value
                                         ? submittedEventsController
-                                        .eventsSearchList
+                                            .eventsSearchList
                                         : submittedEventsController.eventsList;
-                                    return ListView.builder(
-                                        shrinkWrap: true,
-                                        itemCount: eventsList.length,
-                                        itemBuilder: (context, index) {
-                                          EventsEstimate model =
+                                return ListView.builder(
+                                    shrinkWrap: true,
+                                    itemCount: eventsList.length,
+                                    itemBuilder: (context, index) {
+                                      EventsEstimate model =
                                           submittedEventsController
                                               .eventsList[index];
-                                          return InkWell(
-                                            onTap: () {
-                                              submittedEventsController
-                                                  .eventId.value =
-                                                  model.sId ?? "";
-                                              Get.toNamed(
-                                                  Routes
-                                                      .clientEventDetailScreen, arguments: model.sId );
-                                            },
-                                            onLongPress: () {
-                                              submittedEventsController
-                                                  .eventId.value =
-                                                  model.sId ?? "";
-                                              _showDialogEvent(model, index, 3);
-                                            },
-                                            child: Container(
-                                              padding: const EdgeInsets
-                                                  .symmetric(
-                                                  horizontal: 10, vertical: 10),
-                                              margin:
+                                      return InkWell(
+                                        onTap: () {
+                                          submittedEventsController
+                                              .eventId.value = model.sId ?? "";
+                                          Get.toNamed(
+                                              Routes.clientEventDetailScreen,
+                                              arguments: model.sId);
+                                        },
+                                        onLongPress: () {
+                                          submittedEventsController
+                                              .eventId.value = model.sId ?? "";
+                                          _showDialogEvent(model, index, 3);
+                                        },
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 10, vertical: 10),
+                                          margin:
                                               const EdgeInsets.only(bottom: 10),
-                                              decoration: BoxDecoration(
-                                                  color: index.isOdd
-                                                      ? whiteColor.withAlpha(30)
-                                                      : Colors.transparent,
-                                                  border: Border.all(
-                                                      color:
+                                          decoration: BoxDecoration(
+                                              color: index.isOdd
+                                                  ? whiteColor.withAlpha(30)
+                                                  : Colors.transparent,
+                                              border: Border.all(
+                                                  color:
                                                       whiteColor.withAlpha(30),
-                                                      width: 1.5),
-                                                  borderRadius:
+                                                  width: 1.5),
+                                              borderRadius:
                                                   BorderRadius.circular(5)),
-                                              child: Column(
+                                          child: Column(
+                                            children: [
+                                              Row(
                                                 children: [
-                                                  Row(
+                                                  Expanded(
+                                                      child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
                                                     children: [
-                                                      Expanded(
-                                                          child: Column(
-                                                            crossAxisAlignment:
+                                                      CustomText(
+                                                        text: model.eventName ??
+                                                            "",
+                                                        textColor: whiteColor,
+                                                        fontWeight:
+                                                            FontWeight.w300,
+                                                        textSize: 12,
+                                                      ),
+                                                      CustomText(
+                                                        text: model.venue ?? "",
+                                                        textColor: whiteColor,
+                                                        fontWeight:
+                                                            FontWeight.w300,
+                                                        textSize: 10,
+                                                      ),
+                                                    ],
+                                                  )),
+                                                  Expanded(
+                                                      child: Row(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment.end,
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment.end,
+                                                    children: [
+                                                      Column(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        crossAxisAlignment:
                                                             CrossAxisAlignment
                                                                 .start,
-                                                            children: [
-                                                              CustomText(
-                                                                text: model
-                                                                    .eventName ??
-                                                                    "",
-                                                                textColor: whiteColor,
-                                                                fontWeight:
+                                                        children: [
+                                                          CustomText(
+                                                            text: "Start Date:",
+                                                            textColor:
+                                                                whiteColor,
+                                                            fontWeight:
                                                                 FontWeight.w300,
-                                                                textSize: 12,
-                                                              ),
-                                                              CustomText(
-                                                                text: model
-                                                                    .venue ??
-                                                                    "",
-                                                                textColor: whiteColor,
-                                                                fontWeight:
+                                                            textSize: 9,
+                                                          ),
+                                                          CustomText(
+                                                            text: "End Date:",
+                                                            textColor:
+                                                                whiteColor,
+                                                            fontWeight:
                                                                 FontWeight.w300,
-                                                                textSize: 10,
-                                                              ),
-                                                            ],
-                                                          )),
-                                                      Expanded(
-                                                          child: Row(
-                                                            crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .end,
-                                                            mainAxisAlignment:
+                                                            textSize: 9,
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      SizedBox(
+                                                        width: 2.w,
+                                                      ),
+                                                      Column(
+                                                        mainAxisAlignment:
                                                             MainAxisAlignment
                                                                 .end,
-                                                            children: [
-                                                              Column(
-                                                                mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .start,
-                                                                crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                                children: [
-                                                                  CustomText(
-                                                                    text: "Start Date:",
-                                                                    textColor:
-                                                                    whiteColor,
-                                                                    fontWeight:
-                                                                    FontWeight
-                                                                        .w300,
-                                                                    textSize: 9,
-                                                                  ),
-                                                                  CustomText(
-                                                                    text: "End Date:",
-                                                                    textColor:
-                                                                    whiteColor,
-                                                                    fontWeight:
-                                                                    FontWeight
-                                                                        .w300,
-                                                                    textSize: 9,
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                              SizedBox(
-                                                                width: 2.w,
-                                                              ),
-                                                              Column(
-                                                                mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .end,
-                                                                crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .end,
-                                                                children: [
-                                                                  CustomText(
-                                                                    text: CustomWidgets
-                                                                        .formattedStringDateTimeWithFormatIOS(
-                                                                        model
-                                                                            .eventStart ??
-                                                                            "",
-                                                                        "MM/dd/yyyy"),
-                                                                    textColor:
-                                                                    whiteColor,
-                                                                    fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                    textSize: 10,
-                                                                  ),
-                                                                  CustomText(
-                                                                    text: CustomWidgets
-                                                                        .formattedStringDateTimeWithFormatIOS(
-                                                                        model
-                                                                            .eventEnd ??
-                                                                            "",
-                                                                        "MM/dd/yyyy"),
-                                                                    textColor:
-                                                                    whiteColor,
-                                                                    fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                    textSize: 10,
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                            ],
-                                                          ))
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .end,
+                                                        children: [
+                                                          CustomText(
+                                                            text: CustomWidgets
+                                                                .formattedStringDateTimeWithFormatIOS(
+                                                                    model.eventStart ??
+                                                                        "",
+                                                                    "MM/dd/yyyy"),
+                                                            textColor:
+                                                                whiteColor,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            textSize: 10,
+                                                          ),
+                                                          CustomText(
+                                                            text: CustomWidgets
+                                                                .formattedStringDateTimeWithFormatIOS(
+                                                                    model.eventEnd ??
+                                                                        "",
+                                                                    "MM/dd/yyyy"),
+                                                            textColor:
+                                                                whiteColor,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            textSize: 10,
+                                                          ),
+                                                        ],
+                                                      ),
                                                     ],
-                                                  ),
-                                                  SizedBox(
-                                                    height: 1.h,
-                                                  ),
+                                                  ))
                                                 ],
                                               ),
-                                            ),
-                                          );
-                                        });
-                                  }),
-                                ),
-                                CustomStrokeBtn(
-                                    onTap: () =>
-                                        Get.toNamed(Routes.buildYourEventScreen,
-                                            arguments: true),
-                                    title: "Create Event"),
-                                SizedBox(
-                                  height: 1.h,
-                                ),
-                              ],
-                            )
-                          ]))
+                                              SizedBox(
+                                                height: 1.h,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    });
+                              }),
+                            ),
+                            CustomStrokeBtn(
+                                onTap: () => Get.toNamed(
+                                    Routes.buildYourEventScreen,
+                                    arguments: true),
+                                title: "Create Event"),
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                          ],
+                        )
+                      ]))
                 ],
               ),
             ),
@@ -832,74 +816,74 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
                       ? whiteColor.withAlpha(30)
                       : Colors.transparent,
                   border:
-                  Border.all(color: whiteColor.withAlpha(30), width: 1.5),
+                      Border.all(color: whiteColor.withAlpha(30), width: 1.5),
                   borderRadius: BorderRadius.circular(5)),
               child: Row(
                 children: [
                   Expanded(
                       child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        text: "Event Name Here",
+                        textColor: whiteColor,
+                        fontWeight: FontWeight.w400,
+                        textSize: 12,
+                      ),
+                      CustomText(
+                        text: "Venue Name Here",
+                        textColor: whiteColor,
+                        fontWeight: FontWeight.w300,
+                        textSize: 10,
+                      ),
+                    ],
+                  )),
+                  Expanded(
+                      child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CustomText(
-                            text: "Event Name Here",
-                            textColor: whiteColor,
-                            fontWeight: FontWeight.w400,
-                            textSize: 12,
-                          ),
-                          CustomText(
-                            text: "Venue Name Here",
+                            text: "Start Date:",
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,
+                            textSize: 9,
+                          ),
+                          CustomText(
+                            text: "End Date:",
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w300,
+                            textSize: 9,
+                          ),
+                        ],
+                      ),
+                      SizedBox(
+                        width: 2.w,
+                      ),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          CustomText(
+                            text: "Jan 12, 2024",
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w500,
+                            textSize: 10,
+                          ),
+                          CustomText(
+                            text: "Jan 12, 2024",
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w500,
                             textSize: 10,
                           ),
                         ],
-                      )),
-                  Expanded(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              CustomText(
-                                text: "Start Date:",
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w300,
-                                textSize: 9,
-                              ),
-                              CustomText(
-                                text: "End Date:",
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w300,
-                                textSize: 9,
-                              ),
-                            ],
-                          ),
-                          SizedBox(
-                            width: 2.w,
-                          ),
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              CustomText(
-                                text: "Jan 12, 2024",
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w500,
-                                textSize: 10,
-                              ),
-                              CustomText(
-                                text: "Jan 12, 2024",
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w500,
-                                textSize: 10,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ))
+                      ),
+                    ],
+                  ))
                 ],
               ),
             ),
@@ -910,22 +894,25 @@ class _ClientHomeScreenState extends State<ClientHomeScreen>
   void _showDialogNewRequest(Events eventModel, int index, dynamic dialog) {
     showDialog(
       context: Get.context!,
-      builder: (_) => EventDialogNewRequest(eventModel: eventModel, index: index, dialog: dialog),
+      builder: (_) => EventDialogNewRequest(
+          eventModel: eventModel, index: index, dialog: dialog),
     );
   }
 
-  void _showDialogActionRequest(EventsEstimate eventModel, int index, dynamic dialog) {
+  void _showDialogActionRequest(
+      EventsEstimate eventModel, int index, dynamic dialog) {
     showDialog(
       context: Get.context!,
-      builder: (_) => DialogEventActionRequired(eventModel: eventModel, index: index, dialog: dialog),
+      builder: (_) => DialogEventActionRequired(
+          eventModel: eventModel, index: index, dialog: dialog),
     );
   }
 
   void _showDialogEvent(EventsEstimate eventModel, int index, dynamic dialog) {
     showDialog(
       context: Get.context!,
-      builder: (_) => EventDialogEvent(eventModel: eventModel, index: index, dialog: dialog),
+      builder: (_) => EventDialogEvent(
+          eventModel: eventModel, index: index, dialog: dialog),
     );
   }
-
 }

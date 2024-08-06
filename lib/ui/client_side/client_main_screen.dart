@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,18 +21,30 @@ class ClientMainScreen extends StatefulWidget {
 
 class _ClientMainScreenState extends State<ClientMainScreen> {
   int _selectedIndex = 0;
+  int? tabIndex;
 
-  static final List<Widget> _widgetOptions = <Widget>[
-    const ClientHomeScreen(),
-    const RequestLogsScreen(),
-    const NotificationScreen(isClient: true),
-    const ClientProfileScreen(),
-  ];
+  List<Widget> _widgetOptions = <Widget>[];
 
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
     });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    try {
+      tabIndex = Get.arguments["tabIndex"];
+    } catch (e) {
+      log(e.toString());
+    }
+    _widgetOptions = [
+      ClientHomeScreen(tabIndex: tabIndex),
+      const RequestLogsScreen(),
+      const NotificationScreen(isClient: true),
+      const ClientProfileScreen(),
+    ];
   }
 
   @override

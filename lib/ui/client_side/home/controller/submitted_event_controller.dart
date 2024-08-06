@@ -74,7 +74,6 @@ class SubmittedEventsController extends GetxController {
     currentSessionIndex.value = index;
   }
 
-
   var isSearchEnable = false.obs;
 
   var resourcesList = <ResourcesModel>[].obs;
@@ -90,7 +89,6 @@ class SubmittedEventsController extends GetxController {
   var index = 0.obs;
 
   var contentInnerList = <ContentModel>[].obs;
-
 
   var resourcesModel = ResourcesModel().obs;
 
@@ -141,13 +139,15 @@ class SubmittedEventsController extends GetxController {
   }
 
   hitGetScheduleDeleteApi({contentId}) async {
-    var map = {
-      "eventId": eventId.value,
-      "Id": contentId
-    };
-    await DioClient().patch("${ApiUrls.deleteScheduleFile}?eventId=${eventId.value}&Id=$contentId",map,).then((value) {
-     Get.back();
-     hitGetScheduleApi();
+    var map = {"eventId": eventId.value, "Id": contentId};
+    await DioClient()
+        .patch(
+      "${ApiUrls.deleteScheduleFile}?eventId=${eventId.value}&Id=$contentId",
+      map,
+    )
+        .then((value) {
+      Get.back();
+      hitGetScheduleApi();
     });
   }
 
@@ -185,16 +185,17 @@ class SubmittedEventsController extends GetxController {
   }
 
   hitContentDeleteApi({contentId}) async {
-    var map = {
-      "eventId": eventId.value,
-      "Id": contentId
-    };
-    await DioClient().patch("${ApiUrls.deleteContentFile}?eventId=${eventId.value}&Id=$contentId",map,).then((value) {
+    var map = {"eventId": eventId.value, "Id": contentId};
+    await DioClient()
+        .patch(
+      "${ApiUrls.deleteContentFile}?eventId=${eventId.value}&Id=$contentId",
+      map,
+    )
+        .then((value) {
       Get.back();
       hitGetContentApi();
     });
   }
-
 
   Future<void> downloadFile(String url, String filename) async {
     try {
@@ -278,7 +279,7 @@ class SubmittedEventsController extends GetxController {
               Center(
                 child: CustomText(
                   text:
-                  "Please confirm to download the file ${contentModel.fileName ?? ""}.",
+                      "Please confirm to download the file ${contentModel.fileName ?? ""}.",
                   textColor: whiteColor,
                   textAlign: TextAlign.center,
                   textSize: 12,
@@ -297,7 +298,7 @@ class SubmittedEventsController extends GetxController {
                             downloadAndSaveFile(
                               contentModel.url ?? "",
                               contentModel.fileName ?? "",
-                                  (progress) {
+                              (progress) {
                                 if (progress == 100) {
                                   Get.back();
                                   CustomWidgets.successSnackBar(
@@ -378,18 +379,18 @@ class SubmittedEventsController extends GetxController {
 
   Future hitGetSessionsApi({hideLoader = false}) async {
     await DioClient()
-        .get(
-        "${ApiUrls.getSessionsOfSpecificEvent}/${eventId.value}")
+        .get("${ApiUrls.getSessionsOfSpecificEvent}/${eventId.value}")
         .then((value) {
       if (value != null) {
         var response = ListResponse<SessionInfoModel>.fromJson(
           value.data,
-              (json) => SessionInfoModel.fromJson(json),
+          (json) => SessionInfoModel.fromJson(json),
         );
         if (response.success ?? false) {
           sessionId.value = response.data?.first.sId ?? "";
           sessionsList.value = response.data ?? [];
-          hitGetSpecificEventApi2(hideLoader: true, sessionList: sessionId.value);
+          hitGetSpecificEventApi2(
+              hideLoader: true, sessionList: sessionId.value);
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -431,7 +432,8 @@ class SubmittedEventsController extends GetxController {
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
     await DioClient()
-        .get("${ApiUrls.getNewEventsForClients}/${userModel.id}?eventName=$search")
+        .get(
+            "${ApiUrls.getNewEventsForClients}/${userModel.id}?eventName=$search")
         .then((value) {
       Get.back();
       if (value != null) {
@@ -456,12 +458,14 @@ class SubmittedEventsController extends GetxController {
 
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
-    await DioClient().get("${ApiUrls.getAllEventsEstimate}?eventName=$search").then((value) {
+    await DioClient()
+        .get("${ApiUrls.getAllEventsEstimate}?eventName=$search")
+        .then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<EventEstimateModel>.fromJson(
           value.data,
-              (json) => EventEstimateModel.fromJson(json),
+          (json) => EventEstimateModel.fromJson(json),
         );
         if (response.success ?? false) {
           EventEstimateModel model = response.data ?? EventEstimateModel();
@@ -481,13 +485,14 @@ class SubmittedEventsController extends GetxController {
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
     await DioClient()
-        .get("${ApiUrls.getApprovedEventsOfSpecificClient}/${userModel.id}?eventName=$search")
+        .get(
+            "${ApiUrls.getApprovedEventsOfSpecificClient}/${userModel.id}?eventName=$search")
         .then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<EventEstimateModel>.fromJson(
           value.data,
-              (json) => EventEstimateModel.fromJson(json),
+          (json) => EventEstimateModel.fromJson(json),
         );
         if (response.success ?? false) {
           EventEstimateModel model = response.data ?? EventEstimateModel();
@@ -501,7 +506,6 @@ class SubmittedEventsController extends GetxController {
 
   hitGetNewRequestDetailApi() async {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-
       isLoading.value = true;
     });
 
@@ -514,11 +518,11 @@ class SubmittedEventsController extends GetxController {
       if (value != null) {
         var response = SingleResponse<NewRequestDetailModel>.fromJson(
           value.data,
-              (json) => NewRequestDetailModel.fromJson(json),
+          (json) => NewRequestDetailModel.fromJson(json),
         );
         if (response.success ?? false) {
-          newRequestDetailModel.value = response.data ?? NewRequestDetailModel();
-
+          newRequestDetailModel.value =
+              response.data ?? NewRequestDetailModel();
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -528,7 +532,6 @@ class SubmittedEventsController extends GetxController {
 
   hitGetActionRequiredDetailApi(eventIds) async {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-
       isLoading.value = true;
     });
 
@@ -541,11 +544,11 @@ class SubmittedEventsController extends GetxController {
       if (value != null) {
         var response = SingleResponse<NewRequestDetailModel>.fromJson(
           value.data,
-              (json) => NewRequestDetailModel.fromJson(json),
+          (json) => NewRequestDetailModel.fromJson(json),
         );
         if (response.success ?? false) {
-          newRequestDetailModel.value = response.data ?? NewRequestDetailModel();
-
+          newRequestDetailModel.value =
+              response.data ?? NewRequestDetailModel();
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -554,13 +557,16 @@ class SubmittedEventsController extends GetxController {
   }
 
   hitGetNewRequestEstimateCommentApi() async {
-    await DioClient().get("${ApiUrls.getEstimateComments}/${eventId.value}").then((value) {
+    await DioClient()
+        .get("${ApiUrls.getEstimateComments}/${eventId.value}")
+        .then((value) {
       if (value != null) {
         var response = SingleResponse<EstimateComment>.fromJson(
           value.data,
-              (json) => EstimateComment.fromJson(json),
+          (json) => EstimateComment.fromJson(json),
         );
-        newRequestEstimateCommentModel.value = response.data?.estimateChat ?? [];
+        newRequestEstimateCommentModel.value =
+            response.data?.estimateChat ?? [];
       }
     });
   }
@@ -574,7 +580,7 @@ class SubmittedEventsController extends GetxController {
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
     var formData = {
-      "estimateChat":[
+      "estimateChat": [
         {
           "comment": commentTextController.value.text,
           "name": userModel.firstName,
@@ -590,7 +596,7 @@ class SubmittedEventsController extends GetxController {
       if (value != null) {
         var response = SingleResponse<UserModel>.fromJson(
           value.data,
-              (json) => UserModel.fromJson(json),
+          (json) => UserModel.fromJson(json),
         );
         if (response.success ?? false) {
           commentTextController.value.clear();
@@ -602,27 +608,26 @@ class SubmittedEventsController extends GetxController {
     });
   }
 
-
   hitGetEventDetailApi() async {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-
       isLoading.value = true;
     });
 
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
     await DioClient()
-        .get("${ApiUrls.getEventInformation}/${int.parse(eventId.value.toString())}")
+        .get(
+            "${ApiUrls.getEventInformation}/${int.parse(eventId.value.toString())}")
         .then((value) {
       isLoading.value = false;
       if (value != null) {
         var response = SingleResponse<NewRequestDetailModel>.fromJson(
           value.data,
-              (json) => NewRequestDetailModel.fromJson(json),
+          (json) => NewRequestDetailModel.fromJson(json),
         );
         if (response.success ?? false) {
-          newRequestDetailModel.value = response.data ?? NewRequestDetailModel();
-
+          newRequestDetailModel.value =
+              response.data ?? NewRequestDetailModel();
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -631,7 +636,9 @@ class SubmittedEventsController extends GetxController {
   }
 
   hitGetEventLogsApi() async {
-    await DioClient().get("${ApiUrls.getTenLogsOfSpecificUser}?eventId=${eventId.value}").then((value) {
+    await DioClient()
+        .get("${ApiUrls.getTenLogsOfSpecificUser}?eventId=${eventId.value}")
+        .then((value) {
       if (value != null) {
         var response = ListResponse<EventLogsModel>.fromJson(
             value.data, (json) => EventLogsModel.fromJson(json));
@@ -641,7 +648,9 @@ class SubmittedEventsController extends GetxController {
   }
 
   hitGetActionRequiredEventLogsApi() async {
-    await DioClient().get("${ApiUrls.getLogsOfSpecificEvent}/${eventId.value}").then((value) {
+    await DioClient()
+        .get("${ApiUrls.getLogsOfSpecificEvent}/${eventId.value}")
+        .then((value) {
       if (value != null) {
         var response = SingleResponse<EventLogsData>.fromJson(
             value.data, (json) => EventLogsData.fromJson(json));
@@ -659,7 +668,7 @@ class SubmittedEventsController extends GetxController {
       if (value != null) {
         var response = SingleResponse<EventEstimateModel>.fromJson(
           value.data,
-              (json) => EventEstimateModel.fromJson(json),
+          (json) => EventEstimateModel.fromJson(json),
         );
         if (response.success ?? false) {
           allEventsOfClient.value = response.data?.events ?? [];
@@ -674,18 +683,18 @@ class SubmittedEventsController extends GetxController {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       CustomWidgets.showLoader();
     });
-    await DioClient().get("${ApiUrls.getLatestLogsOfEvent}/$eventValue").then((value) {
+    await DioClient()
+        .get("${ApiUrls.getLatestLogsOfEvent}/$eventValue")
+        .then((value) {
       Get.back();
       if (value != null) {
         var response = ListResponse<EventLogsModel>.fromJson(
             value.data, (json) => EventLogsModel.fromJson(json));
         if (response.success ?? false) {
           requestLogsList.value = response.data ?? [];
-
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
-
       }
     });
   }
@@ -705,7 +714,7 @@ class SubmittedEventsController extends GetxController {
       if (value != null) {
         var response = SingleResponse<SpecificPosition>.fromJson(
           value.data,
-              (json) => SpecificPosition.fromJson(json),
+          (json) => SpecificPosition.fromJson(json),
         );
         if (response.success ?? false) {
           eventName.value = response.data?.eventName ?? "";
@@ -716,7 +725,6 @@ class SubmittedEventsController extends GetxController {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
       }
-
     });
   }
 
@@ -726,7 +734,8 @@ class SubmittedEventsController extends GetxController {
     }
     UserModel userModel = Get.find<Storage>().restoreUserData();
     await DioClient()
-        .get("${ApiUrls.getSpecificSessionPositions}/${sessionList ?? sessionId.value}")
+        .get(
+            "${ApiUrls.getSpecificSessionPositions}/${sessionList ?? sessionId.value}")
         .then((value) {
       if (!hideLoader) {
         Get.back();
@@ -734,7 +743,7 @@ class SubmittedEventsController extends GetxController {
       if (value != null) {
         var response = SingleResponse<SpecificPosition>.fromJson(
           value.data,
-              (json) => SpecificPosition.fromJson(json),
+          (json) => SpecificPosition.fromJson(json),
         );
         if (response.success ?? false) {
           specificPosition.value = response.data?.positionData ?? [];
@@ -742,7 +751,6 @@ class SubmittedEventsController extends GetxController {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
       }
-
     });
   }
 
@@ -754,7 +762,7 @@ class SubmittedEventsController extends GetxController {
     ).then((value) async {
       Get.back();
       if (value != null && value.statusCode == 200) {
-        Get.offAllNamed(Routes.clientMainScreen);
+        Get.offAllNamed(Routes.clientMainScreen, arguments: {"tabIndex": 2});
       }
     });
   }
