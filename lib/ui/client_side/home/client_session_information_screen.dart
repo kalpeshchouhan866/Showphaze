@@ -634,7 +634,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                                   text: model.actualStart !=
                                                           null
                                                       ? CustomWidgets
-                                                          .formattedStringDateTimeWithFormatIOS(
+                                                          .formattedStringDateTimeWithFormatIOSNotification(
                                                               model.actualStart ??
                                                                   "",
                                                               "hh:mm a")
@@ -658,7 +658,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                                 CustomText(
                                                   text: model.actualEnd != null
                                                       ? CustomWidgets
-                                                          .formattedStringDateTimeWithFormatIOS(
+                                                          .formattedStringDateTimeWithFormatIOSNotification(
                                                               model.actualEnd ??
                                                                   "",
                                                               "hh:mm a")
@@ -677,66 +677,63 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                         height: 3.h,
                                       ),
                                       Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
                                         children: [
-                                          Expanded(
-                                            child: Row(
-                                              children: [
-                                                CustomText(
-                                                  text: "OT: ",
-                                                  textColor: pinkColor,
-                                                  textSize: 11,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                                CustomText(
-                                                  text: model.oT ?? "N/A",
-                                                  textColor: whiteColor,
-                                                  textSize: 11,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ],
-                                            ),
+                                          Row(
+                                            children: [
+                                              CustomText(
+                                                text: "OT: ",
+                                                textColor: pinkColor,
+                                                textSize: 11,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                              CustomText(
+                                                text:
+                                                    "${model.oT ?? "N/A"} Hours",
+                                                textColor: whiteColor,
+                                                textSize: 11,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                            ],
                                           ),
-                                          Expanded(
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.end,
-                                              children: [
-                                                CustomText(
-                                                  text: "DT: ",
-                                                  textColor: pinkColor,
-                                                  textSize: 11,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                                CustomText(
-                                                  text: model.dT ?? "N/A",
-                                                  textColor: whiteColor,
-                                                  textSize: 11,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ],
-                                            ),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.end,
+                                            children: [
+                                              CustomText(
+                                                text: "DT: ",
+                                                textColor: pinkColor,
+                                                textSize: 11,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                              CustomText(
+                                                text:
+                                                    "${model.dT ?? "N/A"} Hours",
+                                                textColor: whiteColor,
+                                                textSize: 11,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                            ],
                                           ),
-                                          Expanded(
-                                            flex: 2,
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.end,
-                                              children: [
-                                                CustomText(
-                                                  text: "Meal Penalty: ",
-                                                  textColor: pinkColor,
-                                                  textSize: 11,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                                CustomText(
-                                                  text: model.mealPenalty ??
-                                                      "N/A",
-                                                  textColor: whiteColor,
-                                                  textSize: 11,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ],
-                                            ),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.end,
+                                            children: [
+                                              CustomText(
+                                                text: "Meal Penalty: ",
+                                                textColor: pinkColor,
+                                                textSize: 11,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                              CustomText(
+                                                text:
+                                                    model.mealPenalty ?? "N/A",
+                                                textColor: whiteColor,
+                                                textSize: 11,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                            ],
                                           ),
                                         ],
                                       ),
@@ -757,7 +754,12 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                                 ),
                                                 CustomText(
                                                   text:
-                                                      model.firstBreak ?? "N/A",
+                                                      // HH:mm a
+                                                      CustomWidgets
+                                                          .formattedStringDateTimeWithFormatIOSNotification(
+                                                              model.firstBreak ??
+                                                                  "",
+                                                              "hh:mm a"),
                                                   textColor: whiteColor,
                                                   textSize: 11,
                                                   fontWeight: FontWeight.w400,
@@ -776,8 +778,12 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                                 ),
                                                 CustomText(
                                                   text:
-                                                      model.afterFirstBreakIn ??
-                                                          "N/A",
+                                                      // HH:mm a
+                                                      CustomWidgets
+                                                          .formattedStringDateTimeWithFormatIOSNotification(
+                                                              model.afterFirstBreakIn ??
+                                                                  "",
+                                                              "hh:mm a"),
                                                   textColor: whiteColor,
                                                   textSize: 11,
                                                   fontWeight: FontWeight.w400,
@@ -803,8 +809,12 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                                   fontWeight: FontWeight.w400,
                                                 ),
                                                 CustomText(
-                                                  text: model.secondBreak ??
-                                                      "N/A",
+                                                  text: // HH:mm a
+                                                      CustomWidgets
+                                                          .formattedStringDateTimeWithFormatIOSNotification(
+                                                              model.secondBreak ??
+                                                                  "",
+                                                              "hh:mm a"),
                                                   textColor: whiteColor,
                                                   textSize: 11,
                                                   fontWeight: FontWeight.w400,
@@ -822,9 +832,12 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                                                   fontWeight: FontWeight.w400,
                                                 ),
                                                 CustomText(
-                                                  text: model
-                                                          .afterSecondBreakIn ??
-                                                      "N/A",
+                                                  text: // HH:mm a
+                                                      CustomWidgets
+                                                          .formattedStringDateTimeWithFormatIOSNotification(
+                                                              model.afterSecondBreakIn ??
+                                                                  "",
+                                                              "hh:mm a"),
                                                   textColor: whiteColor,
                                                   textSize: 11,
                                                   fontWeight: FontWeight.w400,
