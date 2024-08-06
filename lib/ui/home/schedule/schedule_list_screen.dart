@@ -323,31 +323,42 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
                                             width: 1.5),
                                         borderRadius: BorderRadius.circular(5)),
                                     child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Expanded(
-                                            child: CustomText(
-                                          text:
-                                              "${eventData.eventName ?? ""}\n${eventData.startTime != null ? CustomWidgets.formattedStringDateTimeWithFormatIOS(eventData.startTime ?? "", "hha") : ""} - ${eventData.endTime != null ? CustomWidgets.formattedStringDateTimeWithFormatIOS(eventData.endTime ?? "", "hha") : ""}",
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w500,
-                                          textSize: 10,
-                                        )),
-                                        Expanded(
-                                            child: CustomText(
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            CustomText(
+                                              text: eventData.eventName ?? "",
+                                              textColor: whiteColor,
+                                              fontWeight: FontWeight.w500,
+                                              textSize: 10,
+                                            ),
+                                            CustomText(
+                                              text:
+                                                  "${eventData.startTime != null ? CustomWidgets.formattedStringDateTimeWithFormatIOSNotification(eventData.startTime ?? "", "hh:mm a") : ""} - ${eventData.endTime != null ? CustomWidgets.formattedStringDateTimeWithFormatIOSNotification(eventData.endTime ?? "", "hh:mm a") : ""}",
+                                              textColor: whiteColor,
+                                              fontWeight: FontWeight.w500,
+                                              textSize: 10,
+                                            ),
+                                          ],
+                                        ),
+                                        CustomText(
                                           text: eventData.positionName ?? "",
                                           textColor: whiteColor,
                                           fontWeight: FontWeight.w500,
                                           textAlign: TextAlign.center,
                                           textSize: 10,
-                                        )),
-                                        Expanded(
-                                            child: CustomText(
+                                        ),
+                                        CustomText(
                                           text: eventData.eventVenue ?? '',
                                           textAlign: TextAlign.end,
                                           textColor: whiteColor,
                                           fontWeight: FontWeight.w300,
                                           textSize: 10,
-                                        )),
+                                        ),
                                       ],
                                     ),
                                   ),
