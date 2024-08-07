@@ -35,6 +35,7 @@ class Routes {
   static const String estimateDetailScreen = "/estimateDetailScreen";
   static const String viewCommentsScreen = "/viewCommentsScreen";
   static const String buildYourEventScreen = "/buildYourEventScreen";
+  static const String buildYourEventScreenLoggedin = "/buildYourEventScreenLoggedin";
   static const String thankYouScreen = "/thankYouScreen";
   static const String adminNotificationScreen = "/adminNotificationScreen";
   static const String adminEventChatScreen = "/adminEventChatScreen";

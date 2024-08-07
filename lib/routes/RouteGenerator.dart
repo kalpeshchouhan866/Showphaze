@@ -21,6 +21,7 @@ import 'package:showphaze/ui/client_side/client_main_screen.dart';
 import 'package:showphaze/ui/client_side/message/admin_chat_screen.dart';
 import 'package:showphaze/ui/client_side/message/event_chat_screen.dart';
 import 'package:showphaze/ui/client_side/profile/client_profile_screen.dart';
+import 'package:showphaze/ui/create_event/build_your_event_screen_loggedin.dart';
 import 'package:showphaze/ui/create_event/map_screen.dart';
 import 'package:showphaze/ui/create_event/thank_you_screen.dart';
 import 'package:showphaze/ui/home/schedule/schedule_list_screen.dart';
@@ -113,7 +114,7 @@ class RouteGenerator {
       case Routes.editProfileScreen:
         widgetScreen = const EditProfileScreen();
         break;
-        case Routes.editProfileScreenClient:
+      case Routes.editProfileScreenClient:
         widgetScreen = const EditProfileScreenClient();
         break;
       case Routes.reportedIssueScreen:
@@ -130,6 +131,9 @@ class RouteGenerator {
         break;
       case Routes.buildYourEventScreen:
         widgetScreen = const BuildYourEventScreen();
+        break;
+      case Routes.buildYourEventScreenLoggedin:
+        widgetScreen = BuildYourEventScreenLoggedin(onBackTap: () {});
         break;
       case Routes.thankYouScreen:
         widgetScreen = const ThankYouScreen();

@@ -50,102 +50,106 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                 ),
                 height: 15.h,
               ),
-              InkWell(
-                onTap: () {
-                  if ((onboardingController.userModel.value.name ?? "")
-                      .isNotEmpty) {
-                    return;
-                  }
-                  Get.toNamed(Routes.loginScreen, arguments: {
-                    "isFromClient": true,
-                    "isFromBuildEvent": true
-                  });
-                },
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            // CustomText(
-                            //   text: "Hi, ",
-                            //   textColor: whiteColor,
-                            //   textSize: 10,
-                            //   fontWeight: FontWeight.w400,
-                            // ),
-                            CustomText(
-                              text: onboardingController.userModel.value.name ??
-                                  "Guest",
-                              textColor: Colors.white,
-                              textSize: 13,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ],
-                        ),
-                        CustomText(
-                          text:
-                              (onboardingController.userModel.value.name ?? "")
-                                      .isNotEmpty
-                                  ? "Welcome back"
-                                  : "Login as client",
-                          underline:
-                              (onboardingController.userModel.value.name ?? "")
-                                  .isEmpty,
-                          textColor:
-                              (onboardingController.userModel.value.name ?? "")
-                                      .isNotEmpty
-                                  ? whiteColor
-                                  : greenColor,
-                          textSize: 12,
-                          fontWeight: FontWeight.w300,
-                        ),
-                      ],
-                    ),
-                    SizedBox(
-                      width: 1.5.w,
-                    ),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(100),
-                      child: InkWell(
-                        onTap: () {
-                          // Get.toNamed(Routes.profileScreen);
-                        },
-                        child: Container(
-                          height: 6.h,
-                          width: 6.h,
-                          decoration: BoxDecoration(
-                              color: whiteColor,
-                              borderRadius: BorderRadius.circular(100)),
-                          child: onboardingController
-                                      .userModel.value.profileImageUrl !=
-                                  null
-                              ? CustomWidgets.cachedNetworkImageCustom(
-                                  imageUrl: onboardingController
-                                          .userModel.value.profileImageUrl ??
-                                      "")
-                              : const Image(
-                                  image: AssetImage(
-                                      'assets/images/ic_user_placeholder.png')),
+              if (!isCreatingEvent)
+                InkWell(
+                  onTap: () {
+                    if ((onboardingController.userModel.value.name ?? "")
+                        .isNotEmpty) {
+                      return;
+                    }
+                    Get.toNamed(Routes.loginScreen, arguments: {
+                      "isFromClient": true,
+                      "isFromBuildEvent": true
+                    });
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              // CustomText(
+                              //   text: "Hi, ",
+                              //   textColor: whiteColor,
+                              //   textSize: 10,
+                              //   fontWeight: FontWeight.w400,
+                              // ),
+                              CustomText(
+                                text:
+                                    onboardingController.userModel.value.name ??
+                                        "Guest",
+                                textColor: Colors.white,
+                                textSize: 13,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ],
+                          ),
+                          CustomText(
+                            text: (onboardingController.userModel.value.name ??
+                                        "")
+                                    .isNotEmpty
+                                ? "Welcome back"
+                                : "Login as client",
+                            underline:
+                                (onboardingController.userModel.value.name ??
+                                        "")
+                                    .isEmpty,
+                            textColor:
+                                (onboardingController.userModel.value.name ??
+                                            "")
+                                        .isNotEmpty
+                                    ? whiteColor
+                                    : greenColor,
+                            textSize: 12,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ],
+                      ),
+                      SizedBox(
+                        width: 1.5.w,
+                      ),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(100),
+                        child: InkWell(
+                          onTap: () {
+                            // Get.toNamed(Routes.profileScreen);
+                          },
+                          child: Container(
+                            height: 6.h,
+                            width: 6.h,
+                            decoration: BoxDecoration(
+                                color: whiteColor,
+                                borderRadius: BorderRadius.circular(100)),
+                            child: onboardingController
+                                        .userModel.value.profileImageUrl !=
+                                    null
+                                ? CustomWidgets.cachedNetworkImageCustom(
+                                    imageUrl: onboardingController
+                                            .userModel.value.profileImageUrl ??
+                                        "")
+                                : const Image(
+                                    image: AssetImage(
+                                        'assets/images/ic_user_placeholder.png')),
+                          ),
                         ),
                       ),
-                    ),
-                    // SizedBox(
-                    //   width: 2.w,
-                    // ),
-                    // InkWell(
-                    //     onTap: () {
-                    //       Get.toNamed(Routes.adminNotificationScreen);
-                    //     },
-                    //     child: Image(
-                    //         image: const AssetImage("assets/images/ic_notification.png"),
-                    //         height: 3.5.h)),
-                  ],
+                      // SizedBox(
+                      //   width: 2.w,
+                      // ),
+                      // InkWell(
+                      //     onTap: () {
+                      //       Get.toNamed(Routes.adminNotificationScreen);
+                      //     },
+                      //     child: Image(
+                      //         image: const AssetImage("assets/images/ic_notification.png"),
+                      //         height: 3.5.h)),
+                    ],
+                  ),
                 ),
-              ),
               SizedBox(
                 height: 3.h,
               ),
@@ -222,7 +226,7 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                         },
                         color: whiteColor,
                         title: isCreatingEvent ? 'All Event' : 'Back Home',
-                        textColor:  pinkColor,
+                        textColor: pinkColor,
                       ),
                     ),
                     SizedBox(
@@ -232,7 +236,13 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                       child: InkWell(
                         onTap: () {
                           Get.back();
-                          Get.toNamed(Routes.buildYourEventScreen);
+                          if (!isCreatingEvent) {
+                            Get.toNamed(Routes.buildYourEventScreen);
+                          } else {
+                            Get.find<Storage>().clearCreateEventInfo();
+                            Get.offAllNamed(Routes.clientMainScreen,
+                                arguments: {"isFromBuildEvent": true});
+                          }
                         },
                         child: SizedBox(
                           height: 5.5.h,
@@ -248,7 +258,9 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                               Positioned.fill(
                                 child: Center(
                                   child: CustomText(
-                                    text: isCreatingEvent ? 'Build New Event' :"Create New Event",
+                                    text: isCreatingEvent
+                                        ? 'Build New Event'
+                                        : "Create New Event",
                                     textColor: whiteColor,
                                     textSize: 12,
                                     fontWeight: FontWeight.w400,
