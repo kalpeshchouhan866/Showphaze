@@ -3013,13 +3013,19 @@ class _BuildYourEventScreenLoggedinState
 
   Future<void> _selectDatePosition(BuildContext context, bool fromDate) async {
     DateTime now = DateTime.now();
-    DateTime initialDate = now.isBefore(selectedDate) ? selectedDate : now;
+    // session start date
+    DateTime sessionstart = DateTime.parse(
+        buildYourEventController.sessionInfoModel.value.sessionStart ?? "");
+    // session end date
+    DateTime sessionend = DateTime.parse(
+        buildYourEventController.sessionInfoModel.value.sessionEnd ?? "");
+    DateTime initialDate = now.isBefore(sessionstart) ? sessionstart : now;
 
     final DateTime? picked = await showDatePicker(
       context: context,
       initialDate: initialDate,
-      firstDate: selectedDate,
-      lastDate: endDate,
+      firstDate: sessionstart,
+      lastDate: sessionend,
     );
 
     if (picked != null) {
