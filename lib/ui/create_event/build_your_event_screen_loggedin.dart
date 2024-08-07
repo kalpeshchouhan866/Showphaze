@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -135,7 +137,7 @@ class _BuildYourEventScreenLoggedinState
     sessionContactPhoneController.text = sessionInfo?.mobile ?? "";
     sessionCheckInLocation.text = sessionInfo?.sessionLocation ?? "";
 
-    positionStartDateController.text = CustomWidgets.formattedStringDated(
+    positionStartDateController.text = CustomWidgets.formattedStringDateYy(
         positionInfo?.positionData?.first.startDate ?? "");
     timeInController.text = CustomWidgets.formattedStringTime(
         positionInfo?.positionData?.first.timeIn ?? "");
@@ -213,6 +215,14 @@ class _BuildYourEventScreenLoggedinState
         positionInfo?.positionData?.first.positionName != null &&
         positionInfo?.positionData?.first.startDate != null;
     print('Is Session Info Filled: $isFilled');
+    return isFilled;
+  }
+
+  bool _isAllSessionHasPosition() {
+    // Retrieve session info from storage
+    bool isFilled = buildYourEventController.sessionsList
+        .every((element) => (element.positionsCount ?? 0) > 0);
+    log('Is All Session Has Position: $isFilled');
     return isFilled;
   }
 
@@ -1151,7 +1161,9 @@ class _BuildYourEventScreenLoggedinState
   Future<void> _selectDateSession(BuildContext context, bool fromDate) async {
     final DateTime? picked = await showDatePicker(
         context: context,
-        initialDate: DateTime.now(),
+        initialDate: selectedDate.isBefore(DateTime.now())
+            ? DateTime.now()
+            : selectedDate,
         firstDate: selectedDate,
         lastDate: endDate);
     if (picked != null) {
@@ -4435,6 +4447,13 @@ class _BuildYourEventScreenLoggedinState
                                 CustomWidgets.errorSnackBar(
                                     content:
                                         "Please create one session and one position.");
+                                return;
+                              }
+                              // check if all session has position
+                              if (_isAllSessionHasPosition() == false) {
+                                CustomWidgets.errorSnackBar(
+                                    content:
+                                        "Please add position in all session.");
                                 return;
                               }
                               hitSubmitEventApi();
