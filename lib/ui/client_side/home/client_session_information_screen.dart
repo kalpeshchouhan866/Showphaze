@@ -1635,7 +1635,8 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
 
   /// Edit position
   void _showUpdatePositionDialog(PositionData model, int index) {
-    positionStartDateEditController.text = model.startDate ?? "";
+    positionStartDateEditController.text =
+        CustomWidgets.formattedStringDateYy(model.startDate ?? "");
     timeInEditController.text =
         CustomWidgets.formattedStringTime(model.timeIn ?? "");
     timeEndEditController.text =

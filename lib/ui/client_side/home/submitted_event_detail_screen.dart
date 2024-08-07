@@ -34,7 +34,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/widgets.dart';
 import 'package:dio/dio.dart' as Dio;
 
-
 class SubmittedEventDetailScreen extends StatefulWidget {
   const SubmittedEventDetailScreen({super.key});
 
@@ -61,7 +60,6 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
   final sessionPointOfContactEditController = TextEditingController();
   final sessionContactPhoneEditController = TextEditingController();
   final sessionCheckInLocationEditController = TextEditingController();
-
 
   @override
   void initState() {
@@ -203,9 +201,9 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                 textSize: 11,
                                               ),
                                               CustomText(
-                                                text: model.eventData
-                                                        ?.location ??
-                                                    "",
+                                                text:
+                                                    model.eventData?.location ??
+                                                        "",
                                                 textColor: whiteColor,
                                                 textSize: 12,
                                               ),
@@ -230,7 +228,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                         text: CustomWidgets
                                                             .formattedStringDateTimeWithFormatIOS(
                                                           model.eventData
-                                                              ?.eventStart ??
+                                                                  ?.eventStart ??
                                                               "",
                                                           "MM/dd/yyyy",
                                                         ),
@@ -253,13 +251,12 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                         text: CustomWidgets
                                                             .formattedStringDateTimeWithFormatIOS(
                                                           model.eventData
-                                                              ?.eventEnd ??
+                                                                  ?.eventEnd ??
                                                               "",
                                                           "MM/dd/yyyy",
                                                         ),
                                                         textColor: whiteColor,
                                                         textSize: 12,
-
                                                       ),
                                                       // Row(
                                                       //   children: [
@@ -984,54 +981,72 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                         SizedBox(
                                           height: 2.h,
                                         ),
-                                        submittedEventsController.sessionsList.isNotEmpty  ? Row(
-                                          children: [
-                                            CustomText(
-                                              text: "Sessions",
-                                              textColor: whiteColor,
-                                              textSize: 15,
-                                            ),
-                                           const Spacer(),
-                                            InkWell(
-                                              onTap: () {
-                                                _showAddSessionDialog(model.eventData?.eventStart, model.eventData?.eventEnd);
-                                              },
-                                              child: Container(
-                                                height: 5.h,
-                                                width: 5.h,
-                                                margin: const EdgeInsets.only(
-                                                    bottom: 5),
-                                                decoration: BoxDecoration(
-                                                  gradient:
-                                                      const LinearGradient(
-                                                          colors: [
-                                                            Color(0xFFFF00FF),
-                                                            Color(0xFF8F00FF),
-                                                          ],
-                                                          begin:
-                                                              FractionalOffset(
-                                                                  0.0, 0.0),
-                                                          end: FractionalOffset(
-                                                              1.0, 0.0),
-                                                          stops: [0.0, 1.0],
-                                                          tileMode:
-                                                              TileMode.clamp),
-                                                  borderRadius:
-                                                      BorderRadius.circular(5),
-                                                  border: Border.all(
-                                                      color: whiteColor),
-                                                ),
-                                                child: const Center(
-                                                  child: Icon(
-                                                    Icons.add,
-                                                    color: whiteColor,
-                                                    size: 25,
+                                        submittedEventsController
+                                                .sessionsList.isNotEmpty
+                                            ? Row(
+                                                children: [
+                                                  CustomText(
+                                                    text: "Sessions",
+                                                    textColor: whiteColor,
+                                                    textSize: 15,
                                                   ),
-                                                ),
-                                              ),
-                                            )
-                                          ],
-                                        ) : const SizedBox.shrink(),
+                                                  const Spacer(),
+                                                  InkWell(
+                                                    onTap: () {
+                                                      _showAddSessionDialog(
+                                                          model.eventData
+                                                              ?.eventStart,
+                                                          model.eventData
+                                                              ?.eventEnd);
+                                                    },
+                                                    child: Container(
+                                                      height: 5.h,
+                                                      width: 5.h,
+                                                      margin:
+                                                          const EdgeInsets.only(
+                                                              bottom: 5),
+                                                      decoration: BoxDecoration(
+                                                        gradient:
+                                                            const LinearGradient(
+                                                                colors: [
+                                                                  Color(
+                                                                      0xFFFF00FF),
+                                                                  Color(
+                                                                      0xFF8F00FF),
+                                                                ],
+                                                                begin:
+                                                                    FractionalOffset(
+                                                                        0.0,
+                                                                        0.0),
+                                                                end:
+                                                                    FractionalOffset(
+                                                                        1.0,
+                                                                        0.0),
+                                                                stops: [
+                                                                  0.0,
+                                                                  1.0
+                                                                ],
+                                                                tileMode:
+                                                                    TileMode
+                                                                        .clamp),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(5),
+                                                        border: Border.all(
+                                                            color: whiteColor),
+                                                      ),
+                                                      child: const Center(
+                                                        child: Icon(
+                                                          Icons.add,
+                                                          color: whiteColor,
+                                                          size: 25,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  )
+                                                ],
+                                              )
+                                            : const SizedBox.shrink(),
                                         SizedBox(
                                           height: 1.h,
                                         ),
@@ -1039,129 +1054,152 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                             shrinkWrap: true,
                                             physics:
                                                 const NeverScrollableScrollPhysics(),
-                                            itemCount: submittedEventsController.sessionsList.length,
+                                            itemCount: submittedEventsController
+                                                .sessionsList.length,
                                             itemBuilder: (context, index) {
-                                              SessionInfoModel? sessionModel = submittedEventsController.sessionsList[index];
+                                              SessionInfoModel? sessionModel =
+                                                  submittedEventsController
+                                                      .sessionsList[index];
                                               return InkWell(
                                                 onTap: () {
                                                   submittedEventsController
-                                                      .sessionId.value = sessionModel.sId ?? "";
+                                                          .sessionId.value =
+                                                      sessionModel.sId ?? "";
                                                   Get.toNamed(
-                                                    Routes.clientSessionInfoScreen,
+                                                    Routes
+                                                        .clientSessionInfoScreen,
                                                     arguments: {
-                                                      'startDate': sessionModel.sessionStart,
-                                                      'endDate': sessionModel.sessionEnd,
-                                                      "number" : 2
+                                                      'startDate': sessionModel
+                                                          .sessionStart,
+                                                      'endDate': sessionModel
+                                                          .sessionEnd,
+                                                      "number": 2
                                                     }, // Sending DateTime range
                                                   );
                                                 },
                                                 child: /*Obx(() {*/
-                                                  //bool isSelected = submittedEventsController.currentSessionIndex.value == index;
-                                                  /*return*/ Container(
-                                                    width: double.infinity,
-                                                    padding: const EdgeInsets.all(15),
-                                                    margin: const EdgeInsets.only(
-                                                        bottom: 15),
-                                                    decoration: BoxDecoration(
-                                                        color: /*isSelected ? pinkColor :*/ Colors.transparent,
-                                                        border: Border.all(
+                                                    //bool isSelected = submittedEventsController.currentSessionIndex.value == index;
+                                                    /*return*/ Container(
+                                                  width: double.infinity,
+                                                  padding:
+                                                      const EdgeInsets.all(15),
+                                                  margin: const EdgeInsets.only(
+                                                      bottom: 15),
+                                                  decoration: BoxDecoration(
+                                                      color: /*isSelected ? pinkColor :*/
+                                                          Colors.transparent,
+                                                      border: Border.all(
                                                           color: pinkColor),
-                                                        borderRadius:
-                                                        BorderRadius.circular(
-                                                            5)),
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                      CrossAxisAlignment
-                                                          .start,
-                                                      children: [
-                                                        Row(
-                                                          children: [
-                                                            SizedBox(
-                                                              width: 40.w,
-                                                              child: CustomText(
-                                                                text: sessionModel
-                                                                    .sessionName ??
-                                                                    "",
-                                                                textColor:
-                                                                whiteColor,
-                                                                overflow: TextOverflow.ellipsis,
-                                                                textSize: 13,
-                                                              ),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              5)),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Row(
+                                                        children: [
+                                                          SizedBox(
+                                                            width: 40.w,
+                                                            child: CustomText(
+                                                              text: sessionModel
+                                                                      .sessionName ??
+                                                                  "",
+                                                              textColor:
+                                                                  whiteColor,
+                                                              overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
+                                                              textSize: 13,
                                                             ),
-                                                            Image(
+                                                          ),
+                                                          Image(
+                                                            image: const AssetImage(
+                                                                "assets/images/ic_star.png"),
+                                                            height: 2.h,
+                                                          ),
+                                                          SizedBox(
+                                                            width: 2.w,
+                                                          ),
+                                                          CustomText(
+                                                            text:
+                                                                "${sessionModel.positionsCount} Positions",
+                                                            textColor: /*isSelected ? whiteColor :*/
+                                                                pinkColor,
+                                                            fontWeight:
+                                                                FontWeight.w300,
+                                                            textSize: 12,
+                                                          )
+                                                        ],
+                                                      ),
+                                                      SizedBox(
+                                                        height: 1.h,
+                                                      ),
+                                                      CustomText(
+                                                        text:
+                                                            "Start from ${CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                          sessionModel
+                                                                  .sessionStart ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        )} - Ends at ${CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                          sessionModel
+                                                                  .sessionEnd ??
+                                                              "",
+                                                          "MM/dd/yyyy",
+                                                        )}",
+                                                        textColor: whiteColor,
+                                                        fontWeight:
+                                                            FontWeight.w300,
+                                                        textSize: 10,
+                                                      ),
+                                                      SizedBox(
+                                                        height: 1.5.h,
+                                                      ),
+                                                      Row(
+                                                        children: [
+                                                          InkWell(
+                                                            onTap: () {
+                                                              _showEditDialog(
+                                                                  sessionModel,
+                                                                  model
+                                                                      .eventData
+                                                                      ?.eventStart,
+                                                                  model
+                                                                      .eventData
+                                                                      ?.eventEnd);
+                                                            },
+                                                            child: Image(
                                                               image: const AssetImage(
-                                                                  "assets/images/ic_star.png"),
-                                                              height: 2.h,
+                                                                  "assets/images/ic_edit_admin.png"),
+                                                              height: 4.25.h,
                                                             ),
-                                                            SizedBox(
-                                                              width: 2.w,
+                                                          ),
+                                                          SizedBox(
+                                                            width: 4.w,
+                                                          ),
+                                                          InkWell(
+                                                            onTap: () {
+                                                              _showDialog(
+                                                                  sessionModel,
+                                                                  index);
+                                                            },
+                                                            child: Image(
+                                                              image: const AssetImage(
+                                                                  "assets/images/ic_delete_admin.png"),
+                                                              height: 4.2.h,
                                                             ),
-                                                            CustomText(
-                                                              text:
-                                                              "${sessionModel.positionsCount} Positions",
-                                                              textColor: /*isSelected ? whiteColor :*/ pinkColor,
-                                                              fontWeight:
-                                                              FontWeight.w300,
-                                                              textSize: 12,
-                                                            )
-                                                          ],
-                                                        ),
-                                                        SizedBox(
-                                                          height: 1.h,
-                                                        ),
-                                                        CustomText(
-                                                          text:
-                                                          "Start from ${CustomWidgets
-                                                              .formattedStringDateTimeWithFormatIOS(
-                                                            sessionModel.sessionStart ?? "",
-                                                            "MM/dd/yyyy",
-                                                          )} - Ends at ${CustomWidgets
-                                                              .formattedStringDateTimeWithFormatIOS(
-                                                            sessionModel.sessionEnd ?? "",
-                                                            "MM/dd/yyyy",
-                                                          )}",
-                                                          textColor: whiteColor,
-                                                          fontWeight:
-                                                          FontWeight.w300,
-                                                          textSize: 10,
-                                                        ),
-                                                        SizedBox(
-                                                          height: 1.5.h,
-                                                        ),
-                                                        Row(
-                                                          children: [
-                                                            InkWell(
-                                                              onTap: () {
-                                                                _showEditDialog(sessionModel, model.eventData?.eventStart, model.eventData?.eventEnd);
-                                                              },
-                                                              child: Image(
-                                                                image: const AssetImage(
-                                                                    "assets/images/ic_edit_admin.png"),
-                                                                height: 4.25.h,
-                                                              ),
-                                                            ),
-                                                            SizedBox(
-                                                              width: 4.w,
-                                                            ),
-                                                            InkWell(
-                                                              onTap: () {
-                                                                _showDialog(sessionModel, index);
-                                                              },
-                                                              child: Image(
-                                                                image: const AssetImage(
-                                                                    "assets/images/ic_delete_admin.png"),
-                                                                height: 4.2.h,
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ],
-                                                    ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ],
                                                   ),
-                                               /* }),*/
+                                                ),
+                                                /* }),*/
                                               );
                                             }),
-                                       /* submittedEventsController.specificPosition.isNotEmpty ? Row(
+                                        /* submittedEventsController.specificPosition.isNotEmpty ? Row(
                                           children: [
                                             CustomText(
                                               text: "Positions",
@@ -1372,242 +1410,307 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                       ],
                                     ),
                                   ),
-                                      ConstrainedBox(
-                                          constraints: BoxConstraints(
-                                            minHeight:
+                                  ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        minHeight:
                                             MediaQuery.of(context).size.height,
-                                          ),
-                                          child: IntrinsicHeight(
-                                              child: Column(children: [
-                                                Container(
-                                                  height: 5.5.h,
-                                                  decoration: BoxDecoration(
-                                                      border: Border.all(
-                                                          color: pinkColor, width: 2),
-                                                      borderRadius:
-                                                      BorderRadius.circular(5)),
-                                                  child: TabBar(
-                                                      indicatorSize:
-                                                      TabBarIndicatorSize.tab,
-                                                      labelStyle: TextStyle(
-                                                          fontSize:
-                                                          isTab() ? 8.sp : 10.sp,
-                                                          fontWeight: FontWeight.w500,
-                                                          fontFamily: "Kanit"),
-                                                      dividerColor: Colors.transparent,
-                                                      indicator: const BoxDecoration(
-                                                        color: pinkColor,
-                                                      ),
-                                                      labelColor: whiteColor,
-                                                      unselectedLabelColor: whiteColor,
-                                                      controller: tabController1,
-                                                      onTap: (index) {
-                                                        if (index == 0) {
-                                                          submittedEventsController
-                                                              .hitGetScheduleApi();
-                                                        } else {
-                                                          submittedEventsController
-                                                              .hitGetContentApi();
+                                      ),
+                                      child: IntrinsicHeight(
+                                          child: Column(children: [
+                                        Container(
+                                          height: 5.5.h,
+                                          decoration: BoxDecoration(
+                                              border: Border.all(
+                                                  color: pinkColor, width: 2),
+                                              borderRadius:
+                                                  BorderRadius.circular(5)),
+                                          child: TabBar(
+                                              indicatorSize:
+                                                  TabBarIndicatorSize.tab,
+                                              labelStyle: TextStyle(
+                                                  fontSize:
+                                                      isTab() ? 8.sp : 10.sp,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontFamily: "Kanit"),
+                                              dividerColor: Colors.transparent,
+                                              indicator: const BoxDecoration(
+                                                color: pinkColor,
+                                              ),
+                                              labelColor: whiteColor,
+                                              unselectedLabelColor: whiteColor,
+                                              controller: tabController1,
+                                              onTap: (index) {
+                                                if (index == 0) {
+                                                  submittedEventsController
+                                                      .hitGetScheduleApi();
+                                                } else {
+                                                  submittedEventsController
+                                                      .hitGetContentApi();
+                                                }
+                                              },
+                                              tabs: const [
+                                                Tab(
+                                                  text: 'Schedule/Run of Show',
+                                                ),
+                                                Tab(
+                                                  text: 'Content',
+                                                ),
+                                              ]),
+                                        ),
+                                        SizedBox(
+                                          height: 2.h,
+                                        ),
+                                        Expanded(
+                                            child: TabBarView(
+                                          physics:
+                                              const NeverScrollableScrollPhysics(),
+                                          controller: tabController1,
+                                          children: [
+                                            Column(
+                                              children: [
+                                                Expanded(child: commonList()),
+                                                Align(
+                                                  alignment:
+                                                      Alignment.bottomCenter,
+                                                  child: CustomButton(
+                                                    onTap: () async {
+                                                      FilePickerResult? result =
+                                                          await FilePicker
+                                                              .platform
+                                                              .pickFiles(
+                                                        type: FileType.custom,
+                                                        allowMultiple: false,
+                                                        allowedExtensions: [
+                                                          "xlsx",
+                                                          "pdf",
+                                                          "xls",
+                                                          "doc",
+                                                          "docx",
+                                                          "txt",
+                                                          "word",
+                                                          "mp4",
+                                                          "avi",
+                                                          "mov",
+                                                          "mp3",
+                                                          "wav",
+                                                          "aac",
+                                                          "flac"
+                                                        ],
+                                                      );
+
+                                                      if (result != null) {
+                                                        File file = File(result
+                                                                .files
+                                                                .single
+                                                                .path ??
+                                                            "");
+
+                                                        String fileType = file
+                                                            .path
+                                                            .split('.')
+                                                            .last;
+
+                                                        print(fileType);
+
+                                                        if (fileType != "xlsx" &&
+                                                            fileType != "pdf" &&
+                                                            fileType != "xls" &&
+                                                            fileType != "doc" &&
+                                                            fileType !=
+                                                                "docx" &&
+                                                            fileType != "txt" &&
+                                                            fileType !=
+                                                                "word" &&
+                                                            fileType != "mp4" &&
+                                                            fileType != "avi" &&
+                                                            fileType != "mov" &&
+                                                            fileType != "mp3" &&
+                                                            fileType != "wav" &&
+                                                            fileType != "aac" &&
+                                                            fileType !=
+                                                                "flac") {
+                                                          CustomWidgets
+                                                              .errorSnackBar(
+                                                                  content:
+                                                                      "Please upload only excel, word, text, pdf, video, and audio files");
+                                                          return;
                                                         }
-                                                      },
-                                                      tabs: const [
-                                                        Tab(
-                                                          text: 'Schedule/Run of Show',
-                                                        ),
-                                                        Tab(
-                                                          text: 'Content',
-                                                        ),
-                                                      ]),
-                                                ),
-                                                SizedBox(
-                                                  height: 2.h,
-                                                ),
-                                                Expanded(
-                                                    child: TabBarView(
-                                                      physics:
-                                                      const NeverScrollableScrollPhysics(),
-                                                      controller: tabController1,
-                                                      children: [
-                                                        Column(
-                                                          children: [
-                                                            Expanded(child: commonList()),
-                                                            Align(
-                                                              alignment: Alignment.bottomCenter,
-                                                              child: CustomButton(
-                                                                onTap: () async {
-                                                                  FilePickerResult? result = await FilePicker.platform.pickFiles(
-                                                                    type: FileType.custom,
-                                                                    allowMultiple: false,
-                                                                    allowedExtensions: [
-                                                                      "xlsx",
-                                                                      "pdf",
-                                                                      "xls",
-                                                                      "doc",
-                                                                      "docx",
-                                                                      "txt",
-                                                                      "word",
-                                                                      "mp4",
-                                                                      "avi",
-                                                                      "mov",
-                                                                      "mp3",
-                                                                      "wav",
-                                                                      "aac",
-                                                                      "flac"
-                                                                    ],
-                                                                  );
 
-                                                                  if (result != null) {
-                                                                    File file = File(result.files.single.path ?? "");
+                                                        Dio.FormData formData =
+                                                            Dio.FormData
+                                                                .fromMap({
+                                                          "files":
+                                                              Dio.MultipartFile
+                                                                  .fromFileSync(
+                                                            file.path,
+                                                            filename: file.path
+                                                                .split('/')
+                                                                .last,
+                                                          ),
+                                                        });
+                                                        CustomWidgets
+                                                            .showLoader();
+                                                        await DioClient()
+                                                            .patchMultipartApi(
+                                                                "${ApiUrls.uploadScheduleFiles}/${submittedEventsController.eventId.value}",
+                                                                formData)
+                                                            .then((value) {
+                                                          Get.back();
+                                                          if (value != null) {
+                                                            var response =
+                                                                SingleResponse<
+                                                                    ContentModel>.fromJson(
+                                                              value.data,
+                                                              (json) =>
+                                                                  ContentModel
+                                                                      .fromJson(
+                                                                          json),
+                                                            );
+                                                            if (response
+                                                                    .success ??
+                                                                false) {
+                                                              submittedEventsController
+                                                                  .hitGetScheduleApi();
+                                                            } else {
+                                                              CustomWidgets.errorSnackBar(
+                                                                  content: response
+                                                                      .message
+                                                                      .toString());
+                                                            }
+                                                          }
+                                                        });
+                                                      }
+                                                    },
+                                                    color: greenColor,
+                                                    title: 'Upload Document',
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                            Column(
+                                              children: [
+                                                Expanded(child: commonList1()),
+                                                Align(
+                                                  alignment:
+                                                      Alignment.bottomCenter,
+                                                  child: CustomButton(
+                                                    onTap: () async {
+                                                      FilePickerResult? result =
+                                                          await FilePicker
+                                                              .platform
+                                                              .pickFiles(
+                                                        type: FileType.custom,
+                                                        allowMultiple: false,
+                                                        allowedExtensions: [
+                                                          "xlsx",
+                                                          "pdf",
+                                                          "xls",
+                                                          "doc",
+                                                          "docx",
+                                                          "txt",
+                                                          "word",
+                                                          "mp4",
+                                                          "avi",
+                                                          "mov",
+                                                          "mp3",
+                                                          "wav",
+                                                          "aac",
+                                                          "flac"
+                                                        ],
+                                                      );
 
-                                                                    String fileType = file.path.split('.').last;
+                                                      if (result != null) {
+                                                        File file = File(result
+                                                                .files
+                                                                .single
+                                                                .path ??
+                                                            "");
 
-                                                                    print(fileType);
+                                                        String fileType = file
+                                                            .path
+                                                            .split('.')
+                                                            .last;
 
-                                                                    if (fileType != "xlsx" &&
-                                                                        fileType != "pdf" &&
-                                                                        fileType != "xls" &&
-                                                                        fileType != "doc" &&
-                                                                        fileType != "docx" &&
-                                                                        fileType != "txt" &&
-                                                                        fileType != "word" &&
-                                                                        fileType != "mp4" &&
-                                                                        fileType != "avi" &&
-                                                                        fileType != "mov" &&
-                                                                        fileType != "mp3" &&
-                                                                        fileType != "wav" &&
-                                                                        fileType != "aac" &&
-                                                                        fileType != "flac") {
-                                                                      CustomWidgets.errorSnackBar(
-                                                                          content: "Please upload only excel, word, text, pdf, video, and audio files");
-                                                                      return;
-                                                                    }
+                                                        print(fileType);
 
-                                                                    Dio.FormData formData = Dio.FormData.fromMap({
-                                                                      "files": Dio.MultipartFile.fromFileSync(
-                                                                        file.path,
-                                                                        filename: file.path.split('/').last,
-                                                                      ),
-                                                                    });
-                                                                    CustomWidgets.showLoader();
-                                                                    await DioClient()
-                                                                        .patchMultipartApi(
-                                                                        "${ApiUrls.uploadScheduleFiles}/${submittedEventsController.eventId.value}",
-                                                                        formData)
-                                                                        .then((value) {
-                                                                      Get.back();
-                                                                      if (value != null) {
-                                                                        var response = SingleResponse<ContentModel>.fromJson(
-                                                                          value.data,
-                                                                              (json) => ContentModel.fromJson(json),
-                                                                        );
-                                                                        if (response.success ?? false) {
-                                                                          submittedEventsController.hitGetScheduleApi();
-                                                                        } else {
-                                                                          CustomWidgets.errorSnackBar(
-                                                                              content: response.message.toString());
-                                                                        }
-                                                                      }
-                                                                    });
-                                                                  }
-                                                                },
-                                                                color: greenColor,
-                                                                title: 'Upload Document',
-                                                              ),
-                                                            )
-                                                          ],
-                                                        ),
-                                                        Column(
-                                                          children: [
-                                                            Expanded(child: commonList1()),
-                                                            Align(
-                                                              alignment: Alignment.bottomCenter,
-                                                              child: CustomButton(
-                                                                onTap: () async {
-                                                                  FilePickerResult? result = await FilePicker.platform.pickFiles(
-                                                                    type: FileType.custom,
-                                                                    allowMultiple: false,
-                                                                    allowedExtensions: [
-                                                                      "xlsx",
-                                                                      "pdf",
-                                                                      "xls",
-                                                                      "doc",
-                                                                      "docx",
-                                                                      "txt",
-                                                                      "word",
-                                                                      "mp4",
-                                                                      "avi",
-                                                                      "mov",
-                                                                      "mp3",
-                                                                      "wav",
-                                                                      "aac",
-                                                                      "flac"
-                                                                    ],
-                                                                  );
+                                                        if (fileType != "xlsx" &&
+                                                            fileType != "pdf" &&
+                                                            fileType != "xls" &&
+                                                            fileType != "doc" &&
+                                                            fileType !=
+                                                                "docx" &&
+                                                            fileType != "txt" &&
+                                                            fileType !=
+                                                                "word" &&
+                                                            fileType != "mp4" &&
+                                                            fileType != "avi" &&
+                                                            fileType != "mov" &&
+                                                            fileType != "mp3" &&
+                                                            fileType != "wav" &&
+                                                            fileType != "aac" &&
+                                                            fileType !=
+                                                                "flac") {
+                                                          CustomWidgets
+                                                              .errorSnackBar(
+                                                                  content:
+                                                                      "Please upload only excel, word, text, pdf, video, and audio files");
+                                                          return;
+                                                        }
 
-                                                                  if (result != null) {
-                                                                    File file = File(result.files.single.path ?? "");
-
-                                                                    String fileType = file.path.split('.').last;
-
-                                                                    print(fileType);
-
-                                                                    if (fileType != "xlsx" &&
-                                                                        fileType != "pdf" &&
-                                                                        fileType != "xls" &&
-                                                                        fileType != "doc" &&
-                                                                        fileType != "docx" &&
-                                                                        fileType != "txt" &&
-                                                                        fileType != "word" &&
-                                                                        fileType != "mp4" &&
-                                                                        fileType != "avi" &&
-                                                                        fileType != "mov" &&
-                                                                        fileType != "mp3" &&
-                                                                        fileType != "wav" &&
-                                                                        fileType != "aac" &&
-                                                                        fileType != "flac") {
-                                                                      CustomWidgets.errorSnackBar(
-                                                                          content: "Please upload only excel, word, text, pdf, video, and audio files");
-                                                                      return;
-                                                                    }
-
-                                                                    Dio.FormData formData = Dio.FormData.fromMap({
-                                                                      "files": Dio.MultipartFile.fromFileSync(
-                                                                        file.path,
-                                                                        filename: file.path.split('/').last,
-                                                                      ),
-                                                                    });
-                                                                    CustomWidgets.showLoader();
-                                                                    await DioClient()
-                                                                        .patchMultipartApi(
-                                                                        "${ApiUrls.uploadContentFiles}/${submittedEventsController.eventId.value}",
-                                                                        formData)
-                                                                        .then((value) {
-                                                                      Get.back();
-                                                                      if (value != null) {
-                                                                        var response = SingleResponse<ContentModel>.fromJson(
-                                                                          value.data,
-                                                                              (json) => ContentModel.fromJson(json),
-                                                                        );
-                                                                        if (response.success ?? false) {
-                                                                          submittedEventsController.hitGetContentApi();
-                                                                        } else {
-                                                                          CustomWidgets.errorSnackBar(
-                                                                              content: response.message.toString());
-                                                                        }
-                                                                      }
-                                                                    });
-                                                                  }
-                                                                },
-                                                                color: greenColor,
-                                                                title: 'Upload Document',
-                                                              ),
-                                                            )
-                                                          ],
-                                                        )
-                                                      ],
-                                                    )),
-
-                                              ]))),
+                                                        Dio.FormData formData =
+                                                            Dio.FormData
+                                                                .fromMap({
+                                                          "files":
+                                                              Dio.MultipartFile
+                                                                  .fromFileSync(
+                                                            file.path,
+                                                            filename: file.path
+                                                                .split('/')
+                                                                .last,
+                                                          ),
+                                                        });
+                                                        CustomWidgets
+                                                            .showLoader();
+                                                        await DioClient()
+                                                            .patchMultipartApi(
+                                                                "${ApiUrls.uploadContentFiles}/${submittedEventsController.eventId.value}",
+                                                                formData)
+                                                            .then((value) {
+                                                          Get.back();
+                                                          if (value != null) {
+                                                            var response =
+                                                                SingleResponse<
+                                                                    ContentModel>.fromJson(
+                                                              value.data,
+                                                              (json) =>
+                                                                  ContentModel
+                                                                      .fromJson(
+                                                                          json),
+                                                            );
+                                                            if (response
+                                                                    .success ??
+                                                                false) {
+                                                              submittedEventsController
+                                                                  .hitGetContentApi();
+                                                            } else {
+                                                              CustomWidgets.errorSnackBar(
+                                                                  content: response
+                                                                      .message
+                                                                      .toString());
+                                                            }
+                                                          }
+                                                        });
+                                                      }
+                                                    },
+                                                    color: greenColor,
+                                                    title: 'Upload Document',
+                                                  ),
+                                                )
+                                              ],
+                                            )
+                                          ],
+                                        )),
+                                      ]))),
                                   Obx(() {
                                     return (submittedEventsController
                                             .eventLogsList.isEmpty)
@@ -1626,16 +1729,20 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                   submittedEventsController
                                                       .eventLogsList[index];
                                               return Container(
-                                                  padding: const EdgeInsets.symmetric(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
                                                       horizontal: 10,
                                                       vertical: 5),
                                                   margin: const EdgeInsets.only(
                                                       bottom: 10),
                                                   decoration: BoxDecoration(
-                                                      color: index.isEven
-                                                          ? whiteColor
-                                                              .withAlpha(30)
-                                                          : Colors.transparent,
+                                                      color:
+                                                          index
+                                                                  .isEven
+                                                              ? whiteColor
+                                                                  .withAlpha(30)
+                                                              : Colors
+                                                                  .transparent,
                                                       border: Border.all(
                                                           color: whiteColor
                                                               .withAlpha(30),
@@ -1861,7 +1968,8 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                       Get.back();
                       if (value != null) {
                         if (value.statusCode == 200) {
-                          submittedEventsController.sessionsList.removeAt(index);
+                          submittedEventsController.sessionsList
+                              .removeAt(index);
                           submittedEventsController.sessionsList.refresh();
                           submittedEventsController.hitGetSessionsApi(
                             hideLoader: true,
@@ -1882,18 +1990,14 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
   }
 
   void _showEditDialog(SessionInfoModel model, startDate, endDates) {
-    sessionNameEditController.text =
-        model.sessionName ??  "";
+    sessionNameEditController.text = model.sessionName ?? "";
     sessionStartDateEditController.text =
-        model.sessionStart ??  "";
+        CustomWidgets.formattedStringDateYy(model.sessionStart ?? "");
     sessionEndDateEditController.text =
-        model.sessionEnd ??  "";
-    sessionPointOfContactEditController.text =
-        model.sessionContactPoint ?? "";
-    sessionContactPhoneEditController.text =
-        model.mobile ??  "";
-    sessionCheckInLocationEditController.text =
-        model.sessionLocation ??  "";
+        CustomWidgets.formattedStringDateYy(model.sessionEnd ?? "");
+    sessionPointOfContactEditController.text = model.sessionContactPoint ?? "";
+    sessionContactPhoneEditController.text = model.mobile ?? "";
+    sessionCheckInLocationEditController.text = model.sessionLocation ?? "";
     showDialog(
       context: Get.context!,
       builder: (_) => AlertDialog(
@@ -1935,31 +2039,33 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                   children: [
                     Expanded(
                         child: InkWell(
-                          onTap: () {
-                            _selectDateEditSession(context, true, startDate, endDates);
-                          },
-                          child: CustomTextField(
-                              enabled: false,
-                              controller: sessionStartDateEditController,
-                              heading: "Session Start",
-                              hintText: "Select Date",
-                              suffixIcon: "assets/images/ic_calender.png"),
-                        )),
+                      onTap: () {
+                        _selectDateEditSession(
+                            context, true, startDate, endDates);
+                      },
+                      child: CustomTextField(
+                          enabled: false,
+                          controller: sessionStartDateEditController,
+                          heading: "Session Start",
+                          hintText: "Select Date",
+                          suffixIcon: "assets/images/ic_calender.png"),
+                    )),
                     SizedBox(
                       width: 3.w,
                     ),
                     Expanded(
                         child: InkWell(
-                          onTap: () {
-                            _selectDateEditSession(context, false, startDate, endDates);
-                          },
-                          child: CustomTextField(
-                              enabled: false,
-                              controller: sessionEndDateEditController,
-                              heading: "Session End",
-                              hintText: "Select Date",
-                              suffixIcon: "assets/images/ic_calender.png"),
-                        )),
+                      onTap: () {
+                        _selectDateEditSession(
+                            context, false, startDate, endDates);
+                      },
+                      child: CustomTextField(
+                          enabled: false,
+                          controller: sessionEndDateEditController,
+                          heading: "Session End",
+                          hintText: "Select Date",
+                          suffixIcon: "assets/images/ic_calender.png"),
+                    )),
                   ],
                 ),
                 SizedBox(
@@ -2080,12 +2186,11 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
       if (value != null) {
         var response = SingleResponse<SessionInfoModel>.fromJson(
           value.data,
-              (json) => SessionInfoModel.fromJson(json),
+          (json) => SessionInfoModel.fromJson(json),
         );
         if (response.success ?? false) {
           Get.back();
-          submittedEventsController.sessionsList
-              .refresh();
+          submittedEventsController.sessionsList.refresh();
           submittedEventsController.hitGetSessionsApi();
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
@@ -2167,7 +2272,8 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                     Expanded(
                       child: InkWell(
                         onTap: () {
-                          _selectDateSession(context, true, startDate, endDates);
+                          _selectDateSession(
+                              context, true, startDate, endDates);
                         },
                         child: CustomTextField(
                           heading: "Session Start  ",
@@ -2186,7 +2292,8 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                     Expanded(
                       child: InkWell(
                         onTap: () {
-                          _selectDateSession(context, false, startDate, endDates);
+                          _selectDateSession(
+                              context, false, startDate, endDates);
                         },
                         child: CustomTextField(
                           heading: "Session End ",
@@ -2282,12 +2389,11 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
     }
   }
 
-
-
   DateTime selectedDateSession = DateTime.now();
   DateTime selectedDateSessionEnd = DateTime.now();
 
-  Future<void> _selectDateSession(BuildContext context, bool fromDate, startDate, endDates) async {
+  Future<void> _selectDateSession(
+      BuildContext context, bool fromDate, startDate, endDates) async {
     final DateTime? picked = await showDatePicker(
         context: context,
         initialDate: parseDateTime(startDate.toString()),
@@ -2340,9 +2446,9 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
     }
 
     String startDate = DateFormat('yyyy-MM-dd').format(
-        DateFormat('yyyy-MM-dd').parse(sessionStartDateController.text.trim()));
+        DateFormat('MM/dd/yyyy').parse(sessionStartDateController.text.trim()));
     String endDate = DateFormat('yyyy-MM-dd').format(
-        DateFormat('yyyy-MM-dd').parse(sessionEndDateController.text.trim()));
+        DateFormat('MM/dd/yyyy').parse(sessionEndDateController.text.trim()));
 
     var map = {
       "sessionName": sessionNameController.text.trim(),
@@ -2360,7 +2466,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
       if (value != null) {
         var response = SingleResponse<SessionInfoModel>.fromJson(
           value.data,
-              (json) => SessionInfoModel.fromJson(json),
+          (json) => SessionInfoModel.fromJson(json),
         );
         if (response.success ?? false) {
           sessionNameController.text = "";
@@ -2378,164 +2484,177 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
     });
   }
 
-
   commonList() {
     return Obx(() => submittedEventsController.scheduleList.isNotEmpty
         ? ListView.builder(
-      shrinkWrap: true,
-      itemCount: submittedEventsController.scheduleList.length,
-      itemBuilder: (context, index) {
-        ContentModel contentModel =
-        submittedEventsController.scheduleList[index];
-        String fileName = contentModel.fileName ?? "";
+            shrinkWrap: true,
+            itemCount: submittedEventsController.scheduleList.length,
+            itemBuilder: (context, index) {
+              ContentModel contentModel =
+                  submittedEventsController.scheduleList[index];
+              String fileName = contentModel.fileName ?? "";
 
-        return InkWell(
-          onTap: () {
-            submittedEventsController.showDownloadDialog(contentModel);
-          },
-          onLongPress: () => _showDialogDelete(contentModel, index, 1),
-          child: Container(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            margin: const EdgeInsets.only(bottom: 10),
-            decoration: BoxDecoration(
-              color: index.isEven
-                  ? whiteColor.withAlpha(30)
-                  : Colors.transparent,
-              border:
-              Border.all(color: whiteColor.withAlpha(30), width: 1.5),
-              borderRadius: BorderRadius.circular(5),
-            ),
-            child: Row(
-              children: [
-                Image(
-                  image: AssetImage(
-                    fileName.contains(".doc") || fileName.contains(".docx")
-                        ? "assets/images/ic_doc.png"
-                        : fileName.contains(".pdf")
-                        ? "assets/images/ic_pdf.png"
-                        : fileName.contains(".txt")
-                        ? "assets/images/ic_txt.png"
-                        : fileName.contains(".mp4") || fileName.contains(".avi") || fileName.contains(".mov")
-                        ? "assets/images/ic_video.png"
-                        : fileName.contains(".mp3") || fileName.contains(".wav") || fileName.contains(".aac") || fileName.contains(".flac")
-                        ? "assets/images/ic_audio.png"
-                        : "assets/images/ic_excel.png",
+              return InkWell(
+                onTap: () {
+                  submittedEventsController.showDownloadDialog(contentModel);
+                },
+                onLongPress: () => _showDialogDelete(contentModel, index, 1),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                  margin: const EdgeInsets.only(bottom: 10),
+                  decoration: BoxDecoration(
+                    color: index.isEven
+                        ? whiteColor.withAlpha(30)
+                        : Colors.transparent,
+                    border:
+                        Border.all(color: whiteColor.withAlpha(30), width: 1.5),
+                    borderRadius: BorderRadius.circular(5),
                   ),
-                  height: 4.h,
-                ),
-                SizedBox(
-                  width: 4.w,
-                ),
-                Expanded(
-                  child: CustomText(
-                    text: contentModel.fileName ?? '',
-                    textAlign: TextAlign.start,
-                    textColor: whiteColor,
-                    fontWeight: FontWeight.w500,
-                    textSize: 10,
+                  child: Row(
+                    children: [
+                      Image(
+                        image: AssetImage(
+                          fileName.contains(".doc") ||
+                                  fileName.contains(".docx")
+                              ? "assets/images/ic_doc.png"
+                              : fileName.contains(".pdf")
+                                  ? "assets/images/ic_pdf.png"
+                                  : fileName.contains(".txt")
+                                      ? "assets/images/ic_txt.png"
+                                      : fileName.contains(".mp4") ||
+                                              fileName.contains(".avi") ||
+                                              fileName.contains(".mov")
+                                          ? "assets/images/ic_video.png"
+                                          : fileName.contains(".mp3") ||
+                                                  fileName.contains(".wav") ||
+                                                  fileName.contains(".aac") ||
+                                                  fileName.contains(".flac")
+                                              ? "assets/images/ic_audio.png"
+                                              : "assets/images/ic_excel.png",
+                        ),
+                        height: 4.h,
+                      ),
+                      SizedBox(
+                        width: 4.w,
+                      ),
+                      Expanded(
+                        child: CustomText(
+                          text: contentModel.fileName ?? '',
+                          textAlign: TextAlign.start,
+                          textColor: whiteColor,
+                          fontWeight: FontWeight.w500,
+                          textSize: 10,
+                        ),
+                      ),
+                      Expanded(
+                        child: CustomText(
+                          text: contentModel.uploadDate != null
+                              ? "Added: " +
+                                  CustomWidgets
+                                      .formattedStringDateTimeWithFormatIOS(
+                                          contentModel.uploadDate ?? "",
+                                          "dd MMM, yyyy")
+                              : '',
+                          textAlign: TextAlign.end,
+                          textColor: whiteColor,
+                          fontWeight: FontWeight.w500,
+                          textSize: 10,
+                        ),
+                      )
+                    ],
                   ),
                 ),
-                Expanded(
-                  child: CustomText(
-                    text: contentModel.uploadDate != null
-                        ? "Added: " +
-                        CustomWidgets
-                            .formattedStringDateTimeWithFormatIOS(
-                            contentModel.uploadDate ?? "",
-                            "dd MMM, yyyy")
-                        : '',
-                    textAlign: TextAlign.end,
-                    textColor: whiteColor,
-                    fontWeight: FontWeight.w500,
-                    textSize: 10,
-                  ),
-                )
-              ],
-            ),
-          ),
-        );
-      },
-    )
+              );
+            },
+          )
         : Center(
-      child: CustomText(
-        text: "No Files uploaded",
-        textColor: whiteColor,
-        fontWeight: FontWeight.w500,
-        textSize: 12,
-        textAlign: TextAlign.center,
-      ),
-    ));
+            child: CustomText(
+              text: "No Files uploaded",
+              textColor: whiteColor,
+              fontWeight: FontWeight.w500,
+              textSize: 12,
+              textAlign: TextAlign.center,
+            ),
+          ));
   }
 
   commonList1() {
-    return submittedEventsController.contentList.isNotEmpty ? ListView.builder(
-        shrinkWrap: true,
-        itemCount: submittedEventsController.contentList.length,
-        itemBuilder: (context, index) {
-          ContentModel contentModel =
-          submittedEventsController.contentList[index];
-          String fileName = contentModel.fileName ?? "";
-          return InkWell(
-            onTap: () {
-              submittedEventsController.index.value = index;
-              //Get.toNamed(Routes.contentDetailScreen);
-            },
-            onLongPress: () => _showDialogDelete(contentModel, index, 2),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-              margin: const EdgeInsets.only(bottom: 10),
-              decoration: BoxDecoration(
-                  color: index.isEven
-                      ? whiteColor.withAlpha(30)
-                      : Colors.transparent,
-                  border:
-                  Border.all(color: whiteColor.withAlpha(30), width: 1.5),
-                  borderRadius: BorderRadius.circular(5)),
-              child: Row(
-                children: [
-                  Image(
-                    image: AssetImage(
-                      fileName.contains(".doc") || fileName.contains(".docx")
-                          ? "assets/images/ic_doc.png"
-                          : fileName.contains(".pdf")
-                          ? "assets/images/ic_pdf.png"
-                          : fileName.contains(".txt")
-                          ? "assets/images/ic_txt.png"
-                          : fileName.contains(".mp4") || fileName.contains(".avi") || fileName.contains(".mov")
-                          ? "assets/images/ic_video.png"
-                          : fileName.contains(".mp3") || fileName.contains(".wav") || fileName.contains(".aac") || fileName.contains(".flac")
-                          ? "assets/images/ic_audio.png"
-                          : "assets/images/ic_excel.png",
-                    ),
-                    height: 4.h,
+    return submittedEventsController.contentList.isNotEmpty
+        ? ListView.builder(
+            shrinkWrap: true,
+            itemCount: submittedEventsController.contentList.length,
+            itemBuilder: (context, index) {
+              ContentModel contentModel =
+                  submittedEventsController.contentList[index];
+              String fileName = contentModel.fileName ?? "";
+              return InkWell(
+                onTap: () {
+                  submittedEventsController.index.value = index;
+                  //Get.toNamed(Routes.contentDetailScreen);
+                },
+                onLongPress: () => _showDialogDelete(contentModel, index, 2),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                  margin: const EdgeInsets.only(bottom: 10),
+                  decoration: BoxDecoration(
+                      color: index.isEven
+                          ? whiteColor.withAlpha(30)
+                          : Colors.transparent,
+                      border: Border.all(
+                          color: whiteColor.withAlpha(30), width: 1.5),
+                      borderRadius: BorderRadius.circular(5)),
+                  child: Row(
+                    children: [
+                      Image(
+                        image: AssetImage(
+                          fileName.contains(".doc") ||
+                                  fileName.contains(".docx")
+                              ? "assets/images/ic_doc.png"
+                              : fileName.contains(".pdf")
+                                  ? "assets/images/ic_pdf.png"
+                                  : fileName.contains(".txt")
+                                      ? "assets/images/ic_txt.png"
+                                      : fileName.contains(".mp4") ||
+                                              fileName.contains(".avi") ||
+                                              fileName.contains(".mov")
+                                          ? "assets/images/ic_video.png"
+                                          : fileName.contains(".mp3") ||
+                                                  fileName.contains(".wav") ||
+                                                  fileName.contains(".aac") ||
+                                                  fileName.contains(".flac")
+                                              ? "assets/images/ic_audio.png"
+                                              : "assets/images/ic_excel.png",
+                        ),
+                        height: 4.h,
+                      ),
+                      SizedBox(
+                        width: 4.w,
+                      ),
+                      Expanded(
+                        child: CustomText(
+                          text: contentModel.fileName ?? '',
+                          textAlign: TextAlign.start,
+                          textColor: whiteColor,
+                          fontWeight: FontWeight.w500,
+                          textSize: 10,
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(
-                    width: 4.w,
-                  ),
-                  Expanded(
-                    child: CustomText(
-                      text: contentModel.fileName ?? '',
-                      textAlign: TextAlign.start,
-                      textColor: whiteColor,
-                      fontWeight: FontWeight.w500,
-                      textSize: 10,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              );
+            })
+        : Center(
+            child: CustomText(
+              text: "No Files uploaded",
+              textColor: whiteColor,
+              fontWeight: FontWeight.w500,
+              textSize: 12,
+              textAlign: TextAlign.center,
             ),
           );
-        })
-        : Center(
-      child: CustomText(
-        text: "No Files uploaded",
-        textColor: whiteColor,
-        fontWeight: FontWeight.w500,
-        textSize: 12,
-        textAlign: TextAlign.center,
-      ),
-    );
   }
 
   void _showDialogDelete(ContentModel contentModel, index, dialog) {
@@ -2577,15 +2696,21 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                   Expanded(
                       child: CustomButton(
                           onTap: () {
-                            dialog == 1 ?
-                            submittedEventsController.hitGetScheduleDeleteApi(contentId: contentModel.sId.toString())
-                                : submittedEventsController.hitContentDeleteApi(contentId: contentModel.sId.toString());
-                          }, color: redColor, title: "Delete")),
+                            dialog == 1
+                                ? submittedEventsController
+                                    .hitGetScheduleDeleteApi(
+                                        contentId: contentModel.sId.toString())
+                                : submittedEventsController.hitContentDeleteApi(
+                                    contentId: contentModel.sId.toString());
+                          },
+                          color: redColor,
+                          title: "Delete")),
                   SizedBox(
                     width: 4.w,
                   ),
                   Expanded(
-                      child: CustomStrokeBtn(onTap: () => Get.back(), title: "Cancel"))
+                      child: CustomStrokeBtn(
+                          onTap: () => Get.back(), title: "Cancel"))
                 ],
               )
             ],
@@ -2594,5 +2719,4 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
       ),
     );
   }
-
 }
