@@ -331,6 +331,10 @@ class CustomWidgets {
   }
 
   static formattedStringDateYy(String date) {
+    if (date.isEmpty) return '';
+    if (date.contains('/')) {
+      return date;
+    }
     var inputDate = DateTime.parse(date);
     var outputFormat = DateFormat('MM/dd/yyyy');
     var outputDate = outputFormat.format(inputDate);

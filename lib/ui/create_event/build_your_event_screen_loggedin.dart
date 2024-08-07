@@ -1472,10 +1472,10 @@ class _BuildYourEventScreenLoggedinState
   void _showEditSessionDialog(SessionInfoModel model) {
     sessionNameEditController.text =
         model.sessionName ?? sessionInfo?.sessionName ?? "";
-    sessionStartDateEditController.text =
-        model.sessionStart ?? sessionInfo?.sessionStart ?? "";
-    sessionEndDateEditController.text =
-        model.sessionEnd ?? sessionInfo?.sessionEnd ?? "";
+    sessionStartDateEditController.text = CustomWidgets.formattedStringDateYy(
+        model.sessionStart ?? sessionInfo?.sessionStart ?? "");
+    sessionEndDateEditController.text = CustomWidgets.formattedStringDateYy(
+        model.sessionEnd ?? sessionInfo?.sessionEnd ?? "");
     sessionPointOfContactEditController.text =
         model.sessionContactPoint ?? sessionInfo?.sessionContactPoint ?? "";
     sessionContactPhoneEditController.text =
@@ -1694,7 +1694,8 @@ class _BuildYourEventScreenLoggedinState
   }
 
   void _showUpdatePositionDialog(PositionInfoDataModel model, int index) {
-    positionStartDateEditController.text = model.startDate ?? "";
+    positionStartDateEditController.text =
+        CustomWidgets.formattedStringDateYy(model.startDate ?? "");
     timeInEditController.text =
         CustomWidgets.formattedStringTime(model.timeIn ?? "");
     timeEndEditController.text =
@@ -2038,7 +2039,8 @@ class _BuildYourEventScreenLoggedinState
     //   return;
     // }
 
-    String startDate = positionStartDateEditController.text.trim();
+    String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
+        .parse(positionStartDateEditController.text.trim()));
     String timeIn = CustomWidgets.combineDateAndTime(
         startDate, timeInEditController.text.toString());
     String timeOut = CustomWidgets.combineDateAndTime(
@@ -2169,7 +2171,7 @@ class _BuildYourEventScreenLoggedinState
       BuildContext context, bool fromDate) async {
     final DateTime? picked = await showDatePicker(
         context: context,
-        initialDate: DateTime.now(),
+        initialDate: selectedDate,
         firstDate: selectedDate,
         lastDate: endDate);
     if (picked != null && picked != selectedDateEditSession) {
@@ -2618,8 +2620,10 @@ class _BuildYourEventScreenLoggedinState
       return;
     }
 
-    String startDate = sessionStartDateEditController.text.trim();
-    String endDate = sessionEndDateEditController.text.trim();
+    String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
+        .parse(sessionStartDateEditController.text.trim()));
+    String endDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
+        .parse(sessionEndDateEditController.text.trim()));
 
     var map = {
       "sessionName": sessionNameEditController.text.trim(),
@@ -3149,7 +3153,7 @@ class _BuildYourEventScreenLoggedinState
     //   CustomWidgets.errorSnackBar(content: "Please enter additional comment");
     //   return;
     // }
-    String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('yyyy-MM-dd')
+    String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
         .parse(positionStartDateController.text.trim()));
     String timeIn = CustomWidgets.combineDateAndTime(
         startDate, timeInController.text.toString());
@@ -3309,7 +3313,7 @@ class _BuildYourEventScreenLoggedinState
                                     ),
                                     CustomText(
                                       text:
-                                          "${model.startDate ?? ""} ${CustomWidgets.formattedStringTime((model.timeIn ?? ""))} - ${CustomWidgets.formattedStringTime((model.timeOut ?? ""))}",
+                                          "${CustomWidgets.formattedStringDateYy(model.startDate ?? "")} ${CustomWidgets.formattedStringTime((model.timeIn ?? ""))} - ${CustomWidgets.formattedStringTime((model.timeOut ?? ""))}",
                                       textColor: whiteColor,
                                       textSize: 8,
                                     )
@@ -3694,7 +3698,7 @@ class _BuildYourEventScreenLoggedinState
                                           ),
                                           CustomText(
                                             text:
-                                                "${model.startDate ?? ""} ${CustomWidgets.formattedStringTime((model.timeIn ?? ""))} - ${CustomWidgets.formattedStringTime((model.timeOut ?? ""))}",
+                                                "${CustomWidgets.formattedStringDateYy(model.startDate ?? "")} ${CustomWidgets.formattedStringTime((model.timeIn ?? ""))} - ${CustomWidgets.formattedStringTime((model.timeOut ?? ""))}",
                                             textColor: whiteColor,
                                             textSize: 8,
                                           )
@@ -3779,7 +3783,10 @@ class _BuildYourEventScreenLoggedinState
                                                     fontWeight: FontWeight.w400,
                                                   ),
                                                   CustomText(
-                                                    text: model.startDate ?? "",
+                                                    text: CustomWidgets
+                                                        .formattedStringDateYy(
+                                                            model.startDate ??
+                                                                ""),
                                                     textColor: whiteColor,
                                                     textSize: 10,
                                                     fontWeight: FontWeight.w400,
@@ -4054,12 +4061,14 @@ class _BuildYourEventScreenLoggedinState
                                         fontWeight: FontWeight.w400,
                                       ),
                                       CustomText(
-                                        text: buildYourEventController
-                                                .eventInfoModel
-                                                .value
-                                                .eventStart ??
-                                            eventInfo?.eventStart ??
-                                            "",
+                                        text:
+                                            CustomWidgets.formattedStringDateYy(
+                                                buildYourEventController
+                                                        .eventInfoModel
+                                                        .value
+                                                        .eventStart ??
+                                                    eventInfo?.eventStart ??
+                                                    ""),
                                         textColor: whiteColor,
                                         textSize: 10,
                                         fontWeight: FontWeight.w400,
@@ -4077,12 +4086,14 @@ class _BuildYourEventScreenLoggedinState
                                         fontWeight: FontWeight.w400,
                                       ),
                                       CustomText(
-                                        text: buildYourEventController
-                                                .eventInfoModel
-                                                .value
-                                                .eventEnd ??
-                                            eventInfo?.eventEnd ??
-                                            "",
+                                        text:
+                                            CustomWidgets.formattedStringDateYy(
+                                                buildYourEventController
+                                                        .eventInfoModel
+                                                        .value
+                                                        .eventEnd ??
+                                                    eventInfo?.eventEnd ??
+                                                    ""),
                                         textColor: whiteColor,
                                         textSize: 10,
                                         fontWeight: FontWeight.w400,
@@ -4313,7 +4324,7 @@ class _BuildYourEventScreenLoggedinState
                                 ),
                                 CustomText(
                                   text:
-                                      "Start from ${model.sessionStart ?? sessionInfo?.sessionStart} - Ends at ${model.sessionEnd ?? sessionInfo?.sessionEnd}",
+                                      "Start from ${CustomWidgets.formattedStringDateYy((model.sessionStart ?? sessionInfo?.sessionStart) ?? '')} - Ends at ${CustomWidgets.formattedStringDateYy((model.sessionEnd ?? sessionInfo?.sessionEnd) ?? '')}",
                                   textColor: whiteColor,
                                   fontWeight: FontWeight.w300,
                                   textSize: 9,
