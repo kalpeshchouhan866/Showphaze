@@ -211,7 +211,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                 children: [
                                                   CustomText(
                                                     text:
-                                                        ("${model.startDate != null ? CustomWidgets.formattedStringDateTimeWithFormatIOS(model.startDate ?? "", "MM/dd/yyyy") : ""} ${model.timeIn != null ? CustomWidgets.formattedStringDateTimeWithFormatIOS(model.timeIn ?? "", "hh:mm a") : ""} - ${model.timeOut != null ? CustomWidgets.formattedStringDateTimeWithFormatIOS(model.timeOut ?? "", "hh:mm a") : ""}"),
+                                                        ("${model.startDate != null ? CustomWidgets.formattedStringDateTimeWithFormatIOS(model.startDate ?? "", "MM/dd/yyyy") : ""} ${model.timeIn != null ? CustomWidgets.formattedStringDateTimeWithFormatIOSNotification(model.timeIn ?? "", "hh:mm a") : ""} - ${model.timeOut != null ? CustomWidgets.formattedStringDateTimeWithFormatIOSNotification(model.timeOut ?? "", "hh:mm a") : ""}"),
                                                     textAlign: TextAlign.end,
                                                     textColor: whiteColor,
                                                     fontWeight: FontWeight.w400,
@@ -357,7 +357,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                               text: model.actualStart !=
                                                                       null
                                                                   ? CustomWidgets
-                                                                      .formattedStringDateTimeWithFormatIOS(
+                                                                      .formattedStringDateTimeWithFormatIOSNotification(
                                                                           model.actualStart ??
                                                                               "",
                                                                           "hh:mm a")
@@ -389,7 +389,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen>
                                                               text: model.actualEnd !=
                                                                       null
                                                                   ? CustomWidgets
-                                                                      .formattedStringDateTimeWithFormatIOS(
+                                                                      .formattedStringDateTimeWithFormatIOSNotification(
                                                                           model.actualEnd ??
                                                                               "",
                                                                           "hh:mm a")
