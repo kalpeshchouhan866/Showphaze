@@ -290,7 +290,48 @@ class _BuildYourEventScreenLoggedinState
                         decoration: BoxDecoration(
                             border: Border.all(color: const Color(0xffD175B6)),
                             borderRadius: BorderRadius.circular(5)),
-                        child: StepBar()),
+                        child: Column(
+                          children: [
+                            StepBar(),
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                            // Reset Button
+                            InkWell(
+                              onTap: () {
+                                // clear all data
+                                Get.find<Storage>().clearCreateEventInfo();
+                                // set page index to 0
+                                buildYourEventController.pageIndex.value = 0;
+                                // set session index to 0
+                                buildYourEventController.sessionIndex.value = 0;
+                                // set session list to empty
+                                buildYourEventController.sessionsList.clear();
+                                // set position list to empty
+                                buildYourEventController.positionDataList
+                                    .clear();
+                                // set event info to empty
+                                buildYourEventController.eventInfoModel.value =
+                                    EventInfoModel();
+                                // set contact info to empty
+                                buildYourEventController.contactInfoModel
+                                    .value = ContactInfoModel();
+                                // set session info to empty
+                                buildYourEventController.sessionInfoModel
+                                    .value = SessionInfoModel();
+                              },
+                              child: Container(
+                                alignment: Alignment.centerRight,
+                                child: CustomText(
+                                  text: "Reset",
+                                  textColor: whiteColor,
+                                  textSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ),
+                          ],
+                        )),
                     SizedBox(
                       height: 2.h,
                     ),
