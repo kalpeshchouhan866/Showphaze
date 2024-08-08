@@ -2780,10 +2780,10 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
     sessionNameEditController.text = model.sessionName ?? "";
     sessionStartDateEditController.text =
         CustomWidgets.formattedStringDateTimeWithFormatIOS(
-            model.sessionStart ?? "", "yyyy-MM-dd");
+            model.sessionStart ?? "", "MM/dd/yyyy");
     sessionEndDateEditController.text =
         CustomWidgets.formattedStringDateTimeWithFormatIOS(
-            model.sessionEnd ?? "", "yyyy-MM-dd");
+            model.sessionEnd ?? "", "MM/dd/yyyy");
     sessionPointOfContactEditController.text = model.sessionContactPoint ?? "";
     sessionContactPhoneEditController.text = model.mobile ?? "";
     sessionCheckInLocationEditController.text = model.sessionLocation ?? "";
@@ -2955,14 +2955,16 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
           content: "Please enter session check in location");
       return;
     }
-
-    String startDate = sessionStartDateEditController.text.trim();
-    String endDate = sessionEndDateEditController.text.trim();
+    // get date in yyyy-mm-dd format
+    String startDate = DateFormat("yyyy-MM-dd").format(DateFormat("MM/dd/yyyy")
+        .parse(sessionStartDateEditController.text.trim()));
+    String endDate = DateFormat("yyyy-MM-dd").format(DateFormat("MM/dd/yyyy")
+        .parse(sessionEndDateEditController.text.trim()));
 
     var map = {
       "sessionName": sessionNameEditController.text.trim(),
-      "sessionStart": startDate.replaceAll("/", "-"),
-      "sessionEnd": endDate.replaceAll("/", "-"),
+      "sessionStart": startDate,
+      "sessionEnd": endDate,
       "sessionContactPoint": sessionPointOfContactEditController.text.trim(),
       "mobile": sessionContactPhoneEditController.text.trim(),
       "sessionLocation": sessionCheckInLocationEditController.text.trim()
