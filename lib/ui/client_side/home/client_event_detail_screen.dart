@@ -2002,8 +2002,10 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
 
   void _showEditDialog(SessionInfoModel model, startDate, endDates) {
     sessionNameEditController.text = model.sessionName ?? "";
-    sessionStartDateEditController.text = model.sessionStart ?? "";
-    sessionEndDateEditController.text = model.sessionEnd ?? "";
+    sessionStartDateEditController.text =
+        CustomWidgets.formattedStringDateYy(model.sessionStart ?? "");
+    sessionEndDateEditController.text =
+        CustomWidgets.formattedStringDateYy(model.sessionEnd ?? "");
     sessionPointOfContactEditController.text = model.sessionContactPoint ?? "";
     sessionContactPhoneEditController.text = model.mobile ?? "";
     sessionCheckInLocationEditController.text = model.sessionLocation ?? "";
