@@ -23,7 +23,7 @@ class RequestLogsScreen extends StatefulWidget {
 
 class _RequestLogsScreenState extends State<RequestLogsScreen> {
   final submittedEventsController = Get.put(SubmittedEventsController());
-
+  bool isSelectEvent = false;
   @override
   void initState() {
     submittedEventsController.hitGetEventDropDownLogsApi();
@@ -46,7 +46,12 @@ class _RequestLogsScreenState extends State<RequestLogsScreen> {
               CustomSearchableEventDropdown(
                 items: submittedEventsController.allEventsOfClient,
                 onChanged: (value) {
+                  setState(() {
+                    isSelectEvent = true;
+                  });
                   submittedEventsController.allEventsOfClientData.value = value;
+                  // clear the list
+                  submittedEventsController.requestLogsList.clear();
                   submittedEventsController.hitGetRequestLogsApi(value.sId);
                 },
               ),
@@ -71,7 +76,9 @@ class _RequestLogsScreenState extends State<RequestLogsScreen> {
                   return (submittedEventsController.requestLogsList.isEmpty)
                       ? Center(
                           child: CustomText(
-                            text: "No logs",
+                            text: isSelectEvent
+                                ? "No Logs found for this Event"
+                                : "Please Select Event",
                             textColor: whiteColor,
                           ),
                         )
