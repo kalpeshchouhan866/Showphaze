@@ -20,6 +20,7 @@ import 'package:showphaze/ui/create_event/controller/build_your_event_controller
 import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_heading.dart';
+import 'package:showphaze/widgets/common_toolbar.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_dropdown.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
@@ -276,7 +277,9 @@ class _BuildYourEventScreenLoggedinState
               child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: isTab() ? 40 : 10),
                   child: Column(children: [
-                    CommonHeading(),
+                    CommonToolBar(onBackClick: () {
+                      widget.onBackTap();
+                    }),
                     SizedBox(
                       height: 2.h,
                     ),

@@ -3,13 +3,19 @@ import 'package:get/get.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:sizer/sizer.dart';
 
-CommonToolBar() {
+CommonToolBar({
+  Function? onBackClick,
+}) {
   return Padding(
     padding: const EdgeInsets.only(top: 10),
     child: Row(
       children: [
         InkWell(
           onTap: () {
+            if (onBackClick != null) {
+              onBackClick();
+              return;
+            }
             Get.back();
           },
           child: Image(
