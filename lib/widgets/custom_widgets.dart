@@ -461,11 +461,15 @@ class CustomWidgets {
   static String combineDateAndTime(String date, String timeString) {
 // Parse date
     DateTime parsedDate = DateTime.parse(date.replaceAll("/", "-"));
-
+    int hour = int.parse(timeString.split(":")[0]);
+    hour = timeString.contains("AM")
+        ? (hour == 12 ? 0 : hour) // Convert 12 AM to 0 hours
+        : (hour == 12
+            ? 12
+            : hour + 12); // Keep 12 PM as 12 hours, add 12 for other PM times
     // Parse time
     TimeOfDay parsedTime = TimeOfDay(
-      hour: int.parse(timeString.split(":")[0]) +
-          (timeString.contains("PM") ? 12 : 0),
+      hour: hour,
       minute: int.parse(timeString.split(":")[1].split(" ")[0]),
     );
 
