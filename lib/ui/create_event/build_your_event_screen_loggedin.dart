@@ -1718,22 +1718,24 @@ class _BuildYourEventScreenLoggedinState
                       child: CustomButton(
                           onTap: () async {
                             Get.back();
-                            CustomWidgets.showLoader();
-                            await DioClient().patch(
-                                "${ApiUrls.deleteSession}/${model.sId ?? ""}",
-                                {}).then((value) async {
-                              Get.back();
-                              if (value != null) {
-                                if (value.statusCode == 200) {
-                                  buildYourEventController.sessionsList
-                                      .removeAt(index);
-                                  buildYourEventController.sessionsList
-                                      .refresh();
-                                  buildYourEventController.hitGetSessionsApi(
-                                      hideLoader: true);
-                                }
-                              }
-                            });
+                            // CustomWidgets.showLoader();
+                            // await DioClient().patch(
+                            //     "${ApiUrls.deleteSession}/${model.sId ?? ""}",
+                            //     {}).then((value) async {
+                            //   Get.back();
+                            //   if (value != null) {
+                            //     if (value.statusCode == 200) {
+                            //       buildYourEventController.sessionsList
+                            //           .removeAt(index);
+                            //       buildYourEventController.sessionsList
+                            //           .refresh();
+                            //       buildYourEventController.hitGetSessionsApi(
+                            //           hideLoader: true);
+                            //     }
+                            //   }
+                            // });
+                            // ask for password
+                            _showPasswordDialog(model, index);
                           },
                           color: redColor,
                           title: "Delete")),
@@ -4623,6 +4625,84 @@ class _BuildYourEventScreenLoggedinState
         }
       }
     });
+  }
+
+  void _showPasswordDialog(SessionInfoModel model, int index) {
+    final passwordController = TextEditingController();
+    var isPasswordOn = false.obs;
+    showDialog(
+      context: Get.context!,
+      builder: (_) => AlertDialog(
+        contentPadding: EdgeInsets.zero,
+        insetPadding: EdgeInsets.zero,
+        backgroundColor: Colors.black,
+        content: SingleChildScrollView(
+          child: Container(
+            width: double.infinity,
+            margin: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+              color: blackColor,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: pinkColor, width: 1),
+            ),
+            padding: const EdgeInsets.all(15),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CustomText(
+                  text: "Please enter the password to confirm",
+                  textColor: whiteColor,
+                  textAlign: TextAlign.center,
+                  textSize: 12,
+                ),
+                SizedBox(height: 2.5.h),
+                Obx(() {
+                  return CustomTextField(
+                    controller: passwordController,
+                    heading: "Password",
+                    hintText: "Enter password here",
+                    password: !isPasswordOn.value,
+                    maxLines: 1,
+                    textInputAction: TextInputAction.done,
+                    surfixIconColor: whiteColor,
+                    onTapSurfix: () {
+                      isPasswordOn.value = !isPasswordOn.value;
+                    },
+                    suffixIcon: isPasswordOn.value
+                        ? "assets/images/ic_password_off.png"
+                        : "assets/images/ic_password_on.png",
+                    prefixIcon: "assets/images/ic_password.png",
+                  );
+                }),
+                SizedBox(height: 2.5.h),
+                CustomButton(
+                  onTap: () async {
+                    Get.back();
+                    CustomWidgets.showLoader();
+                    await DioClient().patch(
+                      "${ApiUrls.deleteSession}/${model.sId ?? ""}",
+                      {"confirmationPassword": passwordController.text},
+                    ).then((value) async {
+                      Get.back();
+                      if (value != null) {
+                        if (value.statusCode == 200) {
+                          buildYourEventController.sessionsList.removeAt(index);
+                          buildYourEventController.sessionsList.refresh();
+                          buildYourEventController.hitGetSessionsApi(
+                              hideLoader: true);
+                        }
+                      }
+                    });
+                  },
+                  color: pinkColor,
+                  title: "Submit",
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
