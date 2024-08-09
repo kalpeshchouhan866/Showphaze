@@ -4,6 +4,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
+import 'package:intl/intl.dart';
 import 'package:showphaze/network/client/api_url.dart';
 import 'package:showphaze/network/client/dio_client.dart';
 import 'package:showphaze/network/model/common_models/single_model.dart';
@@ -25,13 +26,19 @@ class DialogEventActionRequired extends StatefulWidget {
   final int index;
   final dynamic dialog;
 
-  const DialogEventActionRequired({super.key, required this.eventModel, required this.index, required this.dialog});
+  const DialogEventActionRequired(
+      {super.key,
+      required this.eventModel,
+      required this.index,
+      required this.dialog});
 
   @override
-  State<DialogEventActionRequired> createState() => _DialogEventActionRequiredState();
+  State<DialogEventActionRequired> createState() =>
+      _DialogEventActionRequiredState();
 }
 
-class _DialogEventActionRequiredState extends State<DialogEventActionRequired> with SingleTickerProviderStateMixin {
+class _DialogEventActionRequiredState extends State<DialogEventActionRequired>
+    with SingleTickerProviderStateMixin {
   late TabController tabController;
 
   final submittedEventsController = Get.put(SubmittedEventsController());
@@ -56,21 +63,38 @@ class _DialogEventActionRequiredState extends State<DialogEventActionRequired> w
   void initState() {
     super.initState();
     tabController = TabController(length: 2, vsync: this);
-    nameController = TextEditingController(text: widget.eventModel.contactInformation?.firstName ?? "");
-    lastNameController = TextEditingController(text: widget.eventModel.contactInformation?.lastName ?? "");
-    emailController = TextEditingController(text: widget.eventModel.contactInformation?.email ?? "");
-    numberController = TextEditingController(text: widget.eventModel.contactInformation?.mobile ?? "");
-    companyController = TextEditingController(text: widget.eventModel.contactInformation?.company ?? "");
-    eventNameController = TextEditingController(text: widget.eventModel.eventName ?? "");
-    startDateController = TextEditingController(text: widget.eventModel.eventStart ?? "");
-    endDateController = TextEditingController(text: widget.eventModel.eventEnd ?? "");
-    venueController = TextEditingController(text: widget.eventModel.venue ?? "");
-    poNumberController = TextEditingController(text: widget.eventModel.poNumber ?? "");
-    venueAddress1Controller = TextEditingController(text: widget.eventModel.venueAddressLine1 ?? "");
-    venueAddress2Controller = TextEditingController(text: widget.eventModel.venueAddressLine2 ?? "");
-    venueCityController = TextEditingController(text: widget.eventModel.venueCity ?? "");
-    venueStateController = TextEditingController(text: widget.eventModel.venueState ?? "");
-    venueZipCodeController = TextEditingController(text: widget.eventModel.venueZipCode ?? "");
+    nameController = TextEditingController(
+        text: widget.eventModel.contactInformation?.firstName ?? "");
+    lastNameController = TextEditingController(
+        text: widget.eventModel.contactInformation?.lastName ?? "");
+    emailController = TextEditingController(
+        text: widget.eventModel.contactInformation?.email ?? "");
+    numberController = TextEditingController(
+        text: widget.eventModel.contactInformation?.mobile ?? "");
+    companyController = TextEditingController(
+        text: widget.eventModel.contactInformation?.company ?? "");
+    eventNameController =
+        TextEditingController(text: widget.eventModel.eventName ?? "");
+    startDateController = TextEditingController(
+        text: CustomWidgets.formattedStringDateYy(
+            widget.eventModel.eventStart ?? ""));
+    endDateController = TextEditingController(
+        text: CustomWidgets.formattedStringDateYy(
+            widget.eventModel.eventEnd ?? ""));
+    venueController =
+        TextEditingController(text: widget.eventModel.venue ?? "");
+    poNumberController =
+        TextEditingController(text: widget.eventModel.poNumber ?? "");
+    venueAddress1Controller =
+        TextEditingController(text: widget.eventModel.venueAddressLine1 ?? "");
+    venueAddress2Controller =
+        TextEditingController(text: widget.eventModel.venueAddressLine2 ?? "");
+    venueCityController =
+        TextEditingController(text: widget.eventModel.venueCity ?? "");
+    venueStateController =
+        TextEditingController(text: widget.eventModel.venueState ?? "");
+    venueZipCodeController =
+        TextEditingController(text: widget.eventModel.venueZipCode ?? "");
   }
 
   @override
@@ -163,11 +187,13 @@ class _DialogEventActionRequiredState extends State<DialogEventActionRequired> w
   }
 
   hitUpdateContactInfoApi(EventsEstimate eventModel) async {
-    if (nameController.text.trim().isEmpty) {
+    if (nameController.text.trim().isEmpty &&
+        companyController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter first name");
       return;
     }
-    if (lastNameController.text.trim().isEmpty) {
+    if (lastNameController.text.trim().isEmpty &&
+        companyController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter last name");
       return;
     }
@@ -187,7 +213,8 @@ class _DialogEventActionRequiredState extends State<DialogEventActionRequired> w
       CustomWidgets.errorSnackBar(content: "Please enter valid phone number");
       return false;
     }
-    if (companyController.text.trim().isEmpty) {
+    if (companyController.text.trim().isEmpty &&
+        nameController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter company name");
       return false;
     }
@@ -201,12 +228,16 @@ class _DialogEventActionRequiredState extends State<DialogEventActionRequired> w
       "company": companyController.text.trim()
     };
     CustomWidgets.showLoader();
-    await DioClient().put("${ApiUrls.updateContactInformation}/${eventModel.contactInformation?.sId ?? ""}", map).then((value) {
+    await DioClient()
+        .put(
+            "${ApiUrls.updateContactInformation}/${eventModel.contactInformation?.sId ?? ""}",
+            map)
+        .then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<EventsEstimate>.fromJson(
           value.data,
-              (json) => EventsEstimate.fromJson(json),
+          (json) => EventsEstimate.fromJson(json),
         );
         if (response.success ?? false) {
           Get.back();
@@ -284,9 +315,12 @@ class _DialogEventActionRequiredState extends State<DialogEventActionRequired> w
               ),
               SizedBox(width: 4.w),
               Expanded(
-                child: CustomButton(onTap: () {
-                  hitUpdateContactInfoApi(eventModel);
-                }, color: pinkColor, title: "Submit"),
+                child: CustomButton(
+                    onTap: () {
+                      hitUpdateContactInfoApi(eventModel);
+                    },
+                    color: pinkColor,
+                    title: "Submit"),
               ),
             ],
           ),
@@ -331,12 +365,12 @@ class _DialogEventActionRequiredState extends State<DialogEventActionRequired> w
 
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
-    String startDate = startDateController.text.trim();
-    String endDate = endDateController.text.trim();
-
+    String startDate = DateFormat('yyyy-MM-dd').format(
+        DateFormat('MM/dd/yyyy').parse(startDateController.text.trim()));
+    String endDate = DateFormat('yyyy-MM-dd')
+        .format(DateFormat('MM/dd/yyyy').parse(endDateController.text.trim()));
 
     var map = {
-
       "userId": userModel.id,
       "eventName": eventNameController.text.trim(),
       "eventStart": startDate.replaceAll("/", "-"),
@@ -348,7 +382,7 @@ class _DialogEventActionRequiredState extends State<DialogEventActionRequired> w
       "venueCity": venueCityController.text.trim(),
       "venueState": venueStateController.text.trim(),
       "venueZipCode": venueZipCodeController.text.trim(),
-      "location":{
+      "location": {
         "latitude": submittedEventsController.lat.value,
         "longitude": submittedEventsController.long.value
       }
@@ -362,7 +396,7 @@ class _DialogEventActionRequiredState extends State<DialogEventActionRequired> w
       if (value != null) {
         var response = SingleResponse<EventsEstimate>.fromJson(
           value.data,
-              (json) => EventsEstimate.fromJson(json),
+          (json) => EventsEstimate.fromJson(json),
         );
         if (response.success ?? false) {
           Get.back();
@@ -529,16 +563,14 @@ class _DialogEventActionRequiredState extends State<DialogEventActionRequired> w
                 if (place.country == 'Saudi Arabia') {
                   venueCityController.text = 'Riyadh';
                 }
-                venueStateController.text =
-                    place.administrativeArea ?? "";
+                venueStateController.text = place.administrativeArea ?? "";
                 venueZipCodeController.text = place.postalCode ?? "";
               }
             },
             itemClick: (Prediction prediction) async {
               venueAddress1Controller.text = prediction.description ?? "";
-              venueAddress1Controller.selection =
-                  TextSelection.fromPosition(TextPosition(
-                      offset: (prediction.description ?? "").length));
+              venueAddress1Controller.selection = TextSelection.fromPosition(
+                  TextPosition(offset: (prediction.description ?? "").length));
             },
           ),
           SizedBox(
@@ -597,9 +629,12 @@ class _DialogEventActionRequiredState extends State<DialogEventActionRequired> w
               ),
               SizedBox(width: 4.w),
               Expanded(
-                child: CustomButton(onTap: () {
-                  hitUpdateEventApi(eventModel);
-                }, color: pinkColor, title: "Submit"),
+                child: CustomButton(
+                    onTap: () {
+                      hitUpdateEventApi(eventModel);
+                    },
+                    color: pinkColor,
+                    title: "Submit"),
               ),
             ],
           ),
@@ -608,4 +643,3 @@ class _DialogEventActionRequiredState extends State<DialogEventActionRequired> w
     );
   }
 }
-

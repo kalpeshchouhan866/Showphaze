@@ -4,6 +4,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
+import 'package:intl/intl.dart';
 import 'package:showphaze/network/client/api_url.dart';
 import 'package:showphaze/network/client/dio_client.dart';
 import 'package:showphaze/network/model/common_models/single_model.dart';
@@ -186,11 +187,13 @@ class _EventDialogEventState extends State<EventDialogEvent>
   }
 
   hitUpdateContactInfoApi(EventsEstimate eventModel) async {
-    if (nameController.text.trim().isEmpty) {
+    if (nameController.text.trim().isEmpty &&
+        companyController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter first name");
       return;
     }
-    if (lastNameController.text.trim().isEmpty) {
+    if (lastNameController.text.trim().isEmpty &&
+        companyController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter last name");
       return;
     }
@@ -210,7 +213,8 @@ class _EventDialogEventState extends State<EventDialogEvent>
       CustomWidgets.errorSnackBar(content: "Please enter valid phone number");
       return false;
     }
-    if (companyController.text.trim().isEmpty) {
+    if (companyController.text.trim().isEmpty &&
+        nameController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter company name");
       return false;
     }
@@ -361,14 +365,16 @@ class _EventDialogEventState extends State<EventDialogEvent>
 
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
-    String startDate = startDateController.text.trim();
-    String endDate = endDateController.text.trim();
+    String startDate = DateFormat('yyyy-MM-dd').format(
+        DateFormat('MM/dd/yyyy').parse(startDateController.text.trim()));
+    String endDate = DateFormat('yyyy-MM-dd')
+        .format(DateFormat('MM/dd/yyyy').parse(endDateController.text.trim()));
 
     var map = {
       "userId": userModel.id,
       "eventName": eventNameController.text.trim(),
-      "eventStart": startDate.replaceAll("/", "-"),
-      "eventEnd": endDate.replaceAll("/", "-"),
+      "eventStart": startDate,
+      "eventEnd": endDate,
       "venue": venueController.text.trim(),
       "poNumber": poNumberController.text.trim(),
       "venueAddressLine1": venueAddress1Controller.text.trim(),
