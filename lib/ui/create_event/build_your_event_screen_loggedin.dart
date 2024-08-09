@@ -4541,6 +4541,50 @@ class _BuildYourEventScreenLoggedinState
     });
   }
 
+  // Pop Up - Event has been created successfully - Ok Button
+  void _showEventCreatedDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: const Color(0xff2D2F41),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Image(
+              //   image: const AssetImage("assets/images/ic_success.png"),
+              //   height: 10.h,
+              // ),
+              // SizedBox(
+              //   height: 2.h,
+              // ),
+              CustomText(
+                text: "Event has been created successfully",
+                textColor: whiteColor,
+                textSize: 14,
+                fontWeight: FontWeight.w400,
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              CustomButton(
+                onTap: () {
+                  Get.back();
+                  Get.back();
+                  Get.find<Storage>().clearCreateEventInfo();
+                  Get.offAllNamed(Routes.clientMainScreen);
+                },
+                color: pinkColor,
+                title: "Ok",
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   hitSubmitEventApi() async {
     CustomWidgets.showLoader();
     await DioClient().patch(
@@ -4554,8 +4598,8 @@ class _BuildYourEventScreenLoggedinState
         );
         if (response.success ?? false) {
           Get.back();
+          _showEventCreatedDialog();
           Get.find<Storage>().clearCreateEventInfo();
-          Get.toNamed(Routes.thankYouScreen, arguments: true);
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
