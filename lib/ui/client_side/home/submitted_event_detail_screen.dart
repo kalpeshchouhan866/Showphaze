@@ -2166,8 +2166,10 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
       return;
     }
 
-    String startDate = sessionStartDateEditController.text.trim();
-    String endDate = sessionEndDateEditController.text.trim();
+    String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
+        .parse(sessionStartDateEditController.text.trim()));
+    String endDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
+        .parse(sessionEndDateEditController.text.trim()));
 
     var map = {
       "sessionName": sessionNameEditController.text.trim(),

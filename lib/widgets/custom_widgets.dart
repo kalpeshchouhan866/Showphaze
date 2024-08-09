@@ -317,6 +317,9 @@ class CustomWidgets {
   }
 
   static String formattedStringDates(String date) {
+    if (date.contains('/')) {
+      return date;
+    }
     var inputDate = DateTime.parse(date);
     var outputFormat = DateFormat('MM/dd/yyyy');
     var outputDate = outputFormat.format(inputDate);
@@ -460,7 +463,9 @@ class CustomWidgets {
 
   static String combineDateAndTime(String date, String timeString) {
 // Parse date
-    DateTime parsedDate = DateTime.parse(date.replaceAll("/", "-"));
+    DateTime parsedDate = date.contains('/')
+        ? DateFormat('MM/dd/yyyy').parse(date)
+        : DateTime.parse(date);
     int hour = int.parse(timeString.split(":")[0]);
     hour = timeString.contains("AM")
         ? (hour == 12 ? 0 : hour) // Convert 12 AM to 0 hours
