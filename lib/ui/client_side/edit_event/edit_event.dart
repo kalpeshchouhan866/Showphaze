@@ -186,11 +186,13 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
   }
 
   hitUpdateContactInfoApi(Events eventModel) async {
-    if (nameController.text.trim().isEmpty) {
+    if (nameController.text.trim().isEmpty &&
+        companyController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter first name");
       return;
     }
-    if (lastNameController.text.trim().isEmpty) {
+    if (lastNameController.text.trim().isEmpty &&
+        companyController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter last name");
       return;
     }
@@ -210,7 +212,8 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
       CustomWidgets.errorSnackBar(content: "Please enter valid phone number");
       return false;
     }
-    if (companyController.text.trim().isEmpty) {
+    if (companyController.text.trim().isEmpty &&
+        nameController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter company name");
       return false;
     }
