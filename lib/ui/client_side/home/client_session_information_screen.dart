@@ -1570,7 +1570,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
     //   CustomWidgets.errorSnackBar(content: "Please enter additional comment");
     //   return;
     // }
-    String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('yyyy-MM-dd')
+    String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
         .parse(positionStartDateController.text.trim()));
     String timeIn = CustomWidgets.combineDateAndTime(
         startDate, timeInController.text.toString());

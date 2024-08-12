@@ -2498,9 +2498,9 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
     }
 
     String startDate = DateFormat('yyyy-MM-dd').format(
-        DateFormat('yyyy-MM-dd').parse(sessionStartDateController.text.trim()));
+        DateFormat('MM/dd/yyyy').parse(sessionStartDateController.text.trim()));
     String endDate = DateFormat('yyyy-MM-dd').format(
-        DateFormat('yyyy-MM-dd').parse(sessionEndDateController.text.trim()));
+        DateFormat('MM/dd/yyyy').parse(sessionEndDateController.text.trim()));
 
     var map = {
       "sessionName": sessionNameController.text.trim(),
