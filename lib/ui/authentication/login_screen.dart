@@ -165,7 +165,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                     color: const Color(0xffD175B6),
                     title: isFromClient
-                        ? isFromAdmin ? "Admin Login".toUpperCase() : "Client Login".toUpperCase()
+                        ? isFromAdmin
+                            ? "Admin Login".toUpperCase()
+                            : "Client Login".toUpperCase()
                         : "Contractor Login".toUpperCase()),
                 SizedBox(
                   height: 2.h,
@@ -261,16 +263,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 "isFromClient": isFromClient
               });
             } else {
-              if (isFromBuildEvent) {
-                Get.back();
-              } else {
-                Get.offAllNamed(Routes.clientMainScreen);
-              }
+              // if (isFromBuildEvent) {
+              //   Get.back();
+              // } else {
+              Get.offAllNamed(Routes.clientMainScreen);
+              // }
             }
-          } else if((userModel.userRole ?? "") == "superAdmin"){
+          } else if ((userModel.userRole ?? "") == "superAdmin") {
             Get.offAllNamed(Routes.adminHomeScreen);
-          }
-          else {
+          } else {
             if (userModel.isTwoFactorAuthentication ?? false) {
               Get.toNamed(Routes.securityPinScreen, arguments: {
                 "userId": userModel.id,
