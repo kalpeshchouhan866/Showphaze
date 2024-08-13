@@ -282,7 +282,30 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                         decoration: BoxDecoration(
                             border: Border.all(color: const Color(0xffD175B6)),
                             borderRadius: BorderRadius.circular(5)),
-                        child: StepBar()),
+                        child: Column(
+                          children: [
+                            StepBar(),
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                            // Reset Button
+                            InkWell(
+                              onTap: () {
+                                // clear all data
+                                hitReset();
+                              },
+                              child: Container(
+                                alignment: Alignment.centerRight,
+                                child: CustomText(
+                                  text: "Reset",
+                                  textColor: whiteColor,
+                                  textSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ),
+                          ],
+                        )),
                     SizedBox(
                       height: 2.h,
                     ),
@@ -299,6 +322,22 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
             )),
       )),
     );
+  }
+
+  void hitReset() {
+    // clear all data
+    Get.find<Storage>().clearCreateEventInfo();
+    // set page index to 0
+    buildYourEventController.pageIndex.value = 0;
+    // set session index to 0
+    buildYourEventController.sessionIndex.value = 0;
+    pageController.jumpToPage(0);
+    // clear fields
+    nameController.clear();
+    lastNameController.clear();
+    emailController.clear();
+    numberController.clear();
+    companyController.clear();
   }
 
   page1() {

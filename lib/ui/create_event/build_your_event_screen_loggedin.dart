@@ -302,25 +302,7 @@ class _BuildYourEventScreenLoggedinState
                             InkWell(
                               onTap: () {
                                 // clear all data
-                                Get.find<Storage>().clearCreateEventInfo();
-                                // set page index to 0
-                                buildYourEventController.pageIndex.value = 0;
-                                // set session index to 0
-                                buildYourEventController.sessionIndex.value = 0;
-                                // set session list to empty
-                                buildYourEventController.sessionsList.clear();
-                                // set position list to empty
-                                buildYourEventController.positionDataList
-                                    .clear();
-                                // set event info to empty
-                                buildYourEventController.eventInfoModel.value =
-                                    EventInfoModel();
-                                // set contact info to empty
-                                buildYourEventController.contactInfoModel
-                                    .value = ContactInfoModel();
-                                // set session info to empty
-                                buildYourEventController.sessionInfoModel
-                                    .value = SessionInfoModel();
+                                hitReset();
                               },
                               child: Container(
                                 alignment: Alignment.centerRight,
@@ -350,6 +332,22 @@ class _BuildYourEventScreenLoggedinState
             )),
       )),
     );
+  }
+
+  void hitReset() {
+    // clear all data
+    Get.find<Storage>().clearCreateEventInfo();
+    // set page index to 0
+    buildYourEventController.pageIndex.value = 0;
+    // set session index to 0
+    buildYourEventController.sessionIndex.value = 0;
+    pageController.jumpToPage(0);
+    // clear fields
+    nameController.clear();
+    lastNameController.clear();
+    emailController.clear();
+    numberController.clear();
+    companyController.clear();
   }
 
   page1() {
