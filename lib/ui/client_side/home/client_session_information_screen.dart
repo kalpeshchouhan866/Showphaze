@@ -1984,6 +1984,8 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
         startDate, timeInEditController.text.toString());
     String timeOut = CustomWidgets.combineDateAndTime(
         startDate, timeEndEditController.text.toString());
+    startDate = DateFormat('yyyy-MM-dd')
+        .format(DateFormat('MM/dd/yyyy').parse(startDate));
 
     var map = {
       "id": model.sId ?? "",
