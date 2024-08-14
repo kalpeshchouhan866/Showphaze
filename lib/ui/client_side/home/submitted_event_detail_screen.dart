@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -2193,6 +2194,50 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
           (json) => SessionInfoModel.fromJson(json),
         );
         if (response.success ?? false) {
+          UserModel userModel = Get.find<Storage>().restoreUserData();
+          Map previousValues = {};
+          Map updatedValues = {};
+          if (model.sessionName != sessionNameEditController.text.trim()) {
+            previousValues["sessionName"] = model.sessionName;
+            updatedValues["sessionName"] =
+                sessionNameEditController.text.trim();
+          }
+          if (model.sessionStart != startDate) {
+            previousValues["sessionStart"] = model.sessionStart;
+            updatedValues["sessionStart"] = startDate;
+          }
+          if (model.sessionEnd != endDate) {
+            previousValues["sessionEnd"] = model.sessionEnd;
+            updatedValues["sessionEnd"] = endDate;
+          }
+          if (model.sessionContactPoint !=
+              sessionPointOfContactEditController.text.trim()) {
+            previousValues["sessionContactPoint"] = model.sessionContactPoint;
+            updatedValues["sessionContactPoint"] =
+                sessionPointOfContactEditController.text.trim();
+          }
+          if (model.mobile != sessionContactPhoneEditController.text.trim()) {
+            previousValues["mobile"] = model.mobile;
+            updatedValues["mobile"] =
+                sessionContactPhoneEditController.text.trim();
+          }
+          if (model.sessionLocation !=
+              sessionCheckInLocationEditController.text.trim()) {
+            previousValues["sessionLocation"] = model.sessionLocation;
+            updatedValues["sessionLocation"] =
+                sessionCheckInLocationEditController.text.trim();
+          }
+          log("previousValues: $previousValues");
+          log("updatedValues: $updatedValues");
+          if (previousValues.isNotEmpty && updatedValues.isNotEmpty) {
+            await DioClient()
+                .put("${ApiUrls.addLog}/${response.data?.eventId ?? ""}", {
+              "actionById": userModel.id,
+              "description": "${response.data?.sessionName} session is edited",
+              "previousValues": previousValues,
+              "updatedValues": updatedValues,
+            });
+          }
           Get.back();
           submittedEventsController.sessionsList.refresh();
           submittedEventsController.hitGetSessionsApi();
