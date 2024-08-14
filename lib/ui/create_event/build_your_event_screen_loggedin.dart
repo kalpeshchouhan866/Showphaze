@@ -4617,6 +4617,13 @@ class _BuildYourEventScreenLoggedinState
           (json) => EventInfoModel.fromJson(json),
         );
         if (response.success ?? false) {
+          UserModel userModel = Get.find<Storage>().restoreUserData();
+          await DioClient().put(
+              "${ApiUrls.addLog}/${buildYourEventController.eventInfoModel.value.sId ?? eventInfo?.sId}",
+              {
+                "actionById": userModel.id,
+                "description": "${eventInfo?.eventName ?? ''} event is added",
+              });
           Get.back();
           _showEventCreatedDialog();
           Get.find<Storage>().clearCreateEventInfo();

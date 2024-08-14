@@ -123,6 +123,8 @@ class ApiUrls {
 
   static String updateSubmittedKey = '${baseUrlV1}updateSubmittedKey';
 
+  static String addLog = '${baseUrlV1}addLog';
+
   static String newEstimateRequest = '${baseUrlV1}newEstimateRequest';
 
   ///client urls Api
