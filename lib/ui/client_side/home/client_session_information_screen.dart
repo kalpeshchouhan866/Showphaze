@@ -12,6 +12,8 @@ import 'package:showphaze/network/model/get_specific_position.dart';
 import 'package:showphaze/network/model/position_info_model.dart';
 import 'package:showphaze/network/model/positions_model.dart';
 import 'package:showphaze/network/model/schedule_model.dart';
+import 'package:showphaze/network/model/user_model.dart';
+import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/ui/create_event/controller/build_your_event_controller.dart';
 import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
@@ -1607,6 +1609,14 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
           (json) => PositionsInfoModel.fromJson(json),
         );
         if ((response.message ?? "") == "Positions added successfully") {
+          UserModel userModel = Get.find<Storage>().restoreUserData();
+          await DioClient().put(
+              "${ApiUrls.addLog}/${submittedEventsController.eventId.value}", {
+            "actionById": userModel.id,
+            "positionId": buildYourEventController.positionData.value.sId,
+            "description":
+                "${buildYourEventController.positionData.value.positionName} position is added"
+          });
           Get.back();
           positionStartDateController.text = "";
           timeInController.text = "";
