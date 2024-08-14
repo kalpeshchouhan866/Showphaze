@@ -13,6 +13,8 @@ import 'package:showphaze/network/model/new_request_detail_model.dart';
 import 'package:showphaze/network/model/position_info_model.dart';
 import 'package:showphaze/network/model/positions_model.dart';
 import 'package:showphaze/network/model/session_info_model.dart';
+import 'package:showphaze/network/model/user_model.dart';
+import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/ui/client_side/home/controller/submitted_event_controller.dart';
 import 'package:showphaze/ui/create_event/controller/build_your_event_controller.dart';
 import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
@@ -2471,6 +2473,13 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
           (json) => SessionInfoModel.fromJson(json),
         );
         if (response.success ?? false) {
+          UserModel userModel = Get.find<Storage>().restoreUserData();
+          await DioClient().put(
+              "${ApiUrls.addLog}/${submittedEventsController.eventId.value}", {
+            "actionById": userModel.id,
+            "sessionId": response.data?.sId,
+            "description": "${response.data?.sessionName} session is added",
+          });
           sessionNameController.text = "";
           startDate = "";
           endDate = "";
