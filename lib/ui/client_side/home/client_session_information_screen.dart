@@ -2021,6 +2021,67 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
         .then((value) async {
       Get.back();
       if (value != null) {
+        UserModel userModel = Get.find<Storage>().restoreUserData();
+        Map previousValues = {};
+        Map updatedValues = {};
+
+        if (model.startDate != startDate) {
+          previousValues["startDate"] = model.startDate;
+          updatedValues["startDate"] = startDate;
+        }
+        if (model.timeIn != timeIn) {
+          previousValues["timeIn"] = model.timeIn;
+          updatedValues["timeIn"] = timeIn;
+        }
+        if (model.timeOut != timeOut) {
+          previousValues["timeOut"] = model.timeOut;
+          updatedValues["timeOut"] = timeOut;
+        }
+        if (model.quantity != int.parse(quantityEditController.text.trim())) {
+          previousValues["quantity"] = model.quantity;
+          updatedValues["quantity"] =
+              int.parse(quantityEditController.text.trim());
+        }
+        if (model.complexity !=
+            buildYourEventController.complexityEdit.value.toLowerCase()) {
+          previousValues["complexity"] = model.complexity;
+          updatedValues["complexity"] =
+              buildYourEventController.complexityEdit.value.toLowerCase();
+        }
+        if (model.selectOption !=
+            (buildYourEventController.radioOptionEdit.value == 0
+                ? "lunch provided"
+                : "1 hour walk away")) {
+          previousValues["selectOption"] = model.selectOption;
+          updatedValues["selectOption"] =
+              buildYourEventController.radioOptionEdit.value == 0
+                  ? "lunch provided"
+                  : "1 hour walk away";
+        }
+        if (model.additionalComments !=
+            additionalEditCommentController.text.trim()) {
+          previousValues["additionalComments"] = model.additionalComments;
+          updatedValues["additionalComments"] =
+              additionalEditCommentController.text.trim();
+        }
+        if (model.attire != buildYourEventController.attireEdit.value) {
+          previousValues["attire"] = model.attire;
+          updatedValues["attire"] = buildYourEventController.attireEdit.value;
+        }
+
+        log("previousValues: $previousValues");
+        log("updatedValues: $updatedValues");
+        if (previousValues.isNotEmpty && updatedValues.isNotEmpty) {
+          await DioClient().put(
+              "${ApiUrls.addLog}/${submittedEventsController.eventId.value}", {
+            "actionById": userModel.id,
+            "sessionId": submittedEventsController.sessionId.value,
+            "positionId": model.sId,
+            "description": "${model.positionName} position is edited",
+            "previousValues": previousValues,
+            "updatedValues": updatedValues,
+          });
+        }
         var map = {
           "isEventEditedAfterEstimate": true,
         };
