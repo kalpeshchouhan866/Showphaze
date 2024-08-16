@@ -2440,7 +2440,10 @@ class _BuildYourEventScreenLoggedinState
                                                   fontWeight: FontWeight.w400,
                                                 ),
                                                 CustomText(
-                                                  text: model.startDate ?? "",
+                                                  text: CustomWidgets
+                                                      .formattedStringDateYy(
+                                                          model.startDate ??
+                                                              ""),
                                                   textColor: whiteColor,
                                                   textSize: 10,
                                                   fontWeight: FontWeight.w400,
