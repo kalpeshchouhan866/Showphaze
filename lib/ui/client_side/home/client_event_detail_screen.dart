@@ -644,6 +644,9 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                                                           InkWell(
                                                             onTap: () {
                                                               // _showDialog(sessionModel, index);
+                                                              _showDialogSessionDelete(
+                                                                  sessionModel,
+                                                                  index);
                                                             },
                                                             child: Image(
                                                               image: const AssetImage(
@@ -1996,6 +1999,159 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                 ],
               )
             ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showDialogSessionDelete(SessionInfoModel model, int index) {
+    showDialog(
+      context: Get.context!,
+      builder: (_) => AlertDialog(
+        contentPadding: EdgeInsets.zero,
+        insetPadding: EdgeInsets.zero,
+        backgroundColor: Colors.black,
+        content: Container(
+          width: double.infinity,
+          height: 24.h,
+          margin: const EdgeInsets.all(15),
+          decoration: BoxDecoration(
+              color: blackColor,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: pinkColor, width: 1)),
+          padding: const EdgeInsets.all(15),
+          child: Column(
+            children: [
+              CustomText(
+                text: "Delete",
+                textColor: whiteColor,
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              CustomText(
+                text: "Are you sure you want to delete this position?",
+                textColor: whiteColor,
+                textAlign: TextAlign.center,
+                textSize: 12,
+              ),
+              SizedBox(
+                height: 2.5.h,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                      child: CustomButton(
+                          onTap: () async {
+                            Get.back();
+                            _showPasswordDialog(model, index);
+                          },
+                          color: redColor,
+                          title: "Delete")),
+                  SizedBox(
+                    width: 4.w,
+                  ),
+                  Expanded(
+                      child: CustomStrokeBtn(
+                          onTap: () {
+                            Get.back();
+                          },
+                          title: "Cancel"))
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showPasswordDialog(SessionInfoModel model, int index) {
+    final passwordController = TextEditingController();
+    var isPasswordOn = false.obs;
+    showDialog(
+      context: Get.context!,
+      builder: (_) => AlertDialog(
+        contentPadding: EdgeInsets.zero,
+        insetPadding: EdgeInsets.zero,
+        backgroundColor: Colors.black,
+        content: SingleChildScrollView(
+          child: Container(
+            width: double.infinity,
+            margin: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+              color: blackColor,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: pinkColor, width: 1),
+            ),
+            padding: const EdgeInsets.all(15),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CustomText(
+                  text: "Please enter the password to confirm",
+                  textColor: whiteColor,
+                  textAlign: TextAlign.center,
+                  textSize: 12,
+                ),
+                SizedBox(height: 2.5.h),
+                Obx(() {
+                  return CustomTextField(
+                    controller: passwordController,
+                    heading: "Password",
+                    hintText: "Enter password here",
+                    password: !isPasswordOn.value,
+                    maxLines: 1,
+                    textInputAction: TextInputAction.done,
+                    surfixIconColor: whiteColor,
+                    onTapSurfix: () {
+                      isPasswordOn.value = !isPasswordOn.value;
+                    },
+                    suffixIcon: isPasswordOn.value
+                        ? "assets/images/ic_password_off.png"
+                        : "assets/images/ic_password_on.png",
+                    prefixIcon: "assets/images/ic_password.png",
+                  );
+                }),
+                SizedBox(height: 2.5.h),
+                CustomButton(
+                  onTap: () async {
+                    Get.back();
+                    CustomWidgets.showLoader();
+                    await DioClient().patch(
+                      "${ApiUrls.deleteSession}/${model.sId ?? ""}",
+                      {"confirmationPassword": passwordController.text},
+                    ).then((value) async {
+                      Get.back();
+                      if (value != null) {
+                        if (value.statusCode == 200) {
+                          // Add Delete Log
+                          UserModel userModel =
+                              Get.find<Storage>().restoreUserData();
+                          await DioClient().put(
+                              "${ApiUrls.addLog}/${submittedEventsController.eventId.value}",
+                              {
+                                "actionById": userModel.id,
+                                "sessionId": model.sId,
+                                "description":
+                                    "${model.sessionName} session is deleted",
+                              });
+                          submittedEventsController.sessionsList
+                              .removeAt(index);
+                          submittedEventsController.sessionsList.refresh();
+                          submittedEventsController.hitGetSessionsApi(
+                            hideLoader: true,
+                          );
+                        }
+                      }
+                    });
+                  },
+                  color: pinkColor,
+                  title: "Submit",
+                ),
+              ],
+            ),
           ),
         ),
       ),

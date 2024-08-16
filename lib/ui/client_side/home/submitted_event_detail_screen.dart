@@ -1971,6 +1971,17 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                       Get.back();
                       if (value != null) {
                         if (value.statusCode == 200) {
+                          // Add Delete Log
+                          UserModel userModel =
+                              Get.find<Storage>().restoreUserData();
+                          await DioClient().put(
+                              "${ApiUrls.addLog}/${submittedEventsController.eventId.value}",
+                              {
+                                "actionById": userModel.id,
+                                "sessionId": model.sId,
+                                "description":
+                                    "${model.sessionName} session is deleted",
+                              });
                           submittedEventsController.sessionsList
                               .removeAt(index);
                           submittedEventsController.sessionsList.refresh();
