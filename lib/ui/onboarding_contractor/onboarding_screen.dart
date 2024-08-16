@@ -14,6 +14,7 @@ import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
+import 'package:showphaze/widgets/common_toolbar.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_dropdown.dart';
 import 'package:showphaze/widgets/custom_text.dart';
@@ -154,78 +155,92 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Image(
-                        image: const AssetImage(
-                          "assets/images/ic_splash_logo.png",
+                    if (jumpToPage == 8 && isFromLogin == false)
+                      Column(
+                        children: [
+                          CommonToolBar(),
+                          SizedBox(
+                            height: 1.h,
+                          ),
+                        ],
+                      )
+                    else
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Image(
+                          image: const AssetImage(
+                            "assets/images/ic_splash_logo.png",
+                          ),
+                          height: 15.h,
                         ),
-                        height: 15.h,
                       ),
-                    ),
-                    jumpToPage == 8 ? CustomText(
-                      text: "Add new Contractor".toUpperCase(),
-                      fontWeight: FontWeight.w400,
-                      textAlign: TextAlign.center,
-                      textColor: whiteColor,
-                      textSize: 14,
-                    ) : Obx(() {
-                      String title = "";
-                      String subTitle = "";
+                    jumpToPage == 8
+                        ? CustomText(
+                            text: "Add new Contractor".toUpperCase(),
+                            fontWeight: FontWeight.w400,
+                            textAlign: TextAlign.center,
+                            textColor: whiteColor,
+                            textSize: 14,
+                          )
+                        : Obx(() {
+                            String title = "";
+                            String subTitle = "";
 
-                      switch (onboardingController.pageIndex.value) {
-                        case 0:
-                          title = "Welcome Aboard to showphaze!";
-                          subTitle =
-                              "Our app is your all-in-one solution for scheduling and staying informed. Use it to share your experience, certifications, goals, former roles, references, and career highlights. Plus, showcase your gear knowledge to shine bright.";
-                          break;
-                        case 1:
-                          title = "Contractor Profile";
-                          subTitle =
-                              "Let’s build your professional story together. Your expertise deserves recognition!\n\nHere, you have the opportunity to outline the roles you’re familiar with, certifications, references and gear knowledge,";
-                          break;
-                        case 2:
-                          title = "Contractor Profile";
-                          subTitle =
-                              "Ready to showcase your experience and aspirations?\n\nFill out these sections for career highlights and your goals to craft a comprehensive profile. Your input here will help paint a vivid picture of your professional journey and ambitions.";
-                          break;
-                        case 3:
-                          title = "Contractor Profile";
-                          subTitle =
-                              "Tell us about your depth of experience and range of capabilities.";
-                          break;
-                      }
+                            switch (onboardingController.pageIndex.value) {
+                              case 0:
+                                title = "Welcome Aboard to showphaze!";
+                                subTitle =
+                                    "Our app is your all-in-one solution for scheduling and staying informed. Use it to share your experience, certifications, goals, former roles, references, and career highlights. Plus, showcase your gear knowledge to shine bright.";
+                                break;
+                              case 1:
+                                title = "Contractor Profile";
+                                subTitle =
+                                    "Let’s build your professional story together. Your expertise deserves recognition!\n\nHere, you have the opportunity to outline the roles you’re familiar with, certifications, references and gear knowledge,";
+                                break;
+                              case 2:
+                                title = "Contractor Profile";
+                                subTitle =
+                                    "Ready to showcase your experience and aspirations?\n\nFill out these sections for career highlights and your goals to craft a comprehensive profile. Your input here will help paint a vivid picture of your professional journey and ambitions.";
+                                break;
+                              case 3:
+                                title = "Contractor Profile";
+                                subTitle =
+                                    "Tell us about your depth of experience and range of capabilities.";
+                                break;
+                            }
 
-                      return onboardingController.pageIndex.value == 4
-                          ? Container()
-                          : Column(
-                              children: [
-                                CustomText(
-                                  text: title.toUpperCase(),
-                                  fontWeight: FontWeight.w400,
-                                  textAlign: TextAlign.center,
-                                  textColor: whiteColor,
-                                  textSize: 14,
-                                ),
-                                SizedBox(
-                                  height: 1.h,
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.all(20),
-                                  child: CustomText(
-                                    text: subTitle,
-                                    fontWeight: FontWeight.w300,
-                                    textAlign: TextAlign.center,
-                                    textColor: whiteColor,
-                                    textSize: 12,
-                                  ),
-                                ),
-                              ],
-                            );
-                    }),
-                    jumpToPage == 8 ? SizedBox(
-                      height: 2.h,
-                    ) : const SizedBox.shrink(),
+                            return onboardingController.pageIndex.value == 4
+                                ? Container()
+                                : Column(
+                                    children: [
+                                      CustomText(
+                                        text: title.toUpperCase(),
+                                        fontWeight: FontWeight.w400,
+                                        textAlign: TextAlign.center,
+                                        textColor: whiteColor,
+                                        textSize: 14,
+                                      ),
+                                      SizedBox(
+                                        height: 1.h,
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.all(20),
+                                        child: CustomText(
+                                          text: subTitle,
+                                          fontWeight: FontWeight.w300,
+                                          textAlign: TextAlign.center,
+                                          textColor: whiteColor,
+                                          textSize: 12,
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                          }),
+                    jumpToPage == 8
+                        ? SizedBox(
+                            height: 2.h,
+                          )
+                        : const SizedBox.shrink(),
                     Obx(() {
                       return onboardingController.pageIndex.value == 4
                           ? Container()
@@ -345,7 +360,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 height: 1.h,
               ),
               CustomText(
-                text: jumpToPage == 8 ? "Enter contractor Information" : "Start shaping your professional profile!",
+                text: jumpToPage == 8
+                    ? "Enter contractor Information"
+                    : "Start shaping your professional profile!",
                 fontWeight: FontWeight.w400,
                 textAlign: TextAlign.center,
                 textColor: whiteColor,
@@ -1031,19 +1048,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               borderRadius: BorderRadius.circular(5)),
           child: Column(
             children: [
-              jumpToPage == 8 ? SizedBox(
-                height: 1.h,
-              ) : const SizedBox.shrink(),
+              jumpToPage == 8
+                  ? SizedBox(
+                      height: 1.h,
+                    )
+                  : const SizedBox.shrink(),
               CustomText(
-                text: jumpToPage == 8 ? "Contractor Professional Information" : "",
+                text: jumpToPage == 8
+                    ? "Contractor Professional Information"
+                    : "",
                 fontWeight: FontWeight.w400,
                 textAlign: TextAlign.center,
                 textColor: whiteColor,
                 textSize: 12,
               ),
-              jumpToPage == 8 ? SizedBox(
-                height: 1.h,
-              ) : const SizedBox.shrink(),
+              jumpToPage == 8
+                  ? SizedBox(
+                      height: 1.h,
+                    )
+                  : const SizedBox.shrink(),
               CustomTextField(
                 controller: listRolesController,
                 heading: "List roles worked.",
@@ -1176,9 +1199,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               borderRadius: BorderRadius.circular(5)),
           child: Column(
             children: [
-              jumpToPage == 8 ? SizedBox(
-                height: 1.h,
-              ) : const SizedBox.shrink(),
+              jumpToPage == 8
+                  ? SizedBox(
+                      height: 1.h,
+                    )
+                  : const SizedBox.shrink(),
               CustomText(
                 text: jumpToPage == 8 ? "Career & Goals" : "",
                 fontWeight: FontWeight.w400,
@@ -1186,9 +1211,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 textColor: whiteColor,
                 textSize: 12,
               ),
-              jumpToPage == 8 ? SizedBox(
-                height: 1.h,
-              ) : const SizedBox.shrink(),
+              jumpToPage == 8
+                  ? SizedBox(
+                      height: 1.h,
+                    )
+                  : const SizedBox.shrink(),
               CustomTextField(
                 controller: tellUsCareerController,
                 heading: "Tell us about your career highlights",
@@ -1302,9 +1329,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 borderRadius: BorderRadius.circular(5)),
             child: Column(
               children: [
-                jumpToPage == 8 ? SizedBox(
-                  height: 1.h,
-                ) : const SizedBox.shrink(),
+                jumpToPage == 8
+                    ? SizedBox(
+                        height: 1.h,
+                      )
+                    : const SizedBox.shrink(),
                 CustomText(
                   text: jumpToPage == 8 ? "Experience" : "",
                   fontWeight: FontWeight.w400,
@@ -1312,9 +1341,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   textColor: whiteColor,
                   textSize: 12,
                 ),
-                jumpToPage == 8 ? SizedBox(
-                  height: 1.h,
-                ) : const SizedBox.shrink(),
+                jumpToPage == 8
+                    ? SizedBox(
+                        height: 1.h,
+                      )
+                    : const SizedBox.shrink(),
                 SizedBox(
                   height: 2.h,
                 ),
@@ -1503,13 +1534,61 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           });
           userModel.roleExperience = roleExperience;
           Get.find<Storage>().storeUserData(userModel);
-          onboardingController.pageController.value.jumpToPage(4);
-          setState(() {});
+          if (jumpToPage == 8 && !isFromLogin) {
+            _showConformationDialog(
+                "${nameController.text} ${lastNameController.text}");
+            return;
+          } else {
+            onboardingController.pageController.value.jumpToPage(4);
+            setState(() {});
+          }
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
       }
     });
+  }
+
+  void _showConformationDialog(String name) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: const Color(0xff2D2F41),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Image(
+              //   image: const AssetImage("assets/images/ic_success.png"),
+              //   height: 10.h,
+              // ),
+              // SizedBox(
+              //   height: 2.h,
+              // ),
+              CustomText(
+                text:
+                    "Contactor $name has been added. Please follow up with $name for Gusto profile completion.",
+                textColor: whiteColor,
+                textSize: 14,
+                fontWeight: FontWeight.w400,
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              CustomButton(
+                onTap: () {
+                  Get.back();
+                  Get.back();
+                },
+                color: pinkColor,
+                title: "Okay",
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   pageFifth() {
@@ -1614,7 +1693,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               color: const Color(0xff0087D1),
               title: isFromLogin
                   ? "Continue".toUpperCase()
-                  : jumpToPage == 8 ? "Save and Continue" : "Log out".toUpperCase()),
+                  : jumpToPage == 8
+                      ? "Save and Continue"
+                      : "Log out".toUpperCase()),
         ),
         SizedBox(
           height: 1.h,
