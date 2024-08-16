@@ -2144,6 +2144,17 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                             "${ApiUrls.deletePosition}/?sessionId=${submittedEventsController.sessionId.value}&id=${model.sId ?? ""}",
                             {},
                           ).then((value) async {
+                            // Delete log
+                            UserModel userModel =
+                                Get.find<Storage>().restoreUserData();
+                            await DioClient().put(
+                                "${ApiUrls.addLog}/${submittedEventsController.eventId.value}",
+                                {
+                                  "actionById": userModel.id,
+                                  "positionId": model.sId,
+                                  "description":
+                                      "${model.positionName} position is deleted"
+                                });
                             Get.back();
                             if (value != null) {
                               if (value.statusCode == 200) {
