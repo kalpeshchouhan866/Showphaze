@@ -2322,7 +2322,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                                 CustomText(
                                                                   text: model.activityTime !=
                                                                           null
-                                                                      ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                                      ? CustomWidgets.formattedStringDateTimeWithFormatIOSNotification(
                                                                           model.activityTime ??
                                                                               "",
                                                                           "hh:mm a MM/dd/yyyy")

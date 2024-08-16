@@ -1916,7 +1916,7 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                                                                 CustomText(
                                                                   text: model.activityTime !=
                                                                           null
-                                                                      ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                                      ? CustomWidgets.formattedStringDateTimeWithFormatIOSNotification(
                                                                           model.activityTime ??
                                                                               "",
                                                                           "hh:mm a MM/dd/yyyy")

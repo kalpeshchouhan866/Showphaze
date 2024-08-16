@@ -1814,7 +1814,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                                                                 CustomText(
                                                                   text: model.activityTime !=
                                                                           null
-                                                                      ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                                      ? CustomWidgets.formattedStringDateTimeWithFormatIOSNotification(
                                                                           model.activityTime ??
                                                                               "",
                                                                           "hh:mm a MM/dd/yyyy")
