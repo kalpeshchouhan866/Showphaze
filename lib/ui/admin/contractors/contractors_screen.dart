@@ -274,7 +274,7 @@ class _ContractorsScreenState extends State<ContractorsScreen> {
                 },
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                   margin: const EdgeInsets.only(bottom: 10),
                   decoration: BoxDecoration(
                       color: index.isEven
@@ -304,15 +304,16 @@ class _ContractorsScreenState extends State<ContractorsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CustomText(
-                            text: model.email ?? "N/A",
+                            text: "Mobile",
                             textAlign: TextAlign.center,
-                            textColor: whiteColor,
+                            textColor: pinkColor,
                             fontWeight: FontWeight.w300,
                             textSize: 9,
                             maxlines: 1,
                           ),
                           CustomText(
-                            text: model.mobile ?? "N/A",
+                            text:
+                                CustomWidgets.formatMobileNumber(model.mobile),
                             textAlign: TextAlign.center,
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,
