@@ -2251,7 +2251,7 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                   heading: "Contact Phone",
                   hintText: "Type here",
                   textInputAction: TextInputAction.next,
-                  maxLength: 10,
+                  maxLength: 12,
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
                     PhoneNumberFormatter(),

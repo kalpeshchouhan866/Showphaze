@@ -2099,7 +2099,7 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                   heading: "Contact Phone",
                   hintText: "Type here",
                   textInputAction: TextInputAction.next,
-                  maxLength: 10,
+                  maxLength: 12,
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
                     PhoneNumberFormatter(),
