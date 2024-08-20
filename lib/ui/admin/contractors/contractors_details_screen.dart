@@ -241,10 +241,12 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                               textColor: pinkColor,
                               textSize: 9,
                             ),
-                            CustomText(
-                              text: contractors.mailingAddress ?? "",
-                              textColor: whiteColor,
-                              textSize: 9,
+                            Expanded(
+                              child: CustomText(
+                                text: contractors.mailingAddress ?? "",
+                                textColor: whiteColor,
+                                textSize: 9,
+                              ),
                             ),
                           ],
                         ),
