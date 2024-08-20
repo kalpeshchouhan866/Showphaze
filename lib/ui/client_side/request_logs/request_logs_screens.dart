@@ -136,7 +136,7 @@ class _RequestLogsScreenState extends State<RequestLogsScreen> {
                                               CustomText(
                                                 text: model.activityTime != null
                                                     ? CustomWidgets
-                                                        .formattedStringDateTimeWithFormatIOS(
+                                                        .formattedStringDateTimeWithFormatIOSNotification(
                                                             model.activityTime ??
                                                                 "",
                                                             "hh:mm a MM/dd/yyyy")
