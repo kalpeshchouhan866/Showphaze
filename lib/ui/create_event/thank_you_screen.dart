@@ -216,13 +216,13 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                     Expanded(
                       child: CustomButton(
                         onTap: () {
-                          if ((onboardingController.userModel.value.name ?? "")
-                              .isNotEmpty) {
-                            Get.find<Storage>().clearCreateEventInfo();
-                            Get.offAllNamed(Routes.clientMainScreen);
-                          } else {
-                            Get.offAllNamed(Routes.clientMainScreen);
-                          }
+                          // if ((onboardingController.userModel.value.name ?? "")
+                          //     .isNotEmpty) {
+                          Get.find<Storage>().clearCreateEventInfo();
+                          //   Get.offAllNamed(Routes.clientMainScreen);
+                          // } else {
+                          Get.offAllNamed(Routes.loginOptionScreen);
+                          // }
                         },
                         color: whiteColor,
                         title: isCreatingEvent ? 'All Event' : 'Back Home',
