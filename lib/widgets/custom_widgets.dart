@@ -443,7 +443,8 @@ class CustomWidgets {
 
   static String formatMobileNumber(String? rawNumber) {
     if (rawNumber == null || rawNumber.isEmpty || rawNumber == 'null') {
-      throw ArgumentError('Mobile number cannot be null or empty');
+      return '';
+      // throw ArgumentError('Mobile number cannot be null or empty');
     }
 
     // Remove any non-digit characters from the raw number

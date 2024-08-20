@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/network/client/api_url.dart';
 import 'package:showphaze/network/client/dio_client.dart';
@@ -8,14 +9,17 @@ import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
+import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
+import 'package:showphaze/widgets/phone_formatter.dart';
 import 'package:sizer/sizer.dart';
 
 class ContractorsDetailsScreen extends StatefulWidget {
   const ContractorsDetailsScreen({super.key});
 
   @override
-  State<ContractorsDetailsScreen> createState() => _ContractorsDetailsScreenState();
+  State<ContractorsDetailsScreen> createState() =>
+      _ContractorsDetailsScreenState();
 }
 
 class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
@@ -41,10 +45,11 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
   final professtionalGoalController = TextEditingController();
   @override
   void initState() {
-    model = Get.arguments ;
+    model = Get.arguments;
     submittedContractorsController.hitGetContractorsById(Id: model.id);
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -91,10 +96,11 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                       ),
                       child: contractors.profileImage != null
                           ? CustomWidgets.cachedNetworkImageCustom(
-                          imageUrl: contractors.profileImage ?? "")
+                              imageUrl: contractors.profileImage ?? "")
                           : const Image(
-                        image: AssetImage('assets/images/ic_user_placeholder.png'),
-                      ),
+                              image: AssetImage(
+                                  'assets/images/ic_user_placeholder.png'),
+                            ),
                     ),
                   ),
                   SizedBox(
@@ -125,19 +131,6 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                                 height: 4.25.h,
                               ),
                             ),
-                            SizedBox(
-                              width: 4.w,
-                            ),
-                            InkWell(
-                              onTap: () {
-                                submittedContractorsController.hitDeleteContractorsInfoApi(Id: contractors.id);
-                              },
-                              child: Image(
-                                image: const AssetImage(
-                                    "assets/images/ic_delete_admin.png"),
-                                height: 4.2.h,
-                              ),
-                            ),
                           ],
                         ),
                       ],
@@ -157,20 +150,22 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                       children: [
                         Row(
                           children: [
-                            Expanded(child: Row(
-                              children: [
-                                CustomText(
-                                  text: "FirstName: ",
-                                  textColor: pinkColor,
-                                  textSize: 9,
-                                ),
-                                CustomText(
-                                  text: contractors.firstName ?? "N/A",
-                                  textColor: whiteColor,
-                                  textSize: 9,
-                                ),
-                              ],
-                            ),),
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  CustomText(
+                                    text: "FirstName: ",
+                                    textColor: pinkColor,
+                                    textSize: 9,
+                                  ),
+                                  CustomText(
+                                    text: contractors.firstName ?? "N/A",
+                                    textColor: whiteColor,
+                                    textSize: 9,
+                                  ),
+                                ],
+                              ),
+                            ),
                             SizedBox(width: 2.w),
                             Expanded(
                               child: Row(
@@ -196,20 +191,24 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                         ),
                         Row(
                           children: [
-                            Expanded(child: Row(
-                              children: [
-                                CustomText(
-                                  text: "Email: ",
-                                  textColor: pinkColor,
-                                  textSize: 9,
-                                ),
-                                CustomText(
-                                  text: contractors.email ?? "N/A",
-                                  textColor: whiteColor,
-                                  textSize: 9,
-                                ),
-                              ],
-                            ),),
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  CustomText(
+                                    text: "Email: ",
+                                    textColor: pinkColor,
+                                    textSize: 9,
+                                  ),
+                                  Expanded(
+                                    child: CustomText(
+                                      text: contractors.email ?? "N/A",
+                                      textColor: whiteColor,
+                                      textSize: 9,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                             SizedBox(width: 2.w),
                             Expanded(
                               child: Row(
@@ -220,8 +219,7 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                                     textSize: 9,
                                   ),
                                   CustomText(
-                                    text: CustomWidgets
-                                        .formatMobileNumber(
+                                    text: CustomWidgets.formatMobileNumber(
                                         contractors.mobile ?? ""),
                                     textColor: whiteColor,
                                     textSize: 9,
@@ -351,7 +349,9 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                               textSize: 9,
                             ),
                             CustomText(
-                              text: contractors.ownCompany == true ? "OwnCompany": "Wprk Individual",
+                              text: contractors.ownCompany == true
+                                  ? "Own Company"
+                                  : "Work Individual",
                               textColor: whiteColor,
                               textSize: 9,
                             ),
@@ -372,7 +372,9 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                                   textSize: 9,
                                 ),
                                 CustomText(
-                                  text: contractors.isActive ?? false ? "Active" : "Inactive",
+                                  text: contractors.isActive ?? false
+                                      ? "Active"
+                                      : "Inactive",
                                   textColor: whiteColor,
                                   textSize: 9,
                                 ),
@@ -382,8 +384,12 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                                     value: contractors.isActive ?? false,
                                     onChanged: (value) {
                                       setState(() {
-                                        var value = contractors.isActive == false ? true: false;
-                                        hitUpdateContractorsIsActiveApi(value: value);
+                                        var value =
+                                            contractors.isActive == false
+                                                ? true
+                                                : false;
+                                        hitUpdateContractorsIsActiveApi(
+                                            value: value);
                                       });
                                     },
                                     activeColor: pinkColor,
@@ -397,26 +403,47 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                             Row(
                               children: [
                                 CustomText(
-                                  text: "Approved: ",
+                                  text: "Gusto Approved: ",
                                   textColor: pinkColor,
                                   textSize: 9,
                                 ),
-                                SizedBox(
-                                  height: 4.h,
-                                  width: 25.w,
-                                  child: CustomButton(
-                                    onTap: () {
-                                      hitUpdateContractorsIsApproveApi(value: contractors.id);
-                                    },
-                                    color: pinkColor,
-                                    title: contractors.approvedBy?.name != null ? CustomWidgets
-                                        .formattedStringDateTimeWithFormatIOS(
-                                      contractors.approvedOn ?? "",
-                                      "MM/dd/yyyy",
-                                    ) : "Approve",
-                                    textSize: 5.sp,
-                                  ),
-                                )
+                                (model.approvedBy?.name != null)
+                                    ? Column(
+                                        children: [
+                                          CustomText(
+                                            text:
+                                                "by ${model.approvedBy?.name}",
+                                            textColor: whiteColor,
+                                            fontWeight: FontWeight.w300,
+                                            textSize: 9,
+                                          ),
+                                          CustomText(
+                                            text: "on ${CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                  model.approvedOn ?? "",
+                                                  "MM/dd/yyyy",
+                                                ) == '' ? 'N/A' : CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                model.approvedOn ?? "",
+                                                "MMM dd,yyyy",
+                                              )}",
+                                            textColor: whiteColor,
+                                            fontWeight: FontWeight.w300,
+                                            textSize: 9,
+                                          ),
+                                        ],
+                                      )
+                                    : SizedBox(
+                                        height: 4.h,
+                                        width: 25.w,
+                                        child: CustomButton(
+                                          onTap: () {
+                                            hitUpdateContractorsIsApproveApi(
+                                                value: model.id);
+                                          },
+                                          color: pinkColor,
+                                          title: "Approve",
+                                          textSize: 5.sp,
+                                        ),
+                                      )
                               ],
                             )
                           ],
@@ -430,14 +457,11 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                   Container(
                     width: double.infinity,
                     decoration: BoxDecoration(
-                        border:
-                        Border.all(color: pinkColor),
-                        borderRadius:
-                        BorderRadius.circular(5)),
+                        border: Border.all(color: pinkColor),
+                        borderRadius: BorderRadius.circular(5)),
                     padding: const EdgeInsets.all(15),
                     child: Column(
-                      crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CustomText(
                           text: "Roles Worked:",
@@ -455,8 +479,7 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                           textSize: 11,
                         ),
                         CustomText(
-                          text: contractors.preferredPiecesOfGear ??
-                              "",
+                          text: contractors.preferredPiecesOfGear ?? "",
                           textColor: whiteColor,
                           textSize: 12,
                         ),
@@ -465,12 +488,131 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                           height: 2.h,
                         ),
                         CustomText(
-                          text: "certifications, accreditations and/or references.: ",
+                          text:
+                              "certifications, accreditations and/or references.: ",
                           textColor: pinkColor,
                           textSize: 11,
                         ),
-                        RolesChips(rolesWorked: contractors.certificatesAccreditations ?? ""),
+                        RolesChips(
+                            rolesWorked:
+                                contractors.certificatesAccreditations ?? ""),
                       ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 2.h,
+                  ),
+                  Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                        border: Border.all(color: pinkColor),
+                        borderRadius: BorderRadius.circular(5)),
+                    padding: const EdgeInsets.all(15),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomText(
+                          text: "Tell us about your career highlights:",
+                          textColor: pinkColor,
+                          textSize: 11,
+                        ),
+                        CustomText(
+                          text: contractors.careerHighlights ?? "",
+                          textColor: whiteColor,
+                          textSize: 12,
+                        ),
+                        Divider(
+                          color: pinkColor,
+                          height: 2.h,
+                        ),
+                        CustomText(
+                          text: "What are your professional goals?:",
+                          textColor: pinkColor,
+                          textSize: 11,
+                        ),
+                        CustomText(
+                          text: contractors.professionalGoals ?? "",
+                          textColor: whiteColor,
+                          textSize: 12,
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 2.h,
+                  ),
+                  // Positions and experience - contractors.roleExperience
+
+                  Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                        border: Border.all(color: pinkColor),
+                        borderRadius: BorderRadius.circular(5)),
+                    padding: const EdgeInsets.all(15),
+                    child: Column(
+                      children: [
+                        CustomText(
+                          text: "Positions and Experience",
+                          textColor: whiteColor,
+                          textSize: 11,
+                        ),
+                        SizedBox(
+                          height: 1.h,
+                        ),
+                        ListView.separated(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: contractors.roleExperience
+                                  ?.where((e) => e.experience != 0)
+                                  .length ??
+                              0,
+                          separatorBuilder: (context, index) => Divider(
+                            color: pinkColor,
+                            height: 2.h,
+                          ),
+                          itemBuilder: (context, index) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                CustomText(
+                                  text:
+                                      "Position: ${contractors.roleExperience?[index].role}",
+                                  textColor: pinkColor,
+                                  textSize: 11,
+                                ),
+                                CustomText(
+                                  text:
+                                      "Experience: ${contractors.roleExperience?[index].experience}",
+                                  textColor: whiteColor,
+                                  textSize: 12,
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 2.h,
+                  ),
+                  InkWell(
+                    onTap: () {
+                      submittedContractorsController
+                          .hitDeleteContractorsInfoApi(Id: contractors.id);
+                    },
+                    child: Container(
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                          color: redColor,
+                          borderRadius: BorderRadius.circular(5)),
+                      padding: const EdgeInsets.all(15),
+                      alignment: Alignment.center,
+                      child: CustomText(
+                        text: "Delete",
+                        textColor: whiteColor,
+                        textSize: 12,
+                      ),
                     ),
                   ),
                   SizedBox(
@@ -484,16 +626,24 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
       }),
     );
   }
+
   hitUpdateContractorsIsActiveApi({value}) async {
     CustomWidgets.showLoader();
-    await DioClient().patch("${ApiUrls.updateContractorIsActive}/${model.id}",{"isActive": value},).then((value) {
+    await DioClient().patch(
+      "${ApiUrls.updateContractorIsActive}/${model.id}",
+      {"isActive": value},
+    ).then((value) {
       Get.back();
       submittedContractorsController.hitGetContractorsById(Id: model.id);
     });
   }
+
   hitUpdateContractorsIsApproveApi({value}) async {
     CustomWidgets.showLoader();
-    await DioClient().patch("${ApiUrls.approveContractor}/$value",{},).then((value) {
+    await DioClient().patch(
+      "${ApiUrls.approveContractor}/$value",
+      {},
+    ).then((value) {
       Get.back();
       submittedContractorsController.hitGetContractorsById(Id: model.id);
     });
@@ -502,16 +652,17 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
   void _showEditDialog(Contractor userModel) {
     //userModel = Get.find<Storage>().restoreUserData();
 
-    nameController.text = (userModel.firstName ?? "").split(" ")[0];
-    lastNameController.text = (userModel.lastName ?? "").split(" ")[1];
+    nameController.text = (userModel.firstName ?? "");
+    lastNameController.text = (userModel.lastName ?? "");
     emailController.text = userModel.email ?? "";
-    numberController.text = userModel.mobile ?? "";
+    numberController.text =
+        CustomWidgets.formatMobileNumber(userModel.mobile ?? "");
     addressController.text = userModel.mailingAddress ?? "";
     cityController.text = userModel.city ?? "";
     stateController.text = userModel.state ?? "";
     postalCodeController.text = userModel.zipCode ?? "";
     companyNameController.text = userModel.companyName ?? "";
-    einNumberController.text = (userModel.einNumber ?? 0).toString();
+    einNumberController.text = (userModel.einNumber ?? '').toString();
 
     /*if (userModel.ownCompany ?? false) {
       onboardingController.radioOption.value = 0;
@@ -542,21 +693,203 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
           padding: const EdgeInsets.all(15),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-              ],
-            ),
+          child: Column(
+            children: [
+              Center(
+                child: CustomText(
+                  text: "Edit Contractor",
+                  textColor: whiteColor,
+                  textSize: 15,
+                ),
+              ),
+              SizedBox(
+                height: 1.h,
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomTextField(
+                        controller: nameController,
+                        hintText: "Type here",
+                        heading: "First Name",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: lastNameController,
+                        hintText: "Type here",
+                        heading: "Last Name",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: emailController,
+                        hintText: "Type here",
+                        heading: "Email",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: numberController,
+                        hintText: "Type here",
+                        heading: "Phone",
+                        textInputType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        maxLength: 12,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          PhoneNumberFormatter(),
+                        ],
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: addressController,
+                        hintText: "Type here",
+                        heading: "Mailing Address",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: cityController,
+                        hintText: "Type here",
+                        heading: "City",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: stateController,
+                        hintText: "Type here",
+                        heading: "State",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: postalCodeController,
+                        hintText: "Type here",
+                        heading: "Zip",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      if (userModel.ownCompany == true)
+                        CustomTextField(
+                          controller: companyNameController,
+                          hintText: "Type here",
+                          heading: "Company",
+                        ),
+                      if (userModel.ownCompany == true)
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                      if (userModel.ownCompany == true)
+                        CustomTextField(
+                          controller: einNumberController,
+                          hintText: "Type here",
+                          heading: "EIN Number",
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 0.5.h,
+              ),
+              // Update Button
+              SizedBox(
+                height: 2.h,
+              ),
+              CustomButton(
+                onTap: () async {
+                  if (validate()) {
+                    await submittedContractorsController
+                        .hitUpdateContractorsInfoApi(
+                      id: userModel.id,
+                      firstName: nameController.text,
+                      lastName: lastNameController.text,
+                      email: emailController.text,
+                      mobile: numberController.text,
+                      mailingAddress: addressController.text,
+                      city: cityController.text,
+                      state: stateController.text,
+                      zipCode: postalCodeController.text,
+                      companyName: companyNameController.text,
+                      einNumber: einNumberController.text,
+                    );
+                    Get.back();
+                    // refresh the page
+                    submittedContractorsController.hitGetContractorsById(
+                        Id: userModel.id);
+                  } else {
+                    CustomWidgets.errorSnackBar(
+                        content: "Please fill all the fields");
+                  }
+                },
+                color: pinkColor,
+                title: "Update",
+                textSize: 12,
+              ),
+            ],
           ),
         ),
       ),
     );
   }
 
+  bool validate() {
+    if (nameController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter first name");
+      return false;
+    }
+    if (lastNameController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter last name");
+      return false;
+    }
+    if (emailController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter email");
+      return false;
+    }
+    if (!CustomWidgets.validateEmail(emailController.text.trim())) {
+      CustomWidgets.errorSnackBar(content: "Please enter valid email");
+      return false;
+    }
+    if (numberController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter phone number");
+      return false;
+    }
+    if (numberController.text.length < 10) {
+      CustomWidgets.errorSnackBar(content: "Please enter valid phone number");
+      return false;
+    }
+    if (addressController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter mailing address");
+      return false;
+    }
+    if (cityController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter city");
+      return false;
+    }
+    if (stateController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter state");
+      return false;
+    }
+    if (postalCodeController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter zip code");
+      return false;
+    }
 
+    return true;
+  }
 }
-
 
 class RolesChips extends StatelessWidget {
   final String rolesWorked;
@@ -565,21 +898,25 @@ class RolesChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<String> roles = rolesWorked.split(',').map((role) => role.trim()).toList();
+    List<String> roles =
+        rolesWorked.split(',').map((role) => role.trim()).toList();
 
     return Wrap(
       spacing: 8.0,
       runSpacing: 4.0,
-      children: roles.map((role) => Chip(
-        label: Text(
-          role,
-          style: const TextStyle(color: Colors.white, fontSize: 12),
-        ),
-        backgroundColor: pinkColor,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(50), // Adjust to make the chip cylindrical
-        ),
-      )).toList(),
+      children: roles
+          .map((role) => Chip(
+                label: Text(
+                  role,
+                  style: const TextStyle(color: Colors.white, fontSize: 12),
+                ),
+                backgroundColor: pinkColor,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(
+                      50), // Adjust to make the chip cylindrical
+                ),
+              ))
+          .toList(),
     );
   }
 }

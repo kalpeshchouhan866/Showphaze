@@ -7,8 +7,7 @@ import 'package:showphaze/network/model/common_models/list_response.dart';
 import 'package:showphaze/network/model/common_models/single_model.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 
-class SubmitContractors extends GetxController{
-
+class SubmitContractors extends GetxController {
   var getAllContractorsList = <Contractor>[].obs;
   var getAllContractorsSearchList = <Contractor>[].obs;
   var getAllContractorsListSearchEnable = false.obs;
@@ -33,17 +32,16 @@ class SubmitContractors extends GetxController{
       if (value != null) {
         var response = ListResponse<Contractor>.fromJson(
           value.data,
-              (json) => Contractor.fromJson(json),
+          (json) => Contractor.fromJson(json),
         );
         if (response.success ?? false) {
-          if(search.isEmpty){
+          if (search.isEmpty) {
             getAllContractorsList.value = response.data ?? [];
           } else {
             getAllContractorsSearchList.value = response.data ?? [];
           }
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
-
         }
       }
     });
@@ -53,18 +51,15 @@ class SubmitContractors extends GetxController{
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       CustomWidgets.showLoader();
     });
-    await DioClient()
-        .get("${ApiUrls.getContractor}/${Id}")
-        .then((value) {
+    await DioClient().get("${ApiUrls.getContractor}/${Id}").then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<Contractor>.fromJson(
           value.data,
-              (json) => Contractor.fromJson(json),
+          (json) => Contractor.fromJson(json),
         );
         if (response.success ?? false) {
           getAllContractorsModel.value = response.data ?? Contractor();
-
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -74,11 +69,47 @@ class SubmitContractors extends GetxController{
 
   hitDeleteContractorsInfoApi({Id}) async {
     CustomWidgets.showLoader();
-    await DioClient().patch("${ApiUrls.deleteContractors}/$Id",{},).then((value) {
+    await DioClient().patch(
+      "${ApiUrls.deleteContractors}/$Id",
+      {},
+    ).then((value) {
       Get.back();
       Get.back(result: 'hit api');
       hitGetAllContractorsApi();
     });
   }
 
+  hitUpdateContractorsInfoApi(
+      {id,
+      firstName,
+      lastName,
+      email,
+      mobile,
+      mailingAddress,
+      city,
+      state,
+      zipCode,
+      country,
+      companyName,
+      einNumber}) async {
+    CustomWidgets.showLoader();
+    await DioClient().put(
+      "${ApiUrls.updateContractor}/$id",
+      {
+        "firstName": firstName,
+        "lastName": lastName,
+        "email": email,
+        "mobile": mobile,
+        "mailingAddress": mailingAddress,
+        "city": city,
+        "state": state,
+        "zipCode": zipCode,
+        "country": country,
+        "companyName": companyName,
+        "einNumber": einNumber,
+      },
+    ).then((value) {
+      Get.back();
+    });
+  }
 }

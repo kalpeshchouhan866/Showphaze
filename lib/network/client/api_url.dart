@@ -1,5 +1,4 @@
 class ApiUrls {
-
   // Live url
   static String liveUrl = 'https://api-app.showphaze.com/mobile';
   // Dev url
@@ -111,13 +110,15 @@ class ApiUrls {
 
   static String getSessionPositions = '${baseUrlV1}getSessionPositions';
 
-  static String getSessionsOfSpecificEvent = '${baseUrlV1}getSessionsOfSpecificEvent';
+  static String getSessionsOfSpecificEvent =
+      '${baseUrlV1}getSessionsOfSpecificEvent';
 
   static String addPosition = '${baseUrlV1}addPosition';
 
   static String updatePosition = '${baseUrlV1}updatePosition';
 
-  static String isEventEditedAfterEstimate = '${baseUrlV1}isEventEditedAfterEstimate';
+  static String isEventEditedAfterEstimate =
+      '${baseUrlV1}isEventEditedAfterEstimate';
 
   static String deletePosition = '${baseUrlV1}deletePosition';
 
@@ -130,10 +131,13 @@ class ApiUrls {
   ///client urls Api
   static String login = '${baseUrlV1}login';
   static String getNewEventsForClients = '${baseUrlV1}getNewEventsForClients';
-  static String getSpecificSessionPositions = '${baseUrlV1}Get_Specific_Session_Positions';
+  static String getSpecificSessionPositions =
+      '${baseUrlV1}Get_Specific_Session_Positions';
   static String getAllEventsEstimate = '${baseUrlV1}getAllEventsEstimate';
-  static String getApprovedEventsOfSpecificClient = '${baseUrlV1}getApprovedEventsOfSpecificClient';
-  static String getTenLogsOfSpecificUser = '${baseUrlV1}getTenLogsOfSpecificUser';
+  static String getApprovedEventsOfSpecificClient =
+      '${baseUrlV1}getApprovedEventsOfSpecificClient';
+  static String getTenLogsOfSpecificUser =
+      '${baseUrlV1}getTenLogsOfSpecificUser';
   static String getLogsOfSpecificEvent = '${baseUrlV1}getLogsOfSpecificEvent';
   static String getLatestLogsOfEvent = '${baseUrlV1}getLatestLogsOfEvent';
   static String getAllEventsOfClient = '${baseUrlV1}getAllEventsOfClient';
@@ -144,11 +148,12 @@ class ApiUrls {
 
   static String updateEvent = '${baseUrlV1}updateEvent';
 
-  static String updateContactInformation = '${baseUrlV1}updateContactInformation';
+  static String updateContactInformation =
+      '${baseUrlV1}updateContactInformation';
 
   // Raffle Api
-  static String triggerRaffleNotification = '${baseUrlV2}triggerRaffleNotification';
-
+  static String triggerRaffleNotification =
+      '${baseUrlV2}triggerRaffleNotification';
 
   /// admin urls Api
   static String getAllAdminUsers = '${baseUrlV1}getAllAdminUsers';
@@ -164,17 +169,20 @@ class ApiUrls {
   static String deleteClient = '${baseUrlV1}deleteClient';
   static String updateCoordinator = '${baseUrlV1}updateCoordinator';
   static String deleteCoordinator = '${baseUrlV1}deleteCoordinator';
-  static String updateCoordinatorIsActive = '${baseUrlV1}updateCoordinatorIsActive';
+  static String updateCoordinatorIsActive =
+      '${baseUrlV1}updateCoordinatorIsActive';
   static String updateAdminIsActive = '${baseUrlV1}updateAdminIsActive';
   static String updateClientIsActive = '${baseUrlV1}updateClientIsActive';
-  static String getAssignedEventsOfCoordinator = '${baseUrlV1}getAssignedEventsOfCoordinator';
+  static String getAssignedEventsOfCoordinator =
+      '${baseUrlV1}getAssignedEventsOfCoordinator';
   static String addClient = '${baseUrlV1}addClient';
   static String getAllContractors = '${baseUrlV1}getAllContractors';
   static String getContractor = '${baseUrlV1}getContractor';
-  static String updateContractorIsActive = '${baseUrlV1}updateContractorIsActive';
+  static String updateContractorIsActive =
+      '${baseUrlV1}updateContractorIsActive';
   static String approveContractor = '${baseUrlV2}approveContractor';
   static String deleteContractors = '${baseUrlV2}deleteContractor';
+  static String updateContractor = '${baseUrlV1}updateContractor';
   static String fetchPositionById = '${baseUrlV1}fetchPositionById';
   static String positionDelete = '${baseUrlV1}positionDelete';
-
 }
