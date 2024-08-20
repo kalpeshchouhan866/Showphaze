@@ -130,6 +130,8 @@ class ApiUrls {
 
   ///client urls Api
   static String login = '${baseUrlV1}login';
+  static String emailNotificationPreference =
+      '${baseUrlV1}emailNotificationPreference';
   static String getNewEventsForClients = '${baseUrlV1}getNewEventsForClients';
   static String getSpecificSessionPositions =
       '${baseUrlV1}Get_Specific_Session_Positions';

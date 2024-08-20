@@ -27,10 +27,26 @@ class ClientProfileScreen extends StatefulWidget {
 class _ClientProfileScreenState extends State<ClientProfileScreen> {
   final bool? isRoutedFromHeader = Get.arguments?['isRoutedFromHeader'];
   OnboardingController onboardingController = Get.put(OnboardingController());
+  bool profileLogin = false;
+  bool eventAdd = false;
+  bool eventUpdate = false;
+  bool generateEstimate = false;
 
   @override
   Widget build(BuildContext context) {
     OnboardingController onboardingController = Get.put(OnboardingController());
+    profileLogin = onboardingController
+            .userModel.value.emailNotificationPreference?.isProfileLogin ??
+        false;
+    eventAdd = onboardingController
+            .userModel.value.emailNotificationPreference?.isEventAdd ??
+        false;
+    eventUpdate = onboardingController
+            .userModel.value.emailNotificationPreference?.isEventUpdate ??
+        false;
+    generateEstimate = onboardingController
+            .userModel.value.emailNotificationPreference?.isGenerateEstimate ??
+        false;
     return Scaffold(
       appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
@@ -157,7 +173,8 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Image(
-                            image: AssetImage("assets/images/ic_lock_pink.png"),
+                            image: const AssetImage(
+                                "assets/images/ic_lock_pink.png"),
                             height: 2.5.h,
                           ),
                           CustomText(
@@ -193,7 +210,8 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Image(
-                            image: AssetImage("assets/images/ic_edit.png"),
+                            image:
+                                const AssetImage("assets/images/ic_edit.png"),
                             height: 2.5.h,
                           ),
                           CustomText(
@@ -221,7 +239,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                 decoration: BoxDecoration(
                     border: Border.all(color: pinkColor),
                     borderRadius: BorderRadius.circular(6)),
-                padding: EdgeInsets.all(15),
+                padding: const EdgeInsets.all(15),
                 child: Column(
                   children: [
                     // Row(
@@ -341,7 +359,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                             text: onboardingController
                                         .userModel.value.createdAt !=
                                     null
-                                ? CustomWidgets.formattedStringDate(
+                                ? CustomWidgets.formattedStringDateYy(
                                     onboardingController
                                             .userModel.value.createdAt ??
                                         "")
@@ -393,8 +411,8 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                 height: 2.h,
               ),
               Container(
-                  padding:
-                      EdgeInsets.only(left: 15, top: 3, bottom: 3, right: 5),
+                  padding: const EdgeInsets.only(
+                      left: 15, top: 3, bottom: 3, right: 5),
                   decoration: BoxDecoration(
                     color: whiteColor.withAlpha(25),
                     borderRadius: BorderRadius.circular(6),
@@ -412,9 +430,11 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                       Transform.scale(
                         scale: 0.70,
                         child: Switch(
-                          value: false,
+                          value: profileLogin,
                           onChanged: (value) {
                             setState(() {});
+                            updateNotificationPreference(
+                                "isProfileLogin", value);
                           },
                           activeColor: pinkColor,
                           activeTrackColor: whiteColor,
@@ -428,8 +448,8 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                 height: 1.h,
               ),
               Container(
-                  padding:
-                      EdgeInsets.only(left: 15, top: 3, bottom: 3, right: 5),
+                  padding: const EdgeInsets.only(
+                      left: 15, top: 3, bottom: 3, right: 5),
                   decoration: BoxDecoration(
                     color: whiteColor.withAlpha(25),
                     borderRadius: BorderRadius.circular(6),
@@ -447,9 +467,10 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                       Transform.scale(
                         scale: 0.70,
                         child: Switch(
-                          value: true,
+                          value: eventAdd,
                           onChanged: (value) {
                             setState(() {});
+                            updateNotificationPreference("isEventAdd", value);
                           },
                           activeColor: pinkColor,
                           activeTrackColor: whiteColor,
@@ -463,8 +484,8 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                 height: 1.h,
               ),
               Container(
-                  padding:
-                      EdgeInsets.only(left: 15, top: 3, bottom: 3, right: 5),
+                  padding: const EdgeInsets.only(
+                      left: 15, top: 3, bottom: 3, right: 5),
                   decoration: BoxDecoration(
                     color: whiteColor.withAlpha(25),
                     borderRadius: BorderRadius.circular(6),
@@ -482,9 +503,11 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                       Transform.scale(
                         scale: 0.70,
                         child: Switch(
-                          value: true,
+                          value: eventUpdate,
                           onChanged: (value) {
                             setState(() {});
+                            updateNotificationPreference(
+                                "isEventUpdate", value);
                           },
                           activeColor: pinkColor,
                           activeTrackColor: whiteColor,
@@ -498,8 +521,8 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                 height: 1.h,
               ),
               Container(
-                  padding:
-                      EdgeInsets.only(left: 15, top: 3, bottom: 3, right: 5),
+                  padding: const EdgeInsets.only(
+                      left: 15, top: 3, bottom: 3, right: 5),
                   decoration: BoxDecoration(
                     color: whiteColor.withAlpha(25),
                     borderRadius: BorderRadius.circular(6),
@@ -517,9 +540,11 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                       Transform.scale(
                         scale: 0.70,
                         child: Switch(
-                          value: true,
+                          value: generateEstimate,
                           onChanged: (value) {
                             setState(() {});
+                            updateNotificationPreference(
+                                "isGenerateEstimate", value);
                           },
                           activeColor: pinkColor,
                           activeTrackColor: whiteColor,
@@ -547,6 +572,38 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
         ),
       ),
     );
+  }
+
+  void updateNotificationPreference(String key, bool value) async {
+    var map = {
+      "emailNotificationPreference": {
+        "isProfileLogin": key == "isProfileLogin" ? value : profileLogin,
+        "isEventAdd": key == "isEventAdd" ? value : eventAdd,
+        "isEventUpdate": key == "isEventUpdate" ? value : eventUpdate,
+        "isGenerateEstimate":
+            key == "isGenerateEstimate" ? value : generateEstimate
+      }
+    };
+
+    CustomWidgets.showLoader();
+
+    await DioClient()
+        .put(
+            '${ApiUrls.emailNotificationPreference}/${onboardingController.userModel.value.id}',
+            map)
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        if (value.data["status"] == 200) {
+          onboardingController.userModel.value.emailNotificationPreference =
+              EmailNotificationPreference.fromJson(
+                  value.data["data"]["emailNotificationPreference"]);
+          Get.find<Storage>()
+              .storeUserData(onboardingController.userModel.value);
+          setState(() {});
+        }
+      }
+    });
   }
 
   hitTwoFactorApi(bool isTwoFactorAuthentication) async {
