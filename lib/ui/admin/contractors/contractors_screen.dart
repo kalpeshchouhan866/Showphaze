@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/network/client/api_url.dart';
 import 'package:showphaze/network/client/dio_client.dart';
@@ -13,6 +14,7 @@ import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
+import 'package:showphaze/widgets/phone_formatter.dart';
 import 'package:sizer/sizer.dart';
 
 class ContractorsScreen extends StatefulWidget {
@@ -160,6 +162,241 @@ class _ContractorsScreenState extends State<ContractorsScreen> {
     });
   }
 
+  void _showEditDialog(Contractor userModel) {
+    TextEditingController nameController = TextEditingController();
+    TextEditingController lastNameController = TextEditingController();
+    TextEditingController emailController = TextEditingController();
+    TextEditingController numberController = TextEditingController();
+    TextEditingController addressController = TextEditingController();
+    TextEditingController cityController = TextEditingController();
+    TextEditingController stateController = TextEditingController();
+    TextEditingController postalCodeController = TextEditingController();
+    TextEditingController companyNameController = TextEditingController();
+    TextEditingController einNumberController = TextEditingController();
+
+    nameController.text = (userModel.firstName ?? "");
+    lastNameController.text = (userModel.lastName ?? "");
+    emailController.text = userModel.email ?? "";
+    numberController.text =
+        CustomWidgets.formatMobileNumber(userModel.mobile ?? "");
+    addressController.text = userModel.mailingAddress ?? "";
+    cityController.text = userModel.city ?? "";
+    stateController.text = userModel.state ?? "";
+    postalCodeController.text = userModel.zipCode ?? "";
+    companyNameController.text = userModel.companyName ?? "";
+    einNumberController.text = (userModel.einNumber ?? '').toString();
+
+    bool validate() {
+      if (nameController.text.trim().isEmpty) {
+        CustomWidgets.errorSnackBar(content: "Please enter first name");
+        return false;
+      }
+      if (lastNameController.text.trim().isEmpty) {
+        CustomWidgets.errorSnackBar(content: "Please enter last name");
+        return false;
+      }
+      if (emailController.text.trim().isEmpty) {
+        CustomWidgets.errorSnackBar(content: "Please enter email");
+        return false;
+      }
+      if (!CustomWidgets.validateEmail(emailController.text.trim())) {
+        CustomWidgets.errorSnackBar(content: "Please enter valid email");
+        return false;
+      }
+      if (numberController.text.trim().isEmpty) {
+        CustomWidgets.errorSnackBar(content: "Please enter phone number");
+        return false;
+      }
+      if (numberController.text.length < 10) {
+        CustomWidgets.errorSnackBar(content: "Please enter valid phone number");
+        return false;
+      }
+      if (addressController.text.trim().isEmpty) {
+        CustomWidgets.errorSnackBar(content: "Please enter mailing address");
+        return false;
+      }
+      if (cityController.text.trim().isEmpty) {
+        CustomWidgets.errorSnackBar(content: "Please enter city");
+        return false;
+      }
+      if (stateController.text.trim().isEmpty) {
+        CustomWidgets.errorSnackBar(content: "Please enter state");
+        return false;
+      }
+      if (postalCodeController.text.trim().isEmpty) {
+        CustomWidgets.errorSnackBar(content: "Please enter zip code");
+        return false;
+      }
+
+      return true;
+    }
+
+    showDialog(
+      context: Get.context!,
+      builder: (_) => AlertDialog(
+        contentPadding: EdgeInsets.zero,
+        insetPadding: EdgeInsets.zero,
+        backgroundColor: Colors.black,
+        content: Container(
+          width: double.infinity,
+          height: 75.h,
+          margin: const EdgeInsets.all(15),
+          decoration: BoxDecoration(
+              color: blackColor,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: pinkColor, width: 1)),
+          padding: const EdgeInsets.all(15),
+          child: Column(
+            children: [
+              Center(
+                child: CustomText(
+                  text: "Edit Contractor",
+                  textColor: whiteColor,
+                  textSize: 15,
+                ),
+              ),
+              SizedBox(
+                height: 1.h,
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomTextField(
+                        controller: nameController,
+                        hintText: "Type here",
+                        heading: "First Name",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: lastNameController,
+                        hintText: "Type here",
+                        heading: "Last Name",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: emailController,
+                        hintText: "Type here",
+                        heading: "Email",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: numberController,
+                        hintText: "Type here",
+                        heading: "Phone",
+                        textInputType: TextInputType.number,
+                        textInputAction: TextInputAction.next,
+                        maxLength: 12,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          PhoneNumberFormatter(),
+                        ],
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: addressController,
+                        hintText: "Type here",
+                        heading: "Mailing Address",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: cityController,
+                        hintText: "Type here",
+                        heading: "City",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: stateController,
+                        hintText: "Type here",
+                        heading: "State",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      CustomTextField(
+                        controller: postalCodeController,
+                        hintText: "Type here",
+                        heading: "Zip",
+                      ),
+                      SizedBox(
+                        height: 0.5.h,
+                      ),
+                      if (userModel.ownCompany == true)
+                        CustomTextField(
+                          controller: companyNameController,
+                          hintText: "Type here",
+                          heading: "Company",
+                        ),
+                      if (userModel.ownCompany == true)
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                      if (userModel.ownCompany == true)
+                        CustomTextField(
+                          controller: einNumberController,
+                          hintText: "Type here",
+                          heading: "EIN Number",
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 0.5.h,
+              ),
+              // Update Button
+              SizedBox(
+                height: 2.h,
+              ),
+              CustomButton(
+                onTap: () async {
+                  if (validate()) {
+                    await submittedContractorsController
+                        .hitUpdateContractorsInfoApi(
+                      id: userModel.id,
+                      firstName: nameController.text,
+                      lastName: lastNameController.text,
+                      email: emailController.text,
+                      mobile: numberController.text,
+                      mailingAddress: addressController.text,
+                      city: cityController.text,
+                      state: stateController.text,
+                      zipCode: postalCodeController.text,
+                      companyName: companyNameController.text,
+                      einNumber: einNumberController.text,
+                    );
+                    Get.back();
+                    // refresh the page
+                    submittedContractorsController.hitGetAllContractorsApi();
+                  } else {
+                    CustomWidgets.errorSnackBar(
+                        content: "Please fill all the fields");
+                  }
+                },
+                color: pinkColor,
+                title: "Update",
+                textSize: 12,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   // Three options dialog
   showThreeOptionsDialog(dynamic offset, Contractor model) {
     showMenu(
@@ -171,7 +408,8 @@ class _ContractorsScreenState extends State<ContractorsScreen> {
             child: InkWell(
               onTap: () {
                 // Edit
-                // Get.toNamed(Routes.adminContractorsDetailsScreen);
+                Get.back();
+                _showEditDialog(model);
               },
               child: Row(
                 children: [
