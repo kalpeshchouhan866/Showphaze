@@ -1815,7 +1815,7 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                                       ]))),
                                   Obx(() {
                                     return (submittedEventsController
-                                            .actionRequiredEventLogsList
+                                            .eventLogsList
                                             .isEmpty)
                                         ? Center(
                                             child: CustomText(
@@ -1826,12 +1826,12 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                                         : ListView.builder(
                                             shrinkWrap: true,
                                             itemCount: submittedEventsController
-                                                .actionRequiredEventLogsList
+                                                .eventLogsList
                                                 .length,
                                             itemBuilder: (context, index) {
                                               EventLogsModel model =
                                                   submittedEventsController
-                                                          .actionRequiredEventLogsList[
+                                                          .eventLogsList[
                                                       index];
                                               return Container(
                                                   padding: const EdgeInsets

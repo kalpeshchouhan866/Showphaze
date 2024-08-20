@@ -2221,8 +2221,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                       ]))),
                                   Obx(() {
                                     return (submittedEventsController
-                                            .actionRequiredEventLogsList
-                                            .isEmpty)
+                                            .eventLogsList.isEmpty)
                                         ? Center(
                                             child: CustomText(
                                               text: "No Logs Found",
@@ -2232,13 +2231,11 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                         : ListView.builder(
                                             shrinkWrap: true,
                                             itemCount: submittedEventsController
-                                                .actionRequiredEventLogsList
-                                                .length,
+                                                .eventLogsList.length,
                                             itemBuilder: (context, index) {
                                               EventLogsModel model =
                                                   submittedEventsController
-                                                          .actionRequiredEventLogsList[
-                                                      index];
+                                                      .eventLogsList[index];
                                               return Container(
                                                   padding: const EdgeInsets
                                                       .symmetric(

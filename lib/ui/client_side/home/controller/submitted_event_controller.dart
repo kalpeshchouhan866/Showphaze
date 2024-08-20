@@ -643,6 +643,10 @@ class SubmittedEventsController extends GetxController {
         var response = ListResponse<EventLogsModel>.fromJson(
             value.data, (json) => EventLogsModel.fromJson(json));
         eventLogsList.value = response.data ?? [];
+        // sort the list by activity time
+        eventLogsList.sort((a, b) {
+          return b.activityTime?.compareTo(a.activityTime ?? '') ?? 0;
+        });
       }
     });
   }
