@@ -63,7 +63,7 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
     submittedEventsController.hitGetActionRequiredDetailApi(sId);
     submittedEventsController.hitGetSessionsApi();
     submittedEventsController.hitGetScheduleApi();
-    submittedEventsController.hitGetActionRequiredEventLogsApi();
+    submittedEventsController.hitGetEventLogsApi();
     setState(() {});
     log("Data initialized");
   }

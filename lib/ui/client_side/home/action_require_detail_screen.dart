@@ -74,7 +74,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
     submittedEventsController.hitGetSessionsApi();
     submittedEventsController.hitGetNewRequestEstimateCommentApi();
     submittedEventsController.hitGetScheduleApi();
-    submittedEventsController.hitGetActionRequiredEventLogsApi();
+    submittedEventsController.hitGetEventLogsApi();
     super.initState();
   }
 
