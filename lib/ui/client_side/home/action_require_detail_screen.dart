@@ -2888,6 +2888,7 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                     FilteringTextInputFormatter.digitsOnly,
                     PhoneNumberFormatter(),
                   ],
+                  maxLength: 10,
                 ),
                 SizedBox(
                   height: 0.5.h,

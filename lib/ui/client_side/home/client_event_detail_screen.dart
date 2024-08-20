@@ -1815,8 +1815,7 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                                       ]))),
                                   Obx(() {
                                     return (submittedEventsController
-                                            .eventLogsList
-                                            .isEmpty)
+                                            .eventLogsList.isEmpty)
                                         ? Center(
                                             child: CustomText(
                                               text: "No Logs Found",
@@ -1826,13 +1825,11 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                                         : ListView.builder(
                                             shrinkWrap: true,
                                             itemCount: submittedEventsController
-                                                .eventLogsList
-                                                .length,
+                                                .eventLogsList.length,
                                             itemBuilder: (context, index) {
                                               EventLogsModel model =
                                                   submittedEventsController
-                                                          .eventLogsList[
-                                                      index];
+                                                      .eventLogsList[index];
                                               return Container(
                                                   padding: const EdgeInsets
                                                       .symmetric(
@@ -2245,7 +2242,6 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                   heading: "Session Point Of Contact",
                   hintText: "Type here",
                   textInputAction: TextInputAction.next,
-                  maxLength: 10,
                 ),
                 SizedBox(
                   height: 0.5.h,
@@ -2256,6 +2252,10 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                   hintText: "Type here",
                   textInputAction: TextInputAction.next,
                   maxLength: 10,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                    PhoneNumberFormatter(),
+                  ],
                 ),
                 SizedBox(
                   height: 0.5.h,
@@ -2265,7 +2265,6 @@ class _ClientEventDetailScreenState extends State<ClientEventDetailScreen>
                   heading: "Session Check-In Location",
                   hintText: "Type here",
                   textInputAction: TextInputAction.next,
-                  maxLength: 10,
                 ),
                 SizedBox(
                   height: 2.h,

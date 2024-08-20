@@ -2090,7 +2090,6 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                   heading: "Session Point Of Contact",
                   hintText: "Type here",
                   textInputAction: TextInputAction.next,
-                  maxLength: 10,
                 ),
                 SizedBox(
                   height: 0.5.h,
@@ -2101,6 +2100,10 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                   hintText: "Type here",
                   textInputAction: TextInputAction.next,
                   maxLength: 10,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    PhoneNumberFormatter(),
+                  ],
                 ),
                 SizedBox(
                   height: 0.5.h,
@@ -2110,7 +2113,6 @@ class _SubmittedEventDetailScreenState extends State<SubmittedEventDetailScreen>
                   heading: "Session Check-In Location",
                   hintText: "Type here",
                   textInputAction: TextInputAction.next,
-                  maxLength: 10,
                 ),
                 SizedBox(
                   height: 2.h,
