@@ -153,17 +153,8 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                             height: 0.5.h,
                           ),
                           CustomText(
-                            text: (model.timeIn != null
-                                    ? CustomWidgets
-                                        .formattedStringDateTimeWithFormatIOS(
-                                            model.timeIn ?? "", "hh:mm a")
-                                    : "") +
-                                " - " +
-                                (model.timeEnd != null
-                                    ? CustomWidgets
-                                        .formattedStringDateTimeWithFormatIOS(
-                                            model.timeEnd ?? "", "hh:mm a")
-                                    : ""),
+                            text:
+                                "${model.timeIn != null ? CustomWidgets.formattedStringDateTimeWithFormatIOSNotification(model.timeIn ?? "", "hh:mm a") : ""} - ${model.timeEnd != null ? CustomWidgets.formattedStringDateTimeWithFormatIOSNotification(model.timeEnd ?? "", "hh:mm a") : ""}",
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,
                             textSize: 10,

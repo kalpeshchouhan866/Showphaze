@@ -30,19 +30,15 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
 
   HomeController homeController = Get.put(HomeController());
 
-
   @override
   void initState() {
     super.initState();
     opportunitiesModel = OpportunitiesModel.fromJson(Get.arguments ?? {});
 
-    setState(() {
-
-    });
+    setState(() {});
   }
 
   late GoogleMapController mapController;
-
 
   void _onMapCreated(GoogleMapController controller) {
     mapController = controller;
@@ -50,7 +46,6 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
         appBar: CustomWidgets.noAppBar(),
         backgroundColor: blackColor,
@@ -125,32 +120,30 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                         ),
                         Container(
                           width: double.infinity,
-                          padding:
-                          const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 15, vertical: 15),
                           margin: const EdgeInsets.only(bottom: 10),
                           decoration: BoxDecoration(
-                              border:
-                              Border.all(color: whiteColor.withAlpha(30), width: 1.5),
+                              border: Border.all(
+                                  color: whiteColor.withAlpha(30), width: 1.5),
                               borderRadius: BorderRadius.circular(5)),
                           child: Column(
                             children: [
                               CustomText(
-                                text:
-                                opportunitiesModel.eventName ??
-                                    "",
+                                text: opportunitiesModel.eventName ?? "",
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w400,
                               ),
                               CustomText(
                                 text:
-                                "Client: ${opportunitiesModel.clientName ?? ""}",
+                                    "Client: ${opportunitiesModel.clientName ?? ""}",
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w400,
                                 textSize: 11,
                               ),
                               CustomText(
                                 text:
-                                "Crew Lead : ${opportunitiesModel.coordinatorName?? ""}",
+                                    "Crew Lead : ${opportunitiesModel.coordinatorName ?? ""}",
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w400,
                                 textSize: 11,
@@ -180,7 +173,9 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           fontWeight: FontWeight.w400,
                                         ),
                                         CustomText(
-                                          text:opportunitiesModel.positionName?? "",
+                                          text:
+                                              opportunitiesModel.positionName ??
+                                                  "",
                                           textColor: whiteColor,
                                           textSize: 11,
                                           fontWeight: FontWeight.w400,
@@ -234,7 +229,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           text: opportunitiesModel.timeIn !=
                                                   null
                                               ? CustomWidgets
-                                                  .formattedStringDateTimeWithFormatIOS(
+                                                  .formattedStringDateTimeWithFormatIOSNotification(
                                                       opportunitiesModel
                                                               .timeIn ??
                                                           "",
@@ -260,7 +255,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           text: opportunitiesModel.timeEnd !=
                                                   null
                                               ? CustomWidgets
-                                                  .formattedStringDateTimeWithFormatIOS(
+                                                  .formattedStringDateTimeWithFormatIOSNotification(
                                                       opportunitiesModel
                                                               .timeEnd ??
                                                           "",
@@ -309,11 +304,14 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           textSize: 11,
                                           fontWeight: FontWeight.w400,
                                         ),
-                                        CustomText(
-                                          text: opportunitiesModel.attire ?? "",
-                                          textColor: whiteColor,
-                                          textSize: 11,
-                                          fontWeight: FontWeight.w400,
+                                        Expanded(
+                                          child: CustomText(
+                                            text:
+                                                opportunitiesModel.attire ?? "",
+                                            textColor: whiteColor,
+                                            textSize: 11,
+                                            fontWeight: FontWeight.w400,
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -382,7 +380,8 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                 child: Column(
                                   children: [
                                     CustomText(
-                                      text: opportunitiesModel.eventLocation??'',
+                                      text: opportunitiesModel.eventLocation ??
+                                          '',
                                       textColor: whiteColor,
                                       fontWeight: FontWeight.w300,
                                       textSize: 11,
@@ -393,19 +392,22 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                               SizedBox(
                                 width: 2.w,
                               ),
-                              Expanded(child: opportunitiesModel.lat!=null?  GestureDetector(
-                                onTap: () {
-                                  MapUtils.openMap(opportunitiesModel.lat??
-                                      "37.7749",
-                                      opportunitiesModel
-                                          .long ??
-                                          "-122.4194");
-                                },
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(6),
-                                  child: SizedBox(
-                                    height: 16.h,
-                                    child: /*GoogleMap(
+                              Expanded(
+                                  child: opportunitiesModel.lat != null
+                                      ? GestureDetector(
+                                          onTap: () {
+                                            MapUtils.openMap(
+                                                opportunitiesModel.lat ??
+                                                    "37.7749",
+                                                opportunitiesModel.long ??
+                                                    "-122.4194");
+                                          },
+                                          child: ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(6),
+                                            child: SizedBox(
+                                              height: 16.h,
+                                              child: /*GoogleMap(
                                     zoomControlsEnabled: false,
                                     scrollGesturesEnabled: false,
                                     markers: {Marker(
@@ -423,37 +425,68 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                           double.parse(opportunitiesModel.long ?? "-122.4194")),
                                       zoom: 14.0,
                                     ),
-                                  )*/ Center(
-                                      child: Container(
-                                        height: 120,
-                                        width: 300, // Adjust width as needed
-                                        color: Colors.white,
-                                        child: Stack(
-                                          children: [
-                                            Positioned(
-                                              bottom: 8,
-                                              left: 8,
-                                              child: RichText(
-                                                text: const TextSpan(
-                                                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                                                  children: [
-                                                    TextSpan(text: 'G', style: TextStyle(color: Colors.blue)),
-                                                    TextSpan(text: 'o', style: TextStyle(color: Colors.red)),
-                                                    TextSpan(text: 'o', style: TextStyle(color: Colors.yellow)),
-                                                    TextSpan(text: 'g', style: TextStyle(color: Colors.blue)),
-                                                    TextSpan(text: 'l', style: TextStyle(color: Colors.green)),
-                                                    TextSpan(text: 'e', style: TextStyle(color: Colors.red)),
-                                                  ],
+                                  )*/
+                                                  Center(
+                                                child: Container(
+                                                  height: 120,
+                                                  width:
+                                                      300, // Adjust width as needed
+                                                  color: Colors.white,
+                                                  child: Stack(
+                                                    children: [
+                                                      Positioned(
+                                                        bottom: 8,
+                                                        left: 8,
+                                                        child: RichText(
+                                                          text: const TextSpan(
+                                                            style: TextStyle(
+                                                                fontSize: 20,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold),
+                                                            children: [
+                                                              TextSpan(
+                                                                  text: 'G',
+                                                                  style: TextStyle(
+                                                                      color: Colors
+                                                                          .blue)),
+                                                              TextSpan(
+                                                                  text: 'o',
+                                                                  style: TextStyle(
+                                                                      color: Colors
+                                                                          .red)),
+                                                              TextSpan(
+                                                                  text: 'o',
+                                                                  style: TextStyle(
+                                                                      color: Colors
+                                                                          .yellow)),
+                                                              TextSpan(
+                                                                  text: 'g',
+                                                                  style: TextStyle(
+                                                                      color: Colors
+                                                                          .blue)),
+                                                              TextSpan(
+                                                                  text: 'l',
+                                                                  style: TextStyle(
+                                                                      color: Colors
+                                                                          .green)),
+                                                              TextSpan(
+                                                                  text: 'e',
+                                                                  style: TextStyle(
+                                                                      color: Colors
+                                                                          .red)),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
                                                 ),
                                               ),
                                             ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ):Container()),
+                                          ),
+                                        )
+                                      : Container()),
                             ],
                           ),
                         ),
@@ -521,8 +554,6 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
         ));
   }
 
-
-
   hitChangeStatusApi(bool isApproved) async {
     var map = {
       "response": isApproved ? "applied" : "declined",
@@ -556,11 +587,11 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
 class MapUtils {
   static Future<void> openMap(String latitude, String longitude) async {
     if (latitude == "37.7749" || longitude == "-122.4194") {
-      CustomWidgets.successSnackBar(
-          content: "Location coordinates not found.");
+      CustomWidgets.successSnackBar(content: "Location coordinates not found.");
       return;
     }
-    String googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=$latitude,$longitude";
+    String googleMapsUrl =
+        "https://www.google.com/maps/search/?api=1&query=$latitude,$longitude";
 
     if (await canLaunch(googleMapsUrl)) {
       await launch(googleMapsUrl);
@@ -569,4 +600,3 @@ class MapUtils {
     }
   }
 }
-

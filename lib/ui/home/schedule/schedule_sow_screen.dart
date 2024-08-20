@@ -444,7 +444,7 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                                                             DataCell(Text(
                                                                 model.timeIn !=
                                                                         null
-                                                                    ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                                    ? CustomWidgets.formattedStringDateTimeWithFormatIOSNotification(
                                                                         model.timeIn ??
                                                                             "",
                                                                         "hh:mm a")
@@ -455,7 +455,7 @@ class _ScheduleSowScreenState extends State<ScheduleSowScreen> {
                                                             DataCell(Text(
                                                                 model.timeIn !=
                                                                         null
-                                                                    ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                                                    ? CustomWidgets.formattedStringDateTimeWithFormatIOSNotification(
                                                                         model.timeOut ??
                                                                             "",
                                                                         "hh:mm a")
