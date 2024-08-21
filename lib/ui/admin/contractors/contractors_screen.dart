@@ -605,6 +605,9 @@ class _ContractorsScreenState extends State<ContractorsScreen> {
                                       onTap: () {
                                         hitUpdateContractorsIsApproveApi(
                                             value: model.id);
+                                        // refresh the page
+                                        submittedContractorsController
+                                            .hitGetAllContractorsApi();
                                       },
                                       color: pinkColor,
                                       title: "Approve",
