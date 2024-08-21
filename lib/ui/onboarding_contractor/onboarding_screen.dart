@@ -293,6 +293,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                       "assets/images/ic_five_unselected.png"),
                                   height: 2.5.h,
                                 ),
+                                // Reset Button
+                                SizedBox(
+                                  width: 2.w,
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    // clear data
+                                    clearAllFields();
+                                    onboardingController.pageController.value
+                                        .jumpToPage(0);
+                                  },
+                                  child: CustomText(
+                                    text: "Reset",
+                                    textSize: 12,
+                                    textColor: whiteColor,
+                                    underline: true,
+                                  ),
+                                ),
                               ],
                             );
                     }),
@@ -1702,5 +1720,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
       ],
     );
+  }
+
+  clearAllFields() {
+    nameController.clear();
+    lastNameController.clear();
+    emailController.clear();
+    numberController.clear();
+    addressController.clear();
+    cityController.clear();
+    stateController.clear();
+    postalCodeController.clear();
+    companyNameController.clear();
+    einNumberController.clear();
+    listRolesController.clear();
+    whatPreferController.clear();
+    certificateController.clear();
+    tellUsCareerController.clear();
+    professtionalGoalController.clear();
+    onboardingController.positionsList.clear();
+    onboardingController.isDisableEmail.value = false;
   }
 }
