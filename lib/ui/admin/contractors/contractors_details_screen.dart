@@ -732,6 +732,7 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                         controller: emailController,
                         hintText: "Type here",
                         heading: "Email",
+                        isDisableText: true,
                       ),
                       SizedBox(
                         height: 0.5.h,
