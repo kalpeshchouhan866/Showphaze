@@ -69,7 +69,9 @@ class _SplashScreenState extends State<SplashScreen> {
           Get.offAllNamed(Routes.clientMainScreen);
         } else if ((userModel.userRole ?? "") == "superAdmin") {
           Get.offAllNamed(Routes.adminHomeScreen);
-        }else {
+        } else if ((userModel.userRole ?? "") == "admin") {
+          Get.offAllNamed(Routes.adminHomeScreen);
+        } else {
           if (!(userModel.isRoleInformationAdded ?? false)) {
             Get.offAllNamed(Routes.onboardingScreen,
                 arguments: {"isFromLogin": true, "page": 1});
@@ -86,11 +88,12 @@ class _SplashScreenState extends State<SplashScreen> {
       } else {
         Get.offAllNamed(Routes.loginOptionScreen);
       }
-     // _showMyDialog();
+      // _showMyDialog();
     });
+
     /// raffle commit for now
     // call function every 10 seconds
-   /* Timer.periodic(const Duration(seconds: 180), (timer) {
+    /* Timer.periodic(const Duration(seconds: 180), (timer) {
       // log("Pop up called");
       _showMyDialog();
     });*/
@@ -148,7 +151,8 @@ class _SplashScreenState extends State<SplashScreen> {
       ),
     );
   }
-/// raffle Widget commit for now
+
+  /// raffle Widget commit for now
 /*  Future<void> _showMyDialog() async {
     // get local promotion data
     PromotionDataModel promotionDataModel =
