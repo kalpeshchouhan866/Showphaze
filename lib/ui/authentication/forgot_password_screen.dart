@@ -19,9 +19,13 @@ class ForgotPasswordScreen extends StatefulWidget {
 
 class _State extends State<ForgotPasswordScreen> {
   final emailController = TextEditingController();
+  bool isFromClient = false;
+  bool isFromAdmin = false;
 
   @override
   Widget build(BuildContext context) {
+    isFromAdmin = Get.arguments["isFromAdmin"] ?? false;
+    isFromClient = Get.arguments["isFromClient"] ?? false;
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
@@ -132,14 +136,22 @@ class _State extends State<ForgotPasswordScreen> {
 
     var formData = {"email": emailController.text.trim()};
     CustomWidgets.showLoader();
-    await DioClient()
-        .post(ApiUrls.generateOTPForgotPassword, formData)
-        .then((value) {
+    // get user type
+    String url = isFromAdmin
+        ? ApiUrls.generateOTPForgotPasswordV1
+        : isFromClient
+            ? ApiUrls.generateOTPForgotPasswordV1
+            : ApiUrls.generateOTPForgotPasswordV2;
+    await DioClient().post(url, formData).then((value) {
       Get.back();
       if (value != null) {
         if (value.data["status"] == 200) {
-          Get.toNamed(Routes.otpVerifyScreen,
-              arguments: {"userId": value.data["data"],"email":emailController.text.trim()});
+          Get.toNamed(Routes.otpVerifyScreen, arguments: {
+            "userId": value.data["data"],
+            "email": emailController.text.trim(),
+            "isFromAdmin": isFromAdmin,
+            "isFromClient": isFromClient
+          });
         }
       }
     });

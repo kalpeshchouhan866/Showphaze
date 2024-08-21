@@ -39,6 +39,8 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
 
   String userId = '';
   String email = '';
+  bool isFromClient = false;
+  bool isFromAdmin = false;
 
   final interval = const Duration(seconds: 1);
 
@@ -49,11 +51,11 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
   String get timerText =>
       '${((timerMaxSeconds - currentSeconds) ~/ 60).toString().padLeft(2, '0')}: ${((timerMaxSeconds - currentSeconds) % 60).toString().padLeft(2, '0')}';
 
-  Timer?timer;
+  Timer? timer;
 
   startTimeout([int? milliseconds]) {
     var duration = interval;
-    timer=  Timer.periodic(duration, (timer) {
+    timer = Timer.periodic(duration, (timer) {
       setState(() {
         print(timer.tick);
         currentSeconds = timer.tick;
@@ -78,6 +80,8 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
 
   @override
   Widget build(BuildContext context) {
+    isFromAdmin = Get.arguments["isFromAdmin"] ?? false;
+    isFromClient = Get.arguments["isFromClient"] ?? false;
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
@@ -324,14 +328,14 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                       fontWeight: FontWeight.w300,
                     ),
                     InkWell(
-                      onTap: (){
-                        if(currentSeconds==90){
-          callResendCodeApi();
+                      onTap: () {
+                        if (currentSeconds == 90) {
+                          callResendCodeApi();
                         }
                       },
                       child: CustomText(
                         text: "Resend Code",
-                        textColor: currentSeconds!=90
+                        textColor: currentSeconds != 90
                             ? whiteColor.withAlpha(90)
                             : pinkColor,
                         textSize: 12,
@@ -377,27 +381,30 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
   callResendCodeApi() async {
     var formData = {"email": email};
     CustomWidgets.showLoader();
-    await DioClient()
-        .post(ApiUrls.generateOTPForgotPassword, formData)
-        .then((value) {
+    String url = isFromAdmin
+        ? ApiUrls.generateOTPForgotPasswordV1
+        : isFromClient
+            ? ApiUrls.generateOTPForgotPasswordV1
+            : ApiUrls.generateOTPForgotPasswordV2;
+    await DioClient().post(url, formData).then((value) {
       Get.back();
       if (value != null) {
         if (value.data["status"] == 200) {
-         startTimeout();
+          startTimeout();
         }
       }
     });
   }
 
   callVerifyApi() async {
-    String otp =otp1Controller.text.trim()+
-        otp2Controller.text.trim()+
-        otp3Controller.text.trim()+
-        otp4Controller.text.trim()+
-        otp5Controller.text.trim()+
+    String otp = otp1Controller.text.trim() +
+        otp2Controller.text.trim() +
+        otp3Controller.text.trim() +
+        otp4Controller.text.trim() +
+        otp5Controller.text.trim() +
         otp6Controller.text.trim();
 
-    if(otp.length<6){
+    if (otp.length < 6) {
       CustomWidgets.errorSnackBar(content: "Please enter valid OTP");
       return;
     }
@@ -405,7 +412,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
     var formData = {"otp": otp};
     CustomWidgets.showLoader();
     await DioClient()
-        .post(ApiUrls.otpVerification+"/"+userId, formData)
+        .post(ApiUrls.otpVerification + "/" + userId, formData)
         .then((value) {
       Get.back();
       if (value != null) {

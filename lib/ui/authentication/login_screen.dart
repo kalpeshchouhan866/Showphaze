@@ -144,7 +144,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   alignment: Alignment.centerRight,
                   child: InkWell(
                     onTap: () {
-                      Get.toNamed(Routes.forgotPasswordScreen);
+                      Get.toNamed(Routes.forgotPasswordScreen,
+                      arguments: {
+                        "isFromClient": isFromClient,
+                        "isFromAdmin": isFromAdmin,
+                      });
                     },
                     child: CustomText(
                       text: "Forgot Password?",

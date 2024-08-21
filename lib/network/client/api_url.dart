@@ -40,8 +40,11 @@ class ApiUrls {
   static String updateOpportunityResponse =
       '${baseUrlV2}updateOpportunityResponse';
 
-  static String generateOTPForgotPassword =
+  static String generateOTPForgotPasswordV2 =
       '${baseUrlV2}generateOTPForgotPassword';
+
+  static String generateOTPForgotPasswordV1 =
+      '${baseUrlV1}generateOTPForgotPassword';
 
   static String resendOtp = '${baseUrlV1}resendOtp';
 
