@@ -40,6 +40,8 @@ class OnboardingController extends GetxController {
 
   var isLoading = false.obs;
 
+  var isTerms = false.obs;
+
   Future<List<Positions>> getData(filter) async {
     return positionsList;
   }

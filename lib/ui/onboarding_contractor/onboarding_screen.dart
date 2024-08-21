@@ -762,6 +762,49 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   }))
                 ],
               ),
+              // Terms and Conditions
+              SizedBox(
+                height: 2.h,
+              ),
+              SizedBox(
+                width: 90.w,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        onboardingController.isTerms.value =
+                            !onboardingController.isTerms.value;
+                      },
+                      child: onboardingController.isTerms.value
+                          ? Image(
+                              image: const AssetImage(
+                                  "assets/images/ic_pink_check_box.png"),
+                              height: 2.5.h,
+                            )
+                          : Container(
+                              height: 2.5.h,
+                              width: 2.5.h,
+                              decoration: BoxDecoration(
+                                  border: Border.all(color: pinkColor),
+                                  borderRadius: BorderRadius.circular(4)),
+                            ),
+                    ),
+                    SizedBox(
+                      width: 2.w,
+                    ),
+                    Expanded(
+                      child: CustomText(
+                        text:
+                            "I accept the Terms and Conditions and Privacy Policy",
+                        textColor: whiteColor,
+                        textSize: 12,
+                        fontWeight: FontWeight.w300,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               SizedBox(
                 height: 2.h,
               ),
@@ -939,6 +982,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         CustomWidgets.errorSnackBar(content: "Please enter ein number");
         return false;
       }
+    }
+    if (!onboardingController.isTerms.value) {
+      CustomWidgets.errorSnackBar(
+          content: "Please accept terms and conditions and privacy policy");
+      return false;
     }
 
     return true;
