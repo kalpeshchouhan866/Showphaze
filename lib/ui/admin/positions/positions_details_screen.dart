@@ -25,7 +25,7 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
   @override
   void initState() {
     model = Get.arguments;
-    submittedPositionsController.hitGetPositionsById(Id: model.id);
+    submittedPositionsController.hitGetPositionsById(id: model.id);
     super.initState();
   }
 
@@ -108,7 +108,7 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                               onTap: () {
                                 submittedPositionsController
                                     .hitDeletePositionsInfoApi(
-                                        Id: positions.id);
+                                        id: positions.id);
                               },
                               child: Image(
                                 image: const AssetImage(
@@ -192,7 +192,7 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                           textSize: 11,
                         ),
                         CustomText(
-                          text: positions.positionDescription ?? "",
+                          text: positions.positionBrief ?? "",
                           textColor: whiteColor,
                           textSize: 12,
                         ),
@@ -241,12 +241,24 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                                     textColor: pinkColor,
                                     textSize: 11,
                                   ),
-                                  CustomText(
-                                    text: positions.isActive == true
-                                        ? "Yes"
-                                        : "No",
-                                    textColor: whiteColor,
-                                    textSize: 12,
+                                  Transform.scale(
+                                    scale: 0.70,
+                                    child: Switch(
+                                      value: positions.isActive ?? false,
+                                      onChanged: (value) {
+                                        submittedPositionsController
+                                            .hitupdateIsActiveStatus(
+                                                id: positions.id,
+                                                isActive: (positions.isActive ??
+                                                        false)
+                                                    ? false
+                                                    : true);
+                                      },
+                                      activeColor: pinkColor,
+                                      activeTrackColor: whiteColor,
+                                      inactiveThumbColor: Colors.grey,
+                                      inactiveTrackColor: Colors.white,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -263,7 +275,7 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                           textSize: 11,
                         ),
                         CustomText(
-                          text: positions.positionBrief ?? "",
+                          text: positions.positionDescription ?? "",
                           textColor: whiteColor,
                           textSize: 12,
                         ),
@@ -286,7 +298,7 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
       {"isActive": value},
     ).then((value) {
       Get.back();
-      submittedPositionsController.hitGetPositionsById(Id: model.id);
+      submittedPositionsController.hitGetPositionsById(id: model.id);
     });
   }
 
@@ -297,7 +309,7 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
       {},
     ).then((value) {
       Get.back();
-      submittedPositionsController.hitGetPositionsById(Id: model.id);
+      submittedPositionsController.hitGetPositionsById(id: model.id);
     });
   }
 

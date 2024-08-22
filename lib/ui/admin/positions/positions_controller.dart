@@ -50,11 +50,11 @@ class SubmitPositions extends GetxController {
     });
   }
 
-  hitGetPositionsById({dynamic Id = ''}) async {
+  hitGetPositionsById({dynamic id = ''}) async {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       CustomWidgets.showLoader();
     });
-    await DioClient().get("${ApiUrls.fetchPositionById}/${Id}").then((value) {
+    await DioClient().get("${ApiUrls.fetchPositionById}/$id").then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<Position>.fromJson(
@@ -70,10 +70,10 @@ class SubmitPositions extends GetxController {
     });
   }
 
-  hitDeletePositionsInfoApi({Id}) async {
+  hitDeletePositionsInfoApi({id}) async {
     CustomWidgets.showLoader();
     await DioClient().patch(
-      "${ApiUrls.positionDelete}/$Id",
+      "${ApiUrls.positionDelete}/$id",
       {},
     ).then((value) {
       Get.back();
@@ -120,7 +120,29 @@ class SubmitPositions extends GetxController {
         if (response.success ?? false) {
           Get.back();
           CustomWidgets.successSnackBar(content: response.message.toString());
-          hitGetPositionsById(Id: model['id']);
+          getAllPositionsModel.value = response.data ?? Position();
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
+  }
+
+  hitupdateIsActiveStatus({id, isActive}) async {
+    CustomWidgets.showLoader();
+    await DioClient().patch(
+      "${ApiUrls.updateIsActiveStatus}/$id",
+      {"isActive": isActive},
+    ).then((value) {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<Position>.fromJson(
+          value.data,
+          (json) => Position.fromJson(json),
+        );
+        if (response.success ?? false) {
+          CustomWidgets.successSnackBar(content: response.message.toString());
+          getAllPositionsModel.value = response.data ?? Position();
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }

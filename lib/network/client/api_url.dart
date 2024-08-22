@@ -192,4 +192,5 @@ class ApiUrls {
   static String positionDelete = '${baseUrlV1}positionDelete';
   static String positionUpdate = '${baseUrlV1}positionUpdate';
   static String positionAdd = '${baseUrlV1}add_Position';
+  static String updateIsActiveStatus = '${baseUrlV1}updateIsActiveStatus';
 }
