@@ -19,7 +19,6 @@ class PositionsScreen extends StatefulWidget {
 }
 
 class _PositionsScreenState extends State<PositionsScreen> {
-
   final submittedPositionsController = Get.put(SubmitPositions());
 
   @override
@@ -27,106 +26,117 @@ class _PositionsScreenState extends State<PositionsScreen> {
     submittedPositionsController.hitGetAllPositionsApi();
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
-      body: Column(
-        children: [
-          CommonToolBar(),
-          SizedBox(
-                height: 1.h,
-              ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Column(
-                children: [
-                  CustomText(
-                    text: "Positions",
-                    textColor: whiteColor,
-                  ),
-                  SizedBox(
-                    height: 1.h,
-                  ),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: CustomTextField(
-                          controller: TextEditingController(),
-                          onSumbit: (value) {
-                            if ((value ?? "").isNotEmpty) {
-                              submittedPositionsController
-                                  .getAllPositionsListSearchEnable
-                                  .value = true;
-                              submittedPositionsController
-                                  .hitGetAllPositionsApi(
-                                  search: value ?? "");
-                            } else {
-                              submittedPositionsController
-                                  .getAllPositionsListSearchEnable
-                                  .value = false;
-                            }
-                            return null;
-                          },
-                          onChanged: (value) {
-                            if ((value ?? "").isNotEmpty) {
-                            } else {
-                              submittedPositionsController
-                                  .getAllPositionsListSearchEnable
-                                  .value = false;
-                            }
-                            return null;
-                          },
-                          hintText: "Search here",
-                          prefixIcon: "assets/images/ic_search.png",
-                        ),
-                      ),
-                      SizedBox(
-                        width: 2.w,
-                      ),
-                      InkWell(
-                        onTap: () {
-
-                        },
-                        child: Container(
-                          height: 5.5.h,
-                          width: 5.5.h,
-                          margin: const EdgeInsets.only(bottom: 5),
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                                colors: [
-                                  Color(0xFFFF00FF),
-                                  Color(0xFF8F00FF),
-                                ],
-                                begin: FractionalOffset(0.0, 0.0),
-                                end: FractionalOffset(1.0, 0.0),
-                                stops: [0.0, 1.0],
-                                tileMode: TileMode.clamp),
-                            borderRadius: BorderRadius.circular(5),
-                            border: Border.all(color: whiteColor),
-                          ),
-                          child: const Center(
-                            child: Icon(
-                              Icons.add,
-                              color: whiteColor,
-                              size: 25,
-                            ),
-                          ),
-                        ),
-                      )
-                    ],
-                  ),
-                  SizedBox(
-                    height: 1.h,
-                  ),
-                  commonList(),
-                ],
-              ),
+      body: Container(
+        height: double.infinity,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: const AssetImage("assets/images/ic_loginbg.png"),
+            fit: BoxFit.cover,
+            colorFilter: ColorFilter.mode(
+              Colors.black.withOpacity(0.7),
+              BlendMode.darken,
             ),
           ),
-        ],
+        ),
+        child: Column(
+          children: [
+            CommonToolBar(),
+            SizedBox(
+              height: 1.h,
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: Column(
+                  children: [
+                    CustomText(
+                      text: "Positions",
+                      textColor: whiteColor,
+                    ),
+                    SizedBox(
+                      height: 1.h,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomTextField(
+                            controller: TextEditingController(),
+                            onSumbit: (value) {
+                              if ((value ?? "").isNotEmpty) {
+                                submittedPositionsController
+                                    .getAllPositionsListSearchEnable
+                                    .value = true;
+                                submittedPositionsController
+                                    .hitGetAllPositionsApi(search: value ?? "");
+                              } else {
+                                submittedPositionsController
+                                    .getAllPositionsListSearchEnable
+                                    .value = false;
+                              }
+                              return null;
+                            },
+                            onChanged: (value) {
+                              if ((value ?? "").isNotEmpty) {
+                              } else {
+                                submittedPositionsController
+                                    .getAllPositionsListSearchEnable
+                                    .value = false;
+                              }
+                              return null;
+                            },
+                            hintText: "Search here",
+                            prefixIcon: "assets/images/ic_search.png",
+                          ),
+                        ),
+                        SizedBox(
+                          width: 2.w,
+                        ),
+                        InkWell(
+                          onTap: () {},
+                          child: Container(
+                            height: 5.5.h,
+                            width: 5.5.h,
+                            margin: const EdgeInsets.only(bottom: 5),
+                            decoration: BoxDecoration(
+                              gradient: const LinearGradient(
+                                  colors: [
+                                    Color(0xFFFF00FF),
+                                    Color(0xFF8F00FF),
+                                  ],
+                                  begin: FractionalOffset(0.0, 0.0),
+                                  end: FractionalOffset(1.0, 0.0),
+                                  stops: [0.0, 1.0],
+                                  tileMode: TileMode.clamp),
+                              borderRadius: BorderRadius.circular(5),
+                              border: Border.all(color: whiteColor),
+                            ),
+                            child: const Center(
+                              child: Icon(
+                                Icons.add,
+                                color: whiteColor,
+                                size: 25,
+                              ),
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+                    SizedBox(
+                      height: 1.h,
+                    ),
+                    commonList(),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -135,9 +145,9 @@ class _PositionsScreenState extends State<PositionsScreen> {
   commonList() {
     return Expanded(child: Obx(() {
       List<Position> getAllAdminUserData =
-      submittedPositionsController.getAllPositionsListSearchEnable.value
-          ? submittedPositionsController.getAllPositionsSearchList
-          : submittedPositionsController.getAllPositionsList;
+          submittedPositionsController.getAllPositionsListSearchEnable.value
+              ? submittedPositionsController.getAllPositionsSearchList
+              : submittedPositionsController.getAllPositionsList;
       return RefreshIndicator(
         backgroundColor: pinkColor,
         color: whiteColor,
@@ -151,11 +161,12 @@ class _PositionsScreenState extends State<PositionsScreen> {
               Position model = getAllAdminUserData[index];
               return InkWell(
                 onTap: () {
-                  Get.toNamed(Routes.adminPositionsDetailsScreen, arguments: model);
+                  Get.toNamed(Routes.adminPositionsDetailsScreen,
+                      arguments: model);
                 },
                 child: Container(
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
                   margin: const EdgeInsets.only(bottom: 10),
                   decoration: BoxDecoration(
                       color: index.isEven
@@ -168,40 +179,40 @@ class _PositionsScreenState extends State<PositionsScreen> {
                     children: [
                       Expanded(
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              CustomText(
-                                text: "${model.positionName}",
-                                textAlign: TextAlign.center,
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w300,
-                                textSize: 9,
-                                maxlines: 1,
-                              ),
-                              CustomText(
-                                text: "Default Rate: \$${model.defaultRate}",
-                                textAlign: TextAlign.center,
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w300,
-                                textSize: 9,
-                                maxlines: 1,
-                              )
-                            ],
-                          )),
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomText(
+                            text: "${model.positionName}",
+                            textAlign: TextAlign.center,
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w300,
+                            textSize: 9,
+                            maxlines: 1,
+                          ),
+                          CustomText(
+                            text: "Default Rate: \$${model.defaultRate}",
+                            textAlign: TextAlign.center,
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w300,
+                            textSize: 9,
+                            maxlines: 1,
+                          )
+                        ],
+                      )),
                       Expanded(
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              CustomText(
-                                text: "Contractors: ${model.contractorCount}",
-                                textAlign: TextAlign.center,
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w300,
-                                textSize: 9,
-                                maxlines: 1,
-                              ),
-                            ],
-                          )),
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomText(
+                            text: "Contractors: ${model.contractorCount}",
+                            textAlign: TextAlign.center,
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w300,
+                            textSize: 9,
+                            maxlines: 1,
+                          ),
+                        ],
+                      )),
                       SizedBox(width: 2.w),
                       Expanded(
                         child: Column(
