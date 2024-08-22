@@ -40,10 +40,11 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
   final professtionalGoalController = TextEditingController();
   @override
   void initState() {
-    model = Get.arguments ;
+    model = Get.arguments;
     submittedPositionsController.hitGetPositionsById(Id: model.id);
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -78,19 +79,37 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        CustomText(
-                          text: "Positions Name",
-                          textAlign: TextAlign.center,
-                          textColor: whiteColor,
-                          fontWeight: FontWeight.w300,
-                          textSize: 12.sp,
-                          maxlines: 1,
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CustomText(
+                              text: positions.positionName ?? "",
+                              textAlign: TextAlign.center,
+                              textColor: whiteColor,
+                              fontWeight: FontWeight.w300,
+                              textSize: 12.sp,
+                              maxlines: 1,
+                            ),
+                            // Added on
+                            CustomText(
+                              text:
+                                  "Added on: ${CustomWidgets.formattedStringDateTimeWithFormatIOS(
+                                positions.createdAt ?? "",
+                                "MM/dd/yyyy",
+                              )}",
+                              textAlign: TextAlign.center,
+                              textColor: whiteColor,
+                              fontWeight: FontWeight.w300,
+                              textSize: 11,
+                              maxlines: 1,
+                            ),
+                          ],
                         ),
                         Row(
                           children: [
                             InkWell(
                               onTap: () {
-                               // _showEditDialog(positions);
+                                // _showEditDialog(positions);
                               },
                               child: Image(
                                 image: const AssetImage(
@@ -103,7 +122,9 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                             ),
                             InkWell(
                               onTap: () {
-                                submittedPositionsController.hitDeletePositionsInfoApi(Id: positions.id);
+                                submittedPositionsController
+                                    .hitDeletePositionsInfoApi(
+                                        Id: positions.id);
                               },
                               child: Image(
                                 image: const AssetImage(
@@ -130,33 +151,37 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                       children: [
                         Row(
                           children: [
-                            Expanded(child: Row(
-                              children: [
-                                CustomText(
-                                  text: "FirstName: ",
-                                  textColor: pinkColor,
-                                  textSize: 9,
-                                ),
-                                CustomText(
-                                  text: positions.defaultRate.toString(),
-                                  textColor: whiteColor,
-                                  textSize: 9,
-                                ),
-                              ],
-                            ),),
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  CustomText(
+                                    text: "Default Rate: ",
+                                    textColor: pinkColor,
+                                    textSize: 11,
+                                  ),
+                                  CustomText(
+                                    text:
+                                        "\$${positions.defaultRate?.toStringAsFixed(2)}",
+                                    textColor: whiteColor,
+                                    textSize: 12,
+                                  ),
+                                ],
+                              ),
+                            ),
                             SizedBox(width: 2.w),
                             Expanded(
                               child: Row(
                                 children: [
                                   CustomText(
-                                    text: "LastName: ",
+                                    text: "Contractor Rate: ",
                                     textColor: pinkColor,
-                                    textSize: 9,
+                                    textSize: 11,
                                   ),
                                   CustomText(
-                                    text: positions.contractorRate.toString() ,
+                                    text:
+                                        "\$${positions.contractorRate?.toStringAsFixed(2)}",
                                     textColor: whiteColor,
-                                    textSize: 9,
+                                    textSize: 12,
                                   ),
                                 ],
                               ),
@@ -183,8 +208,7 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                           textSize: 11,
                         ),
                         CustomText(
-                          text: positions.positionDescription ??
-                              "",
+                          text: positions.positionDescription ?? "",
                           textColor: whiteColor,
                           textSize: 12,
                         ),
@@ -202,14 +226,60 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                           color: pinkColor,
                           height: 2.h,
                         ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  CustomText(
+                                    text: "Contractor Count: ",
+                                    textColor: pinkColor,
+                                    textSize: 11,
+                                  ),
+                                  CustomText(
+                                    text:
+                                        positions.contractorCount?.toString() ??
+                                            "",
+                                    textColor: whiteColor,
+                                    textSize: 12,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              width: 2.w,
+                            ),
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  CustomText(
+                                    text: "Active: ",
+                                    textColor: pinkColor,
+                                    textSize: 11,
+                                  ),
+                                  CustomText(
+                                    text: positions.isActive == true
+                                        ? "Yes"
+                                        : "No",
+                                    textColor: whiteColor,
+                                    textSize: 12,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        Divider(
+                          color: pinkColor,
+                          height: 2.h,
+                        ),
                         CustomText(
                           text: "Description:",
                           textColor: pinkColor,
                           textSize: 11,
                         ),
                         CustomText(
-                          text: positions.positionBrief ??
-                              "",
+                          text: positions.positionBrief ?? "",
                           textColor: whiteColor,
                           textSize: 12,
                         ),
@@ -224,22 +294,30 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
       }),
     );
   }
+
   hitUpdateContractorsIsActiveApi({value}) async {
     CustomWidgets.showLoader();
-    await DioClient().patch("${ApiUrls.updateContractorIsActive}/${model.id}",{"isActive": value},).then((value) {
-      Get.back();
-      submittedPositionsController.hitGetPositionsById(Id: model.id);
-    });
-  }
-  hitUpdateContractorsIsApproveApi({value}) async {
-    CustomWidgets.showLoader();
-    await DioClient().patch("${ApiUrls.approveContractor}/$value",{},).then((value) {
+    await DioClient().patch(
+      "${ApiUrls.updateContractorIsActive}/${model.id}",
+      {"isActive": value},
+    ).then((value) {
       Get.back();
       submittedPositionsController.hitGetPositionsById(Id: model.id);
     });
   }
 
- /* void _showEditDialog(Position userModel) {
+  hitUpdateContractorsIsApproveApi({value}) async {
+    CustomWidgets.showLoader();
+    await DioClient().patch(
+      "${ApiUrls.approveContractor}/$value",
+      {},
+    ).then((value) {
+      Get.back();
+      submittedPositionsController.hitGetPositionsById(Id: model.id);
+    });
+  }
+
+  /* void _showEditDialog(Position userModel) {
     //userModel = Get.find<Storage>().restoreUserData();
 
     nameController.text = (userModel.firstName ?? "").split(" ")[0];
@@ -253,13 +331,13 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
     companyNameController.text = userModel.companyName ?? "";
     einNumberController.text = (userModel.einNumber ?? 0).toString();
 
-    *//*if (userModel.ownCompany ?? false) {
+    */ /*if (userModel.ownCompany ?? false) {
       onboardingController.radioOption.value = 0;
     }
 
     if (userModel.workIndividual ?? false) {
       onboardingController.radioOption.value = 1;
-    }*//*
+    }*/ /*
 
     listRolesController.text = userModel.rolesWorked ?? "";
     whatPreferController.text = userModel.preferredPiecesOfGear ?? "";
@@ -293,8 +371,6 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
       ),
     );
   }*/
-
-
 }
 
 class RolesChips extends StatelessWidget {
@@ -310,17 +386,19 @@ class RolesChips extends StatelessWidget {
     return Wrap(
       spacing: 8.0,
       runSpacing: 4.0,
-      children: roleList.map((role) => Chip(
-        label: Text(
-          role,
-          style: const TextStyle(color: Colors.white, fontSize: 12),
-        ),
-        backgroundColor: pinkColor,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(50), // Adjust to make the chip cylindrical
-        ),
-      )).toList(),
+      children: roleList
+          .map((role) => Chip(
+                label: Text(
+                  role,
+                  style: const TextStyle(color: Colors.white, fontSize: 12),
+                ),
+                backgroundColor: pinkColor,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(
+                      50), // Adjust to make the chip cylindrical
+                ),
+              ))
+          .toList(),
     );
   }
 }
-

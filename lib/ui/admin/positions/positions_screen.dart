@@ -189,14 +189,14 @@ class _PositionsScreenState extends State<PositionsScreen> {
                             textSize: 9,
                             maxlines: 1,
                           ),
-                          CustomText(
-                            text: "Default Rate: \$${model.defaultRate}",
-                            textAlign: TextAlign.center,
-                            textColor: whiteColor,
-                            fontWeight: FontWeight.w300,
-                            textSize: 9,
-                            maxlines: 1,
-                          )
+                          // CustomText(
+                          //   text: "Default Rate: \$${model.defaultRate}",
+                          //   textAlign: TextAlign.center,
+                          //   textColor: whiteColor,
+                          //   fontWeight: FontWeight.w300,
+                          //   textSize: 9,
+                          //   maxlines: 1,
+                          // )
                         ],
                       )),
                       Expanded(
@@ -255,43 +255,43 @@ class _PositionsScreenState extends State<PositionsScreen> {
                             ),
 
                             // Added row
-                            Row(
-                              children: [
-                                CustomText(
-                                  text: "Added: ",
-                                  textAlign: TextAlign.end,
-                                  textColor: whiteColor,
-                                  fontWeight: FontWeight.w300,
-                                  textSize: 9,
-                                ),
-                                SizedBox(width: 1.w),
-                                // Spacer between label and value
-                                Expanded(
-                                  child: RichText(
-                                    text: TextSpan(
-                                      style: const TextStyle(
-                                        color: whiteColor,
-                                        fontSize: 9,
-                                        fontWeight: FontWeight.w300,
-                                      ),
-                                      children: [
-                                        TextSpan(
-                                          text: CustomWidgets
-                                              .formattedStringDateTimeWithFormatIOS(
-                                            model.createdAt ?? "",
-                                            "MM/dd/yyyy",
-                                          ),
-                                          style: const TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+                            // Row(
+                            //   children: [
+                            //     CustomText(
+                            //       text: "Added: ",
+                            //       textAlign: TextAlign.end,
+                            //       textColor: whiteColor,
+                            //       fontWeight: FontWeight.w300,
+                            //       textSize: 9,
+                            //     ),
+                            //     SizedBox(width: 1.w),
+                            // Spacer between label and value
+                            // Expanded(
+                            //   child: RichText(
+                            //     text: TextSpan(
+                            //       style: const TextStyle(
+                            //         color: whiteColor,
+                            //         fontSize: 9,
+                            //         fontWeight: FontWeight.w300,
+                            //       ),
+                            //       children: [
+                            //         TextSpan(
+                            //           text: CustomWidgets
+                            //               .formattedStringDateTimeWithFormatIOS(
+                            //             model.createdAt ?? "",
+                            //             "MM/dd/yyyy",
+                            //           ),
+                            //           style: const TextStyle(
+                            //             fontSize: 12,
+                            //             fontWeight: FontWeight.bold,
+                            //           ),
+                            //         ),
+                            //       ],
+                            //     ),
+                            //   ),
+                            // ),
+                            // ],
+                            // ),
                           ],
                         ),
                       )
