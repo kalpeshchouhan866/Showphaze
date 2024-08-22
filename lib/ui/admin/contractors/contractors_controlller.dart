@@ -144,4 +144,16 @@ class SubmitContractors extends GetxController {
       Get.back();
     });
   }
+
+  hitUpdateContractorsRolesExperienceInfoApi({id,roleExperience}) async {
+    CustomWidgets.showLoader();
+    await DioClient().put(
+      "${ApiUrls.addRoleExperience}$id",
+      {
+        "roleExperience": roleExperience,
+      },
+    ).then((value) {
+      Get.back();
+    });
+  }
 }

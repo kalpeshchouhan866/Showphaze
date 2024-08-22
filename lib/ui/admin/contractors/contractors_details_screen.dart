@@ -1,10 +1,14 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/network/client/api_url.dart';
 import 'package:showphaze/network/client/dio_client.dart';
 import 'package:showphaze/network/model/admin_model/contractor.dart';
+import 'package:showphaze/network/model/positions_model.dart';
 import 'package:showphaze/ui/admin/contractors/contractors_controlller.dart';
+import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
 import 'package:showphaze/widgets/custom_button.dart';
@@ -612,7 +616,35 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                     height: 2.h,
                   ),
                   // Positions and experience
-                  
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        CustomText(
+                          text: "Positions and Experience",
+                          textAlign: TextAlign.center,
+                          textColor: whiteColor,
+                          fontWeight: FontWeight.w300,
+                          textSize: 12.sp,
+                          maxlines: 1,
+                        ),
+                        InkWell(
+                          onTap: () {
+                            _showEditDialog(contractors, 3);
+                          },
+                          child: Image(
+                            image: const AssetImage(
+                                "assets/images/ic_edit_admin.png"),
+                            height: 4.25.h,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 2.h,
+                  ),
                   Container(
                     width: double.infinity,
                     decoration: BoxDecoration(
@@ -621,14 +653,6 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                     padding: const EdgeInsets.all(15),
                     child: Column(
                       children: [
-                        CustomText(
-                          text: "Positions and Experience",
-                          textColor: whiteColor,
-                          textSize: 11,
-                        ),
-                        SizedBox(
-                          height: 1.h,
-                        ),
                         ListView.separated(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
@@ -646,13 +670,13 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                               children: [
                                 CustomText(
                                   text:
-                                      "Position: ${contractors.roleExperience?[index].role}",
+                                      "Position: ${contractors.roleExperience?.where((e) => e.experience != 0).toList()[index].role}",
                                   textColor: pinkColor,
                                   textSize: 11,
                                 ),
                                 CustomText(
                                   text:
-                                      "Experience: ${contractors.roleExperience?[index].experience}",
+                                      "Experience: ${contractors.roleExperience?.where((e) => e.experience != 0).toList()[index].experience}",
                                   textColor: whiteColor,
                                   textSize: 12,
                                 ),
@@ -1081,6 +1105,197 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                         id: userModel.id,
                         careerHighlights: tellUsCareerController.text,
                         professionalGoals: professtionalGoalController.text,
+                      )
+                          .then((value) {
+                        submittedContractorsController.hitGetContractorsById(
+                            Id: userModel.id);
+                      });
+                      Get.back();
+                      // refresh the page
+                    } else {
+                      CustomWidgets.errorSnackBar(
+                          content: "Please fill all the fields");
+                    }
+                  },
+                  color: pinkColor,
+                  title: "Update",
+                  textSize: 12,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    } else if (index == 3) {
+      OnboardingController onboardingController =
+          Get.put(OnboardingController());
+      onboardingController.hitGetPositionsApi().then((value) {
+        userModel.roleExperience?.forEach((element) {
+          log("Role: ${element.role} Experience: ${element.experience} Position: ${element.role}");
+          int index = onboardingController.positionsList
+              .indexWhere((element1) => element1.positionName == element.role);
+          if (index != -1) {
+            onboardingController.positionsList[index].experience =
+                element.experience;
+          } else {
+            onboardingController.positionsList.add(Positions(
+              positionName: element.role,
+              experience: element.experience,
+            ));
+          }
+        });
+      });
+
+      showDialog(
+        context: Get.context!,
+        builder: (_) => AlertDialog(
+          contentPadding: EdgeInsets.zero,
+          insetPadding: EdgeInsets.zero,
+          backgroundColor: Colors.black,
+          content: Container(
+            width: double.maxFinite,
+            height: 80.h,
+            margin: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+                color: blackColor,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: pinkColor, width: 1)),
+            padding: const EdgeInsets.all(15),
+            child: Column(
+              children: [
+                Center(
+                  child: CustomText(
+                    text: "Edit Positions and Experience",
+                    textColor: whiteColor,
+                    textSize: 15,
+                  ),
+                ),
+                SizedBox(
+                  height: 1.h,
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: CustomText(
+                        text: "Roles",
+                        textColor: const Color(0xff00EEC5),
+                        textSize: 12,
+                      ),
+                    ),
+                    CustomText(
+                      text: "Years of experience",
+                      textColor: const Color(0xff00EEC5),
+                      textSize: 12,
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 1.5.h,
+                ),
+
+                Obx(() {
+                  return Expanded(
+                    child: ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: onboardingController.positionsList.length,
+                        physics: onboardingController.positionsList.length > 5
+                            ? const BouncingScrollPhysics()
+                            : const NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          Positions model =
+                              onboardingController.positionsList[index];
+
+                          return Container(
+                            margin: EdgeInsets.only(bottom: 1.h),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 15, vertical: 10),
+                            decoration: BoxDecoration(
+                                border: Border.all(color: whiteColor, width: 1),
+                                borderRadius: BorderRadius.circular(5)),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                    child: CustomText(
+                                  text: model.positionName ?? "",
+                                  textColor: whiteColor,
+                                  textSize: 10,
+                                )),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 5, vertical: 5),
+                                  decoration: BoxDecoration(
+                                      border: Border.all(
+                                          color: whiteColor, width: 1),
+                                      borderRadius: BorderRadius.circular(5)),
+                                  child: Row(
+                                    children: [
+                                      InkWell(
+                                        onTap: () {
+                                          int experience =
+                                              (model.experience ?? 0);
+                                          if (experience != 0) {
+                                            experience--;
+                                            model.experience = experience;
+                                          }
+                                          onboardingController.positionsList
+                                              .refresh();
+                                        },
+                                        child: Image(
+                                          image: const AssetImage(
+                                              "assets/images/ic_minus.png"),
+                                          height: 2.5.h,
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        width: 10.w,
+                                        child: Center(
+                                          child: CustomText(
+                                            text: (model.experience ?? 0)
+                                                .toString(),
+                                            textColor: whiteColor,
+                                            textSize: 11,
+                                          ),
+                                        ),
+                                      ),
+                                      InkWell(
+                                        onTap: () {
+                                          int experience =
+                                              (model.experience ?? 0);
+                                          experience++;
+                                          model.experience = experience;
+                                          onboardingController.positionsList
+                                              .refresh();
+                                        },
+                                        child: Image(
+                                          image: const AssetImage(
+                                              "assets/images/ic_plus.png"),
+                                          height: 2.5.h,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              ],
+                            ),
+                          );
+                        }),
+                  );
+                }), // Update Button
+                SizedBox(
+                  height: 2.h,
+                ),
+                CustomButton(
+                  onTap: () async {
+                    if (validate()) {
+                      await submittedContractorsController
+                          .hitUpdateContractorsRolesExperienceInfoApi(
+                        id: userModel.id,
+                        roleExperience: onboardingController.positionsList
+                            .map((e) => {
+                                  "role": e.positionName,
+                                  "experience": e.experience ?? 0
+                                })
+                            .toList(),
                       )
                           .then((value) {
                         submittedContractorsController.hitGetContractorsById(
