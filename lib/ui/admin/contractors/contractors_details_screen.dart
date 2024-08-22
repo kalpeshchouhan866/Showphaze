@@ -538,6 +538,40 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                   SizedBox(
                     height: 2.h,
                   ),
+                  // Highlights and Goals
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        CustomText(
+                          text: "Highlights and Goals",
+                          textAlign: TextAlign.center,
+                          textColor: whiteColor,
+                          fontWeight: FontWeight.w300,
+                          textSize: 12.sp,
+                          maxlines: 1,
+                        ),
+                        Row(
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                _showEditDialog(contractors, 2);
+                              },
+                              child: Image(
+                                image: const AssetImage(
+                                    "assets/images/ic_edit_admin.png"),
+                                height: 4.25.h,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 2.h,
+                  ),
                   Container(
                     width: double.infinity,
                     decoration: BoxDecoration(
@@ -577,8 +611,8 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                   SizedBox(
                     height: 2.h,
                   ),
-                  // Positions and experience - contractors.roleExperience
-
+                  // Positions and experience
+                  
                   Container(
                     width: double.infinity,
                     decoration: BoxDecoration(
@@ -958,6 +992,95 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                         rolesWorked: listRolesController.text,
                         preferredPiecesOfGear: whatPreferController.text,
                         certificatesAccreditations: certificateController.text,
+                      )
+                          .then((value) {
+                        submittedContractorsController.hitGetContractorsById(
+                            Id: userModel.id);
+                      });
+                      Get.back();
+                      // refresh the page
+                    } else {
+                      CustomWidgets.errorSnackBar(
+                          content: "Please fill all the fields");
+                    }
+                  },
+                  color: pinkColor,
+                  title: "Update",
+                  textSize: 12,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    } else if (index == 2) {
+      showDialog(
+        context: Get.context!,
+        builder: (_) => AlertDialog(
+          contentPadding: EdgeInsets.zero,
+          insetPadding: EdgeInsets.zero,
+          backgroundColor: Colors.black,
+          content: Container(
+            width: double.infinity,
+            height: 50.h,
+            margin: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+                color: blackColor,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: pinkColor, width: 1)),
+            padding: const EdgeInsets.all(15),
+            child: Column(
+              children: [
+                Center(
+                  child: CustomText(
+                    text: "Edit Highlights and Goals",
+                    textColor: whiteColor,
+                    textSize: 15,
+                  ),
+                ),
+                SizedBox(
+                  height: 1.h,
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomTextField(
+                          controller: tellUsCareerController,
+                          hintText: "Type here",
+                          heading: "Tell us about your career highlights",
+                        ),
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                        CustomTextField(
+                          controller: professtionalGoalController,
+                          hintText: "Type here",
+                          heading: "What are your professional goals?",
+                        ),
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: 0.5.h,
+                ),
+                // Update Button
+                SizedBox(
+                  height: 2.h,
+                ),
+                CustomButton(
+                  onTap: () async {
+                    if (validate()) {
+                      await submittedContractorsController
+                          .hitUpdateContractorsHighlightsGoalsInfoApi(
+                        id: userModel.id,
+                        careerHighlights: tellUsCareerController.text,
+                        professionalGoals: professtionalGoalController.text,
                       )
                           .then((value) {
                         submittedContractorsController.hitGetContractorsById(

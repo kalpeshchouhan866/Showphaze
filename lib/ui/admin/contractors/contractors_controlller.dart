@@ -130,4 +130,18 @@ class SubmitContractors extends GetxController {
       Get.back();
     });
   }
+
+  hitUpdateContractorsHighlightsGoalsInfoApi(
+      {id, careerHighlights, professionalGoals}) async {
+    CustomWidgets.showLoader();
+    await DioClient().put(
+      "${ApiUrls.addCareerGoals}$id",
+      {
+        "careerHighlights": careerHighlights,
+        "professionalGoals": professionalGoals,
+      },
+    ).then((value) {
+      Get.back();
+    });
+  }
 }
