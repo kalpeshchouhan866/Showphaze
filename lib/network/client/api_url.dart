@@ -116,7 +116,7 @@ class ApiUrls {
   static String getSessionsOfSpecificEvent =
       '${baseUrlV1}getSessionsOfSpecificEvent';
 
-  static String addPosition = '${baseUrlV1}addPosition';
+  static String addPosition = '${baseUrlV1}add_position';
 
   static String updatePosition = '${baseUrlV1}updatePosition';
 

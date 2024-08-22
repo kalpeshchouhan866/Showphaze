@@ -6,6 +6,7 @@ import 'package:showphaze/ui/admin/positions/positions_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_heading.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
+import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
@@ -98,7 +99,9 @@ class _PositionsScreenState extends State<PositionsScreen> {
                           width: 2.w,
                         ),
                         InkWell(
-                          onTap: () {},
+                          onTap: () {
+                            showAddPositionDialog();
+                          },
                           child: Container(
                             height: 5.5.h,
                             width: 5.5.h,
@@ -136,6 +139,158 @@ class _PositionsScreenState extends State<PositionsScreen> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  showAddPositionDialog() {
+    TextEditingController positionNameController = TextEditingController();
+    TextEditingController defaultRateController = TextEditingController();
+    TextEditingController contractorsRateController = TextEditingController();
+    TextEditingController equipmentController = TextEditingController();
+    TextEditingController shortDescriptionController = TextEditingController();
+    TextEditingController tagsController = TextEditingController();
+    TextEditingController descriptionController = TextEditingController();
+    defaultRateController.text = "0.00";
+    contractorsRateController.text = "0.00";
+    validator() {
+      // Position Name, Default Rate, Contractors Rate, Short Description
+      if (positionNameController.text.trim() == '') {
+        CustomWidgets.errorSnackBar(content: "Please enter position name");
+        return false;
+      } else if (defaultRateController.text.trim() == '') {
+        CustomWidgets.errorSnackBar(content: "Please enter default rate");
+        return false;
+      } else if (contractorsRateController.text.trim() == '') {
+        CustomWidgets.errorSnackBar(content: "Please enter contractors rate");
+        return false;
+      } else if (shortDescriptionController.text.trim() == '') {
+        CustomWidgets.errorSnackBar(content: "Please enter short description");
+        return false;
+      } else {
+        return true;
+      }
+    }
+
+    showDialog(
+      context: Get.context!,
+      builder: (_) => AlertDialog(
+        contentPadding: EdgeInsets.zero,
+        insetPadding: EdgeInsets.zero,
+        backgroundColor: Colors.black,
+        content: Container(
+          width: double.maxFinite,
+          height: 75.h,
+          margin: const EdgeInsets.all(15),
+          decoration: BoxDecoration(
+              color: blackColor,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: pinkColor, width: 1)),
+          padding: const EdgeInsets.all(15),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CustomText(
+                text: "Add Position",
+                textColor: whiteColor,
+                textSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+              SizedBox(
+                height: 1.h,
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      CustomTextField(
+                        controller: positionNameController,
+                        hintText: "Enter Name",
+                        heading: "Position Name",
+                      ),
+                      SizedBox(
+                        height: 1.h,
+                      ),
+                      CustomTextField(
+                        controller: defaultRateController,
+                        hintText: "\$0.00",
+                        heading: "Default Rate (per hour)",
+                      ),
+                      SizedBox(
+                        height: 1.h,
+                      ),
+                      CustomTextField(
+                        controller: contractorsRateController,
+                        hintText: "\$0.00",
+                        heading: "Contractors Rate (per hour)",
+                      ),
+                      SizedBox(
+                        height: 1.h,
+                      ),
+                      CustomTextField(
+                        controller: equipmentController,
+                        hintText: "Type Equipment with ; separated",
+                        heading: "Equipment Provided",
+                      ),
+                      SizedBox(
+                        height: 1.h,
+                      ),
+                      CustomTextField(
+                        controller: shortDescriptionController,
+                        hintText: "Enter Short Description",
+                        heading: "Short Description",
+                      ),
+                      SizedBox(
+                        height: 1.h,
+                      ),
+                      CustomTextField(
+                        controller: tagsController,
+                        hintText: "Type Tags with ; separated",
+                        heading: "Tags",
+                      ),
+                      SizedBox(
+                        height: 1.h,
+                      ),
+                      CustomTextField(
+                        controller: descriptionController,
+                        hintText: "Type Description",
+                        heading: "Description",
+                        isMultiline: true,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 1.h,
+              ),
+              CustomButton(
+                onTap: () async {
+                  if (validator()) {
+                    Map map = {
+                      "positionName": positionNameController.text.trim(),
+                      "defaultRate": defaultRateController.text.trim(),
+                      "contractorRate": contractorsRateController.text.trim(),
+                      "equipmentRequired":
+                          equipmentController.text.trim().split(";"),
+                      "positionBrief": shortDescriptionController.text.trim(),
+                      "tag": tagsController.text.trim().split(";"),
+                      "positionDescription": descriptionController.text.trim(),
+                    };
+                    await submittedPositionsController.hitAddPositionApi(
+                        model: map);
+                    Get.back();
+                  } else {
+                    return;
+                  }
+                },
+                color: pinkColor,
+                title: "Update",
+                textSize: 12,
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -9,8 +9,7 @@ import 'package:showphaze/network/model/common_models/list_response.dart';
 import 'package:showphaze/network/model/common_models/single_model.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 
-class SubmitPositions extends GetxController{
-
+class SubmitPositions extends GetxController {
   var getAllPositionsList = <Position>[].obs;
   var getAllPositionsSearchList = <Position>[].obs;
   var getAllPositionsListSearchEnable = false.obs;
@@ -35,18 +34,17 @@ class SubmitPositions extends GetxController{
       if (value != null) {
         var response = SingleResponse<PositionData>.fromJson(
           value.data,
-              (json) => PositionData.fromJson(json),
+          (json) => PositionData.fromJson(json),
         );
         if (response.success ?? false) {
           PositionData model = response.data ?? PositionData();
-          if(search.isEmpty){
+          if (search.isEmpty) {
             getAllPositionsList.value = model.positions ?? [];
           } else {
             getAllPositionsSearchList.value = model.positions ?? [];
           }
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
-
         }
       }
     });
@@ -56,18 +54,15 @@ class SubmitPositions extends GetxController{
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       CustomWidgets.showLoader();
     });
-    await DioClient()
-        .get("${ApiUrls.fetchPositionById}/${Id}")
-        .then((value) {
+    await DioClient().get("${ApiUrls.fetchPositionById}/${Id}").then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<Position>.fromJson(
           value.data,
-              (json) => Position.fromJson(json),
+          (json) => Position.fromJson(json),
         );
         if (response.success ?? false) {
           getAllPositionsModel.value = response.data ?? Position();
-
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -77,11 +72,58 @@ class SubmitPositions extends GetxController{
 
   hitDeletePositionsInfoApi({Id}) async {
     CustomWidgets.showLoader();
-    await DioClient().patch("${ApiUrls.positionDelete}/$Id",{},).then((value) {
+    await DioClient().patch(
+      "${ApiUrls.positionDelete}/$Id",
+      {},
+    ).then((value) {
       Get.back();
       Get.back(result: 'hit api');
       hitGetAllPositionsApi();
     });
   }
 
+  hitAddPositionApi({model}) async {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      CustomWidgets.showLoader();
+    });
+    await DioClient().post(ApiUrls.addPosition, model).then((value) {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<Position>.fromJson(
+          value.data,
+          (json) => Position.fromJson(json),
+        );
+        if (response.success ?? false) {
+          Get.back();
+          CustomWidgets.successSnackBar(content: response.message.toString());
+          hitGetAllPositionsApi();
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
+  }
+
+  hitUpdatePositionApi({model}) async {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      CustomWidgets.showLoader();
+    });
+    await DioClient()
+        .patch("${ApiUrls.updatePosition}/${model.id}", model.toJson())
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<Position>.fromJson(
+          value.data,
+          (json) => Position.fromJson(json),
+        );
+        if (response.success ?? false) {
+          CustomWidgets.successSnackBar(content: response.message.toString());
+          hitGetAllPositionsApi();
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
+  }
 }
