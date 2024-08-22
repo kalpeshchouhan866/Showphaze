@@ -6,7 +6,9 @@ import 'package:showphaze/network/model/admin_model/positions.dart';
 import 'package:showphaze/ui/admin/positions/positions_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
+import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
+import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
 
@@ -20,24 +22,6 @@ class PositionsDetailsScreen extends StatefulWidget {
 class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
   Position model = Position();
   final submittedPositionsController = Get.put(SubmitPositions());
-
-  final nameController = TextEditingController();
-  final lastNameController = TextEditingController();
-  final emailController = TextEditingController();
-  final numberController = TextEditingController();
-  final addressController = TextEditingController();
-  final cityController = TextEditingController();
-  final stateController = TextEditingController();
-  final postalCodeController = TextEditingController();
-  final companyNameController = TextEditingController();
-  final einNumberController = TextEditingController();
-
-  final listRolesController = TextEditingController();
-  final whatPreferController = TextEditingController();
-  final certificateController = TextEditingController();
-
-  final tellUsCareerController = TextEditingController();
-  final professtionalGoalController = TextEditingController();
   @override
   void initState() {
     model = Get.arguments;
@@ -109,7 +93,7 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                           children: [
                             InkWell(
                               onTap: () {
-                                // _showEditDialog(positions);
+                                showEditDialog(positions);
                               },
                               child: Image(
                                 image: const AssetImage(
@@ -317,33 +301,40 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
     });
   }
 
-  /* void _showEditDialog(Position userModel) {
-    //userModel = Get.find<Storage>().restoreUserData();
+  showEditDialog(Position positions) {
+    TextEditingController positionNameController = TextEditingController();
+    TextEditingController defaultRateController = TextEditingController();
+    TextEditingController contractorsRateController = TextEditingController();
+    TextEditingController equipmentController = TextEditingController();
+    TextEditingController shortDescriptionController = TextEditingController();
+    TextEditingController tagsController = TextEditingController();
+    TextEditingController descriptionController = TextEditingController();
+    defaultRateController.text = positions.defaultRate.toString();
+    contractorsRateController.text = positions.contractorRate.toString();
+    positionNameController.text = positions.positionName ?? "";
+    equipmentController.text = positions.equipmentRequired?.join(";") ?? "";
+    shortDescriptionController.text = positions.positionBrief ?? "";
+    tagsController.text = positions.tag?.join(";") ?? "";
+    descriptionController.text = positions.positionDescription ?? "";
 
-    nameController.text = (userModel.firstName ?? "").split(" ")[0];
-    lastNameController.text = (userModel.lastName ?? "").split(" ")[1];
-    emailController.text = userModel.email ?? "";
-    numberController.text = userModel.mobile ?? "";
-    addressController.text = userModel.mailingAddress ?? "";
-    cityController.text = userModel.city ?? "";
-    stateController.text = userModel.state ?? "";
-    postalCodeController.text = userModel.zipCode ?? "";
-    companyNameController.text = userModel.companyName ?? "";
-    einNumberController.text = (userModel.einNumber ?? 0).toString();
-
-    */ /*if (userModel.ownCompany ?? false) {
-      onboardingController.radioOption.value = 0;
+    validator() {
+      // Position Name, Default Rate, Contractors Rate, Short Description
+      if (positionNameController.text.trim() == '') {
+        CustomWidgets.errorSnackBar(content: "Please enter position name");
+        return false;
+      } else if (defaultRateController.text.trim() == '') {
+        CustomWidgets.errorSnackBar(content: "Please enter default rate");
+        return false;
+      } else if (contractorsRateController.text.trim() == '') {
+        CustomWidgets.errorSnackBar(content: "Please enter contractors rate");
+        return false;
+      } else if (shortDescriptionController.text.trim() == '') {
+        CustomWidgets.errorSnackBar(content: "Please enter short description");
+        return false;
+      } else {
+        return true;
+      }
     }
-
-    if (userModel.workIndividual ?? false) {
-      onboardingController.radioOption.value = 1;
-    }*/ /*
-
-    listRolesController.text = userModel.rolesWorked ?? "";
-    whatPreferController.text = userModel.preferredPiecesOfGear ?? "";
-    certificateController.text = userModel.certificatesAccreditations ?? "";
-    tellUsCareerController.text = userModel.careerHighlights ?? "";
-    professtionalGoalController.text = userModel.professionalGoals ?? "";
 
     showDialog(
       context: Get.context!,
@@ -352,7 +343,7 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
         insetPadding: EdgeInsets.zero,
         backgroundColor: Colors.black,
         content: Container(
-          width: double.infinity,
+          width: double.maxFinite,
           height: 75.h,
           margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
@@ -360,17 +351,114 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
           padding: const EdgeInsets.all(15),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-              ],
-            ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CustomText(
+                text: "Add Position",
+                textColor: whiteColor,
+                textSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+              SizedBox(
+                height: 1.h,
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      CustomTextField(
+                        controller: positionNameController,
+                        hintText: "Enter Name",
+                        heading: "Position Name",
+                      ),
+                      SizedBox(
+                        height: 1.h,
+                      ),
+                      CustomTextField(
+                        controller: defaultRateController,
+                        hintText: "\$0.00",
+                        heading: "Default Rate (per hour)",
+                      ),
+                      SizedBox(
+                        height: 1.h,
+                      ),
+                      CustomTextField(
+                        controller: contractorsRateController,
+                        hintText: "\$0.00",
+                        heading: "Contractors Rate (per hour)",
+                      ),
+                      SizedBox(
+                        height: 1.h,
+                      ),
+                      CustomTextField(
+                        controller: equipmentController,
+                        hintText: "Type Equipment with ; separated",
+                        heading: "Equipment Provided",
+                      ),
+                      SizedBox(
+                        height: 1.h,
+                      ),
+                      CustomTextField(
+                        controller: shortDescriptionController,
+                        hintText: "Enter Short Description",
+                        heading: "Short Description",
+                      ),
+                      SizedBox(
+                        height: 1.h,
+                      ),
+                      CustomTextField(
+                        controller: tagsController,
+                        hintText: "Type Tags with ; separated",
+                        heading: "Tags",
+                      ),
+                      SizedBox(
+                        height: 1.h,
+                      ),
+                      CustomTextField(
+                        controller: descriptionController,
+                        hintText: "Type Description",
+                        heading: "Description",
+                        isMultiline: true,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 1.h,
+              ),
+              CustomButton(
+                onTap: () async {
+                  if (validator()) {
+                    Map map = {
+                      "id": model.id,
+                      "positionName": positionNameController.text.trim(),
+                      "defaultRate": defaultRateController.text.trim(),
+                      "contractorRate": contractorsRateController.text.trim(),
+                      "equipmentRequired":
+                          equipmentController.text.trim().split(";"),
+                      "positionBrief": shortDescriptionController.text.trim(),
+                      "tag": tagsController.text.trim().split(";"),
+                      "positionDescription": descriptionController.text.trim(),
+                    };
+                    await submittedPositionsController.hitUpdatePositionApi(
+                        model: map);
+                    Get.back();
+                  } else {
+                    return;
+                  }
+                },
+                color: pinkColor,
+                title: "Update",
+                textSize: 12,
+              ),
+            ],
           ),
         ),
       ),
     );
-  }*/
+  }
 }
 
 class RolesChips extends StatelessWidget {

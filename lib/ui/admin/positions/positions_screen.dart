@@ -286,7 +286,7 @@ class _PositionsScreenState extends State<PositionsScreen> {
                   }
                 },
                 color: pinkColor,
-                title: "Update",
+                title: "Add Position",
                 textSize: 12,
               ),
             ],

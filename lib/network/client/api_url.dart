@@ -116,7 +116,7 @@ class ApiUrls {
   static String getSessionsOfSpecificEvent =
       '${baseUrlV1}getSessionsOfSpecificEvent';
 
-  static String addPosition = '${baseUrlV1}add_position';
+  static String addPosition = '${baseUrlV1}addPosition';
 
   static String updatePosition = '${baseUrlV1}updatePosition';
 
@@ -190,4 +190,6 @@ class ApiUrls {
   static String updateContractor = '${baseUrlV2}addPersonalInformation';
   static String fetchPositionById = '${baseUrlV1}fetchPositionById';
   static String positionDelete = '${baseUrlV1}positionDelete';
+  static String positionUpdate = '${baseUrlV1}positionUpdate';
+  static String positionAdd = '${baseUrlV1}add_Position';
 }

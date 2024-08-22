@@ -86,7 +86,7 @@ class SubmitPositions extends GetxController {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       CustomWidgets.showLoader();
     });
-    await DioClient().post(ApiUrls.addPosition, model).then((value) {
+    await DioClient().post(ApiUrls.positionAdd, model).then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<Position>.fromJson(
@@ -109,7 +109,7 @@ class SubmitPositions extends GetxController {
       CustomWidgets.showLoader();
     });
     await DioClient()
-        .patch("${ApiUrls.updatePosition}/${model.id}", model.toJson())
+        .put("${ApiUrls.positionUpdate}/${model['id']}", model)
         .then((value) {
       Get.back();
       if (value != null) {
@@ -118,8 +118,9 @@ class SubmitPositions extends GetxController {
           (json) => Position.fromJson(json),
         );
         if (response.success ?? false) {
+          Get.back();
           CustomWidgets.successSnackBar(content: response.message.toString());
-          hitGetAllPositionsApi();
+          hitGetPositionsById(Id: model['id']);
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
