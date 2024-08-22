@@ -322,7 +322,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         height: onboardingController.pageIndex.value == 0
                             ? isTab()
                                 ? 120.h
-                                : 100.h
+                                : 110.h
                             : onboardingController.pageIndex.value == 1
                                 ? isTab()
                                     ? 80.h
@@ -419,41 +419,32 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               SizedBox(
                 height: 1.h,
               ),
-              Row(
-                children: [
-                  Expanded(
-                    child: Obx(() {
-                      return CustomTextField(
-                        controller: emailController,
-                        heading: "Email",
-                        hintText: "Enter your email",
-                        textInputType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.next,
-                        maxLines: 1,
-                        maxLength: 30,
-                        enabled: !onboardingController.isDisableEmail.value,
-                        isDisableText:
-                            onboardingController.isDisableEmail.value,
-                      );
-                    }),
-                  ),
-                  SizedBox(
-                    width: 2.h,
-                  ),
-                  Expanded(
-                    child: CustomTextField(
-                      controller: numberController,
-                      heading: "Phone",
-                      hintText: "Enter phone number",
-                      textInputType: TextInputType.number,
-                      textInputAction: TextInputAction.next,
-                      maxLength: 12,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                        PhoneNumberFormatter(),
-                      ],
-                    ),
-                  ),
+              Obx(() {
+                return CustomTextField(
+                  controller: emailController,
+                  heading: "Email",
+                  hintText: "Enter your email",
+                  textInputType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  maxLines: 1,
+                  maxLength: 30,
+                  enabled: !onboardingController.isDisableEmail.value,
+                  isDisableText: onboardingController.isDisableEmail.value,
+                );
+              }),
+              SizedBox(
+                width: 1.h,
+              ),
+              CustomTextField(
+                controller: numberController,
+                heading: "Phone",
+                hintText: "Enter phone number",
+                textInputType: TextInputType.number,
+                textInputAction: TextInputAction.next,
+                maxLength: 12,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  PhoneNumberFormatter(),
                 ],
               ),
               SizedBox(
@@ -809,14 +800,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 height: 2.h,
               ),
               CustomButton(
-                  onTap: () {
-                    // onboardingController.pageController.value.jumpToPage(1);
-                    if (!validate()) {
-                      return;
-                    }
-                    hitPersonalInfoApi();
-                  },
-                  color: pinkColor,
+                  onTap: onboardingController.isTerms.value
+                      ? () {
+                          // onboardingController.pageController.value.jumpToPage(1);
+                          if (!validate()) {
+                            return;
+                          }
+                          hitPersonalInfoApi();
+                        }
+                      : () {},
+                  color: onboardingController.isTerms.value
+                      ? pinkColor
+                      : darkGreyColor,
                   title: "Save and Continue")
             ],
           ),
