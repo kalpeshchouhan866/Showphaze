@@ -123,7 +123,7 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                           children: [
                             InkWell(
                               onTap: () {
-                                _showEditDialog(contractors);
+                                _showEditDialog(contractors, 0);
                               },
                               child: Image(
                                 image: const AssetImage(
@@ -456,6 +456,40 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                   SizedBox(
                     height: 2.h,
                   ),
+                  // Professional Information
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        CustomText(
+                          text: "Professional Information",
+                          textAlign: TextAlign.center,
+                          textColor: whiteColor,
+                          fontWeight: FontWeight.w300,
+                          textSize: 12.sp,
+                          maxlines: 1,
+                        ),
+                        Row(
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                _showEditDialog(contractors, 1);
+                              },
+                              child: Image(
+                                image: const AssetImage(
+                                    "assets/images/ic_edit_admin.png"),
+                                height: 4.25.h,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 2.h,
+                  ),
                   Container(
                     width: double.infinity,
                     decoration: BoxDecoration(
@@ -651,7 +685,7 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
     });
   }
 
-  void _showEditDialog(Contractor userModel) {
+  void _showEditDialog(Contractor userModel, int index) {
     //userModel = Get.find<Storage>().restoreUserData();
 
     nameController.text = (userModel.firstName ?? "");
@@ -679,173 +713,273 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
     certificateController.text = userModel.certificatesAccreditations ?? "";
     tellUsCareerController.text = userModel.careerHighlights ?? "";
     professtionalGoalController.text = userModel.professionalGoals ?? "";
-
-    showDialog(
-      context: Get.context!,
-      builder: (_) => AlertDialog(
-        contentPadding: EdgeInsets.zero,
-        insetPadding: EdgeInsets.zero,
-        backgroundColor: Colors.black,
-        content: Container(
-          width: double.infinity,
-          height: 75.h,
-          margin: const EdgeInsets.all(15),
-          decoration: BoxDecoration(
-              color: blackColor,
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: pinkColor, width: 1)),
-          padding: const EdgeInsets.all(15),
-          child: Column(
-            children: [
-              Center(
-                child: CustomText(
-                  text: "Edit Contractor",
-                  textColor: whiteColor,
-                  textSize: 15,
+    if (index == 0) {
+      showDialog(
+        context: Get.context!,
+        builder: (_) => AlertDialog(
+          contentPadding: EdgeInsets.zero,
+          insetPadding: EdgeInsets.zero,
+          backgroundColor: Colors.black,
+          content: Container(
+            width: double.infinity,
+            height: 75.h,
+            margin: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+                color: blackColor,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: pinkColor, width: 1)),
+            padding: const EdgeInsets.all(15),
+            child: Column(
+              children: [
+                Center(
+                  child: CustomText(
+                    text: "Edit Contractor",
+                    textColor: whiteColor,
+                    textSize: 15,
+                  ),
                 ),
-              ),
-              SizedBox(
-                height: 1.h,
-              ),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CustomTextField(
-                        controller: nameController,
-                        hintText: "Type here",
-                        heading: "First Name",
-                      ),
-                      SizedBox(
-                        height: 0.5.h,
-                      ),
-                      CustomTextField(
-                        controller: lastNameController,
-                        hintText: "Type here",
-                        heading: "Last Name",
-                      ),
-                      SizedBox(
-                        height: 0.5.h,
-                      ),
-                      CustomTextField(
-                        controller: emailController,
-                        hintText: "Type here",
-                        heading: "Email",
-                        isDisableText: true,
-                      ),
-                      SizedBox(
-                        height: 0.5.h,
-                      ),
-                      CustomTextField(
-                        controller: numberController,
-                        hintText: "Type here",
-                        heading: "Phone",
-                        textInputType: TextInputType.number,
-                        textInputAction: TextInputAction.next,
-                        maxLength: 12,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                          PhoneNumberFormatter(),
-                        ],
-                      ),
-                      SizedBox(
-                        height: 0.5.h,
-                      ),
-                      CustomTextField(
-                        controller: addressController,
-                        hintText: "Type here",
-                        heading: "Mailing Address",
-                      ),
-                      SizedBox(
-                        height: 0.5.h,
-                      ),
-                      CustomTextField(
-                        controller: cityController,
-                        hintText: "Type here",
-                        heading: "City",
-                      ),
-                      SizedBox(
-                        height: 0.5.h,
-                      ),
-                      CustomTextField(
-                        controller: stateController,
-                        hintText: "Type here",
-                        heading: "State",
-                      ),
-                      SizedBox(
-                        height: 0.5.h,
-                      ),
-                      CustomTextField(
-                        controller: postalCodeController,
-                        hintText: "Type here",
-                        heading: "Zip",
-                      ),
-                      SizedBox(
-                        height: 0.5.h,
-                      ),
-                      if (userModel.ownCompany == true)
+                SizedBox(
+                  height: 1.h,
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         CustomTextField(
-                          controller: companyNameController,
+                          controller: nameController,
                           hintText: "Type here",
-                          heading: "Company",
+                          heading: "First Name",
                         ),
-                      if (userModel.ownCompany == true)
                         SizedBox(
                           height: 0.5.h,
                         ),
-                      if (userModel.ownCompany == true)
                         CustomTextField(
-                          controller: einNumberController,
+                          controller: lastNameController,
                           hintText: "Type here",
-                          heading: "EIN Number",
+                          heading: "Last Name",
                         ),
-                    ],
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                        CustomTextField(
+                          controller: emailController,
+                          hintText: "Type here",
+                          heading: "Email",
+                          isDisableText: true,
+                        ),
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                        CustomTextField(
+                          controller: numberController,
+                          hintText: "Type here",
+                          heading: "Phone",
+                          textInputType: TextInputType.number,
+                          textInputAction: TextInputAction.next,
+                          maxLength: 12,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            PhoneNumberFormatter(),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                        CustomTextField(
+                          controller: addressController,
+                          hintText: "Type here",
+                          heading: "Mailing Address",
+                        ),
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                        CustomTextField(
+                          controller: cityController,
+                          hintText: "Type here",
+                          heading: "City",
+                        ),
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                        CustomTextField(
+                          controller: stateController,
+                          hintText: "Type here",
+                          heading: "State",
+                        ),
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                        CustomTextField(
+                          controller: postalCodeController,
+                          hintText: "Type here",
+                          heading: "Zip",
+                        ),
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                        if (userModel.ownCompany == true)
+                          CustomTextField(
+                            controller: companyNameController,
+                            hintText: "Type here",
+                            heading: "Company",
+                          ),
+                        if (userModel.ownCompany == true)
+                          SizedBox(
+                            height: 0.5.h,
+                          ),
+                        if (userModel.ownCompany == true)
+                          CustomTextField(
+                            controller: einNumberController,
+                            hintText: "Type here",
+                            heading: "EIN Number",
+                          ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(
-                height: 0.5.h,
-              ),
-              // Update Button
-              SizedBox(
-                height: 2.h,
-              ),
-              CustomButton(
-                onTap: () async {
-                  if (validate()) {
-                    await submittedContractorsController
-                        .hitUpdateContractorsInfoApi(
-                      id: userModel.id,
-                      firstName: nameController.text,
-                      lastName: lastNameController.text,
-                      email: emailController.text,
-                      mobile: numberController.text,
-                      mailingAddress: addressController.text,
-                      city: cityController.text,
-                      state: stateController.text,
-                      zipCode: postalCodeController.text,
-                      companyName: companyNameController.text,
-                      einNumber: einNumberController.text,
-                    );
-                    Get.back();
-                    // refresh the page
-                    submittedContractorsController.hitGetContractorsById(
-                        Id: userModel.id);
-                  } else {
-                    CustomWidgets.errorSnackBar(
-                        content: "Please fill all the fields");
-                  }
-                },
-                color: pinkColor,
-                title: "Update",
-                textSize: 12,
-              ),
-            ],
+                SizedBox(
+                  height: 0.5.h,
+                ),
+                // Update Button
+                SizedBox(
+                  height: 2.h,
+                ),
+                CustomButton(
+                  onTap: () async {
+                    if (validate()) {
+                      await submittedContractorsController
+                          .hitUpdateContractorsInfoApi(
+                        id: userModel.id,
+                        firstName: nameController.text,
+                        lastName: lastNameController.text,
+                        email: emailController.text,
+                        mobile: numberController.text,
+                        mailingAddress: addressController.text,
+                        city: cityController.text,
+                        state: stateController.text,
+                        zipCode: postalCodeController.text,
+                        companyName: companyNameController.text,
+                        einNumber: einNumberController.text,
+                      );
+                      Get.back();
+                      // refresh the page
+                      submittedContractorsController.hitGetContractorsById(
+                          Id: userModel.id);
+                    } else {
+                      CustomWidgets.errorSnackBar(
+                          content: "Please fill all the fields");
+                    }
+                  },
+                  color: pinkColor,
+                  title: "Update",
+                  textSize: 12,
+                ),
+              ],
+            ),
           ),
         ),
-      ),
-    );
+      );
+    } else if (index == 1) {
+      showDialog(
+        context: Get.context!,
+        builder: (_) => AlertDialog(
+          contentPadding: EdgeInsets.zero,
+          insetPadding: EdgeInsets.zero,
+          backgroundColor: Colors.black,
+          content: Container(
+            width: double.infinity,
+            height: 50.h,
+            margin: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+                color: blackColor,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: pinkColor, width: 1)),
+            padding: const EdgeInsets.all(15),
+            child: Column(
+              children: [
+                Center(
+                  child: CustomText(
+                    text: "Edit Professional Information",
+                    textColor: whiteColor,
+                    textSize: 15,
+                  ),
+                ),
+                SizedBox(
+                  height: 1.h,
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomTextField(
+                          controller: listRolesController,
+                          hintText: "Type here",
+                          heading: "Roles Worked",
+                        ),
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                        CustomTextField(
+                          controller: whatPreferController,
+                          hintText: "Type here",
+                          heading: "Preferred pieces of gear",
+                        ),
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                        CustomTextField(
+                          controller: certificateController,
+                          hintText: "Type here",
+                          heading:
+                              "Certifications, accreditations and/or references",
+                        ),
+                        SizedBox(
+                          height: 0.5.h,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: 0.5.h,
+                ),
+                // Update Button
+                SizedBox(
+                  height: 2.h,
+                ),
+                CustomButton(
+                  onTap: () async {
+                    if (validate()) {
+                      await submittedContractorsController
+                          .hitUpdateContractorsPersonalInfoApi(
+                        id: userModel.id,
+                        rolesWorked: listRolesController.text,
+                        preferredPiecesOfGear: whatPreferController.text,
+                        certificatesAccreditations: certificateController.text,
+                      )
+                          .then((value) {
+                        submittedContractorsController.hitGetContractorsById(
+                            Id: userModel.id);
+                      });
+                      Get.back();
+                      // refresh the page
+                    } else {
+                      CustomWidgets.errorSnackBar(
+                          content: "Please fill all the fields");
+                    }
+                  },
+                  color: pinkColor,
+                  title: "Update",
+                  textSize: 12,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
   }
 
   bool validate() {
