@@ -189,6 +189,7 @@ class ApiUrls {
   static String deleteContractors = '${baseUrlV2}deleteContractor';
   static String updateContractor = '${baseUrlV2}addPersonalInformation';
   static String fetchPositionById = '${baseUrlV1}fetchPositionById';
+  static String fetchPositionByName = '${baseUrlV1}fetchPositionByName';
   static String positionDelete = '${baseUrlV1}positionDelete';
   static String positionUpdate = '${baseUrlV1}positionUpdate';
   static String positionAdd = '${baseUrlV1}add_Position';

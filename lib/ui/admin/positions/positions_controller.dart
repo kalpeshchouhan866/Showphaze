@@ -26,7 +26,7 @@ class SubmitPositions extends GetxController {
     if (search.isEmpty) {
       url = ApiUrls.fetchPositions;
     } else {
-      url = "${ApiUrls.fetchPositions}?search=$search";
+      url = "${ApiUrls.fetchPositions}?name=$search";
     }
     getAllPositionsSearchList.clear();
     await DioClient().get(url).then((value) {
