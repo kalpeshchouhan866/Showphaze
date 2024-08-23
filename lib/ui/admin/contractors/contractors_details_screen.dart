@@ -513,7 +513,14 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                           textColor: pinkColor,
                           textSize: 11,
                         ),
-                        RolesChips(rolesWorked: contractors.rolesWorked ?? ""),
+                        contractors.rolesWorked == ''
+                            ? CustomText(
+                                text: "N/A",
+                                textColor: whiteColor,
+                                textSize: 12,
+                              )
+                            : RolesChips(
+                                rolesWorked: contractors.rolesWorked ?? ""),
                         Divider(
                           color: pinkColor,
                           height: 2.h,
@@ -538,9 +545,16 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                           textColor: pinkColor,
                           textSize: 11,
                         ),
-                        RolesChips(
-                            rolesWorked:
-                                contractors.certificatesAccreditations ?? ""),
+                        contractors.certificatesAccreditations == ''
+                            ? CustomText(
+                                text: "N/A",
+                                textColor: whiteColor,
+                                textSize: 12,
+                              )
+                            : RolesChips(
+                                rolesWorked:
+                                    contractors.certificatesAccreditations ??
+                                        ""),
                       ],
                     ),
                   ),
