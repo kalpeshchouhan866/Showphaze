@@ -12,6 +12,7 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:showphaze/network/model/positions_model.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/storage/get_storage.dart';
+import 'package:showphaze/ui/admin/contractors/contractors_controlller.dart';
 import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
@@ -1636,6 +1637,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 onTap: () {
                   Get.back();
                   Get.back();
+                  final submittedContractorsController =
+                      Get.put(SubmitContractors());
+                  submittedContractorsController.hitGetAllContractorsApi();
                 },
                 color: pinkColor,
                 title: "Okay",
