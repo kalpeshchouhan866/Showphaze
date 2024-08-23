@@ -322,7 +322,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         height: onboardingController.pageIndex.value == 0
                             ? isTab()
                                 ? 120.h
-                                : 110.h
+                                : 130.h
                             : onboardingController.pageIndex.value == 1
                                 ? isTab()
                                     ? 80.h
@@ -544,34 +544,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               !onboardingController.isVendor.value
                   ? Container()
-                  : Row(
+                  : Column(
                       children: [
-                        Expanded(
-                          child: Obx(() {
-                            return CustomTextField(
-                              controller: companyNameController,
-                              heading: "Company Name",
-                              hintText: "Enter your business name",
-                              textInputType: TextInputType.text,
-                              maxLength: 30,
-                              textInputAction: TextInputAction.next,
-                              showOptional:
-                                  !onboardingController.isVendor.value,
-                            );
-                          }),
-                        ),
-                        SizedBox(
-                          width: 1.5.h,
-                        ),
-                        Expanded(
-                          child: CustomTextField(
-                            controller: einNumberController,
-                            heading: "EIN Number ",
-                            hintText: "Enter your EIN",
-                            textInputType: TextInputType.number,
-                            textInputAction: TextInputAction.done,
+                        Obx(() {
+                          return CustomTextField(
+                            controller: companyNameController,
+                            heading: "Company Name",
+                            hintText: "Enter your business name",
+                            textInputType: TextInputType.text,
                             maxLength: 30,
-                          ),
+                            textInputAction: TextInputAction.next,
+                            showOptional: !onboardingController.isVendor.value,
+                          );
+                        }),
+                        SizedBox(
+                          height: 1.h,
+                        ),
+                        CustomTextField(
+                          controller: einNumberController,
+                          heading: "EIN Number ",
+                          hintText: "Enter your EIN",
+                          textInputType: TextInputType.number,
+                          textInputAction: TextInputAction.done,
+                          maxLength: 30,
                         ),
                       ],
                     ),
