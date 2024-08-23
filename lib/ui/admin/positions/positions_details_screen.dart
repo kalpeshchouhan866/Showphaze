@@ -343,6 +343,13 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
       } else if (shortDescriptionController.text.trim() == '') {
         CustomWidgets.errorSnackBar(content: "Please enter short description");
         return false;
+      } // Default rate must be higher than or equal to contractor rate
+      else if (double.parse(defaultRateController.text.trim()) <
+          double.parse(contractorsRateController.text.trim())) {
+        CustomWidgets.errorSnackBar(
+            content:
+                "Default rate must be higher than or equal to contractor rate");
+        return false;
       } else {
         return true;
       }
@@ -391,6 +398,7 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                         controller: defaultRateController,
                         hintText: "\$0.00",
                         heading: "Default Rate (per hour)",
+                        textInputType: TextInputType.number,
                       ),
                       SizedBox(
                         height: 1.h,
@@ -399,6 +407,7 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                         controller: contractorsRateController,
                         hintText: "\$0.00",
                         heading: "Contractors Rate (per hour)",
+                        textInputType: TextInputType.number,
                       ),
                       SizedBox(
                         height: 1.h,
