@@ -320,7 +320,9 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                                   textSize: 9,
                                 ),
                                 CustomText(
-                                  text: contractors.companyName ?? "",
+                                  text: contractors.companyName == ''
+                                      ? 'N/A'
+                                      : contractors.companyName.toString(),
                                   textColor: whiteColor,
                                   textSize: 9,
                                 ),
@@ -334,7 +336,10 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                                   textSize: 9,
                                 ),
                                 CustomText(
-                                  text: contractors.einNumber.toString(),
+                                  text:
+                                      contractors.einNumber.toString() == 'null'
+                                          ? 'N/A'
+                                          : contractors.einNumber.toString(),
                                   textColor: whiteColor,
                                   textSize: 9,
                                 ),
