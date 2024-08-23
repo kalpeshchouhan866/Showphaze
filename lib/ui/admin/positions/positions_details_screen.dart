@@ -181,7 +181,14 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                           textColor: pinkColor,
                           textSize: 11,
                         ),
-                        RolesChips(roles: positions.equipmentRequired),
+                        ((positions.tag?.isEmpty ?? true) ||
+                                (positions.tag?.first == ""))
+                            ? CustomText(
+                                text: "No Equipment Provided",
+                                textColor: whiteColor,
+                                textSize: 12,
+                              )
+                            : RolesChips(roles: positions.equipmentRequired),
                         Divider(
                           color: pinkColor,
                           height: 2.h,
@@ -205,7 +212,14 @@ class _PositionsDetailsScreenState extends State<PositionsDetailsScreen> {
                           textColor: pinkColor,
                           textSize: 11,
                         ),
-                        RolesChips(roles: positions.tag),
+                        ((positions.tag?.isEmpty ?? true) ||
+                                (positions.tag?.first == ""))
+                            ? CustomText(
+                                text: "No Tags",
+                                textColor: whiteColor,
+                                textSize: 12,
+                              )
+                            : RolesChips(roles: positions.tag),
                         Divider(
                           color: pinkColor,
                           height: 2.h,
