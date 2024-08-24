@@ -30,7 +30,8 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
 
   UserData model = UserData();
 
-  final nameController = TextEditingController();
+  final firstNameController = TextEditingController();
+  final lastNameController = TextEditingController();
   final emailController = TextEditingController();
   final phoneController = TextEditingController();
   final companyController = TextEditingController();
@@ -245,7 +246,8 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
   }
 
   void _showEditDialog(UserData model) {
-    nameController.text = model.fullName ?? "";
+    firstNameController.text = model.firstName ?? "";
+    lastNameController.text = model.lastName ?? "";
     emailController.text = model.email ?? "";
     phoneController.text = model.mobile ?? "";
     companyController.text = model.companyName ?? "";
@@ -270,7 +272,7 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
               children: [
                 Center(
                   child: CustomText(
-                    text: "Edit ${model.fullName}",
+                    text: "Edit Client",
                     textColor: whiteColor,
                     textSize: 15,
                   ),
@@ -279,9 +281,19 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
                   height: 1.h,
                 ),
                 CustomTextField(
-                  controller: nameController,
+                  controller: firstNameController,
+                  heading: "First Name",
                   hintText: "Type here",
-                  heading: "Full Name",
+                  textInputAction: TextInputAction.next,
+                ),
+                SizedBox(
+                  height: 0.5.h,
+                ),
+                CustomTextField(
+                  controller: lastNameController,
+                  heading: "Last Name",
+                  hintText: "Type here",
+                  textInputAction: TextInputAction.next,
                 ),
                 SizedBox(
                   height: 0.5.h,
@@ -352,8 +364,12 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
   }
 
   hitUpdateUserInfoApi(UserData model) async {
-    if (nameController.text.trim().isEmpty) {
+    if (firstNameController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter full name");
+      return;
+    }
+    if (lastNameController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter last name");
       return;
     }
     if (emailController.text.trim().isEmpty) {
@@ -373,13 +389,14 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
 
     var map = {
       "createdBy": userModel.id,
-      "fullName": nameController.text.trim(),
+      "firstName": firstNameController.text.trim(),
+      "lastName": lastNameController.text.trim(),
       "mobile": phoneController.text.trim(),
       "email": emailController.text.trim(),
     };
     CustomWidgets.showLoader();
     await DioClient()
-        .put("${ApiUrls.updateAdminUser}/${model.sId}", map)
+        .put("${ApiUrls.updateClient}/${model.sId}", map)
         .then((value) {
       Get.back();
       if (value != null) {
