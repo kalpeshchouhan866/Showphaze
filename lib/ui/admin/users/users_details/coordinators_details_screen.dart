@@ -306,6 +306,8 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
                     FilteringTextInputFormatter.digitsOnly,
                     PhoneNumberFormatter(),
                   ],
+                  textInputType: TextInputType.phone,
+                  maxLength: 12,
                 ),
                 SizedBox(
                   height: 0.5.h,
