@@ -36,11 +36,10 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
 
   @override
   void initState() {
-    model = Get.arguments ;
+    model = Get.arguments;
     submittedUserAdminController.hitGetAdminUser(Id: model.sId);
     super.initState();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -127,7 +126,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                     children: [
                       Row(
                         children: [
-                          Flexible(
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -140,13 +139,13 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                                   text: userData.email ?? "N/A",
                                   textColor: whiteColor,
                                   textSize: 9,
-                                  overflow: TextOverflow.visible, // Ensure text is visible
+                                  overflow: TextOverflow
+                                      .visible, // Ensure text is visible
                                 ),
                               ],
                             ),
                           ),
-                          SizedBox(width: 2.w), // Adding some space between the two sections
-                          Flexible(
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -156,12 +155,12 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                                   textSize: 9,
                                 ),
                                 CustomText(
-                                  text: CustomWidgets
-                                      .formatMobileNumber(
+                                  text: CustomWidgets.formatMobileNumber(
                                       userData.mobile ?? ""),
                                   textColor: whiteColor,
                                   textSize: 9,
-                                  overflow: TextOverflow.visible, // Ensure text is visible
+                                  overflow: TextOverflow
+                                      .visible, // Ensure text is visible
                                 ),
                               ],
                             ),
@@ -173,59 +172,72 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                         height: 20,
                       ),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          CustomText(
-                            text: "Date Added: ",
-                            textColor: pinkColor,
-                            textSize: 9,
-                          ),
-                          CustomText(
-                            text: CustomWidgets
-                                .formattedStringDateTimeWithFormatIOS(
-                              userData.createdAt ?? "",
-                              "MM/dd/yyyy",
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                CustomText(
+                                  text: "Date Added: ",
+                                  textColor: pinkColor,
+                                  textSize: 9,
+                                ),
+                                CustomText(
+                                  text: CustomWidgets
+                                      .formattedStringDateTimeWithFormatIOS(
+                                    userData.createdAt ?? "",
+                                    "MM/dd/yyyy",
+                                  ),
+                                  textColor: whiteColor,
+                                  textSize: 9,
+                                ),
+                              ],
                             ),
-                            textColor: whiteColor,
-                            textSize: 9,
+                          ),
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                CustomText(
+                                  text: "Status: ",
+                                  textColor: pinkColor,
+                                  textSize: 9,
+                                ),
+                                CustomText(
+                                  text: userData.isActive ?? false
+                                      ? "Active"
+                                      : "Inactive",
+                                  textColor: whiteColor,
+                                  textSize: 9,
+                                ),
+                                Transform.scale(
+                                  scale: 0.70,
+                                  child: Switch(
+                                    value: userData.isActive ?? false,
+                                    onChanged: (value) {
+                                      setState(() {
+                                        var value = userData.isActive == false
+                                            ? true
+                                            : false;
+                                        hitUpdateAdminUserIsActiveApi(
+                                            value: value);
+                                      });
+                                    },
+                                    activeColor: pinkColor,
+                                    activeTrackColor: whiteColor,
+                                    inactiveThumbColor: Colors.grey,
+                                    inactiveTrackColor: Colors.white,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
-                      const Divider(
-                        color: pinkColor,
-                        height: 20,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          CustomText(
-                            text: "Status: ",
-                            textColor: pinkColor,
-                            textSize: 9,
-                          ),
-                          CustomText(
-                            text: userData.isActive ?? false ? "Active" : "Inactive",
-                            textColor: whiteColor,
-                            textSize: 9,
-                          ),
-                          Transform.scale(
-                            scale: 0.70,
-                            child: Switch(
-                              value: userData.isActive ?? false,
-                              onChanged: (value) {
-                                setState(() {
-                                  var value = userData.isActive == false ? true: false;
-                                  hitUpdateAdminUserIsActiveApi(value: value);
-                                });
-                              },
-                              activeColor: pinkColor,
-                              activeTrackColor: whiteColor,
-                              inactiveThumbColor: Colors.grey,
-                              inactiveTrackColor: Colors.white,
-                            ),
-                          ),
-                        ],
-                      )
+                      // const Divider(
+                      //   color: pinkColor,
+                      //   height: 20,
+                      // ),
                     ],
                   ),
                 ),
@@ -238,12 +250,9 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
   }
 
   void _showEditDialog(UserData model) {
-    nameController.text =
-        model.fullName ??  "";
-    emailController.text =
-        model.email ??  "";
-    phoneController.text =
-        model.mobile ??  "";
+    nameController.text = model.fullName ?? "";
+    emailController.text = model.email ?? "";
+    phoneController.text = model.mobile ?? "";
     showDialog(
       context: Get.context!,
       builder: (_) => AlertDialog(
@@ -322,11 +331,11 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                       ),
                       Expanded(
                           child: CustomStrokeBtn(
-                            onTap: () {
-                              Get.back();
-                            },
-                            title: 'Cancel',
-                          ))
+                        onTap: () {
+                          Get.back();
+                        },
+                        title: 'Cancel',
+                      ))
                     ],
                   ),
                 )
@@ -365,16 +374,19 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
       "email": emailController.text.trim(),
     };
     CustomWidgets.showLoader();
-    await DioClient().put("${ApiUrls.updateAdminUser}/${model.sId}", map).then((value) {
+    await DioClient()
+        .put("${ApiUrls.updateAdminUser}/${model.sId}", map)
+        .then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<UserData>.fromJson(
           value.data,
-              (json) => UserData.fromJson(json),
+          (json) => UserData.fromJson(json),
         );
         if (response.success ?? false) {
           Get.back();
-          submittedUserAdminController.hitGetAdminUser(Id: model.sId.toString());
+          submittedUserAdminController.hitGetAdminUser(
+              Id: model.sId.toString());
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -384,7 +396,10 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
 
   hitDeleteUserInfoApi() async {
     CustomWidgets.showLoader();
-    await DioClient().patch("${ApiUrls.deleteAdminUser}/${model.sId}",{},).then((value) {
+    await DioClient().patch(
+      "${ApiUrls.deleteAdminUser}/${model.sId}",
+      {},
+    ).then((value) {
       Get.back();
       Get.back(result: 'hit api');
     });
@@ -392,7 +407,10 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
 
   hitUpdateAdminUserIsActiveApi({value}) async {
     CustomWidgets.showLoader();
-    await DioClient().patch("${ApiUrls.updateAdminIsActive}/${model.sId}",{"isActive": value},).then((value) {
+    await DioClient().patch(
+      "${ApiUrls.updateAdminIsActive}/${model.sId}",
+      {"isActive": value},
+    ).then((value) {
       Get.back();
       submittedUserAdminController.hitGetAdminUser(Id: model.sId.toString());
     });
