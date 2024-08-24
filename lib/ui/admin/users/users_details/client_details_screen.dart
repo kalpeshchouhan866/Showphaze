@@ -76,7 +76,9 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CustomText(
-                        text: userData.fullName ?? "N/A",
+                        text: (userData.fullName == 'null')
+                            ? "N/A"
+                            : "${userData.firstName} ${userData.lastName}",
                         textAlign: TextAlign.center,
                         textColor: whiteColor,
                         fontWeight: FontWeight.w300,
@@ -127,7 +129,7 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
                     children: [
                       Row(
                         children: [
-                          Flexible(
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -146,28 +148,25 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
                               ],
                             ),
                           ),
-                          // SizedBox(width: 2.w), // Adding some space between the two sections
-                        ],
-                      ),
-                      const Divider(
-                        color: pinkColor,
-                        height: 20,
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          CustomText(
-                            text: "Phone: ",
-                            textColor: pinkColor,
-                            textSize: 9,
-                          ),
-                          CustomText(
-                            text: CustomWidgets.formatMobileNumber(
-                                userData.mobile ?? ""),
-                            textColor: whiteColor,
-                            textSize: 9,
-                            overflow:
-                                TextOverflow.visible, // Ensure text is visible
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                CustomText(
+                                  text: "Phone: ",
+                                  textColor: pinkColor,
+                                  textSize: 9,
+                                ),
+                                CustomText(
+                                  text: CustomWidgets.formatMobileNumber(
+                                      userData.mobile ?? ""),
+                                  textColor: whiteColor,
+                                  textSize: 9,
+                                  overflow: TextOverflow
+                                      .visible, // Ensure text is visible
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -217,9 +216,11 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
                                   value: userData.isActive ?? false,
                                   onChanged: (value) {
                                     setState(() {
-                                      var value =
-                                          userData.isActive == false ? true : false;
-                                      hitUpdateAdminUserIsActiveApi(value: value);
+                                      var value = userData.isActive == false
+                                          ? true
+                                          : false;
+                                      hitUpdateAdminUserIsActiveApi(
+                                          value: value);
                                     });
                                   },
                                   activeColor: pinkColor,
