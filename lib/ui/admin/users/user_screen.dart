@@ -1075,6 +1075,7 @@ class _UsersScreenState extends State<UsersScreen>
                     FilteringTextInputFormatter.digitsOnly,
                     PhoneNumberFormatter(),
                   ],
+                  maxLength: 12,
                 ),
                 SizedBox(
                   height: 0.5.h,
@@ -1236,6 +1237,7 @@ class _UsersScreenState extends State<UsersScreen>
                     FilteringTextInputFormatter.digitsOnly,
                     PhoneNumberFormatter(),
                   ],
+                  maxLength: 12,
                 ),
                 SizedBox(
                   height: 0.5.h,
