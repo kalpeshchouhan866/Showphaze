@@ -88,10 +88,12 @@ class _UsersScreenState extends State<UsersScreen>
                         child: TabBar(
                             onTap: (index) async {
                               if (index == 0) {
-                                submittedUserAdminController.hitGetAllAdminApi();
+                                submittedUserAdminController
+                                    .hitGetAllAdminApi();
                               }
                               if (index == 1) {
-                                submittedUserAdminController.hitGetAllClientApi();
+                                submittedUserAdminController
+                                    .hitGetAllClientApi();
                               }
                               if (index == 2) {
                                 await submittedUserAdminController
@@ -122,7 +124,6 @@ class _UsersScreenState extends State<UsersScreen>
                                 text: 'Coordinators',
                               ),
                             ]),
-
                       ),
                       SizedBox(
                         height: 1.h,
@@ -132,241 +133,249 @@ class _UsersScreenState extends State<UsersScreen>
                               physics: const NeverScrollableScrollPhysics(),
                               controller: tabController,
                               children: [
-                                Column(
+                            Column(
+                              children: [
+                                SizedBox(
+                                  height: 1.h,
+                                ),
+                                Row(
                                   children: [
-                                    SizedBox(
-                                      height: 1.h,
-                                    ),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: CustomTextField(
-                                            controller: TextEditingController(),
-                                            onSumbit: (value) {
-                                              if ((value ?? "").isNotEmpty) {
-                                                submittedUserAdminController
-                                                    .getAllAdminUsersListSearchEnable
-                                                    .value = true;
-                                                submittedUserAdminController
-                                                    .hitGetAllAdminApi(
+                                    Expanded(
+                                      child: CustomTextField(
+                                        controller: TextEditingController(),
+                                        onSumbit: (value) {
+                                          if ((value ?? "").isNotEmpty) {
+                                            submittedUserAdminController
+                                                .getAllAdminUsersListSearchEnable
+                                                .value = true;
+                                            submittedUserAdminController
+                                                .hitGetAllAdminApi(
                                                     search: value ?? "");
-                                              } else {
-                                                submittedUserAdminController
-                                                    .getAllAdminUsersListSearchEnable
-                                                    .value = false;
-                                              }
-                                              return null;
-                                            },
-                                            onChanged: (value) {
-                                              if ((value ?? "").isNotEmpty) {
-                                              } else {
-                                                submittedUserAdminController
-                                                    .getAllAdminUsersListSearchEnable
-                                                    .value = false;
-                                              }
-                                              return null;
-                                            },
-                                            hintText: "Search here",
-                                            prefixIcon: "assets/images/ic_search.png",
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          width: 2.w,
-                                        ),
-                                        InkWell(
-                                          onTap: () {
-                                            _showAddAdminDialog();
-                                          },
-                                          child: Container(
-                                            height: 5.5.h,
-                                            width: 5.5.h,
-                                            margin: const EdgeInsets.only(bottom: 5),
-                                            decoration: BoxDecoration(
-                                              gradient: const LinearGradient(
-                                                  colors: [
-                                                    Color(0xFFFF00FF),
-                                                    Color(0xFF8F00FF),
-                                                  ],
-                                                  begin: FractionalOffset(0.0, 0.0),
-                                                  end: FractionalOffset(1.0, 0.0),
-                                                  stops: [0.0, 1.0],
-                                                  tileMode: TileMode.clamp),
-                                              borderRadius: BorderRadius.circular(5),
-                                              border: Border.all(color: whiteColor),
-                                            ),
-                                            child: const Center(
-                                              child: Icon(
-                                                Icons.add,
-                                                color: whiteColor,
-                                                size: 25,
-                                              ),
-                                            ),
-                                          ),
-                                        )
-                                      ],
+                                          } else {
+                                            submittedUserAdminController
+                                                .getAllAdminUsersListSearchEnable
+                                                .value = false;
+                                          }
+                                          return null;
+                                        },
+                                        onChanged: (value) {
+                                          if ((value ?? "").isNotEmpty) {
+                                          } else {
+                                            submittedUserAdminController
+                                                .getAllAdminUsersListSearchEnable
+                                                .value = false;
+                                          }
+                                          return null;
+                                        },
+                                        hintText: "Search here",
+                                        prefixIcon:
+                                            "assets/images/ic_search.png",
+                                      ),
                                     ),
                                     SizedBox(
-                                      height: 1.h,
+                                      width: 2.w,
                                     ),
-                                    commonList(),
+                                    InkWell(
+                                      onTap: () {
+                                        _showAddAdminDialog();
+                                      },
+                                      child: Container(
+                                        height: 5.5.h,
+                                        width: 5.5.h,
+                                        margin:
+                                            const EdgeInsets.only(bottom: 5),
+                                        decoration: BoxDecoration(
+                                          gradient: const LinearGradient(
+                                              colors: [
+                                                Color(0xFFFF00FF),
+                                                Color(0xFF8F00FF),
+                                              ],
+                                              begin: FractionalOffset(0.0, 0.0),
+                                              end: FractionalOffset(1.0, 0.0),
+                                              stops: [0.0, 1.0],
+                                              tileMode: TileMode.clamp),
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          border: Border.all(color: whiteColor),
+                                        ),
+                                        child: const Center(
+                                          child: Icon(
+                                            Icons.add,
+                                            color: whiteColor,
+                                            size: 25,
+                                          ),
+                                        ),
+                                      ),
+                                    )
                                   ],
                                 ),
-                                Column(
+                                SizedBox(
+                                  height: 1.h,
+                                ),
+                                commonList(),
+                              ],
+                            ),
+                            Column(
+                              children: [
+                                SizedBox(
+                                  height: 1.h,
+                                ),
+                                Row(
                                   children: [
-                                    SizedBox(
-                                      height: 1.h,
-                                    ),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: CustomTextField(
-                                            controller: TextEditingController(),
-                                            onSumbit: (value) {
-                                              if ((value ?? "").isNotEmpty) {
-                                                submittedUserAdminController
-                                                    .getAllAdminClientListSearchEnable
-                                                    .value = true;
-                                                submittedUserAdminController
-                                                    .hitGetAllClientApi(
+                                    Expanded(
+                                      child: CustomTextField(
+                                        controller: TextEditingController(),
+                                        onSumbit: (value) {
+                                          if ((value ?? "").isNotEmpty) {
+                                            submittedUserAdminController
+                                                .getAllAdminClientListSearchEnable
+                                                .value = true;
+                                            submittedUserAdminController
+                                                .hitGetAllClientApi(
                                                     search: value ?? "");
-                                              } else {
-                                                submittedUserAdminController
-                                                    .getAllAdminClientListSearchEnable
-                                                    .value = false;
-                                              }
-                                              return null;
-                                            },
-                                            onChanged: (value) {
-                                              if ((value ?? "").isNotEmpty) {
-                                              } else {
-                                                submittedUserAdminController
-                                                    .getAllAdminClientListSearchEnable
-                                                    .value = false;
-                                              }
-                                              return null;
-                                            },
-                                            hintText: "Search here",
-                                            prefixIcon: "assets/images/ic_search.png",
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          width: 2.w,
-                                        ),
-                                        InkWell(
-                                          onTap: () => _showAddClientsDialog(),
-                                          child: Container(
-                                            height: 5.5.h,
-                                            width: 5.5.h,
-                                            margin: const EdgeInsets.only(bottom: 5),
-                                            decoration: BoxDecoration(
-                                              gradient: const LinearGradient(
-                                                  colors: [
-                                                    Color(0xFFFF00FF),
-                                                    Color(0xFF8F00FF),
-                                                  ],
-                                                  begin: FractionalOffset(0.0, 0.0),
-                                                  end: FractionalOffset(1.0, 0.0),
-                                                  stops: [0.0, 1.0],
-                                                  tileMode: TileMode.clamp),
-                                              borderRadius: BorderRadius.circular(5),
-                                              border: Border.all(color: whiteColor),
-                                            ),
-                                            child: const Center(
-                                              child: Icon(
-                                                Icons.add,
-                                                color: whiteColor,
-                                                size: 25,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
+                                          } else {
+                                            submittedUserAdminController
+                                                .getAllAdminClientListSearchEnable
+                                                .value = false;
+                                          }
+                                          return null;
+                                        },
+                                        onChanged: (value) {
+                                          if ((value ?? "").isNotEmpty) {
+                                          } else {
+                                            submittedUserAdminController
+                                                .getAllAdminClientListSearchEnable
+                                                .value = false;
+                                          }
+                                          return null;
+                                        },
+                                        hintText: "Search here",
+                                        prefixIcon:
+                                            "assets/images/ic_search.png",
+                                      ),
                                     ),
                                     SizedBox(
-                                      height: 1.h,
+                                      width: 2.w,
                                     ),
-                                    Expanded(child: commonList1())
+                                    InkWell(
+                                      onTap: () => _showAddClientsDialog(),
+                                      child: Container(
+                                        height: 5.5.h,
+                                        width: 5.5.h,
+                                        margin:
+                                            const EdgeInsets.only(bottom: 5),
+                                        decoration: BoxDecoration(
+                                          gradient: const LinearGradient(
+                                              colors: [
+                                                Color(0xFFFF00FF),
+                                                Color(0xFF8F00FF),
+                                              ],
+                                              begin: FractionalOffset(0.0, 0.0),
+                                              end: FractionalOffset(1.0, 0.0),
+                                              stops: [0.0, 1.0],
+                                              tileMode: TileMode.clamp),
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          border: Border.all(color: whiteColor),
+                                        ),
+                                        child: const Center(
+                                          child: Icon(
+                                            Icons.add,
+                                            color: whiteColor,
+                                            size: 25,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                   ],
                                 ),
-                                Column(
+                                SizedBox(
+                                  height: 1.h,
+                                ),
+                                Expanded(child: commonList1())
+                              ],
+                            ),
+                            Column(
+                              children: [
+                                SizedBox(
+                                  height: 1.h,
+                                ),
+                                Row(
                                   children: [
-                                    SizedBox(
-                                      height: 1.h,
-                                    ),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: CustomTextField(
-                                            controller: TextEditingController(),
-                                            onSumbit: (value) {
-                                              if ((value ?? "").isNotEmpty) {
-                                                submittedUserAdminController
-                                                    .getAllAdminCoordinatorsListSearchEnable
-                                                    .value = true;
-                                                submittedUserAdminController
-                                                    .hitGetAllCoordinatorsApi(
+                                    Expanded(
+                                      child: CustomTextField(
+                                        controller: TextEditingController(),
+                                        onSumbit: (value) {
+                                          if ((value ?? "").isNotEmpty) {
+                                            submittedUserAdminController
+                                                .getAllAdminCoordinatorsListSearchEnable
+                                                .value = true;
+                                            submittedUserAdminController
+                                                .hitGetAllCoordinatorsApi(
                                                     search: value ?? "");
-                                              } else {
-                                                submittedUserAdminController
-                                                    .getAllAdminCoordinatorsListSearchEnable
-                                                    .value = false;
-                                              }
-                                              return null;
-                                            },
-                                            onChanged: (value) {
-                                              if ((value ?? "").isNotEmpty) {
-                                              } else {
-                                                submittedUserAdminController
-                                                    .getAllAdminCoordinatorsListSearchEnable
-                                                    .value = false;
-                                              }
-                                              return null;
-                                            },
-                                            hintText: "Search here",
-                                            prefixIcon: "assets/images/ic_search.png",
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          width: 2.w,
-                                        ),
-
-                                        InkWell(
-                                          onTap: () => _showAddCoordinatorsDialog(),
-                                          child: Container(
-                                            height: 5.5.h,
-                                            width: 5.5.h,
-                                            margin: const EdgeInsets.only(bottom: 5),
-                                            decoration: BoxDecoration(
-                                              gradient: const LinearGradient(
-                                                  colors: [
-                                                    Color(0xFFFF00FF),
-                                                    Color(0xFF8F00FF),
-                                                  ],
-                                                  begin: FractionalOffset(0.0, 0.0),
-                                                  end: FractionalOffset(1.0, 0.0),
-                                                  stops: [0.0, 1.0],
-                                                  tileMode: TileMode.clamp),
-                                              borderRadius: BorderRadius.circular(5),
-                                              border: Border.all(color: whiteColor),
-                                            ),
-                                            child: const Center(
-                                              child: Icon(
-                                                Icons.add,
-                                                color: whiteColor,
-                                                size: 25,
-                                              ),
-                                            ),
-                                          ),
-                                        )
-                                      ],
+                                          } else {
+                                            submittedUserAdminController
+                                                .getAllAdminCoordinatorsListSearchEnable
+                                                .value = false;
+                                          }
+                                          return null;
+                                        },
+                                        onChanged: (value) {
+                                          if ((value ?? "").isNotEmpty) {
+                                          } else {
+                                            submittedUserAdminController
+                                                .getAllAdminCoordinatorsListSearchEnable
+                                                .value = false;
+                                          }
+                                          return null;
+                                        },
+                                        hintText: "Search here",
+                                        prefixIcon:
+                                            "assets/images/ic_search.png",
+                                      ),
                                     ),
                                     SizedBox(
-                                      height: 1.h,
+                                      width: 2.w,
                                     ),
-                                    commonList2(),
+                                    InkWell(
+                                      onTap: () => _showAddCoordinatorsDialog(),
+                                      child: Container(
+                                        height: 5.5.h,
+                                        width: 5.5.h,
+                                        margin:
+                                            const EdgeInsets.only(bottom: 5),
+                                        decoration: BoxDecoration(
+                                          gradient: const LinearGradient(
+                                              colors: [
+                                                Color(0xFFFF00FF),
+                                                Color(0xFF8F00FF),
+                                              ],
+                                              begin: FractionalOffset(0.0, 0.0),
+                                              end: FractionalOffset(1.0, 0.0),
+                                              stops: [0.0, 1.0],
+                                              tileMode: TileMode.clamp),
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          border: Border.all(color: whiteColor),
+                                        ),
+                                        child: const Center(
+                                          child: Icon(
+                                            Icons.add,
+                                            color: whiteColor,
+                                            size: 25,
+                                          ),
+                                        ),
+                                      ),
+                                    )
                                   ],
                                 ),
-                              ]))
+                                SizedBox(
+                                  height: 1.h,
+                                ),
+                                commonList2(),
+                              ],
+                            ),
+                          ]))
                     ],
                   ),
                 ),
@@ -380,9 +389,9 @@ class _UsersScreenState extends State<UsersScreen>
   commonList() {
     return Expanded(child: Obx(() {
       List<UserData> getAllAdminUserData =
-      submittedUserAdminController.getAllAdminUsersListSearchEnable.value
-          ? submittedUserAdminController.getAllAdminUserSearchList
-          : submittedUserAdminController.getAllAdminUsersList;
+          submittedUserAdminController.getAllAdminUsersListSearchEnable.value
+              ? submittedUserAdminController.getAllAdminUserSearchList
+              : submittedUserAdminController.getAllAdminUsersList;
       return RefreshIndicator(
         backgroundColor: pinkColor,
         color: whiteColor,
@@ -400,7 +409,7 @@ class _UsersScreenState extends State<UsersScreen>
                 },
                 child: Container(
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
                   margin: const EdgeInsets.only(bottom: 10),
                   decoration: BoxDecoration(
                       color: index.isEven
@@ -413,35 +422,34 @@ class _UsersScreenState extends State<UsersScreen>
                     children: [
                       Expanded(
                           child: CustomText(
-                            text: model.fullName ?? "N/A",
+                        text: model.fullName ?? "N/A",
+                        textColor: whiteColor,
+                        fontWeight: FontWeight.w300,
+                        textSize: 9,
+                      )),
+                      Expanded(
+                          child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomText(
+                            text: model.email ?? "N/A",
+                            textAlign: TextAlign.center,
                             textColor: whiteColor,
                             fontWeight: FontWeight.w300,
                             textSize: 9,
-                          )),
-                      Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              CustomText(
-                                text: model.email ?? "N/A",
-                                textAlign: TextAlign.center,
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w300,
-                                textSize: 9,
-                                maxlines: 1,
-                              ),
-                              CustomText(
-                                text: CustomWidgets
-                                    .formatMobileNumber(
-                                    model.mobile ?? ""),
-                                textAlign: TextAlign.center,
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w300,
-                                textSize: 9,
-                                maxlines: 1,
-                              )
-                            ],
-                          )),
+                            maxlines: 1,
+                          ),
+                          CustomText(
+                            text: CustomWidgets.formatMobileNumber(
+                                model.mobile ?? ""),
+                            textAlign: TextAlign.center,
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w300,
+                            textSize: 9,
+                            maxlines: 1,
+                          )
+                        ],
+                      )),
                       SizedBox(width: 2.w),
                       Expanded(
                         child: Column(
@@ -537,9 +545,9 @@ class _UsersScreenState extends State<UsersScreen>
   Widget commonList1() {
     return Expanded(child: Obx(() {
       List<UserData> getAllAdminClientData =
-      submittedUserAdminController.getAllAdminClientListSearchEnable.value
-          ? submittedUserAdminController.getAllAdminClientSearchList
-          : submittedUserAdminController.getAllAdminClientList;
+          submittedUserAdminController.getAllAdminClientListSearchEnable.value
+              ? submittedUserAdminController.getAllAdminClientSearchList
+              : submittedUserAdminController.getAllAdminClientList;
       return RefreshIndicator(
           backgroundColor: pinkColor,
           color: whiteColor,
@@ -558,14 +566,14 @@ class _UsersScreenState extends State<UsersScreen>
                 },
                 child: Container(
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
                   margin: const EdgeInsets.only(bottom: 10),
                   decoration: BoxDecoration(
                     color: index.isEven
                         ? whiteColor.withAlpha(30)
                         : Colors.transparent,
                     border:
-                    Border.all(color: whiteColor.withAlpha(30), width: 1.5),
+                        Border.all(color: whiteColor.withAlpha(30), width: 1.5),
                     borderRadius: BorderRadius.circular(5),
                   ),
                   child: Row(
@@ -576,7 +584,7 @@ class _UsersScreenState extends State<UsersScreen>
                           children: [
                             CustomText(
                               text:
-                              "${model.firstName ?? "N/A"} ${model.lastName ?? "N/A"}",
+                                  "${model.firstName ?? "N/A"} ${model.lastName ?? "N/A"}",
                               textColor: whiteColor,
                               fontWeight: FontWeight.w300,
                               textSize: 9,
@@ -603,8 +611,7 @@ class _UsersScreenState extends State<UsersScreen>
                               maxlines: 1,
                             ),
                             CustomText(
-                              text: CustomWidgets
-                                  .formatMobileNumber(
+                              text: CustomWidgets.formatMobileNumber(
                                   model.mobile ?? ""),
                               textAlign: TextAlign.center,
                               textColor: whiteColor,
@@ -703,7 +710,7 @@ class _UsersScreenState extends State<UsersScreen>
   Widget commonList2() {
     return Expanded(child: Obx(() {
       List<UserData> getAllAdminCoordinatorsData = submittedUserAdminController
-          .getAllAdminCoordinatorsListSearchEnable.value
+              .getAllAdminCoordinatorsListSearchEnable.value
           ? submittedUserAdminController.getAllAdminCoordinatorsSearchList
           : submittedUserAdminController.getAllAdminCoordinatorsList;
       return RefreshIndicator(
@@ -724,14 +731,14 @@ class _UsersScreenState extends State<UsersScreen>
                 },
                 child: Container(
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
                   margin: const EdgeInsets.only(bottom: 10),
                   decoration: BoxDecoration(
                     color: index.isEven
                         ? whiteColor.withAlpha(30)
                         : Colors.transparent,
                     border:
-                    Border.all(color: whiteColor.withAlpha(30), width: 1.5),
+                        Border.all(color: whiteColor.withAlpha(30), width: 1.5),
                     borderRadius: BorderRadius.circular(5),
                   ),
                   child: Row(
@@ -768,8 +775,7 @@ class _UsersScreenState extends State<UsersScreen>
                               maxlines: 1,
                             ),
                             CustomText(
-                              text: CustomWidgets
-                                  .formatMobileNumber(
+                              text: CustomWidgets.formatMobileNumber(
                                   model.mobile ?? ""),
                               textAlign: TextAlign.center,
                               textColor: whiteColor,
@@ -913,6 +919,7 @@ class _UsersScreenState extends State<UsersScreen>
                     FilteringTextInputFormatter.digitsOnly,
                     PhoneNumberFormatter(),
                   ],
+                  maxLength: 12,
                 ),
                 SizedBox(
                   height: 0.5.h,
@@ -945,11 +952,11 @@ class _UsersScreenState extends State<UsersScreen>
                       ),
                       Expanded(
                           child: CustomStrokeBtn(
-                            onTap: () {
-                              Get.back();
-                            },
-                            title: 'Cancel',
-                          ))
+                        onTap: () {
+                          Get.back();
+                        },
+                        title: 'Cancel',
+                      ))
                     ],
                   ),
                 )
@@ -993,7 +1000,7 @@ class _UsersScreenState extends State<UsersScreen>
       if (value != null) {
         var response = SingleResponse<UserData>.fromJson(
           value.data,
-              (json) => UserData.fromJson(json),
+          (json) => UserData.fromJson(json),
         );
         if (response.success ?? false) {
           nameController.text = "";
@@ -1108,11 +1115,11 @@ class _UsersScreenState extends State<UsersScreen>
                       ),
                       Expanded(
                           child: CustomStrokeBtn(
-                            onTap: () {
-                              Get.back();
-                            },
-                            title: 'Cancel',
-                          ))
+                        onTap: () {
+                          Get.back();
+                        },
+                        title: 'Cancel',
+                      ))
                     ],
                   ),
                 )
@@ -1163,7 +1170,7 @@ class _UsersScreenState extends State<UsersScreen>
       if (value != null) {
         var response = SingleResponse<UserData>.fromJson(
           value.data,
-              (json) => UserData.fromJson(json),
+          (json) => UserData.fromJson(json),
         );
         if (response.success ?? false) {
           firstNameController.text = "";
@@ -1261,11 +1268,11 @@ class _UsersScreenState extends State<UsersScreen>
                       ),
                       Expanded(
                           child: CustomStrokeBtn(
-                            onTap: () {
-                              Get.back();
-                            },
-                            title: 'Cancel',
-                          ))
+                        onTap: () {
+                          Get.back();
+                        },
+                        title: 'Cancel',
+                      ))
                     ],
                   ),
                 )
@@ -1310,7 +1317,7 @@ class _UsersScreenState extends State<UsersScreen>
       if (value != null) {
         var response = SingleResponse<UserData>.fromJson(
           value.data,
-              (json) => UserData.fromJson(json),
+          (json) => UserData.fromJson(json),
         );
         if (response.success ?? false) {
           nameController.text = "";
