@@ -319,16 +319,16 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
                 SizedBox(
                   height: 0.5.h,
                 ),
-                CustomTextField(
-                  controller: emailController,
-                  heading: "Email",
-                  hintText: "abc@xyz.com",
-                  textInputType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                ),
-                SizedBox(
-                  height: 1.h,
-                ),
+                // CustomTextField(
+                //   controller: emailController,
+                //   heading: "Email",
+                //   hintText: "abc@xyz.com",
+                //   textInputType: TextInputType.emailAddress,
+                //   textInputAction: TextInputAction.next,
+                // ),
+                // SizedBox(
+                //   height: 1.h,
+                // ),
                 CustomTextField(
                   controller: companyController,
                   hintText: "Type here",

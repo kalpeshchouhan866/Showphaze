@@ -334,16 +334,16 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
                 SizedBox(
                   height: 0.5.h,
                 ),
-                CustomTextField(
-                  controller: emailController,
-                  heading: "Email",
-                  hintText: "abc@xyz.com",
-                  textInputType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                ),
-                SizedBox(
-                  height: 2.h,
-                ),
+                // CustomTextField(
+                //   controller: emailController,
+                //   heading: "Email",
+                //   hintText: "abc@xyz.com",
+                //   textInputType: TextInputType.emailAddress,
+                //   textInputAction: TextInputAction.next,
+                // ),
+                // SizedBox(
+                //   height: 2.h,
+                // ),
                 SizedBox(
                   height: 5.h,
                   child: Row(
