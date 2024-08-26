@@ -76,15 +76,19 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      CustomText(
-                        text: (userData.fullName == 'null')
-                            ? "N/A"
-                            : "${userData.firstName} ${userData.lastName}",
-                        textAlign: TextAlign.center,
-                        textColor: whiteColor,
-                        fontWeight: FontWeight.w300,
-                        textSize: 12.sp,
-                        maxlines: 1,
+                      Expanded(
+                        child: CustomText(
+                          text: (userData.fullName == 'null')
+                              ? "N/A"
+                              : "${userData.firstName} ${userData.lastName}",
+                          textAlign: TextAlign.start,
+                          textColor: whiteColor,
+                          fontWeight: FontWeight.w300,
+                          textSize: 12.sp,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 2.w,
                       ),
                       Row(
                         children: [

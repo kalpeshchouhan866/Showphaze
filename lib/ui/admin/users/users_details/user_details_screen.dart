@@ -74,13 +74,17 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      CustomText(
-                        text: userData.fullName ?? "N/A",
-                        textAlign: TextAlign.center,
-                        textColor: whiteColor,
-                        fontWeight: FontWeight.w300,
-                        textSize: 12.sp,
-                        maxlines: 1,
+                      Expanded(
+                        child: CustomText(
+                          text: userData.fullName ?? "N/A",
+                          textAlign: TextAlign.start,
+                          textColor: whiteColor,
+                          fontWeight: FontWeight.w300,
+                          textSize: 12.sp,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 4.w,
                       ),
                       Row(
                         children: [
