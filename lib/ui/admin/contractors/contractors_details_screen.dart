@@ -513,7 +513,8 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                           textColor: pinkColor,
                           textSize: 11,
                         ),
-                        contractors.rolesWorked == ''
+                        contractors.rolesWorked == '' ||
+                                contractors.rolesWorked == null
                             ? CustomText(
                                 text: "N/A",
                                 textColor: whiteColor,
@@ -545,7 +546,8 @@ class _ContractorsDetailsScreenState extends State<ContractorsDetailsScreen> {
                           textColor: pinkColor,
                           textSize: 11,
                         ),
-                        contractors.certificatesAccreditations == ''
+                        contractors.certificatesAccreditations == '' ||
+                                contractors.certificatesAccreditations == null
                             ? CustomText(
                                 text: "N/A",
                                 textColor: whiteColor,
