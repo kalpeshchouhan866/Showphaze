@@ -78,8 +78,10 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
                     children: [
                       Expanded(
                         child: CustomText(
-                          text: (userData.fullName == 'null')
-                              ? "N/A"
+                          text: (userData.firstName == '')
+                              ? (userData.companyName == '')
+                                  ? "N/A"
+                                  : "${userData.companyName}"
                               : "${userData.firstName} ${userData.lastName}",
                           textAlign: TextAlign.start,
                           textColor: whiteColor,
@@ -368,12 +370,20 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
   }
 
   hitUpdateUserInfoApi(UserData model) async {
-    if (firstNameController.text.trim().isEmpty) {
+    if (firstNameController.text.trim().isEmpty &&
+        companyController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter full name");
       return;
     }
-    if (lastNameController.text.trim().isEmpty) {
+    if (lastNameController.text.trim().isEmpty &&
+        companyController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter last name");
+      return;
+    }
+    if (companyController.text.trim().isEmpty &&
+        (firstNameController.text.trim().isEmpty ||
+            lastNameController.text.trim().isEmpty)) {
+      CustomWidgets.errorSnackBar(content: "Please enter company name");
       return;
     }
     if (emailController.text.trim().isEmpty) {
@@ -397,6 +407,7 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
       "lastName": lastNameController.text.trim(),
       "mobile": phoneController.text.trim(),
       "email": emailController.text.trim(),
+      "companyName": companyController.text.trim(),
     };
     CustomWidgets.showLoader();
     await DioClient()

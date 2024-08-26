@@ -1133,12 +1133,20 @@ class _UsersScreenState extends State<UsersScreen>
   }
 
   hitAddClientsInfoApi() async {
-    if (firstNameController.text.trim().isEmpty) {
+    if (firstNameController.text.trim().isEmpty &&
+        companyController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter first name");
       return;
     }
-    if (lastNameController.text.trim().isEmpty) {
+    if (lastNameController.text.trim().isEmpty &&
+        companyController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter last name");
+      return;
+    }
+    if (companyController.text.trim().isEmpty &&
+        (firstNameController.text.trim().isEmpty ||
+            lastNameController.text.trim().isEmpty)) {
+      CustomWidgets.errorSnackBar(content: "Please enter company name");
       return;
     }
     if (emailController.text.trim().isEmpty) {
