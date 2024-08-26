@@ -64,7 +64,7 @@ class _State extends State<ForgotPasswordScreen> {
                   height: 15.h,
                 ),
                 CustomText(
-                  text: "Forget Password",
+                  text: "Forgot Password",
                   fontWeight: FontWeight.w500,
                   textAlign: TextAlign.center,
                   textColor: whiteColor,

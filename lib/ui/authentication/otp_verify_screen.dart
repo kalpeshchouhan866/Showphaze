@@ -124,7 +124,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                 ),
                 Center(
                   child: CustomText(
-                    text: "Forget Password",
+                    text: "Forgot Password",
                     fontWeight: FontWeight.w500,
                     textAlign: TextAlign.center,
                     textColor: whiteColor,

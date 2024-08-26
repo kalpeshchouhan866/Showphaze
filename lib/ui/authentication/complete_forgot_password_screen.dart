@@ -16,12 +16,11 @@ class CompleteForgotPasswordScreen extends StatefulWidget {
 }
 
 class _State extends State<CompleteForgotPasswordScreen> {
-
   final emailController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
+    return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
       body: Container(
@@ -59,7 +58,7 @@ class _State extends State<CompleteForgotPasswordScreen> {
                   height: 15.h,
                 ),
                 CustomText(
-                  text: "Forget Password",
+                  text: "Forgot Password",
                   fontWeight: FontWeight.w500,
                   textAlign: TextAlign.center,
                   textColor: whiteColor,
@@ -69,7 +68,8 @@ class _State extends State<CompleteForgotPasswordScreen> {
                   height: 7.h,
                 ),
                 CustomText(
-                  text: "Successfully send you the link to change your password to your email address.",
+                  text:
+                      "Successfully send you the link to change your password to your email address.",
                   fontWeight: FontWeight.w500,
                   textAlign: TextAlign.center,
                   textColor: greenColor,
@@ -95,4 +95,3 @@ class _State extends State<CompleteForgotPasswordScreen> {
     );
   }
 }
-
