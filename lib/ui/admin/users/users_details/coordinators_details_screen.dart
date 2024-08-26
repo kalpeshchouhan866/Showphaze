@@ -7,6 +7,7 @@ import 'package:showphaze/network/model/admin_model/admin_user.dart';
 import 'package:showphaze/network/model/common_models/single_model.dart';
 import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/storage/get_storage.dart';
+import 'package:showphaze/ui/admin/positions/positions_details_screen.dart';
 import 'package:showphaze/ui/admin/users/controller/user_admin_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
@@ -35,10 +36,11 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
 
   @override
   void initState() {
-    model = Get.arguments ;
+    model = Get.arguments;
     submittedUserAdminController.hitGetCoordinatorsUser(Id: model.sId);
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -68,7 +70,7 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
                   height: 2.h,
                 ),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -124,86 +126,111 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
                     children: [
                       Wrap(
                         children: [
-                          Expanded(child: Row(
+                          Row(
                             children: [
-                              CustomText(
-                                text: "Email: ",
-                                textColor: pinkColor,
-                                textSize: 9,
+                              Expanded(
+                                child: Row(
+                                  children: [
+                                    CustomText(
+                                      text: "Email: ",
+                                      textColor: pinkColor,
+                                      textSize: 9,
+                                    ),
+                                    CustomText(
+                                      text: coordinatorsData.email ?? "N/A",
+                                      textColor: whiteColor,
+                                      textSize: 9,
+                                    ),
+                                  ],
+                                ),
                               ),
-                              CustomText(
-                                text: coordinatorsData.email ?? "N/A",
-                                textColor: whiteColor,
-                                textSize: 9,
+                              //SizedBox(width: 2.w),
+                              Expanded(
+                                child: Row(
+                                  children: [
+                                    CustomText(
+                                      text: "Phone: ",
+                                      textColor: pinkColor,
+                                      textSize: 9,
+                                    ),
+                                    CustomText(
+                                      text: CustomWidgets.formatMobileNumber(
+                                          coordinatorsData.mobile ?? ""),
+                                      textColor: whiteColor,
+                                      textSize: 9,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ],
-                          ),),
-                          //SizedBox(width: 2.w),
+                          ),
+                        ],
+                      ),
+                      const Divider(
+                        color: pinkColor,
+                        height: 20,
+                      ),
+                      Row(
+                        children: [
                           Expanded(
                             child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 CustomText(
-                                  text: "Phone: ",
+                                  text: "Date Added: ",
                                   textColor: pinkColor,
                                   textSize: 9,
                                 ),
                                 CustomText(
                                   text: CustomWidgets
-                                      .formatMobileNumber(
-                                      coordinatorsData.mobile ?? ""),
+                                      .formattedStringDateTimeWithFormatIOS(
+                                    coordinatorsData.createdAt ?? "",
+                                    "MM/dd/yyyy",
+                                  ),
                                   textColor: whiteColor,
                                   textSize: 9,
                                 ),
                               ],
                             ),
                           ),
-                        ],
-                      ),
-                      const Divider(
-                        color: pinkColor,
-                        height: 20,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          CustomText(
-                            text: "Date Added: ",
-                            textColor: pinkColor,
-                            textSize: 9,
-                          ),
-                          CustomText(
-                            text: CustomWidgets
-                                .formattedStringDateTimeWithFormatIOS(
-                              coordinatorsData.createdAt ?? "",
-                              "MM/dd/yyyy",
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                CustomText(
+                                  text: "Status: ",
+                                  textColor: pinkColor,
+                                  textSize: 9,
+                                ),
+                                CustomText(
+                                  text: coordinatorsData.isActive ?? false
+                                      ? "Active"
+                                      : "Inactive",
+                                  textColor: whiteColor,
+                                  textSize: 9,
+                                ),
+                                Transform.scale(
+                                  scale: 0.70,
+                                  child: Switch(
+                                    value: coordinatorsData.isActive ?? false,
+                                    onChanged: (value) {
+                                      setState(() {
+                                        var value =
+                                            coordinatorsData.isActive == false
+                                                ? true
+                                                : false;
+                                        hitUpdateCoordinatorIsActiveApi(
+                                            value: value);
+                                      });
+                                    },
+                                    activeColor: pinkColor,
+                                    activeTrackColor: whiteColor,
+                                    inactiveThumbColor: Colors.grey,
+                                    inactiveTrackColor: Colors.white,
+                                  ),
+                                ),
+                              ],
                             ),
-                            textColor: whiteColor,
-                            textSize: 9,
-                          ),
-                        ],
-                      ),
-                      const Divider(
-                        color: pinkColor,
-                        height: 20,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          CustomText(
-                            text: "Event: ",
-                            textColor: pinkColor,
-                            textSize: 9,
-                          ),
-                          CustomText(
-                            text: coordinatorsData.assignedEvents.toString(),
-                            textColor: whiteColor,
-                            textSize: 9,
-                          ),
-                          SizedBox(width: 3.w),
-                          Image(
-                            image:
-                            const AssetImage("assets/images/ic_green_eye.png"),
-                            height: 2.5.h,
                           )
                         ],
                       ),
@@ -211,37 +238,31 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
                         color: pinkColor,
                         height: 20,
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CustomText(
-                            text: "Status: ",
+                            text: "Event: ",
                             textColor: pinkColor,
                             textSize: 9,
                           ),
-                          CustomText(
-                            text: coordinatorsData.isActive ?? false ? "Active" : "Inactive",
-                            textColor: whiteColor,
-                            textSize: 9,
-                          ),
-                          Transform.scale(
-                            scale: 0.70,
-                            child: Switch(
-                              value: coordinatorsData.isActive ?? false,
-                              onChanged: (value) {
-                                setState(() {
-                                  var value = coordinatorsData.isActive == false ? true: false;
-                                  hitUpdateCoordinatorIsActiveApi(value: value);
-                                });
-                              },
-                              activeColor: pinkColor,
-                              activeTrackColor: whiteColor,
-                              inactiveThumbColor: Colors.grey,
-                              inactiveTrackColor: Colors.white,
-                            ),
-                          ),
+                          (coordinatorsData.eventNames?.isEmpty ?? true)
+                              ? CustomText(
+                                  text: "N/A",
+                                  textColor: whiteColor,
+                                  textSize: 9,
+                                )
+                              : RolesChips(
+                                  roles: coordinatorsData.eventNames ?? [],
+                                ),
+                          // SizedBox(width: 3.w),
+                          // Image(
+                          //   image: const AssetImage(
+                          //       "assets/images/ic_green_eye.png"),
+                          //   height: 2.5.h,
+                          // )
                         ],
-                      )
+                      ),
                     ],
                   ),
                 ),
@@ -254,12 +275,9 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
   }
 
   void _showEditDialog(UserData model) {
-    nameController.text =
-        model.fullName ??  "";
-    emailController.text =
-        model.email ??  "";
-    phoneController.text =
-        model.mobile ??  "";
+    nameController.text = model.fullName ?? "";
+    emailController.text = model.email ?? "";
+    phoneController.text = model.mobile ?? "";
     showDialog(
       context: Get.context!,
       builder: (_) => AlertDialog(
@@ -340,11 +358,11 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
                       ),
                       Expanded(
                           child: CustomStrokeBtn(
-                            onTap: () {
-                              Get.back();
-                            },
-                            title: 'Cancel',
-                          ))
+                        onTap: () {
+                          Get.back();
+                        },
+                        title: 'Cancel',
+                      ))
                     ],
                   ),
                 )
@@ -383,12 +401,14 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
       "email": emailController.text.trim(),
     };
     CustomWidgets.showLoader();
-    await DioClient().put("${ApiUrls.updateCoordinator}/${model.sId}", map).then((value) {
+    await DioClient()
+        .put("${ApiUrls.updateCoordinator}/${model.sId}", map)
+        .then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<UserData>.fromJson(
           value.data,
-              (json) => UserData.fromJson(json),
+          (json) => UserData.fromJson(json),
         );
         if (response.success ?? false) {
           Get.back();
@@ -402,7 +422,10 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
 
   hitDeleteUserInfoApi() async {
     CustomWidgets.showLoader();
-    await DioClient().patch("${ApiUrls.deleteCoordinator}/${model.sId}",{},).then((value) {
+    await DioClient().patch(
+      "${ApiUrls.deleteCoordinator}/${model.sId}",
+      {},
+    ).then((value) {
       Get.back();
       Get.back(result: 'hit api');
     });
@@ -410,7 +433,10 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
 
   hitUpdateCoordinatorIsActiveApi({value}) async {
     CustomWidgets.showLoader();
-    await DioClient().patch("${ApiUrls.updateCoordinatorIsActive}/${model.sId}",{"isActive": value},).then((value) {
+    await DioClient().patch(
+      "${ApiUrls.updateCoordinatorIsActive}/${model.sId}",
+      {"isActive": value},
+    ).then((value) {
       Get.back();
       submittedUserAdminController.hitGetCoordinatorsUser(Id: model.sId);
     });

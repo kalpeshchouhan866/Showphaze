@@ -2,6 +2,7 @@ class UserData {
   EmailNotificationPreference? emailNotificationPreference;
   String? sId;
   List<String>? eventId;
+  List<String>? eventNames;
   String? fullName;
   String? email;
   String? mobile;
@@ -37,6 +38,7 @@ class UserData {
     this.emailNotificationPreference,
     this.sId,
     this.eventId,
+    this.eventNames,
     this.fullName,
     this.email,
     this.mobile,
@@ -72,14 +74,19 @@ class UserData {
   factory UserData.fromJson(Map<String, dynamic> json) {
     return UserData(
       emailNotificationPreference: json['emailNotificationPreference'] != null
-          ? EmailNotificationPreference.fromJson(json['emailNotificationPreference'])
+          ? EmailNotificationPreference.fromJson(
+              json['emailNotificationPreference'])
           : null,
       sId: json['_id'],
-      eventId: json['eventId'] != null ? List<String>.from(json['eventId']) : null,
+      eventId:
+          json['eventId'] != null ? List<String>.from(json['eventId']) : null,
+      eventNames: json['eventNames'] != null ? List<String>.from(json['eventNames']) : null,
       fullName: json['fullName'],
       email: json['email'],
       mobile: json['mobile'],
-      citiesAbleToWork: json['citiesAbleToWork'] != null ? List<String>.from(json['citiesAbleToWork']) : null,
+      citiesAbleToWork: json['citiesAbleToWork'] != null
+          ? List<String>.from(json['citiesAbleToWork'])
+          : null,
       companyName: json['companyName'],
       userRole: json['userRole'],
       isActive: json['isActive'],
@@ -94,7 +101,9 @@ class UserData {
       isCareerGoalsAdded: json['isCareerGoalsAdded'],
       isRoleInformationAdded: json['isRoleInformationAdded'],
       isNewContractor: json['isNewContractor'],
-      preferredPositions: json['preferredPositions'] != null ? List<String>.from(json['preferredPositions']) : null,
+      preferredPositions: json['preferredPositions'] != null
+          ? List<String>.from(json['preferredPositions'])
+          : null,
       createdAt: json['createdAt'],
       updatedAt: json['updatedAt'],
       createdBy: json['createdBy'],
@@ -114,6 +123,7 @@ class UserData {
       'emailNotificationPreference': emailNotificationPreference?.toJson(),
       '_id': sId,
       'eventId': eventId,
+      'eventNames': eventNames,
       'fullName': fullName,
       'email': email,
       'mobile': mobile,
