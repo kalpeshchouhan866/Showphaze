@@ -583,8 +583,10 @@ class _UsersScreenState extends State<UsersScreen>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             CustomText(
-                              text:
-                                  "${model.firstName ?? "N/A"} ${model.lastName ?? "N/A"}",
+                              text: model.firstName == null ||
+                                      model.firstName == ""
+                                  ? "${model.companyName}"
+                                  : "${model.firstName ?? "N/A"} ${model.lastName ?? "N/A"}",
                               textColor: whiteColor,
                               fontWeight: FontWeight.w300,
                               textSize: 9,

@@ -303,6 +303,8 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                     FilteringTextInputFormatter.digitsOnly,
                     PhoneNumberFormatter(),
                   ],
+                  textInputType: TextInputType.phone,
+                  maxLength: 12,
                 ),
                 SizedBox(
                   height: 0.5.h,

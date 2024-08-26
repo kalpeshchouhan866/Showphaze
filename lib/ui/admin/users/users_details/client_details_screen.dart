@@ -309,10 +309,12 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
                   heading: "Phone Number",
                   hintText: "Type here",
                   textInputAction: TextInputAction.next,
+                  textInputType: TextInputType.phone,
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
                     PhoneNumberFormatter(),
                   ],
+                  maxLength: 12,
                 ),
                 SizedBox(
                   height: 0.5.h,
