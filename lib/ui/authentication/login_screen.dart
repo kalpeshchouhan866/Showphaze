@@ -245,8 +245,7 @@ class _LoginScreenState extends State<LoginScreen> {
     String loginUrl = '';
     if (isFromClient) {
       loginUrl = ApiUrls.login;
-    }
-    if (isFromAdmin) {
+    } else if (isFromAdmin) {
       loginUrl = ApiUrls.login;
     } else {
       loginUrl = ApiUrls.signInContractor;
