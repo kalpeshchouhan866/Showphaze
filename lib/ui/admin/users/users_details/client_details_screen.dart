@@ -265,7 +265,7 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
         backgroundColor: Colors.black,
         content: Container(
           width: double.infinity,
-          height: 50.h,
+          height: 55.h,
           margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,

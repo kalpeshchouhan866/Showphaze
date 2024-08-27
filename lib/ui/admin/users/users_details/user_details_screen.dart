@@ -263,7 +263,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
         backgroundColor: Colors.black,
         content: Container(
           width: double.infinity,
-          height: 50.h,
+          height: 35.h,
           margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,

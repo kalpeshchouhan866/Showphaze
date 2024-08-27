@@ -292,7 +292,7 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
         backgroundColor: Colors.black,
         content: Container(
           width: double.infinity,
-          height: 75.h,
+          height: 35.h,
           margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
