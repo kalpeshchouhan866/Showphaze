@@ -133,7 +133,8 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
                           Row(
                             children: [
                               Expanded(
-                                child: Row(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     CustomText(
                                       text: "Email: ",
@@ -148,9 +149,10 @@ class _CoordinatorsScreenState extends State<CoordinatorsDetailsScreen> {
                                   ],
                                 ),
                               ),
-                              //SizedBox(width: 2.w),
+                              SizedBox(width: 2.w),
                               Expanded(
-                                child: Row(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     CustomText(
                                       text: "Phone: ",

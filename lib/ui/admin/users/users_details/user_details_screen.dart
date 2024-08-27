@@ -143,8 +143,6 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                                   text: userData.email ?? "N/A",
                                   textColor: whiteColor,
                                   textSize: 9,
-                                  overflow: TextOverflow
-                                      .visible, // Ensure text is visible
                                 ),
                               ],
                             ),
