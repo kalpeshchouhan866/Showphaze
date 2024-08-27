@@ -167,8 +167,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     String url = '';
     if (userModel.userRole == "client") {
       url = ApiUrls.resetPasswordClient;
-    }
-    if (userModel.userRole?.toLowerCase().contains("admin") ?? false) {
+    } else if (userModel.userRole?.toLowerCase().contains("admin") ?? false) {
       url = ApiUrls.resetPasswordClient;
     } else {
       url = ApiUrls.resetPassword;
