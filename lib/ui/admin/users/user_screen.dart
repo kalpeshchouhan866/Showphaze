@@ -662,40 +662,40 @@ class _UsersScreenState extends State<UsersScreen>
                                 ),
                               ],
                             ),
-                            Row(
-                              children: [
-                                CustomText(
-                                  text: "Added: ",
-                                  textAlign: TextAlign.end,
-                                  textColor: whiteColor,
-                                  fontWeight: FontWeight.w300,
-                                  textSize: 9,
-                                ),
-                                SizedBox(width: 1.w),
-                                RichText(
-                                  text: TextSpan(
-                                    style: const TextStyle(
-                                      color: whiteColor,
-                                      fontSize: 9,
-                                      fontWeight: FontWeight.w300,
-                                    ),
-                                    children: [
-                                      TextSpan(
-                                        text: CustomWidgets
-                                            .formattedStringDateTimeWithFormatIOS(
-                                          model.createdAt ?? "",
-                                          "MM/dd/yyyy",
-                                        ),
-                                        style: const TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
+                            // Row(
+                            //   children: [
+                            //     CustomText(
+                            //       text: "Added: ",
+                            //       textAlign: TextAlign.end,
+                            //       textColor: whiteColor,
+                            //       fontWeight: FontWeight.w300,
+                            //       textSize: 9,
+                            //     ),
+                            //     SizedBox(width: 1.w),
+                            //     RichText(
+                            //       text: TextSpan(
+                            //         style: const TextStyle(
+                            //           color: whiteColor,
+                            //           fontSize: 9,
+                            //           fontWeight: FontWeight.w300,
+                            //         ),
+                            //         children: [
+                            //           TextSpan(
+                            //             text: CustomWidgets
+                            //                 .formattedStringDateTimeWithFormatIOS(
+                            //               model.createdAt ?? "",
+                            //               "MM/dd/yyyy",
+                            //             ),
+                            //             style: const TextStyle(
+                            //               fontSize: 12,
+                            //               fontWeight: FontWeight.bold,
+                            //             ),
+                            //           ),
+                            //         ],
+                            //       ),
+                            //     ),
+                            //   ],
+                            // ),
                           ],
                         ),
                       ),
@@ -826,40 +826,40 @@ class _UsersScreenState extends State<UsersScreen>
                                 ),
                               ],
                             ),
-                            Row(
-                              children: [
-                                CustomText(
-                                  text: "Added: ",
-                                  textAlign: TextAlign.end,
-                                  textColor: whiteColor,
-                                  fontWeight: FontWeight.w300,
-                                  textSize: 9,
-                                ),
-                                SizedBox(width: 1.w),
-                                RichText(
-                                  text: TextSpan(
-                                    style: const TextStyle(
-                                      color: whiteColor,
-                                      fontSize: 9,
-                                      fontWeight: FontWeight.w300,
-                                    ),
-                                    children: [
-                                      TextSpan(
-                                        text: CustomWidgets
-                                            .formattedStringDateTimeWithFormatIOS(
-                                          model.createdAt ?? "",
-                                          "MM/dd/yyyy",
-                                        ),
-                                        style: const TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
+                            // Row(
+                            //   children: [
+                            //     CustomText(
+                            //       text: "Added: ",
+                            //       textAlign: TextAlign.end,
+                            //       textColor: whiteColor,
+                            //       fontWeight: FontWeight.w300,
+                            //       textSize: 9,
+                            //     ),
+                            //     SizedBox(width: 1.w),
+                            //     RichText(
+                            //       text: TextSpan(
+                            //         style: const TextStyle(
+                            //           color: whiteColor,
+                            //           fontSize: 9,
+                            //           fontWeight: FontWeight.w300,
+                            //         ),
+                            //         children: [
+                            //           TextSpan(
+                            //             text: CustomWidgets
+                            //                 .formattedStringDateTimeWithFormatIOS(
+                            //               model.createdAt ?? "",
+                            //               "MM/dd/yyyy",
+                            //             ),
+                            //             style: const TextStyle(
+                            //               fontSize: 12,
+                            //               fontWeight: FontWeight.bold,
+                            //             ),
+                            //           ),
+                            //         ],
+                            //       ),
+                            //     ),
+                            //   ],
+                            // ),
                           ],
                         ),
                       ),
