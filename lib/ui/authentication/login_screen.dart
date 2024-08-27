@@ -283,8 +283,18 @@ class _LoginScreenState extends State<LoginScreen> {
               Get.offAllNamed(Routes.clientMainScreen);
               // }
             }
-          } else if ((userModel.userRole ?? "") == "superAdmin") {
-            Get.offAllNamed(Routes.adminHomeScreen);
+          } else if ((userModel.userRole ?? "") == "superAdmin" ||
+              (userModel.userRole ?? "") == "admin") {
+            if (userModel.isTwoFactorAuthentication ?? false) {
+              Get.toNamed(Routes.securityPinScreen, arguments: {
+                "userId": userModel.id,
+                "email": emailController.text.trim(),
+                "isFromBuildEvent": isFromBuildEvent,
+                "isFromClient": isFromClient
+              });
+            } else {
+              Get.offAllNamed(Routes.adminHomeScreen);
+            }
           } else {
             if (userModel.isTwoFactorAuthentication ?? false) {
               Get.toNamed(Routes.securityPinScreen, arguments: {

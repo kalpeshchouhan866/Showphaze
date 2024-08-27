@@ -440,6 +440,10 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
             } else {
               Get.offAllNamed(Routes.clientMainScreen);
             }
+          } else if ((userModel.userRole ?? "")
+              .toLowerCase()
+              .contains("admin")) {
+            Get.offAllNamed(Routes.adminHomeScreen);
           } else {
             Get.offAllNamed(Routes.homeScreen);
           }
