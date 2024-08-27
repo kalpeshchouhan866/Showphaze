@@ -614,9 +614,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
 
     CustomWidgets.showLoader();
 
-    await DioClient()
-        .patch(ApiUrls.isTwoFactorAuthentication, map)
-        .then((value) {
+    await DioClient().patch(ApiUrls.is2FAContractor, map).then((value) {
       Get.back();
       if (value != null) {
         if (value.data["status"] == 200) {

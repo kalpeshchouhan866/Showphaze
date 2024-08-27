@@ -150,11 +150,14 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                   ),
                   Expanded(
                       child: InkWell(
-                    onTap: () async {
-                      await Get.toNamed(Routes.editProfileScreen,
-                          arguments: {"isFromAdminProfile": true});
-                      onboardingController.userModel.value =
-                          Get.find<Storage>().restoreUserData();
+                    onTap: () {
+                      Get.toNamed(Routes.editProfileScreen,
+                              arguments: {"isFromAdminProfile": true})
+                          ?.then((value) {
+                        onboardingController.userModel.value =
+                            Get.find<Storage>().restoreUserData();
+                        setState(() {});
+                      });
                     },
                     child: Container(
                       height: 5.h,
@@ -516,7 +519,9 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
     CustomWidgets.showLoader();
 
     await DioClient()
-        .patch(ApiUrls.isTwoFactorAuthentication, map)
+        .patch(
+            "${ApiUrls.isTwoFactorAuthentication}/${onboardingController.userModel.value.id}",
+            map)
         .then((value) {
       Get.back();
       if (value != null) {

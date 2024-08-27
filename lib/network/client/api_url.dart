@@ -31,7 +31,10 @@ class ApiUrls {
 
   static String fetchPositions = '${baseUrlV1}fetchPositions';
 
-  static String isTwoFactorAuthentication = '${baseUrlV2}Is2FAContractor';
+  static String is2FAContractor = '${baseUrlV2}Is2FAContractor';
+
+  static String isTwoFactorAuthentication =
+      '${baseUrlV1}IsTwoFactorAuthentication';
 
   static String viewOpportunities = '${baseUrlV2}viewOpportunities';
 
