@@ -103,15 +103,15 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                   fontWeight: FontWeight.w400,
                 ),
               ),
-              Center(
-                child: CustomText(
-                  text:
-                      onboardingController.userModel.value.companyName ?? "N/A",
-                  textColor: whiteColor,
-                  textSize: 13,
-                  fontWeight: FontWeight.w300,
-                ),
-              ),
+              // Center(
+              //   child: CustomText(
+              //     text:
+              //         onboardingController.userModel.value.companyName ?? "N/A",
+              //     textColor: whiteColor,
+              //     textSize: 13,
+              //     fontWeight: FontWeight.w300,
+              //   ),
+              // ),
               SizedBox(
                 height: 2.h,
               ),
