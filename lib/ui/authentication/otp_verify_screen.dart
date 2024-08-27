@@ -80,8 +80,8 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
 
   @override
   Widget build(BuildContext context) {
-    isFromAdmin = Get.arguments["isFromAdmin"] ?? false;
-    isFromClient = Get.arguments["isFromClient"] ?? false;
+    isFromAdmin = Get.arguments?["isFromAdmin"] ?? false;
+    isFromClient = Get.arguments?["isFromClient"] ?? false;
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
@@ -419,7 +419,12 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
         if (value.data["status"] == 200) {
           // Get.back();
           // Get.back();
-          Get.toNamed(Routes.completeForgotPasswordScreen);
+          Get.toNamed(Routes.completeForgotPasswordScreen, arguments: {
+            "userId": userId,
+            "email": email,
+            "isFromAdmin": isFromAdmin,
+            "isFromClient": isFromClient
+          });
         }
       }
     });

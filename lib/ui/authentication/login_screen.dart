@@ -43,12 +43,21 @@ class _LoginScreenState extends State<LoginScreen> {
   bool isFromClient = false;
   bool isFromAdmin = false;
   bool isFromBuildEvent = false;
+  String buttonText() {
+    if (isFromClient) {
+      return "Client Login".toUpperCase();
+    } else if (isFromAdmin) {
+      return "Admin Login".toUpperCase();
+    } else {
+      return "Contractor Login".toUpperCase();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    isFromAdmin = Get.arguments["isFromAdmin"] ?? false;
-    isFromClient = Get.arguments["isFromClient"] ?? false;
-    isFromBuildEvent = Get.arguments["isFromBuildEvent"] ?? false;
+    isFromAdmin = Get.arguments?["isFromAdmin"] ?? false;
+    isFromClient = Get.arguments?["isFromClient"] ?? false;
+    isFromBuildEvent = Get.arguments?["isFromBuildEvent"] ?? false;
     return Scaffold(
       backgroundColor: blackColor,
       body: Container(
@@ -144,8 +153,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   alignment: Alignment.centerRight,
                   child: InkWell(
                     onTap: () {
-                      Get.toNamed(Routes.forgotPasswordScreen,
-                      arguments: {
+                      Get.toNamed(Routes.forgotPasswordScreen, arguments: {
                         "isFromClient": isFromClient,
                         "isFromAdmin": isFromAdmin,
                       });
@@ -168,11 +176,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       // Get.toNamed(Routes.securityPinScreen);
                     },
                     color: const Color(0xffD175B6),
-                    title: isFromClient
-                        ? isFromAdmin
-                            ? "Admin Login".toUpperCase()
-                            : "Client Login".toUpperCase()
-                        : "Contractor Login".toUpperCase()),
+                    title: buttonText()),
                 SizedBox(
                   height: 2.h,
                 ),

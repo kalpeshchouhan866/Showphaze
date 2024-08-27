@@ -24,8 +24,8 @@ class _State extends State<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    isFromAdmin = Get.arguments["isFromAdmin"] ?? false;
-    isFromClient = Get.arguments["isFromClient"] ?? false;
+    isFromAdmin = Get.arguments?["isFromAdmin"] ?? false;
+    isFromClient = Get.arguments?["isFromClient"] ?? false;
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,

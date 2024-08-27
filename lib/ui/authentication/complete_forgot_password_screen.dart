@@ -18,8 +18,12 @@ class CompleteForgotPasswordScreen extends StatefulWidget {
 class _State extends State<CompleteForgotPasswordScreen> {
   final emailController = TextEditingController();
 
+  bool isFromClient = false;
+  bool isFromAdmin = false;
   @override
   Widget build(BuildContext context) {
+    isFromAdmin = Get.arguments?["isFromAdmin"] ?? false;
+    isFromClient = Get.arguments?["isFromClient"] ?? false;
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
@@ -80,7 +84,10 @@ class _State extends State<CompleteForgotPasswordScreen> {
                 ),
                 CustomButton(
                     onTap: () {
-                      Get.toNamed(Routes.loginScreen);
+                      Get.toNamed(Routes.loginScreen, arguments: {
+                        "isFromAdmin": isFromAdmin,
+                        "isFromClient": isFromClient
+                      });
                     },
                     color: const Color(0xffD175B6),
                     title: "Login Now".toUpperCase()),

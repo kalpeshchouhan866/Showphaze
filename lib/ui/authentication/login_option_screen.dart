@@ -76,7 +76,7 @@ class _LoginOptionScreenState extends State<LoginOptionScreen> {
                         Get.toNamed(Routes.buildYourEventScreen);
                       },
                       child: SizedBox(
-                        width:Get.width,
+                        width: Get.width,
                         height: 6.h,
                         child: Stack(
                           children: [
@@ -84,7 +84,7 @@ class _LoginOptionScreenState extends State<LoginOptionScreen> {
                               image: const AssetImage(
                                   "assets/images/bg_build_btn.png"),
                               fit: BoxFit.fill,
-                              width:Get.width,
+                              width: Get.width,
                               height: 6.h,
                             ),
                             Positioned.fill(
@@ -124,7 +124,6 @@ class _LoginOptionScreenState extends State<LoginOptionScreen> {
                         onTap: () {
                           Get.toNamed(Routes.loginScreen, arguments: {
                             "isFromAdmin": true,
-                            "isFromClient": true,
                             "isFromBuildEvent": false
                           });
                         },
