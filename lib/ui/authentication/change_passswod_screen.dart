@@ -164,11 +164,16 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
     CustomWidgets.showLoader();
-    await DioClient()
-        .patch(
-            "${((userModel.userRole ?? "") == "client") ? ApiUrls.resetPasswordClient : ApiUrls.resetPassword}${userModel.id ?? ""}",
-            map)
-        .then((value) {
+    String url = '';
+    if (userModel.userRole == "client") {
+      url = ApiUrls.resetPasswordClient;
+    }
+    if (userModel.userRole?.toLowerCase().contains("admin") ?? false) {
+      url = ApiUrls.resetPasswordClient;
+    } else {
+      url = ApiUrls.resetPassword;
+    }
+    await DioClient().patch("$url${userModel.id ?? ""}", map).then((value) {
       Get.back();
       if (value != null) {
         if (value.data["status"] == 200) {
