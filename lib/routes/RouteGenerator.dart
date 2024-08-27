@@ -10,6 +10,7 @@ import 'package:showphaze/ui/admin/message/admin_contractor_chat_screen.dart';
 import 'package:showphaze/ui/admin/notification/admin_notification_screen.dart';
 import 'package:showphaze/ui/admin/positions/positions_details_screen.dart';
 import 'package:showphaze/ui/admin/positions/positions_screen.dart';
+import 'package:showphaze/ui/admin/profile/admin_profile_screen.dart';
 import 'package:showphaze/ui/admin/users/user_screen.dart';
 import 'package:showphaze/ui/admin/users/users_details/client_details_screen.dart';
 import 'package:showphaze/ui/admin/users/users_details/coordinators_details_screen.dart';
@@ -108,6 +109,8 @@ class RouteGenerator {
       case Routes.profileScreen:
         widgetScreen = const ProfileScreen();
         break;
+      case Routes.adminProfileScreen:
+        widgetScreen = const AdminProfileScreen();
       case Routes.clientProfileScreen:
         widgetScreen = const ClientProfileScreen();
         break;

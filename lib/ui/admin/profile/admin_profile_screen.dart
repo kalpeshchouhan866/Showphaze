@@ -7,6 +7,7 @@ import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
+import 'package:showphaze/widgets/common_toolbar.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_button_icon.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
@@ -25,10 +26,11 @@ class AdminProfileScreen extends StatefulWidget {
 }
 
 class _AdminProfileScreenState extends State<AdminProfileScreen> {
-
+  bool showBackButton = false;
   OnboardingController onboardingController = Get.put(OnboardingController());
   @override
   Widget build(BuildContext context) {
+    showBackButton = Get.arguments?["showBackButton"] ?? false;
     return Scaffold(
       appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
@@ -52,14 +54,16 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
               SizedBox(
                 height: 3.h,
               ),
-              Center(
-                child: Image(
-                  image: AssetImage(
-                    'assets/images/ic_splash_logo.png',
-                  ),
-                  width: 70.w,
-                ),
-              ),
+              showBackButton
+                  ? CommonToolBar()
+                  : Center(
+                      child: Image(
+                        image: const AssetImage(
+                          'assets/images/ic_splash_logo.png',
+                        ),
+                        width: 70.w,
+                      ),
+                    ),
               SizedBox(
                 height: 3.h,
               ),
@@ -72,9 +76,18 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                     decoration: BoxDecoration(
                         color: whiteColor,
                         borderRadius: BorderRadius.circular(100)),
-                    child: Image(
-                        image:
-                            AssetImage('assets/images/ic_user_placeholder.png')),
+                    child:
+                        onboardingController.userModel.value.profileImageUrl !=
+                                null
+                            ? Image.network(
+                                onboardingController
+                                        .userModel.value.profileImageUrl ??
+                                    "",
+                                fit: BoxFit.cover,
+                              )
+                            : const Image(
+                                image: AssetImage(
+                                    'assets/images/ic_user_placeholder.png')),
                   ),
                 ),
               ),
@@ -83,7 +96,8 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
               ),
               Center(
                 child: CustomText(
-                  text: "Name Here",
+                  text:
+                      "${onboardingController.userModel.value.firstName} ${onboardingController.userModel.value.lastName}",
                   textColor: whiteColor,
                   textSize: 18,
                   fontWeight: FontWeight.w400,
@@ -91,7 +105,8 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
               ),
               Center(
                 child: CustomText(
-                  text: "Company Name",
+                  text:
+                      onboardingController.userModel.value.companyName ?? "N/A",
                   textColor: whiteColor,
                   textSize: 13,
                   fontWeight: FontWeight.w300,
@@ -117,7 +132,8 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Image(
-                            image: AssetImage("assets/images/ic_lock_pink.png"),
+                            image: const AssetImage(
+                                "assets/images/ic_lock_pink.png"),
                             height: 2.5.h,
                           ),
                           CustomText(
@@ -143,7 +159,7 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Image(
-                          image: AssetImage("assets/images/ic_edit.png"),
+                          image: const AssetImage("assets/images/ic_edit.png"),
                           height: 2.5.h,
                         ),
                         CustomText(
@@ -171,7 +187,7 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
               InkWell(
                 onTap: () {
                   bool isTwoFactor = onboardingController
-                      .userModel.value.isTwoFactorAuthentication ??
+                          .userModel.value.isTwoFactorAuthentication ??
                       false;
                   hitTwoFactorApi(isTwoFactor ? false : true);
                 },
@@ -181,20 +197,20 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       (onboardingController
-                          .userModel.value.isTwoFactorAuthentication ??
-                          false)
+                                  .userModel.value.isTwoFactorAuthentication ??
+                              false)
                           ? Image(
-                        image: const AssetImage(
-                            "assets/images/ic_pink_check_box.png"),
-                        height: 2.5.h,
-                      )
+                              image: const AssetImage(
+                                  "assets/images/ic_pink_check_box.png"),
+                              height: 2.5.h,
+                            )
                           : Container(
-                        height: 2.5.h,
-                        width: 2.5.h,
-                        decoration: BoxDecoration(
-                            border: Border.all(color: pinkColor),
-                            borderRadius: BorderRadius.circular(4)),
-                      ),
+                              height: 2.5.h,
+                              width: 2.5.h,
+                              decoration: BoxDecoration(
+                                  border: Border.all(color: pinkColor),
+                                  borderRadius: BorderRadius.circular(4)),
+                            ),
                       SizedBox(
                         width: 2.w,
                       ),
@@ -215,7 +231,7 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                 decoration: BoxDecoration(
                     border: Border.all(color: pinkColor),
                     borderRadius: BorderRadius.circular(6)),
-                padding: EdgeInsets.all(15),
+                padding: const EdgeInsets.all(15),
                 child: Column(
                   children: [
                     Row(
@@ -255,12 +271,12 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                         Expanded(
                           child: CustomText(
                             text: onboardingController
-                                .userModel.value.createdAt !=
-                                null
+                                        .userModel.value.createdAt !=
+                                    null
                                 ? CustomWidgets.formattedStringDate(
-                                onboardingController
-                                    .userModel.value.createdAt ??
-                                    "")
+                                    onboardingController
+                                            .userModel.value.createdAt ??
+                                        "")
                                 : "",
                             textColor: whiteColor,
                             textSize: 11,
@@ -309,8 +325,8 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                 height: 1.h,
               ),
               Container(
-                  padding:
-                      EdgeInsets.only(left: 15, top: 3, bottom: 3, right: 5),
+                  padding: const EdgeInsets.only(
+                      left: 15, top: 3, bottom: 3, right: 5),
                   decoration: BoxDecoration(
                     color: whiteColor.withAlpha(25),
                     borderRadius: BorderRadius.circular(6),
@@ -328,9 +344,15 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                       Transform.scale(
                         scale: 0.70,
                         child: Switch(
-                          value: false,
+                          value: onboardingController
+                                  .userModel
+                                  .value
+                                  .emailNotificationPreference
+                                  ?.isProfileLogin ??
+                              false,
                           onChanged: (value) {
-                            setState(() {});
+                            updateNotificationPreference(
+                                "isProfileLogin", value);
                           },
                           activeColor: pinkColor,
                           activeTrackColor: whiteColor,
@@ -344,8 +366,8 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                 height: 1.h,
               ),
               Container(
-                  padding:
-                      EdgeInsets.only(left: 15, top: 3, bottom: 3, right: 5),
+                  padding: const EdgeInsets.only(
+                      left: 15, top: 3, bottom: 3, right: 5),
                   decoration: BoxDecoration(
                     color: whiteColor.withAlpha(25),
                     borderRadius: BorderRadius.circular(6),
@@ -363,9 +385,11 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                       Transform.scale(
                         scale: 0.70,
                         child: Switch(
-                          value: true,
+                          value: onboardingController.userModel.value
+                                  .emailNotificationPreference?.isEventAdd ??
+                              false,
                           onChanged: (value) {
-                            setState(() {});
+                            updateNotificationPreference("isEventAdd", value);
                           },
                           activeColor: pinkColor,
                           activeTrackColor: whiteColor,
@@ -379,8 +403,8 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                 height: 1.h,
               ),
               Container(
-                  padding:
-                      EdgeInsets.only(left: 15, top: 3, bottom: 3, right: 5),
+                  padding: const EdgeInsets.only(
+                      left: 15, top: 3, bottom: 3, right: 5),
                   decoration: BoxDecoration(
                     color: whiteColor.withAlpha(25),
                     borderRadius: BorderRadius.circular(6),
@@ -398,9 +422,12 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                       Transform.scale(
                         scale: 0.70,
                         child: Switch(
-                          value: true,
+                          value: onboardingController.userModel.value
+                                  .emailNotificationPreference?.isEventUpdate ??
+                              false,
                           onChanged: (value) {
-                            setState(() {});
+                            updateNotificationPreference(
+                                "isEventUpdate", value);
                           },
                           activeColor: pinkColor,
                           activeTrackColor: whiteColor,
@@ -414,8 +441,8 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                 height: 1.h,
               ),
               Container(
-                  padding:
-                      EdgeInsets.only(left: 15, top: 3, bottom: 3, right: 5),
+                  padding: const EdgeInsets.only(
+                      left: 15, top: 3, bottom: 3, right: 5),
                   decoration: BoxDecoration(
                     color: whiteColor.withAlpha(25),
                     borderRadius: BorderRadius.circular(6),
@@ -433,9 +460,15 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                       Transform.scale(
                         scale: 0.70,
                         child: Switch(
-                          value: true,
+                          value: onboardingController
+                                  .userModel
+                                  .value
+                                  .emailNotificationPreference
+                                  ?.isGenerateEstimate ??
+                              false,
                           onChanged: (value) {
-                            setState(() {});
+                            updateNotificationPreference(
+                                "isGenerateEstimate", value);
                           },
                           activeColor: pinkColor,
                           activeTrackColor: whiteColor,
@@ -481,6 +514,52 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
         if (value.data["status"] == 200) {
           onboardingController.userModel.value.isTwoFactorAuthentication =
               isTwoFactorAuthentication;
+          Get.find<Storage>()
+              .storeUserData(onboardingController.userModel.value);
+          setState(() {});
+        }
+      }
+    });
+  }
+
+  void updateNotificationPreference(String key, bool value) async {
+    onboardingController.userModel.value =
+        Get.find<Storage>().restoreUserData();
+    bool profileLogin = onboardingController
+            .userModel.value.emailNotificationPreference?.isProfileLogin ??
+        false;
+    bool eventAdd = onboardingController
+            .userModel.value.emailNotificationPreference?.isEventAdd ??
+        false;
+    bool eventUpdate = onboardingController
+            .userModel.value.emailNotificationPreference?.isEventUpdate ??
+        false;
+    bool generateEstimate = onboardingController
+            .userModel.value.emailNotificationPreference?.isGenerateEstimate ??
+        false;
+    var map = {
+      "emailNotificationPreference": {
+        "isProfileLogin": key == "isProfileLogin" ? value : profileLogin,
+        "isEventAdd": key == "isEventAdd" ? value : eventAdd,
+        "isEventUpdate": key == "isEventUpdate" ? value : eventUpdate,
+        "isGenerateEstimate":
+            key == "isGenerateEstimate" ? value : generateEstimate
+      }
+    };
+
+    CustomWidgets.showLoader();
+
+    await DioClient()
+        .put(
+            '${ApiUrls.emailNotificationPreference}/${onboardingController.userModel.value.id}',
+            map)
+        .then((value) {
+      Get.back();
+      if (value != null) {
+        if (value.data["status"] == 200) {
+          onboardingController.userModel.value.emailNotificationPreference =
+              EmailNotificationPreference.fromJson(
+                  value.data["data"]["emailNotificationPreference"]);
           Get.find<Storage>()
               .storeUserData(onboardingController.userModel.value);
           setState(() {});
