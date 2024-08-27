@@ -29,7 +29,9 @@ CommonHeading() {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                SizedBox(width: 4.w,),
+                SizedBox(
+                  width: 4.w,
+                ),
                 Expanded(
                   flex: 3,
                   child: Column(
@@ -52,7 +54,6 @@ CommonHeading() {
                               textColor: nameColor,
                               textSize: 10,
                               fontWeight: FontWeight.w400,
-                  
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -79,6 +80,14 @@ CommonHeading() {
                             "client") {
                           Get.toNamed(Routes.clientProfileScreen, arguments: {
                             "isRoutedFromHeader": true,
+                          });
+                        }
+                        if (onboardingController.userModel.value.userRole
+                                ?.toLowerCase()
+                                .contains("admin") ??
+                            false) {
+                          Get.toNamed(Routes.adminProfileScreen, arguments: {
+                            "showBackButton": true,
                           });
                         } else {
                           Get.toNamed(Routes.profileScreen);
