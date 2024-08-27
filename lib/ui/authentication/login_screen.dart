@@ -180,7 +180,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 SizedBox(
                   height: 2.h,
                 ),
-                isFromClient
+                isFromClient || isFromAdmin
                     ? Container()
                     : Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -242,9 +242,16 @@ class _LoginScreenState extends State<LoginScreen> {
       "deviceToken": deviceToken
     };
     CustomWidgets.showLoader();
-    await DioClient()
-        .post(isFromClient ? ApiUrls.login : ApiUrls.signInContractor, map)
-        .then((value) {
+    String loginUrl = '';
+    if (isFromClient) {
+      loginUrl = ApiUrls.login;
+    }
+    if (isFromAdmin) {
+      loginUrl = ApiUrls.login;
+    } else {
+      loginUrl = ApiUrls.signInContractor;
+    }
+    await DioClient().post(loginUrl, map).then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<UserModel>.fromJson(
