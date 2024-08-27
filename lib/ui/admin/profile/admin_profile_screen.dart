@@ -149,25 +149,34 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                     width: 3.w,
                   ),
                   Expanded(
-                      child: Container(
-                    height: 5.h,
-                    decoration: BoxDecoration(
-                      color: pinkColor,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Image(
-                          image: const AssetImage("assets/images/ic_edit.png"),
-                          height: 2.5.h,
-                        ),
-                        CustomText(
-                          text: "  Edit Profile",
-                          textColor: whiteColor,
-                          textSize: 10,
-                        )
-                      ],
+                      child: InkWell(
+                    onTap: () async {
+                      await Get.toNamed(Routes.editProfileScreen,
+                          arguments: {"isFromAdminProfile": true});
+                      onboardingController.userModel.value =
+                          Get.find<Storage>().restoreUserData();
+                    },
+                    child: Container(
+                      height: 5.h,
+                      decoration: BoxDecoration(
+                        color: pinkColor,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Image(
+                            image:
+                                const AssetImage("assets/images/ic_edit.png"),
+                            height: 2.5.h,
+                          ),
+                          CustomText(
+                            text: "  Edit Profile",
+                            textColor: whiteColor,
+                            textSize: 10,
+                          )
+                        ],
+                      ),
                     ),
                   )),
                 ],

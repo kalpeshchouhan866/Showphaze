@@ -31,6 +31,8 @@ class PhoneNumberFormatter extends TextInputFormatter {
   }
 
   static String formattedPhoneNumber(String phone) {
+    // Remove all non-digits
+    phone = phone.replaceAll(RegExp(r'\D'), '');
     final buffer = StringBuffer();
     var dashPositions = [2, 5];
 

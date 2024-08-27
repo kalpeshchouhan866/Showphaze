@@ -45,11 +45,20 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   OnboardingController onboardingController = Get.put(OnboardingController());
 
   UserModel userModel = UserModel();
+  bool isFromAdminProfile = false;
 
   @override
   void initState() {
     super.initState();
     setUiData();
+  }
+
+  String formatPhoneNumber(String phoneNumber) {
+    if (phoneNumber.length == 10) {
+      return '(${phoneNumber.substring(0, 3)}) ${phoneNumber.substring(3, 6)}-${phoneNumber.substring(6)}';
+    } else {
+      return phoneNumber;
+    }
   }
 
   setUiData() {
@@ -58,7 +67,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     nameController.text = (userModel.firstName ?? "");
     lastNameController.text = (userModel.lastName ?? "");
     emailController.text = userModel.email ?? "";
-    numberController.text = userModel.mobile ?? "";
+    numberController.text =
+        PhoneNumberFormatter.formattedPhoneNumber(userModel.mobile ?? "");
     addressController.text = userModel.mailingAddress ?? "";
     cityController.text = userModel.city ?? "";
     stateController.text = userModel.state ?? "";
@@ -74,11 +84,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       onboardingController.radioOption.value = 1;
       onboardingController.isVendor.value = false;
     }
-
   }
 
   @override
   Widget build(BuildContext context) {
+    isFromAdminProfile = Get.arguments?["isFromAdminProfile"] ?? false;
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
@@ -181,127 +191,154 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             ),
                           ],
                         ),
-                        SizedBox(
-                          height: 1.h,
-                        ),
-                        CustomTextField(
-                          controller: addressController,
-                          heading: "Mailing Address",
-                          hintText: "Enter your address to receive mails",
-                          textInputType: TextInputType.text,
-                          textInputAction: TextInputAction.next,
-                        ),
-                        SizedBox(
-                          height: 1.h,
-                        ),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: CustomTextField(
-                                controller: cityController,
-                                heading: "City",
-                                hintText: "Enter your city",
-                                textInputType: TextInputType.text,
-                                textInputAction: TextInputAction.next,
-                              ),
-                            ),
-                            SizedBox(
-                              width: 1.5.h,
-                            ),
-                            Expanded(
-                                child: CustomTextField(
-                              controller: stateController,
-                              heading: "State",
-                              hintText: "Enter your state",
-                              textInputType: TextInputType.text,
-                              textInputAction: TextInputAction.next,
-                            )),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 1.h,
-                        ),
-                        CustomTextField(
-                          controller: postalCodeController,
-                          heading: "Zip",
-                          hintText: "Enter your zip code",
-                          textInputType: TextInputType.number,
-                          textInputAction: TextInputAction.next,
-                        ),
-                        SizedBox(
-                          height: 1.h,
-                        ),
-                        Row(
-                          children: [
-                            Obx(() => InkWell(
-                              onTap: () {
-                                onboardingController.isVendor.value = !onboardingController.isVendor.value;
-                              },
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisSize: MainAxisSize.min,
+                        isFromAdminProfile
+                            ? Container()
+                            : Column(
                                 children: [
-                                  onboardingController.isVendor.value
-                                      ? Image(
-                                    image: const AssetImage("assets/images/ic_pink_check_box.png"),
-                                    height: 2.5.h,
-                                  )
-                                      : Container(
-                                    height: 2.5.h,
-                                    width: 2.5.h,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(color: pinkColor),
-                                      borderRadius: BorderRadius.circular(4),
-                                    ),
+                                  SizedBox(
+                                    height: 1.h,
                                   ),
-                                  SizedBox(width: 2.w),
-                                  CustomText(
-                                    text: "Are You a Vendor Contractor?",
-                                    textColor: whiteColor,
-                                    textSize: 12,
-                                    fontWeight: FontWeight.w300,
+                                  CustomTextField(
+                                    controller: addressController,
+                                    heading: "Mailing Address",
+                                    hintText:
+                                        "Enter your address to receive mails",
+                                    textInputType: TextInputType.text,
+                                    textInputAction: TextInputAction.next,
+                                  ),
+                                  SizedBox(
+                                    height: 1.h,
+                                  ),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: CustomTextField(
+                                          controller: cityController,
+                                          heading: "City",
+                                          hintText: "Enter your city",
+                                          textInputType: TextInputType.text,
+                                          textInputAction: TextInputAction.next,
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        width: 1.5.h,
+                                      ),
+                                      Expanded(
+                                          child: CustomTextField(
+                                        controller: stateController,
+                                        heading: "State",
+                                        hintText: "Enter your state",
+                                        textInputType: TextInputType.text,
+                                        textInputAction: TextInputAction.next,
+                                      )),
+                                    ],
+                                  ),
+                                  SizedBox(
+                                    height: 1.h,
+                                  ),
+                                  CustomTextField(
+                                    controller: postalCodeController,
+                                    heading: "Zip",
+                                    hintText: "Enter your zip code",
+                                    textInputType: TextInputType.number,
+                                    textInputAction: TextInputAction.next,
+                                  ),
+                                  SizedBox(
+                                    height: 1.h,
+                                  ),
+                                  Row(
+                                    children: [
+                                      Obx(() => InkWell(
+                                            onTap: () {
+                                              onboardingController
+                                                      .isVendor.value =
+                                                  !onboardingController
+                                                      .isVendor.value;
+                                            },
+                                            child: Row(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.center,
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                onboardingController
+                                                        .isVendor.value
+                                                    ? Image(
+                                                        image: const AssetImage(
+                                                            "assets/images/ic_pink_check_box.png"),
+                                                        height: 2.5.h,
+                                                      )
+                                                    : Container(
+                                                        height: 2.5.h,
+                                                        width: 2.5.h,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          border: Border.all(
+                                                              color: pinkColor),
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(4),
+                                                        ),
+                                                      ),
+                                                SizedBox(width: 2.w),
+                                                CustomText(
+                                                  text:
+                                                      "Are You a Vendor Contractor?",
+                                                  textColor: whiteColor,
+                                                  textSize: 12,
+                                                  fontWeight: FontWeight.w300,
+                                                ),
+                                              ],
+                                            ),
+                                          )),
+                                    ],
                                   ),
                                 ],
                               ),
-                            )),
-                          ],
-                        ),
                         SizedBox(height: 1.h),
-                        Obx(() {
-                          return !onboardingController.isVendor.value
-                              ? Container()
-                              : Row(
-                            children: [
-                              Expanded(
-                                child: CustomTextField(
-                                  controller: companyNameController,
-                                  heading: "Company Name",
-                                  hintText: "Enter your business name",
-                                  textInputType: TextInputType.text,
-                                  textInputAction: TextInputAction.next,
-                                  showOptional: onboardingController.radioOption.value == 1,
-                                ),
-                              ),
-                              SizedBox(width: 1.5.h),
-                              Expanded(
-                                child: CustomTextField(
-                                  controller: einNumberController,
-                                  heading: "EIN Number",
-                                  hintText: "Enter your EIN",
-                                  textInputType: TextInputType.number,
-                                  textInputAction: TextInputAction.done,
-                                ),
-                              ),
-                            ],
-                          );
-                        }),
+                        isFromAdminProfile
+                            ? Container()
+                            : Obx(() {
+                                return !onboardingController.isVendor.value
+                                    ? Container()
+                                    : Row(
+                                        children: [
+                                          Expanded(
+                                            child: CustomTextField(
+                                              controller: companyNameController,
+                                              heading: "Company Name",
+                                              hintText:
+                                                  "Enter your business name",
+                                              textInputType: TextInputType.text,
+                                              textInputAction:
+                                                  TextInputAction.next,
+                                              showOptional: onboardingController
+                                                      .radioOption.value ==
+                                                  1,
+                                            ),
+                                          ),
+                                          SizedBox(width: 1.5.h),
+                                          Expanded(
+                                            child: CustomTextField(
+                                              controller: einNumberController,
+                                              heading: "EIN Number",
+                                              hintText: "Enter your EIN",
+                                              textInputType:
+                                                  TextInputType.number,
+                                              textInputAction:
+                                                  TextInputAction.done,
+                                            ),
+                                          ),
+                                        ],
+                                      );
+                              }),
                         SizedBox(
                           height: 1.h,
                         ),
-                      /*  Obx(() {
-                          return */Row(
-                            children: [
-                           /*   Expanded(
+                        /*  Obx(() {
+                          return */
+                        Row(
+                          children: [
+                            /*   Expanded(
                                   child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -411,98 +448,96 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                   ),
                                 ],
                               )),*/
-                              Expanded(child: Obx(() {
-                                return Row(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(100),
-                                      child: onboardingController
-                                              .imageFile.value.path.isNotEmpty
-                                          ? Center(
-                                              child: Container(
-                                              width: 7.5.h,
-                                              height: 7.5.h,
-                                              decoration: BoxDecoration(
-                                                  border: Border.all(
-                                                      color: whiteColor),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          100)),
-                                              padding: const EdgeInsets.all(1),
-                                              child: Image(
-                                                image: FileImage(
-                                                    onboardingController
-                                                        .imageFile.value),
-                                              ),
-                                            ))
-                                          : onboardingController
-                                                  .imageUrl.value.isNotEmpty
-                                              ? CustomWidgets
-                                                  .cachedNetworkImageCustom(
-                                                  imageUrl: onboardingController
-                                                      .imageUrl.value,
+                            Expanded(child: Obx(() {
+                              return Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(100),
+                                    child: onboardingController
+                                            .imageFile.value.path.isNotEmpty
+                                        ? Center(
+                                            child: Container(
+                                            width: 7.5.h,
+                                            height: 7.5.h,
+                                            decoration: BoxDecoration(
+                                                border: Border.all(
+                                                    color: whiteColor),
+                                                borderRadius:
+                                                    BorderRadius.circular(100)),
+                                            padding: const EdgeInsets.all(1),
+                                            child: Image(
+                                              image: FileImage(
+                                                  onboardingController
+                                                      .imageFile.value),
+                                            ),
+                                          ))
+                                        : onboardingController
+                                                .imageUrl.value.isNotEmpty
+                                            ? CustomWidgets
+                                                .cachedNetworkImageCustom(
+                                                imageUrl: onboardingController
+                                                    .imageUrl.value,
+                                                width: 7.5.h,
+                                                height: 7.5.h,
+                                              )
+                                            : Center(
+                                                child: Container(
                                                   width: 7.5.h,
                                                   height: 7.5.h,
-                                                )
-                                              : Center(
-                                                  child: Container(
-                                                    width: 7.5.h,
-                                                    height: 7.5.h,
-                                                    decoration: BoxDecoration(
-                                                        border: Border.all(
-                                                            color: whiteColor),
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(100)),
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            18),
-                                                    child: const Image(
-                                                      fit: BoxFit.cover,
-                                                      image: AssetImage(
-                                                          "assets/images/ic_placeholder.png"),
-                                                    ),
+                                                  decoration: BoxDecoration(
+                                                      border: Border.all(
+                                                          color: whiteColor),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              100)),
+                                                  padding:
+                                                      const EdgeInsets.all(18),
+                                                  child: const Image(
+                                                    fit: BoxFit.cover,
+                                                    image: AssetImage(
+                                                        "assets/images/ic_placeholder.png"),
                                                   ),
                                                 ),
-                                    ),
-                                    SizedBox(
-                                      width: 2.w,
-                                    ),
+                                              ),
+                                  ),
+                                  SizedBox(
+                                    width: 2.w,
+                                  ),
                                   /*  Expanded(
-                                      child:*/ Column(
-                                        children: [
-                                          CustomText(
-                                            text: "Upload Photo",
-                                            textSize: 12,
-                                            fontWeight: FontWeight.w300,
-                                            textColor: whiteColor,
-                                          ),
-                                          SizedBox(
-                                            height: 1.h,
-                                          ),
-                                          SizedBox(
-                                              width: 25.w,
-                                              height: 4.h,
-                                              child: CustomButton(
-                                                onTap: () {
-                                                  _showImagePicker();
-                                                },
-                                                color: pinkColor,
-                                                title: "UPLOAD",
-                                                textSize: 9,
-                                              ))
-                                        ],
+                                      child:*/
+                                  Column(
+                                    children: [
+                                      CustomText(
+                                        text: "Upload Photo",
+                                        textSize: 12,
+                                        fontWeight: FontWeight.w300,
+                                        textColor: whiteColor,
                                       ),
-                                   /* )*/
-                                  ],
-                                );
-                              })
-                              )
-                            ],
-                          ),
-                   /*     }),*/
+                                      SizedBox(
+                                        height: 1.h,
+                                      ),
+                                      SizedBox(
+                                          width: 25.w,
+                                          height: 4.h,
+                                          child: CustomButton(
+                                            onTap: () {
+                                              _showImagePicker();
+                                            },
+                                            color: pinkColor,
+                                            title: "UPLOAD",
+                                            textSize: 9,
+                                          ))
+                                    ],
+                                  ),
+                                  /* )*/
+                                ],
+                              );
+                            }))
+                          ],
+                        ),
+                        /*     }),*/
                         SizedBox(
                           height: 1.h,
                         ),
@@ -564,7 +599,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         "zipCode": postalCodeController.text.trim(),
         "einNumber": einNumberController.text.trim(),
         "companyName": companyNameController.text.trim(),
-        "ownCompany": onboardingController.isVendor.value ,
+        "ownCompany": onboardingController.isVendor.value,
         "workIndividual": !onboardingController.isVendor.value,
       });
     }
@@ -613,6 +648,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (numberController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter phone number");
       return false;
+    }
+    if (isFromAdminProfile) {
+      return true;
     }
     if (numberController.text.length < 10) {
       CustomWidgets.errorSnackBar(content: "Please enter valid phone number");
