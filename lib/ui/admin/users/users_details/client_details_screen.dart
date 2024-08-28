@@ -135,6 +135,7 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
                             child: Column(
@@ -184,59 +185,64 @@ class _ClientsDetailsScreenState extends State<ClientsDetailsScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              CustomText(
-                                text: "Date Added: ",
-                                textColor: pinkColor,
-                                textSize: 9,
-                              ),
-                              CustomText(
-                                text: CustomWidgets
-                                    .formattedStringDateTimeWithFormatIOS(
-                                  userData.createdAt ?? "",
-                                  "MM/dd/yyyy",
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                CustomText(
+                                  text: "Date Added: ",
+                                  textColor: pinkColor,
+                                  textSize: 9,
                                 ),
-                                textColor: whiteColor,
-                                textSize: 9,
-                              ),
-                            ],
+                                CustomText(
+                                  text: CustomWidgets
+                                      .formattedStringDateTimeWithFormatIOS(
+                                    userData.createdAt ?? "",
+                                    "MM/dd/yyyy",
+                                  ),
+                                  textColor: whiteColor,
+                                  textSize: 9,
+                                ),
+                              ],
+                            ),
                           ),
-                          Row(
-                            children: [
-                              CustomText(
-                                text: "Status: ",
-                                textColor: pinkColor,
-                                textSize: 9,
-                              ),
-                              CustomText(
-                                text: userData.isActive ?? false
-                                    ? "Active"
-                                    : "Inactive",
-                                textColor: whiteColor,
-                                textSize: 9,
-                              ),
-                              Transform.scale(
-                                scale: 0.70,
-                                child: Switch(
-                                  value: userData.isActive ?? false,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      var value = userData.isActive == false
-                                          ? true
-                                          : false;
-                                      hitUpdateAdminUserIsActiveApi(
-                                          value: value);
-                                    });
-                                  },
-                                  activeColor: pinkColor,
-                                  activeTrackColor: whiteColor,
-                                  inactiveThumbColor: Colors.grey,
-                                  inactiveTrackColor: Colors.white,
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                CustomText(
+                                  text: "Status: ",
+                                  textColor: pinkColor,
+                                  textSize: 9,
                                 ),
-                              ),
-                            ],
+                                CustomText(
+                                  text: userData.isActive ?? false
+                                      ? "Active"
+                                      : "Inactive",
+                                  textColor: whiteColor,
+                                  textSize: 9,
+                                ),
+                                Transform.scale(
+                                  scale: 0.70,
+                                  child: Switch(
+                                    value: userData.isActive ?? false,
+                                    onChanged: (value) {
+                                      setState(() {
+                                        var value = userData.isActive == false
+                                            ? true
+                                            : false;
+                                        hitUpdateAdminUserIsActiveApi(
+                                            value: value);
+                                      });
+                                    },
+                                    activeColor: pinkColor,
+                                    activeTrackColor: whiteColor,
+                                    inactiveThumbColor: Colors.grey,
+                                    inactiveTrackColor: Colors.white,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       )
