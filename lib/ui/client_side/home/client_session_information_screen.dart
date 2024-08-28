@@ -1155,268 +1155,273 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
         contentPadding: EdgeInsets.zero,
         insetPadding: EdgeInsets.zero,
         backgroundColor: Colors.black,
-        content: Container(
-          width: double.infinity,
-          height: 68.h,
-          margin: const EdgeInsets.all(15),
-          decoration: BoxDecoration(
-              color: blackColor,
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: pinkColor, width: 1)),
-          padding: const EdgeInsets.all(15),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                CustomText(
-                  text: "Sessions",
-                  fontWeight: FontWeight.w400,
-                  textAlign: TextAlign.center,
-                  textColor: whiteColor,
-                  textSize: 14,
-                ),
-                SizedBox(
-                  height: 1.5.h,
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  child: CustomSearchableDropdown(
-                    items: onboardingController.positionsList,
-                    onChanged: (value) {
-                      buildYourEventController.positionData.value = value;
-                    },
+        content: Obx(() {
+          return Container(
+            width: double.infinity,
+            height: 68.h,
+            margin: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+                color: blackColor,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: pinkColor, width: 1)),
+            padding: const EdgeInsets.all(15),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    height: 0.5.h,
                   ),
-                ),
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                InkWell(
-                  onTap: () {
-                    _selectDatePosition(context, true, startDate, endDates);
-                  },
-                  child: CustomTextField(
-                    heading: "Start Date  ",
-                    controller: positionStartDateController,
-                    hintText: "Type here...",
-                    suffixIcon: 'assets/images/ic_calender.png',
-                    textInputType: TextInputType.text,
-                    textInputAction: TextInputAction.next,
-                    enabled: false,
+                  CustomText(
+                    text: "Position",
+                    fontWeight: FontWeight.w400,
+                    textAlign: TextAlign.center,
+                    textColor: whiteColor,
+                    textSize: 14,
                   ),
-                ),
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                        child: InkWell(
-                      onTap: () {
-                        _selectTime(context, true);
-                      },
-                      child: CustomTextField(
-                          controller: timeInController,
-                          enabled: false,
-                          heading: "Time In ",
-                          hintText: "Select Time",
-                          suffixIcon: "assets/images/ic_white_clock.png"),
-                    )),
-                    SizedBox(
-                      width: 3.w,
-                    ),
-                    Expanded(
-                        child: InkWell(
-                      onTap: () {
-                        _selectTime(context, false);
-                      },
-                      child: CustomTextField(
-                          controller: timeEndController,
-                          heading: "Time End ",
-                          enabled: false,
-                          hintText: "Select Time",
-                          suffixIcon: "assets/images/ic_white_clock.png"),
-                    )),
-                  ],
-                ),
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                        child: CustomTextField(
-                      controller: quantityController,
-                      heading: "Quantity",
-                      textInputType: TextInputType.number,
-                      hintText: "0",
-                    )),
-                    SizedBox(
-                      width: 3.w,
-                    ),
-                    Expanded(
-                        child: CustomDropdownButton(
-                      items: const ["None", "Low", "Medium", "High"],
+                  SizedBox(
+                    height: 1.5.h,
+                  ),
+                  SizedBox(
+                    width: double.infinity,
+                    child: CustomSearchableDropdown(
+                      items: onboardingController.positionsList,
                       onChanged: (value) {
-                        buildYourEventController.complexity.value = value ?? "";
+                        buildYourEventController.positionData.value = value;
                       },
-                      heading: "Complexity",
-                      selectedValue: buildYourEventController.complexity.value,
-                    )),
-                  ],
-                ),
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                CustomText(
-                  text: "Select An Option",
-                  textSize: 12,
-                  fontWeight: FontWeight.w300,
-                  textColor: whiteColor,
-                ),
-                SizedBox(
-                  height: 1.h,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: InkWell(
+                    ),
+                  ),
+                  SizedBox(
+                    height: 0.5.h,
+                  ),
+                  InkWell(
+                    onTap: () {
+                      _selectDatePosition(context, true, startDate, endDates);
+                    },
+                    child: CustomTextField(
+                      heading: "Start Date  ",
+                      controller: positionStartDateController,
+                      hintText: "Type here...",
+                      suffixIcon: 'assets/images/ic_calender.png',
+                      textInputType: TextInputType.text,
+                      textInputAction: TextInputAction.next,
+                      enabled: false,
+                    ),
+                  ),
+                  SizedBox(
+                    height: 0.5.h,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                          child: InkWell(
                         onTap: () {
-                          buildYourEventController.radioOption.value = 0;
+                          _selectTime(context, true);
                         },
-                        child: Row(
-                          children: [
-                            Container(
-                                height: 2.2.h,
-                                width: 2.2.h,
-                                decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                        color: whiteColor, width: 1.5)),
-                                child: Container(
-                                  height: 2.h,
-                                  width: 2.h,
+                        child: CustomTextField(
+                            controller: timeInController,
+                            enabled: false,
+                            heading: "Time In ",
+                            hintText: "Select Time",
+                            suffixIcon: "assets/images/ic_white_clock.png"),
+                      )),
+                      SizedBox(
+                        width: 3.w,
+                      ),
+                      Expanded(
+                          child: InkWell(
+                        onTap: () {
+                          _selectTime(context, false);
+                        },
+                        child: CustomTextField(
+                            controller: timeEndController,
+                            heading: "Time End ",
+                            enabled: false,
+                            hintText: "Select Time",
+                            suffixIcon: "assets/images/ic_white_clock.png"),
+                      )),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 0.5.h,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                          child: CustomTextField(
+                        controller: quantityController,
+                        heading: "Quantity",
+                        textInputType: TextInputType.number,
+                        hintText: "0",
+                      )),
+                      SizedBox(
+                        width: 3.w,
+                      ),
+                      Expanded(
+                          child: CustomDropdownButton(
+                        items: const ["None", "Low", "Medium", "High"],
+                        onChanged: (value) {
+                          buildYourEventController.complexity.value =
+                              value ?? "";
+                        },
+                        heading: "Complexity",
+                        selectedValue:
+                            buildYourEventController.complexity.value,
+                      )),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 0.5.h,
+                  ),
+                  CustomText(
+                    text: "Select An Option",
+                    textSize: 12,
+                    fontWeight: FontWeight.w300,
+                    textColor: whiteColor,
+                  ),
+                  SizedBox(
+                    height: 1.h,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: InkWell(
+                          onTap: () {
+                            buildYourEventController.radioOption.value = 0;
+                          },
+                          child: Row(
+                            children: [
+                              Container(
+                                  height: 2.2.h,
+                                  width: 2.2.h,
                                   decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      color: buildYourEventController
-                                                  .radioOption.value ==
-                                              0
-                                          ? pinkColor
-                                          : Colors.transparent),
-                                )),
-                            CustomText(
-                              text: "  Lunch Provided",
-                              textSize: 12,
-                              fontWeight: FontWeight.w300,
-                              textColor:
-                                  buildYourEventController.radioOption.value ==
-                                          0
-                                      ? pinkColor
-                                      : whiteColor,
-                            )
-                          ],
+                                      border: Border.all(
+                                          color: whiteColor, width: 1.5)),
+                                  child: Container(
+                                    height: 2.h,
+                                    width: 2.h,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: buildYourEventController
+                                                    .radioOption.value ==
+                                                0
+                                            ? pinkColor
+                                            : Colors.transparent),
+                                  )),
+                              CustomText(
+                                text: "  Lunch Provided",
+                                textSize: 12,
+                                fontWeight: FontWeight.w300,
+                                textColor: buildYourEventController
+                                            .radioOption.value ==
+                                        0
+                                    ? pinkColor
+                                    : whiteColor,
+                              )
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    SizedBox(
-                      height: 1.h,
-                    ),
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          buildYourEventController.radioOption.value = 1;
-                        },
-                        child: Row(
-                          children: [
-                            Container(
-                                height: 2.2.h,
-                                width: 2.2.h,
-                                decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                        color: whiteColor, width: 1.5)),
-                                child: Container(
-                                  height: 2.h,
-                                  width: 2.h,
+                      SizedBox(
+                        height: 1.h,
+                      ),
+                      Expanded(
+                        child: InkWell(
+                          onTap: () {
+                            buildYourEventController.radioOption.value = 1;
+                          },
+                          child: Row(
+                            children: [
+                              Container(
+                                  height: 2.2.h,
+                                  width: 2.2.h,
                                   decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      color: buildYourEventController
-                                                  .radioOption.value ==
-                                              1
-                                          ? pinkColor
-                                          : Colors.transparent),
-                                )),
-                            CustomText(
-                              text: "  1 Hour Walkaway",
-                              textSize: 12,
-                              fontWeight: FontWeight.w300,
-                              textColor:
-                                  buildYourEventController.radioOption.value ==
-                                          1
-                                      ? pinkColor
-                                      : whiteColor,
-                            )
-                          ],
+                                      border: Border.all(
+                                          color: whiteColor, width: 1.5)),
+                                  child: Container(
+                                    height: 2.h,
+                                    width: 2.h,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: buildYourEventController
+                                                    .radioOption.value ==
+                                                1
+                                            ? pinkColor
+                                            : Colors.transparent),
+                                  )),
+                              CustomText(
+                                text: "  1 Hour Walkaway",
+                                textSize: 12,
+                                fontWeight: FontWeight.w300,
+                                textColor: buildYourEventController
+                                            .radioOption.value ==
+                                        1
+                                    ? pinkColor
+                                    : whiteColor,
+                              )
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                CustomDropdownButton(
-                  items: const [
-                    "Blacks (Shorts OK)",
-                    "Tech Blacks",
-                    "Dress Blacks",
-                    "Show Blacks"
-                  ],
-                  onChanged: (value) {
-                    buildYourEventController.attire.value = value ?? "";
-                  },
-                  heading: "Attire",
-                  selectedValue: buildYourEventController.attire.value,
-                ),
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                CustomTextField(
-                  controller: additionalCommentController,
-                  heading: "Additional Comment",
-                  hintText: "Type here...",
-                  textInputAction: TextInputAction.next,
-                  maxLength: 100,
-                ),
-                SizedBox(
-                  height: 1.5.h,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                        child: CustomButton(
-                            onTap: () {
-                              hitAddPositionApi();
-                            },
-                            color: pinkColor,
-                            title: "Add Position")),
-                    SizedBox(
-                      width: 4.w,
-                    ),
-                    Expanded(
-                        child: CustomStrokeBtn(
-                            onTap: () {
-                              Get.back();
-                            },
-                            title: "Cancel"))
-                  ],
-                )
-              ],
+                    ],
+                  ),
+                  SizedBox(
+                    height: 0.5.h,
+                  ),
+                  CustomDropdownButton(
+                    items: const [
+                      "Blacks (Shorts OK)",
+                      "Tech Blacks",
+                      "Dress Blacks",
+                      "Show Blacks"
+                    ],
+                    onChanged: (value) {
+                      buildYourEventController.attire.value = value ?? "";
+                    },
+                    heading: "Attire",
+                    selectedValue: buildYourEventController.attire.value,
+                    suggestion: "Select Attire",
+                  ),
+                  SizedBox(
+                    height: 0.5.h,
+                  ),
+                  CustomTextField(
+                    controller: additionalCommentController,
+                    heading: "Additional Comment",
+                    hintText: "Type here...",
+                    textInputAction: TextInputAction.next,
+                    maxLength: 100,
+                  ),
+                  SizedBox(
+                    height: 1.5.h,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                          child: CustomButton(
+                              onTap: () {
+                                hitAddPositionApi();
+                              },
+                              color: pinkColor,
+                              title: "Add Position")),
+                      SizedBox(
+                        width: 4.w,
+                      ),
+                      Expanded(
+                          child: CustomStrokeBtn(
+                              onTap: () {
+                                Get.back();
+                              },
+                              title: "Cancel"))
+                    ],
+                  )
+                ],
+              ),
             ),
-          ),
-        ),
+          );
+        }),
       ),
     );
   }
@@ -1629,6 +1634,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
 
           CustomWidgets.successSnackBar(content: "Position Added");
           buildYourEventController.positionDataList.clear();
+          buildYourEventController.attire.value = "";
           for (Position positionData
               in (response.data?.session?.position ?? [])) {
             buildYourEventController.positionDataList
@@ -1668,33 +1674,34 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
     showDialog(
       context: Get.context!,
       builder: (_) => AlertDialog(
-        contentPadding: EdgeInsets.zero,
-        insetPadding: EdgeInsets.zero,
-        backgroundColor: Colors.black,
-        content: Container(
-          width: double.infinity,
-          height: 68.h,
-          margin: const EdgeInsets.all(15),
-          decoration: BoxDecoration(
-              color: blackColor,
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: pinkColor, width: 1)),
-          padding: const EdgeInsets.all(15),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                CustomText(
-                  text: "Edit Position",
-                  fontWeight: FontWeight.w400,
-                  textAlign: TextAlign.center,
-                  textColor: whiteColor,
-                  textSize: 14,
-                ),
-                /* SizedBox(
+          contentPadding: EdgeInsets.zero,
+          insetPadding: EdgeInsets.zero,
+          backgroundColor: Colors.black,
+          content: Obx(() {
+            return Container(
+              width: double.infinity,
+              height: 68.h,
+              margin: const EdgeInsets.all(15),
+              decoration: BoxDecoration(
+                  color: blackColor,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: pinkColor, width: 1)),
+              padding: const EdgeInsets.all(15),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: 0.5.h,
+                    ),
+                    CustomText(
+                      text: "Edit Position",
+                      fontWeight: FontWeight.w400,
+                      textAlign: TextAlign.center,
+                      textColor: whiteColor,
+                      textSize: 14,
+                    ),
+                    /* SizedBox(
                   height: 1.5.h,
                 ),
                 SizedBox(
@@ -1706,63 +1713,64 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                     },
                   ),
                 ),*/
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                InkWell(
-                  onTap: () {
-                    _selectDatePositionEdit(context, true, startDate, endDates);
-                  },
-                  child: CustomTextField(
-                    heading: "Start Date  ",
-                    controller: positionStartDateEditController,
-                    hintText: "Type here...",
-                    suffixIcon: 'assets/images/ic_calender.png',
-                    textInputType: TextInputType.text,
-                    textInputAction: TextInputAction.next,
-                    enabled: false,
-                  ),
-                ),
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                        child: InkWell(
-                      onTap: () {
-                        _selectTimeEdit(context, true);
-                      },
-                      child: CustomTextField(
-                          controller: timeInEditController,
-                          enabled: false,
-                          heading: "Time In ",
-                          hintText: "Select Time",
-                          suffixIcon: "assets/images/ic_white_clock.png"),
-                    )),
                     SizedBox(
-                      width: 3.w,
+                      height: 0.5.h,
                     ),
-                    Expanded(
-                        child: InkWell(
+                    InkWell(
                       onTap: () {
-                        _selectTimeEdit(context, false);
+                        _selectDatePositionEdit(
+                            context, true, startDate, endDates);
                       },
                       child: CustomTextField(
-                          controller: timeEndEditController,
-                          heading: "Time End ",
-                          enabled: false,
-                          hintText: "Select Time",
-                          suffixIcon: "assets/images/ic_white_clock.png"),
-                    )),
-                  ],
-                ),
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                Row(
-                  children: [
-                    /* Expanded(
+                        heading: "Start Date  ",
+                        controller: positionStartDateEditController,
+                        hintText: "Type here...",
+                        suffixIcon: 'assets/images/ic_calender.png',
+                        textInputType: TextInputType.text,
+                        textInputAction: TextInputAction.next,
+                        enabled: false,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 0.5.h,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                            child: InkWell(
+                          onTap: () {
+                            _selectTimeEdit(context, true);
+                          },
+                          child: CustomTextField(
+                              controller: timeInEditController,
+                              enabled: false,
+                              heading: "Time In ",
+                              hintText: "Select Time",
+                              suffixIcon: "assets/images/ic_white_clock.png"),
+                        )),
+                        SizedBox(
+                          width: 3.w,
+                        ),
+                        Expanded(
+                            child: InkWell(
+                          onTap: () {
+                            _selectTimeEdit(context, false);
+                          },
+                          child: CustomTextField(
+                              controller: timeEndEditController,
+                              heading: "Time End ",
+                              enabled: false,
+                              hintText: "Select Time",
+                              suffixIcon: "assets/images/ic_white_clock.png"),
+                        )),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 0.5.h,
+                    ),
+                    Row(
+                      children: [
+                        /* Expanded(
                         child: CustomTextField(
                           controller: quantityEditController,
                           heading: "Quantity",
@@ -1772,191 +1780,195 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                     SizedBox(
                       width: 3.w,
                     ),*/
-                    Expanded(
-                        child: CustomDropdownButton(
-                      items: const ["None", "Low", "Medium", "High"],
-                      onChanged: (value) {
-                        buildYourEventController.complexityEdit.value =
-                            value ?? "";
-                      },
-                      heading: "Complexity",
-                      selectedValue:
-                          buildYourEventController.complexityEdit.value,
-                    )),
-                  ],
-                ),
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                CustomText(
-                  text: "Select An Option",
-                  textSize: 12,
-                  fontWeight: FontWeight.w300,
-                  textColor: whiteColor,
-                ),
-                SizedBox(
-                  height: 1.h,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          buildYourEventController.radioOptionEdit.value = 0;
-                        },
-                        child: Row(
-                          children: [
-                            Container(
-                                height: 2.2.h,
-                                width: 2.2.h,
-                                decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                        color: whiteColor, width: 1.5)),
-                                child: Container(
-                                  height: 2.h,
-                                  width: 2.h,
-                                  decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: buildYourEventController
-                                                  .radioOptionEdit.value ==
-                                              0
-                                          ? pinkColor
-                                          : Colors.transparent),
-                                )),
-                            CustomText(
-                              text: "  Lunch Provided",
-                              textSize: 12,
-                              fontWeight: FontWeight.w300,
-                              textColor: buildYourEventController
-                                          .radioOptionEdit.value ==
-                                      0
-                                  ? pinkColor
-                                  : whiteColor,
-                            )
-                          ],
-                        ),
-                      ),
+                        Expanded(
+                            child: CustomDropdownButton(
+                          items: const ["None", "Low", "Medium", "High"],
+                          onChanged: (value) {
+                            buildYourEventController.complexityEdit.value =
+                                value ?? "";
+                          },
+                          heading: "Complexity",
+                          selectedValue:
+                              buildYourEventController.complexityEdit.value,
+                        )),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 0.5.h,
+                    ),
+                    CustomText(
+                      text: "Select An Option",
+                      textSize: 12,
+                      fontWeight: FontWeight.w300,
+                      textColor: whiteColor,
                     ),
                     SizedBox(
                       height: 1.h,
                     ),
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          buildYourEventController.radioOptionEdit.value = 1;
-                        },
-                        child: Row(
-                          children: [
-                            Container(
-                                height: 2.2.h,
-                                width: 2.2.h,
-                                decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                        color: whiteColor, width: 1.5)),
-                                child: Container(
-                                  height: 2.h,
-                                  width: 2.h,
-                                  decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: buildYourEventController
-                                                  .radioOptionEdit.value ==
-                                              1
-                                          ? pinkColor
-                                          : Colors.transparent),
-                                )),
-                            CustomText(
-                              text: "  1 Hour Walkaway",
-                              textSize: 12,
-                              fontWeight: FontWeight.w300,
-                              textColor: buildYourEventController
-                                          .radioOptionEdit.value ==
-                                      1
-                                  ? pinkColor
-                                  : whiteColor,
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                CustomDropdownButton(
-                  items: const [
-                    "Blacks (Shorts OK)",
-                    "Tech Blacks",
-                    "Dress Blacks",
-                    "Show Blacks"
-                  ],
-                  onChanged: (value) {
-                    buildYourEventController.attireEdit.value = value ?? "";
-                  },
-                  heading: "Attire",
-                  selectedValue: buildYourEventController.attireEdit.value,
-                ),
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                CustomTextField(
-                  controller: additionalEditCommentController,
-                  heading: "Additional Comment",
-                  hintText: "Type here...",
-                  textInputAction: TextInputAction.next,
-                  maxLength: 100,
-                ),
-                SizedBox(
-                  height: 1.5.h,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                        child: CustomButton(
-                      onTap: () {
-                        Get.back();
-                        hitUpdatePositionApi(model, model.sId ?? "",
-                            model.positionName ?? "", index);
-                      },
-                      color: pinkColor,
-                      title: "Update",
-                      textSize: 12,
-                    )),
-                    SizedBox(
-                      width: 4.w,
-                    ),
-                    Expanded(
-                        child: CustomStrokeBtn(
+                    Row(
+                      children: [
+                        Expanded(
+                          child: InkWell(
                             onTap: () {
-                              Get.back();
+                              buildYourEventController.radioOptionEdit.value =
+                                  0;
                             },
-                            title: "Cancel"))
+                            child: Row(
+                              children: [
+                                Container(
+                                    height: 2.2.h,
+                                    width: 2.2.h,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                            color: whiteColor, width: 1.5)),
+                                    child: Container(
+                                      height: 2.h,
+                                      width: 2.h,
+                                      decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: buildYourEventController
+                                                      .radioOptionEdit.value ==
+                                                  0
+                                              ? pinkColor
+                                              : Colors.transparent),
+                                    )),
+                                CustomText(
+                                  text: "  Lunch Provided",
+                                  textSize: 12,
+                                  fontWeight: FontWeight.w300,
+                                  textColor: buildYourEventController
+                                              .radioOptionEdit.value ==
+                                          0
+                                      ? pinkColor
+                                      : whiteColor,
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 1.h,
+                        ),
+                        Expanded(
+                          child: InkWell(
+                            onTap: () {
+                              buildYourEventController.radioOptionEdit.value =
+                                  1;
+                            },
+                            child: Row(
+                              children: [
+                                Container(
+                                    height: 2.2.h,
+                                    width: 2.2.h,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                            color: whiteColor, width: 1.5)),
+                                    child: Container(
+                                      height: 2.h,
+                                      width: 2.h,
+                                      decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: buildYourEventController
+                                                      .radioOptionEdit.value ==
+                                                  1
+                                              ? pinkColor
+                                              : Colors.transparent),
+                                    )),
+                                CustomText(
+                                  text: "  1 Hour Walkaway",
+                                  textSize: 12,
+                                  fontWeight: FontWeight.w300,
+                                  textColor: buildYourEventController
+                                              .radioOptionEdit.value ==
+                                          1
+                                      ? pinkColor
+                                      : whiteColor,
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 0.5.h,
+                    ),
+                    CustomDropdownButton(
+                      items: const [
+                        "Blacks (Shorts OK)",
+                        "Tech Blacks",
+                        "Dress Blacks",
+                        "Show Blacks"
+                      ],
+                      onChanged: (value) {
+                        log("$value");
+                        buildYourEventController.attireEdit.value = value ?? "";
+                      },
+                      heading: "Attire",
+                      selectedValue: buildYourEventController.attireEdit.value,
+                      suggestion: "Select Attire",
+                    ),
+                    SizedBox(
+                      height: 0.5.h,
+                    ),
+                    CustomTextField(
+                      controller: additionalEditCommentController,
+                      heading: "Additional Comment",
+                      hintText: "Type here...",
+                      textInputAction: TextInputAction.next,
+                      maxLength: 100,
+                    ),
+                    SizedBox(
+                      height: 1.5.h,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                            child: CustomButton(
+                          onTap: () {
+                            Get.back();
+                            hitUpdatePositionApi(model, model.sId ?? "",
+                                model.positionName ?? "", index);
+                          },
+                          color: pinkColor,
+                          title: "Update",
+                          textSize: 12,
+                        )),
+                        SizedBox(
+                          width: 4.w,
+                        ),
+                        Expanded(
+                            child: CustomStrokeBtn(
+                                onTap: () {
+                                  Get.back();
+                                },
+                                title: "Cancel"))
+                      ],
+                    ),
+                    SizedBox(
+                      height: 1.5.h,
+                    ),
+                    Divider(
+                      color: pinkColor,
+                      height: 2.h,
+                    ),
+                    SizedBox(
+                      height: 1.5.h,
+                    ),
+                    CustomButton(
+                        onTap: () {
+                          Get.back();
+                          _showDeletePositionDialog(model, index);
+                        },
+                        color: pinkColor,
+                        title: "Delete")
                   ],
                 ),
-                SizedBox(
-                  height: 1.5.h,
-                ),
-                Divider(
-                  color: pinkColor,
-                  height: 2.h,
-                ),
-                SizedBox(
-                  height: 1.5.h,
-                ),
-                CustomButton(
-                    onTap: () {
-                      Get.back();
-                      _showDeletePositionDialog(model, index);
-                    },
-                    color: pinkColor,
-                    title: "Delete")
-              ],
-            ),
-          ),
-        ),
-      ),
+              ),
+            );
+          })),
     );
   }
 
@@ -2090,6 +2102,7 @@ class _ClientSessionInfoScreenState extends State<ClientSessionInfoScreen> {
                 "${ApiUrls.isEventEditedAfterEstimate}/${submittedEventsController.eventId.value}",
                 map)
             .then((value) {});
+        buildYourEventController.attireEdit.value = "";
         CustomWidgets.successSnackBar(content: "Position updated");
         submittedEventsController.specificPosition.refresh();
         submittedEventsController.hitGetSpecificEventApi2(hideLoader: true);

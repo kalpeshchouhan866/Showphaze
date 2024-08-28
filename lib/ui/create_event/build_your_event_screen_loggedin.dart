@@ -2024,6 +2024,7 @@ class _BuildYourEventScreenLoggedinState
                       },
                       heading: "Attire",
                       selectedValue: buildYourEventController.attireEdit.value,
+                      suggestion: 'Select Attire',
                     ),
                     SizedBox(
                       height: 0.5.h,
@@ -2133,8 +2134,7 @@ class _BuildYourEventScreenLoggedinState
       Get.back();
       if (value != null) {
         CustomWidgets.successSnackBar(content: "Position updated");
-        model.positionName =
-            buildYourEventController.positionData.value.positionName ?? "";
+        model.positionName = model.positionName;
         model.startDate = positionStartDateEditController.text.trim();
         model.timeIn = timeInEditController.text.trim();
         model.timeOut = timeEndEditController.text.trim();
@@ -2147,6 +2147,7 @@ class _BuildYourEventScreenLoggedinState
         model.attire = buildYourEventController.attireEdit.value;
         buildYourEventController.positionDataList[index] = model;
         buildYourEventController.positionDataList.refresh();
+        buildYourEventController.attireEdit.value = "";
         buildYourEventController.hitGetSessionsApi(hideLoader: true);
       }
     });
@@ -2994,6 +2995,7 @@ class _BuildYourEventScreenLoggedinState
                 },
                 heading: "Attire",
                 selectedValue: buildYourEventController.attire.value,
+                suggestion: 'Select Attire',
               ),
               SizedBox(
                 height: 0.5.h,
@@ -3288,6 +3290,7 @@ class _BuildYourEventScreenLoggedinState
 
           CustomWidgets.successSnackBar(content: "Position Added");
           buildYourEventController.positionDataList.clear();
+          buildYourEventController.attire.value = "";
           for (Position positionData
               in (response.data?.session?.position ?? [])) {
             buildYourEventController.positionDataList

@@ -5,6 +5,7 @@ const forestGreenColor = Color.fromRGBO(18, 44, 52, 100);
 const steelblueColor = Color.fromRGBO(66, 80, 103, 100);
 const darkGreyColor = Color.fromRGBO(52, 53, 57, 100);
 const whiteColor = Color(0xffffffff);
+const lightWhiteColor = Color.fromARGB(133, 245, 245, 245);
 const blackColor = Color(0xff000000);
 const lightPurple = Color(0xffCBC3E3);
 const shadowColor = Color(0xffD9D9D9);
@@ -36,6 +37,6 @@ MaterialColor materialColor = MaterialColor(darkGreyColor.value, const {
   900: darkGreyColor
 });
 
- bool isTab() {
+bool isTab() {
   return MediaQuery.of(Get.context!).size.width > 600;
 }

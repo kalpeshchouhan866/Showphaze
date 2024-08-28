@@ -6,6 +6,7 @@ class CustomDropdownButton extends StatelessWidget {
   final List<String> items;
   final String? selectedValue;
   final String? heading;
+  final String? suggestion;
   final ValueChanged<String?> onChanged;
 
   const CustomDropdownButton({
@@ -14,6 +15,7 @@ class CustomDropdownButton extends StatelessWidget {
     this.selectedValue,
     required this.onChanged,
     this.heading,
+    this.suggestion,
   });
 
   @override
@@ -28,7 +30,7 @@ class CustomDropdownButton extends StatelessWidget {
             style: TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w300,
-              fontSize:12.sp,
+              fontSize: 12.sp,
             ),
           ),
         ),
@@ -59,12 +61,15 @@ class CustomDropdownButton extends StatelessWidget {
                   dropdownColor: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   hint: Text(
-                    selectedValue ?? "Select City",
+                    ((selectedValue ?? '') == '')
+                        ? (suggestion ?? '')
+                        : (selectedValue ?? ''),
                     style: TextStyle(
-                      fontSize: isTab()?8.sp: 12.sp,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.white,
-                    ),
+                        fontSize: isTab() ? 8.sp : 12.sp,
+                        fontWeight: FontWeight.w500,
+                        color: ((selectedValue ?? '') == '')
+                            ? lightWhiteColor
+                            : whiteColor),
                   ),
                   items: items.map((String value) {
                     return DropdownMenuItem<String>(
@@ -72,7 +77,7 @@ class CustomDropdownButton extends StatelessWidget {
                       child: Text(
                         value,
                         style: TextStyle(
-                          fontSize:isTab()?8.sp:  11.sp,
+                          fontSize: isTab() ? 8.sp : 11.sp,
                         ),
                       ),
                     );

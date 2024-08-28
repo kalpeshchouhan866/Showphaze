@@ -140,7 +140,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         positionInfo?.positionData?.first.timeOut ?? "");
     quantityController.text =
         positionInfo?.positionData?.first.quantity.toString() ?? "";
-    attireController.text = positionInfo?.positionData?.first.attire ?? "";
+    attireController.text = "";
     additionalCommentController.text =
         positionInfo?.positionData?.first.additionalComments ?? "";
 
@@ -2012,6 +2012,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                       },
                       heading: "Attire",
                       selectedValue: buildYourEventController.attireEdit.value,
+                      suggestion: 'Select Attire',
                     ),
                     SizedBox(
                       height: 0.5.h,
@@ -2121,8 +2122,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
       Get.back();
       if (value != null) {
         CustomWidgets.successSnackBar(content: "Position updated");
-        model.positionName =
-            buildYourEventController.positionData.value.positionName ?? "";
+        model.positionName = model.positionName;
         model.startDate = positionStartDateEditController.text.trim();
         model.timeIn = timeInEditController.text.trim();
         model.timeOut = timeEndEditController.text.trim();
@@ -2135,6 +2135,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
         model.attire = buildYourEventController.attireEdit.value;
         buildYourEventController.positionDataList[index] = model;
         buildYourEventController.positionDataList.refresh();
+        buildYourEventController.attireEdit.value = '';
         buildYourEventController.hitGetSessionsApi(hideLoader: true);
       }
     });
@@ -2982,6 +2983,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
                 },
                 heading: "Attire",
                 selectedValue: buildYourEventController.attire.value,
+                suggestion: 'Select Attire',
               ),
               SizedBox(
                 height: 0.5.h,
@@ -3276,6 +3278,7 @@ class _BuildYourEventScreenState extends State<BuildYourEventScreen> {
 
           CustomWidgets.successSnackBar(content: "Position Added");
           buildYourEventController.positionDataList.clear();
+          buildYourEventController.attire.value = "";
           for (Position positionData
               in (response.data?.session?.position ?? [])) {
             buildYourEventController.positionDataList
