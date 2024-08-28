@@ -94,15 +94,17 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
               SizedBox(
                 height: 2.h,
               ),
-              Center(
-                child: CustomText(
-                  text:
-                      "${onboardingController.userModel.value.firstName} ${onboardingController.userModel.value.lastName}",
-                  textColor: whiteColor,
-                  textSize: 18,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
+              onboardingController.userModel.value.firstName == null
+                  ? Container()
+                  : Center(
+                      child: CustomText(
+                        text:
+                            "${onboardingController.userModel.value.firstName}",
+                        textColor: whiteColor,
+                        textSize: 18,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
               // Center(
               //   child: CustomText(
               //     text:

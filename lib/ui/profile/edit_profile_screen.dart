@@ -64,7 +64,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   setUiData() {
     userModel = Get.find<Storage>().restoreUserData();
 
-    nameController.text = (userModel.firstName ?? "");
+    nameController.text = isFromAdminProfile
+        ? (userModel.name ?? '')
+        : (userModel.firstName ?? "");
     lastNameController.text = (userModel.lastName ?? "");
     emailController.text = userModel.email ?? "";
     numberController.text =
@@ -136,23 +138,29 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               child: CustomTextField(
                                 controller: nameController,
                                 heading: "Name",
-                                hintText: "First Name",
+                                hintText: isFromAdminProfile
+                                    ? "Enter your name"
+                                    : "First Name",
                                 textInputType: TextInputType.text,
                                 textInputAction: TextInputAction.next,
                               ),
                             ),
-                            SizedBox(
-                              width: 2.h,
-                            ),
-                            Expanded(
-                              child: CustomTextField(
-                                heading: "  ",
-                                controller: lastNameController,
-                                hintText: "Last Name",
-                                textInputType: TextInputType.text,
-                                textInputAction: TextInputAction.next,
-                              ),
-                            ),
+                            isFromAdminProfile
+                                ? Container()
+                                : SizedBox(
+                                    width: 2.h,
+                                  ),
+                            isFromAdminProfile
+                                ? Container()
+                                : Expanded(
+                                    child: CustomTextField(
+                                      heading: "  ",
+                                      controller: lastNameController,
+                                      hintText: "Last Name",
+                                      textInputType: TextInputType.text,
+                                      textInputAction: TextInputAction.next,
+                                    ),
+                                  ),
                           ],
                         ),
                         SizedBox(
@@ -603,6 +611,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         "workIndividual": !onboardingController.isVendor.value,
       });
     }
+    if (isFromAdminProfile) {
+      formData.fields.add(MapEntry("name", nameController.text.trim()));
+    }
 
     CustomWidgets.showLoader();
     await DioClient()
@@ -633,7 +644,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       CustomWidgets.errorSnackBar(content: "Please enter first name");
       return false;
     }
-    if (lastNameController.text.trim().isEmpty) {
+    if (lastNameController.text.trim().isEmpty && !isFromAdminProfile) {
       CustomWidgets.errorSnackBar(content: "Please enter last name");
       return false;
     }
