@@ -69,6 +69,8 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
     startTimeout();
     userId = Get.arguments["userId"] ?? "";
     email = Get.arguments["email"] ?? "";
+    isFromClient = Get.arguments?["isFromClient"] ?? false;
+    isFromAdmin = Get.arguments?["isFromAdmin"] ?? false;
     super.initState();
   }
 
@@ -80,8 +82,6 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
 
   @override
   Widget build(BuildContext context) {
-    isFromAdmin = Get.arguments?["isFromAdmin"] ?? false;
-    isFromClient = Get.arguments?["isFromClient"] ?? false;
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
