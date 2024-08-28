@@ -74,7 +74,8 @@ class _State extends State<ForgotPasswordScreen> {
                   height: 3.h,
                 ),
                 CustomText(
-                  text: "Verify your email address. To receive OTP Code.",
+                  text:
+                      "Verify your email address to receive verfication code.",
                   fontWeight: FontWeight.w400,
                   textAlign: TextAlign.center,
                   textColor: whiteColor,

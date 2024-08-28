@@ -136,7 +136,8 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                 ),
                 Center(
                   child: CustomText(
-                    text: "We have send an OTP to your\nemail address: $email.",
+                    text:
+                        "We have send a verification code to your\nemail address: $email.",
                     fontWeight: FontWeight.w400,
                     textAlign: TextAlign.center,
                     textColor: whiteColor,
@@ -147,7 +148,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   height: 4.h,
                 ),
                 CustomText(
-                  text: "Enter the OTP to continue.",
+                  text: "Enter the code to continue.",
                   textColor: Colors.white,
                   fontWeight: FontWeight.w300,
                   textSize: 12,
@@ -322,7 +323,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CustomText(
-                      text: "Didn’t receive the OTP? ",
+                      text: "Didn’t receive the code? ",
                       textColor: whiteColor,
                       textSize: 12,
                       fontWeight: FontWeight.w300,
@@ -334,7 +335,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                         }
                       },
                       child: CustomText(
-                        text: "Resend Code",
+                        text: "Resend code",
                         textColor: currentSeconds != 90
                             ? whiteColor.withAlpha(90)
                             : pinkColor,

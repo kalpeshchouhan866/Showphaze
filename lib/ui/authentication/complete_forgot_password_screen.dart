@@ -72,8 +72,7 @@ class _State extends State<CompleteForgotPasswordScreen> {
                   height: 7.h,
                 ),
                 CustomText(
-                  text:
-                      "Successfully send you the link to change your password to your email address.",
+                  text: "We have send you a new password to your email.",
                   fontWeight: FontWeight.w500,
                   textAlign: TextAlign.center,
                   textColor: greenColor,
