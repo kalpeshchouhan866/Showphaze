@@ -12,14 +12,14 @@ import 'package:sizer/sizer.dart';
 import '../../../widgets/colors.dart';
 import '../../../widgets/custom_text.dart';
 
-class AdminHomeScreen extends StatefulWidget {
-  const AdminHomeScreen({super.key});
+class SuperAdminHomeScreen extends StatefulWidget {
+  const SuperAdminHomeScreen({super.key});
 
   @override
-  State<AdminHomeScreen> createState() => _AdminHomeScreenState();
+  State<SuperAdminHomeScreen> createState() => _SuperAdminHomeScreenState();
 }
 
-class _AdminHomeScreenState extends State<AdminHomeScreen>
+class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
 
@@ -188,63 +188,63 @@ class _AdminHomeScreenState extends State<AdminHomeScreen>
                             SizedBox(
                               height: 1.h,
                             ),
-                            Expanded(child:  commonList(1))
+                            Expanded(child: commonList(1))
                           ],
                         ),
-                            Column(
+                        Column(
+                          children: [
+                            CustomText(
+                              text: "Events",
+                              textColor: whiteColor,
+                            ),
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                            Row(
                               children: [
-                                CustomText(
-                                  text: "Events",
-                                  textColor: whiteColor,
+                                Expanded(
+                                  child: CustomTextField(
+                                    controller: TextEditingController(),
+                                    hintText: "Search here",
+                                    prefixIcon: "assets/images/ic_search.png",
+                                  ),
                                 ),
                                 SizedBox(
-                                  height: 1.h,
+                                  width: 2.w,
                                 ),
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: CustomTextField(
-                                        controller: TextEditingController(),
-                                        hintText: "Search here",
-                                        prefixIcon: "assets/images/ic_search.png",
-                                      ),
+                                Container(
+                                  height: 5.5.h,
+                                  width: 5.5.h,
+                                  margin: const EdgeInsets.only(bottom: 5),
+                                  decoration: BoxDecoration(
+                                    gradient: const LinearGradient(
+                                        colors: [
+                                          Color(0xFFFF00FF),
+                                          Color(0xFF8F00FF),
+                                        ],
+                                        begin: FractionalOffset(0.0, 0.0),
+                                        end: FractionalOffset(1.0, 0.0),
+                                        stops: [0.0, 1.0],
+                                        tileMode: TileMode.clamp),
+                                    borderRadius: BorderRadius.circular(5),
+                                    border: Border.all(color: whiteColor),
+                                  ),
+                                  child: const Center(
+                                    child: Icon(
+                                      Icons.add,
+                                      color: whiteColor,
+                                      size: 25,
                                     ),
-                                    SizedBox(
-                                      width: 2.w,
-                                    ),
-                                    Container(
-                                      height: 5.5.h,
-                                      width: 5.5.h,
-                                      margin: const EdgeInsets.only(bottom: 5),
-                                      decoration: BoxDecoration(
-                                        gradient: const LinearGradient(
-                                            colors: [
-                                              Color(0xFFFF00FF),
-                                              Color(0xFF8F00FF),
-                                            ],
-                                            begin: FractionalOffset(0.0, 0.0),
-                                            end: FractionalOffset(1.0, 0.0),
-                                            stops: [0.0, 1.0],
-                                            tileMode: TileMode.clamp),
-                                        borderRadius: BorderRadius.circular(5),
-                                        border: Border.all(color: whiteColor),
-                                      ),
-                                      child: const Center(
-                                        child: Icon(
-                                          Icons.add,
-                                          color: whiteColor,
-                                          size: 25,
-                                        ),
-                                      ),
-                                    )
-                                  ],
-                                ),
-                                SizedBox(
-                                  height: 1.h,
-                                ),
-                                commonList(0),
+                                  ),
+                                )
                               ],
                             ),
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                            commonList(0),
+                          ],
+                        ),
                       ]))
                 ],
               ),
@@ -297,7 +297,9 @@ class _AdminHomeScreenState extends State<AdminHomeScreen>
                   )),
                   Expanded(
                       child: CustomText(
-                    text: tabIndex==1?"Estimate: \$2,000.00\nProfit: \$100.00":"Louisville, KY\nChurchill Downs",
+                    text: tabIndex == 1
+                        ? "Estimate: \$2,000.00\nProfit: \$100.00"
+                        : "Louisville, KY\nChurchill Downs",
                     textAlign: TextAlign.end,
                     textColor: whiteColor,
                     fontWeight: FontWeight.w300,
