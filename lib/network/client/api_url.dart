@@ -197,4 +197,5 @@ class ApiUrls {
   static String positionUpdate = '${baseUrlV1}positionUpdate';
   static String positionAdd = '${baseUrlV1}add_Position';
   static String updateIsActiveStatus = '${baseUrlV1}updateIsActiveStatus';
+  static String getNewEventsForSuperAdmins = '${baseUrlV1}getNewEventsForSuperAdmins';
 }

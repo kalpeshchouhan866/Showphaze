@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:showphaze/network/model/new_request_event_model.dart';
 import 'package:sizer/sizer.dart';
 
 import '../routes/Routes.dart';
@@ -451,9 +452,10 @@ class CustomWidgets {
     String digitsOnly = rawNumber.replaceAll(RegExp(r'\D'), '');
 
     // Check if the number of digits is exactly 10
-    if (digitsOnly.length != 10) {
-      throw ArgumentError('Mobile number must contain exactly 10 digits');
-    }
+    // if (digitsOnly.length != 10) {
+    // return '';
+    // throw ArgumentError('Mobile number must contain exactly 10 digits');
+    // }
 
     // Format the number as XXX-XXX-XXXX
     String formattedNumber =
@@ -509,6 +511,34 @@ class CustomWidgets {
       stringSimilarList = jsonDecode(similarList);
     }
     return stringSimilarList;
+  }
+
+  static String formatEventAddress(
+      {String? venue,
+      String? venueAddressLine1,
+      String? venueAddressLine2,
+      String? venueCity,
+      String? venueState,
+      String? venueZipCode}) {
+    String address = '';
+    address = venue ?? '';
+    if (venueAddressLine1 != null && venueAddressLine1.isNotEmpty) {
+      address += ', $venueAddressLine1';
+    }
+    if (venueAddressLine2 != null && venueAddressLine2.isNotEmpty) {
+      address += '\n$venueAddressLine2';
+    }
+    if (venueCity != null && venueCity.isNotEmpty) {
+      address += '\n$venueCity';
+    }
+    if (venueState != null && venueState.isNotEmpty) {
+      address += ', $venueState';
+    }
+    if (venueZipCode != null && venueZipCode.isNotEmpty) {
+      address += ', $venueZipCode';
+    }
+
+    return address;
   }
 
   static noDataPlaceHolder() {

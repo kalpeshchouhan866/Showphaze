@@ -71,48 +71,53 @@ class Events {
 
   Events(
       {this.sId,
-        this.contactInformationId,
-        this.sessionId,
-        this.assignedCoordinatorId,
-        this.assignedContractorId,
-        this.eventName,
-        this.eventStart,
-        this.eventEnd,
-        this.venue,
-        this.poNumber,
-        this.venueAddressLine1,
-        this.venueAddressLine2,
-        this.venueCity,
-        this.venueState,
-        this.venueZipCode,
-        this.approved,
-        this.isRejected,
-        this.clientApproved,
-        this.submitted,
-        this.isDeleted,
-        this.isEstimateGenerated,
-        this.isEventEditedAfterEstimate,
-        this.newEstimateRequestValue,
-        this.isNewEstimateRequest,
-        this.showContractorInitials,
-        this.markEventComplete,
-        this.eventTimezone,
-        this.jobNumber,
-        this.estimate,
-        this.estimateChat,
-        this.createdAt,
-        this.updatedAt,
-        this.iV,
-        this.userId,
-        this.contactInformation,
-        this.clientDetail});
+      this.contactInformationId,
+      this.sessionId,
+      this.assignedCoordinatorId,
+      this.assignedContractorId,
+      this.eventName,
+      this.eventStart,
+      this.eventEnd,
+      this.venue,
+      this.poNumber,
+      this.venueAddressLine1,
+      this.venueAddressLine2,
+      this.venueCity,
+      this.venueState,
+      this.venueZipCode,
+      this.approved,
+      this.isRejected,
+      this.clientApproved,
+      this.submitted,
+      this.isDeleted,
+      this.isEstimateGenerated,
+      this.isEventEditedAfterEstimate,
+      this.newEstimateRequestValue,
+      this.isNewEstimateRequest,
+      this.showContractorInitials,
+      this.markEventComplete,
+      this.eventTimezone,
+      this.jobNumber,
+      this.estimate,
+      this.estimateChat,
+      this.createdAt,
+      this.updatedAt,
+      this.iV,
+      this.userId,
+      this.contactInformation,
+      this.clientDetail});
 
   Events.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
     contactInformationId = json['contactInformationId'];
-    sessionId = json['sessionId'] != null ? List<String>.from(json['sessionId']) : null;
-    assignedCoordinatorId = json['assignedCoordinatorId'] != null ? List<String>.from(json['assignedCoordinatorId']) : null;
-    assignedContractorId = json['assignedContractorId'] != null ? List<String>.from(json['assignedContractorId']) : null;
+    sessionId =
+        json['sessionId'] != null ? List<String>.from(json['sessionId']) : null;
+    assignedCoordinatorId = json['assignedCoordinatorId'] != null
+        ? List<String>.from(json['assignedCoordinatorId'])
+        : null;
+    assignedContractorId = json['assignedContractorId'] != null
+        ? List<String>.from(json['assignedContractorId'])
+        : null;
     eventName = json['eventName'];
     eventStart = json['eventStart'];
     eventEnd = json['eventEnd'];
@@ -138,11 +143,11 @@ class Events {
     jobNumber = json['jobNumber'];
     estimate = json['estimate'] != null
         ? List<String>.from(
-        (json['estimate'] as List).map((item) => item.toString()))
+            (json['estimate'] as List).map((item) => item.toString()))
         : null;
     estimateChat = json['estimateChat'] != null
         ? List<String>.from(
-        (json['estimateChat'] as List).map((item) => item.toString()))
+            (json['estimateChat'] as List).map((item) => item.toString()))
         : null;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
@@ -217,16 +222,16 @@ class ContactInformation {
 
   ContactInformation(
       {this.sId,
-        this.firstName,
-        this.lastName,
-        this.mobile,
-        this.email,
-        this.company,
-        this.isDeleted,
-        this.createdAt,
-        this.updatedAt,
-        this.iV,
-        this.eventId});
+      this.firstName,
+      this.lastName,
+      this.mobile,
+      this.email,
+      this.company,
+      this.isDeleted,
+      this.createdAt,
+      this.updatedAt,
+      this.iV,
+      this.eventId});
 
   ContactInformation.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -284,34 +289,35 @@ class ClientDetail {
 
   ClientDetail(
       {this.emailNotificationPreference,
-        this.sId,
-        this.eventId,
-        this.firstName,
-        this.lastName,
-        this.email,
-        this.password,
-        this.mobile,
-        this.citiesAbleToWork,
-        this.companyName,
-        this.userRole,
-        this.isActive,
-        this.isDeleted,
-        this.isApproved,
-        this.createdBy,
-        this.isTwoFactorAuthentication,
-        this.otpUsed,
-        this.preferredPositions,
-        this.createdAt,
-        this.updatedAt,
-        this.iV});
+      this.sId,
+      this.eventId,
+      this.firstName,
+      this.lastName,
+      this.email,
+      this.password,
+      this.mobile,
+      this.citiesAbleToWork,
+      this.companyName,
+      this.userRole,
+      this.isActive,
+      this.isDeleted,
+      this.isApproved,
+      this.createdBy,
+      this.isTwoFactorAuthentication,
+      this.otpUsed,
+      this.preferredPositions,
+      this.createdAt,
+      this.updatedAt,
+      this.iV});
 
   ClientDetail.fromJson(Map<String, dynamic> json) {
     emailNotificationPreference = json['emailNotificationPreference'] != null
         ? new EmailNotificationPreference.fromJson(
-        json['emailNotificationPreference'])
+            json['emailNotificationPreference'])
         : null;
     sId = json['_id'];
-    eventId = json['eventId'];
+    eventId =
+        json['eventId'] != null ? List<String>.from(json['eventId']) : null;
     firstName = json['firstName'];
     lastName = json['lastName'];
     email = json['email'];
@@ -370,9 +376,9 @@ class EmailNotificationPreference {
 
   EmailNotificationPreference(
       {this.isProfileLogin,
-        this.isEventAdd,
-        this.isEventUpdate,
-        this.isGenerateEstimate});
+      this.isEventAdd,
+      this.isEventUpdate,
+      this.isGenerateEstimate});
 
   EmailNotificationPreference.fromJson(Map<String, dynamic> json) {
     isProfileLogin = json['isProfileLogin'];

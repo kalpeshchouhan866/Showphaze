@@ -1,14 +1,17 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/painting.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:showphaze/network/client/api_url.dart';
+import 'package:showphaze/network/client/dio_client.dart';
+import 'package:showphaze/network/model/new_request_event_model.dart';
+import 'package:showphaze/ui/client_side/home/controller/submitted_event_controller.dart';
+import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
+import 'package:sizer/sizer.dart';
+
 import 'package:showphaze/routes/Routes.dart';
-import 'package:showphaze/ui/admin/home/new_request/event_deatil_screen.dart';
 import 'package:showphaze/widgets/common_heading.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
-import 'package:sizer/sizer.dart';
+
 import '../../../widgets/colors.dart';
 import '../../../widgets/custom_text.dart';
 
@@ -22,12 +25,17 @@ class SuperAdminHomeScreen extends StatefulWidget {
 class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
+  final submittedEventsController = Get.put(SubmittedEventsController());
+  TextEditingController searchController = TextEditingController();
 
   @override
   void initState() {
     tabController = TabController(length: 3, vsync: this);
-    tabController.addListener(() {
-      setState(() {});
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      tabController.addListener(() {
+        setState(() {});
+      });
+      submittedEventsController.hitNewRequestsSuperAdminApi();
     });
     super.initState();
   }
@@ -96,9 +104,23 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
                               children: [
                                 Expanded(
                                   child: CustomTextField(
-                                    controller: TextEditingController(),
+                                    controller: searchController,
                                     hintText: "Search here",
                                     prefixIcon: "assets/images/ic_search.png",
+                                    onChanged: (value) {
+                                      setState(() {});
+                                      return null;
+                                    },
+                                    onSumbit: (value) {
+                                      submittedEventsController
+                                          .hitNewRequestsSuperAdminApi(
+                                              eventName:
+                                                  searchController.text.trim())
+                                          .then((value) {
+                                        setState(() {});
+                                      });
+                                      return null;
+                                    },
                                   ),
                                 ),
                                 SizedBox(
@@ -134,7 +156,7 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
                             SizedBox(
                               height: 1.h,
                             ),
-                            commonList(0),
+                            Expanded(child: commonList(0)),
                           ],
                         ),
                         Column(
@@ -255,11 +277,19 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
     );
   }
 
-  commonList(int tabIndex) {
+  Widget commonList(int tabIndex) {
+    List<Events> list = [];
+    if (tabIndex == 0) {
+      list = searchController.text.isEmpty
+          ? submittedEventsController.newRequestList
+          : submittedEventsController.newRequestSearchList;
+    } else if (tabIndex == 1) {}
+
     return ListView.builder(
         shrinkWrap: true,
-        itemCount: 5,
+        itemCount: list.length,
         itemBuilder: (context, index) {
+          Events event = list[index];
           return InkWell(
             onTap: () {
               if (tabIndex == 0) {
@@ -269,7 +299,7 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
               }
             },
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
               margin: const EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(
                   color: index.isEven
@@ -281,34 +311,173 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
               child: Row(
                 children: [
                   Expanded(
+                      flex: 24,
                       child: CustomText(
-                    text: "4.29.24 - 5.5.24",
-                    textColor: whiteColor,
-                    fontWeight: FontWeight.w300,
-                    textSize: 9,
-                  )),
+                        // start date - end date
+                        text:
+                            "${CustomWidgets.formattedStringDates(event.eventStart ?? '')}-${CustomWidgets.formattedStringDates(event.eventEnd ?? '')}",
+                        textColor: whiteColor,
+                        fontWeight: FontWeight.w300,
+                        textSize: 9,
+                        maxlines: 2,
+                      )),
                   Expanded(
+                      flex: 38,
                       child: CustomText(
-                    text: "Kentucky Derby\nLighting Assist",
-                    textAlign: TextAlign.center,
-                    textColor: whiteColor,
-                    fontWeight: FontWeight.w300,
-                    textSize: 9,
-                  )),
+                        text: event.eventName ?? "N/A",
+                        textAlign: TextAlign.center,
+                        textColor: whiteColor,
+                        fontWeight: FontWeight.w300,
+                        textSize: 9,
+                      )),
                   Expanded(
-                      child: CustomText(
-                    text: tabIndex == 1
-                        ? "Estimate: \$2,000.00\nProfit: \$100.00"
-                        : "Louisville, KY\nChurchill Downs",
-                    textAlign: TextAlign.end,
-                    textColor: whiteColor,
-                    fontWeight: FontWeight.w300,
-                    textSize: 9,
-                  ))
+                    flex: 38,
+                    child: CustomText(
+                      text: CustomWidgets.formatEventAddress(
+                        venue: event.venue ?? "",
+                        venueAddressLine1: event.venueAddressLine1 ?? "",
+                        venueAddressLine2: event.venueAddressLine2 ?? "",
+                        venueCity: event.venueCity ?? "",
+                        venueState: event.venueState ?? "",
+                        venueZipCode: event.venueZipCode ?? "",
+                      ),
+                      textAlign: TextAlign.end,
+                      textColor: whiteColor,
+                      fontWeight: FontWeight.w300,
+                      textSize: 9,
+                      maxlines: 3,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  SizedBox(
+                    width: 2.w,
+                  ),
+                  GestureDetector(
+                    onTapDown: (tapDownDetails) {
+                      // get the position of the tap
+
+                      // Open three options dialog - Edit, Delete, View
+                      showThreeOptionsDialog(
+                          tapDownDetails.globalPosition, event);
+                    },
+                    child: Container(
+                      height: 3.h,
+                      width: 3.h,
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                            colors: [
+                              Color(0xFFFF00FF),
+                              Color(0xFF8F00FF),
+                            ],
+                            begin: FractionalOffset(0.0, 0.0),
+                            end: FractionalOffset(1.0, 0.0),
+                            stops: [0.0, 1.0],
+                            tileMode: TileMode.clamp),
+                        borderRadius: BorderRadius.circular(5),
+                        border: Border.all(color: whiteColor),
+                      ),
+                      child: const Center(
+                        child: Icon(
+                          Icons.more_vert,
+                          color: whiteColor,
+                          size: 15,
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
           );
         });
+  }
+
+  showThreeOptionsDialog(dynamic offset, Events event) {
+    showMenu(
+        context: context,
+        position:
+            RelativeRect.fromLTRB(offset.dx, offset.dy, offset.dx, offset.dy),
+        items: [
+          PopupMenuItem(
+            child: InkWell(
+              onTap: () {
+                // Edit
+                Get.back();
+                // _showEditDialog(model);
+              },
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.edit,
+                    color: pinkColor,
+                  ),
+                  SizedBox(
+                    width: 2.w,
+                  ),
+                  CustomText(
+                    text: "Edit",
+                    textColor: pinkColor,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          PopupMenuItem(
+            child: InkWell(
+              onTap: () async {
+                Get.back();
+                // Delete
+                CustomWidgets.showLoader();
+                // await DioClient().patch(
+                //   "${ApiUrls.deleteCoordinator}/${event.id}",
+                //   {},
+                // ).then((value) {
+                //   Get.back();
+                //   // submittedContractorsController.hitGetAllContractorsApi();
+                // });
+              },
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.delete,
+                    color: pinkColor,
+                  ),
+                  SizedBox(
+                    width: 2.w,
+                  ),
+                  CustomText(
+                    text: "Delete",
+                    textColor: pinkColor,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          // PopupMenuItem(
+          //   child: InkWell(
+          //     onTap: () {
+          //       Get.back();
+          //       // View
+          //       Get.toNamed(Routes.adminContractorsDetailsScreen,
+          //           arguments: event);
+          //     },
+          //     child: Row(
+          //       children: [
+          //         const Icon(
+          //           Icons.remove_red_eye,
+          //           color: pinkColor,
+          //         ),
+          //         SizedBox(
+          //           width: 2.w,
+          //         ),
+          //         CustomText(
+          //           text: "View",
+          //           textColor: pinkColor,
+          //         ),
+          //       ],
+          //     ),
+          //   ),
+          // ),
+        ]);
   }
 }

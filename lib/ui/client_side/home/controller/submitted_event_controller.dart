@@ -770,4 +770,36 @@ class SubmittedEventsController extends GetxController {
       }
     });
   }
+
+  Future<void> hitNewRequestsSuperAdminApi({String? eventName}) async {
+    CustomWidgets.showLoader();
+    String url = ApiUrls.getNewEventsForSuperAdmins;
+    if (eventName != null) {
+      url = "$url?eventName=$eventName";
+    }
+    await DioClient()
+        .get(
+      url,
+    )
+        .then((value) async {
+      Get.back();
+      if (value != null && value.statusCode == 200) {
+        var response = SingleResponse<NewRequestEventModel>.fromJson(
+          value.data,
+          (json) => NewRequestEventModel.fromJson(json),
+        );
+        if (response.success ?? false) {
+          if (eventName != null) {
+            newRequestSearchList.value = response.data?.events ?? [];
+          } else {
+            newRequestList.value = response.data?.events ?? [];
+          }
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      } else {
+        CustomWidgets.errorSnackBar(content: "Something went wrong");
+      }
+    });
+  }
 }
