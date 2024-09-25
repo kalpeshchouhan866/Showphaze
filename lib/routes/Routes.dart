@@ -52,6 +52,8 @@ class Routes {
   static const String adminContractor = "/adminContractor";
   static const String adminPositions = "/adminPositions";
   static const String adminPositionsDetailsScreen = "/adminPositionsDetailsScreen";
+  static const String adminSendOppurtunityScreen = "/adminSendOppurtunityScreen";
+  static const String adminViewOppurtunityScreen = "/adminViewOppurtunityScreen";
 
 
 

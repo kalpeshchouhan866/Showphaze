@@ -10,8 +10,7 @@ import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 
-class SubmitUserAdmin extends GetxController{
-
+class SubmitUserAdmin extends GetxController {
   ///AdminUser
   var getAllAdminUsersList = <UserData>[].obs;
   var getAllAdminUserSearchList = <UserData>[].obs;
@@ -37,17 +36,16 @@ class SubmitUserAdmin extends GetxController{
       if (value != null) {
         var response = ListResponse<UserData>.fromJson(
           value.data,
-              (json) => UserData.fromJson(json),
+          (json) => UserData.fromJson(json),
         );
         if (response.success ?? false) {
-          if(search.isEmpty){
+          if (search.isEmpty) {
             getAllAdminUsersList.value = response.data ?? [];
           } else {
             getAllAdminUserSearchList.value = response.data ?? [];
           }
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
-
         }
       }
     });
@@ -57,18 +55,15 @@ class SubmitUserAdmin extends GetxController{
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       CustomWidgets.showLoader();
     });
-    await DioClient()
-        .get("${ApiUrls.getAdminUser}/${Id}")
-        .then((value) {
+    await DioClient().get("${ApiUrls.getAdminUser}/${Id}").then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<UserData>.fromJson(
           value.data,
-              (json) => UserData.fromJson(json),
+          (json) => UserData.fromJson(json),
         );
         if (response.success ?? false) {
           getAllAdminUsersModel.value = response.data ?? UserData();
-
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -100,17 +95,16 @@ class SubmitUserAdmin extends GetxController{
       if (value != null) {
         var response = ListResponse<UserData>.fromJson(
           value.data,
-              (json) => UserData.fromJson(json),
+          (json) => UserData.fromJson(json),
         );
         if (response.success ?? false) {
-          if(search.isEmpty){
+          if (search.isEmpty) {
             getAllAdminClientList.value = response.data ?? [];
           } else {
             getAllAdminClientSearchList.value = response.data ?? [];
           }
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
-
         }
       }
     });
@@ -120,14 +114,12 @@ class SubmitUserAdmin extends GetxController{
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       CustomWidgets.showLoader();
     });
-    await DioClient()
-        .get("${ApiUrls.getClient}/${Id}")
-        .then((value) {
+    await DioClient().get("${ApiUrls.getClient}/${Id}").then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<UserData>.fromJson(
           value.data,
-              (json) => UserData.fromJson(json),
+          (json) => UserData.fromJson(json),
         );
         if (response.success ?? false) {
           getAllClientsModel.value = response.data ?? UserData();
@@ -166,10 +158,10 @@ class SubmitUserAdmin extends GetxController{
       if (value != null) {
         var response = ListResponse<UserData>.fromJson(
           value.data,
-              (json) => UserData.fromJson(json),
+          (json) => UserData.fromJson(json),
         );
         if (response.success ?? false) {
-          if(search.isEmpty){
+          if (search.isEmpty) {
             getAllAdminCoordinatorsList.value = response.data ?? [];
             eventIds.value = response.data?.first.createdBy ?? "";
           } else {
@@ -177,7 +169,6 @@ class SubmitUserAdmin extends GetxController{
           }
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
-
         }
       }
     });
@@ -187,14 +178,12 @@ class SubmitUserAdmin extends GetxController{
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       CustomWidgets.showLoader();
     });
-    await DioClient()
-        .get("${ApiUrls.getCoordinator}/${Id}")
-        .then((value) {
+    await DioClient().get("${ApiUrls.getCoordinator}/${Id}").then((value) {
       Get.back();
       if (value != null) {
         var response = SingleResponse<UserData>.fromJson(
           value.data,
-              (json) => UserData.fromJson(json),
+          (json) => UserData.fromJson(json),
         );
         if (response.success ?? false) {
           getAllCoordinatorsModel.value = response.data ?? UserData();
@@ -208,12 +197,12 @@ class SubmitUserAdmin extends GetxController{
   Future hitGetEventApi({hideLoader = false}) async {
     await DioClient()
         .get(
-        "${ApiUrls.getAssignedEventsOfCoordinator}/${"66a286345c8cb0b66fa64156"}")
+            "${ApiUrls.getAssignedEventsOfCoordinator}/${"66a286345c8cb0b66fa64156"}")
         .then((value) {
       if (value != null) {
         var response = ListResponse<Event>.fromJson(
           value.data,
-              (json) => Event.fromJson(json),
+          (json) => Event.fromJson(json),
         );
         if (response.success ?? false) {
           eventId.value = response.data?.first.id ?? "";

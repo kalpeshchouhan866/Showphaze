@@ -63,7 +63,7 @@ android {
     signingConfigs {
         release {
 
-            storeFile file('D:/DivineAstro/Showphaze-Flutter/android/app/signKey.jks')
+            storeFile file('/Users/mikihaz/development/GitHub/Showphaze-Flutter/android/app/signKey.jks')
             storePassword 'Showphaze@1006'
             keyAlias 'key0'
             keyPassword 'Showphaze@1006'

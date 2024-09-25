@@ -413,83 +413,106 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                         SizedBox(
                                           height: 0.5.h,
                                         ),
-                                        Container(
-                                            width: double.infinity,
-                                            decoration: BoxDecoration(
-                                                border: Border.all(
-                                                    color: pinkColor),
-                                                borderRadius:
-                                                    BorderRadius.circular(5)),
-                                            padding: const EdgeInsets.all(15),
-                                            child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  CustomText(
-                                                    text: "Coordinator Name:",
-                                                    textColor: pinkColor,
-                                                    textSize: 11,
-                                                  ),
-                                                  CustomText(
-                                                    text: model.coordinatorData
-                                                            ?.fullName ??
-                                                        "N/A",
-                                                    textColor: whiteColor,
-                                                    textSize: 12,
-                                                  ),
-                                                  SizedBox(
-                                                    height: 1.h,
-                                                  ),
-                                                  Row(
-                                                    children: [
-                                                      Expanded(
-                                                          child: Row(
-                                                        children: [
-                                                          CustomText(
-                                                            text: "Phone: ",
-                                                            textColor:
-                                                                pinkColor,
-                                                            textSize: 11,
-                                                          ),
-                                                          CustomText(
-                                                            text: model
-                                                                    .coordinatorData
-                                                                    ?.mobile ??
-                                                                "N/A",
-                                                            textColor:
-                                                                whiteColor,
-                                                            textSize: 12,
-                                                          ),
-                                                        ],
-                                                      )),
-                                                      Expanded(
-                                                          child: Row(
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .start,
-                                                        children: [
-                                                          CustomText(
-                                                            text: "Emails: ",
-                                                            textColor:
-                                                                pinkColor,
-                                                            textSize: 11,
-                                                          ),
-                                                          Expanded(
-                                                            child: CustomText(
-                                                              text: model
-                                                                      .coordinatorData
-                                                                      ?.email ??
-                                                                  "N/A",
-                                                              textColor:
-                                                                  whiteColor,
-                                                              textSize: 12,
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ))
-                                                    ],
-                                                  ),
-                                                ])),
+                                        Column(
+                                          children: [
+                                            ...model.coordinatorData?.map(
+                                                  (e) {
+                                                    return Container(
+                                                        width: double.infinity,
+                                                        decoration: BoxDecoration(
+                                                            border: Border.all(
+                                                                color:
+                                                                    pinkColor),
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        5)),
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(15),
+                                                        child: Column(
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .start,
+                                                            children: [
+                                                              CustomText(
+                                                                text:
+                                                                    "Coordinator Name:",
+                                                                textColor:
+                                                                    pinkColor,
+                                                                textSize: 11,
+                                                              ),
+                                                              CustomText(
+                                                                text:
+                                                                    e.fullName ??
+                                                                        "N/A",
+                                                                textColor:
+                                                                    whiteColor,
+                                                                textSize: 12,
+                                                              ),
+                                                              SizedBox(
+                                                                height: 1.h,
+                                                              ),
+                                                              Row(
+                                                                children: [
+                                                                  Expanded(
+                                                                      child:
+                                                                          Row(
+                                                                    children: [
+                                                                      CustomText(
+                                                                        text:
+                                                                            "Phone: ",
+                                                                        textColor:
+                                                                            pinkColor,
+                                                                        textSize:
+                                                                            11,
+                                                                      ),
+                                                                      CustomText(
+                                                                        text: e.mobile ??
+                                                                            "N/A",
+                                                                        textColor:
+                                                                            whiteColor,
+                                                                        textSize:
+                                                                            12,
+                                                                      ),
+                                                                    ],
+                                                                  )),
+                                                                  Expanded(
+                                                                      child:
+                                                                          Row(
+                                                                    mainAxisAlignment:
+                                                                        MainAxisAlignment
+                                                                            .start,
+                                                                    children: [
+                                                                      CustomText(
+                                                                        text:
+                                                                            "Emails: ",
+                                                                        textColor:
+                                                                            pinkColor,
+                                                                        textSize:
+                                                                            11,
+                                                                      ),
+                                                                      Expanded(
+                                                                        child:
+                                                                            CustomText(
+                                                                          text: e.email ??
+                                                                              "N/A",
+                                                                          textColor:
+                                                                              whiteColor,
+                                                                          textSize:
+                                                                              12,
+                                                                        ),
+                                                                      ),
+                                                                    ],
+                                                                  ))
+                                                                ],
+                                                              ),
+                                                            ]));
+                                                  },
+                                                ) ??
+                                                [],
+                                          ],
+                                        ),
                                         SizedBox(
                                           height: 1.h,
                                         ),
@@ -1227,9 +1250,10 @@ class _ActionRequireDetailScreenState extends State<ActionRequireDetailScreen>
                                                           ),
                                                           Expanded(
                                                             child: CustomText(
-                                                              text: model
-                                                                      .coordinatorData
-                                                                      ?.email ??
+                                                              text:
+                                                                  // model
+                                                                  //         .coordinatorData
+                                                                  //         ?.email ??
                                                                   "N/A",
                                                               textColor:
                                                                   whiteColor,

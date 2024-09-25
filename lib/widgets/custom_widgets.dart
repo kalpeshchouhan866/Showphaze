@@ -321,6 +321,7 @@ class CustomWidgets {
     if (date.contains('/')) {
       return date;
     }
+    if (date == '') return '';
     var inputDate = DateTime.parse(date);
     var outputFormat = DateFormat('MM/dd/yyyy');
     var outputDate = outputFormat.format(inputDate);
@@ -341,6 +342,17 @@ class CustomWidgets {
     }
     var inputDate = DateTime.parse(date);
     var outputFormat = DateFormat('MM/dd/yyyy');
+    var outputDate = outputFormat.format(inputDate);
+    return outputDate;
+  }
+
+  static formattedStringDateMonYyyy(String date) {
+    if (date.isEmpty) return '';
+    if (date.contains('/')) {
+      return date;
+    }
+    var inputDate = DateTime.parse(date);
+    var outputFormat = DateFormat('dd MMM, yyyy');
     var outputDate = outputFormat.format(inputDate);
     return outputDate;
   }

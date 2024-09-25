@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:showphaze/network/client/api_url.dart';
-import 'package:showphaze/network/client/dio_client.dart';
 import 'package:showphaze/network/model/new_request_event_model.dart';
 import 'package:showphaze/ui/client_side/home/controller/submitted_event_controller.dart';
-import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
 import 'package:sizer/sizer.dart';
 
 import 'package:showphaze/routes/Routes.dart';
@@ -35,7 +32,9 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
       tabController.addListener(() {
         setState(() {});
       });
-      submittedEventsController.hitNewRequestsSuperAdminApi();
+      submittedEventsController.hitNewRequestsSuperAdminApi().then((value) {
+        setState(() {});
+      });
     });
     super.initState();
   }
@@ -293,7 +292,7 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
           return InkWell(
             onTap: () {
               if (tabIndex == 0) {
-                Get.toNamed(Routes.eventDetailScreen);
+                Get.toNamed(Routes.eventDetailScreen, arguments: event);
               } else if (tabIndex == 1) {
                 Get.toNamed(Routes.estimateDetailScreen);
               }
@@ -349,42 +348,42 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  SizedBox(
-                    width: 2.w,
-                  ),
-                  GestureDetector(
-                    onTapDown: (tapDownDetails) {
-                      // get the position of the tap
+                  // SizedBox(
+                  //   width: 2.w,
+                  // ),
+                  // GestureDetector(
+                  //   onTapDown: (tapDownDetails) {
+                  //     // get the position of the tap
 
-                      // Open three options dialog - Edit, Delete, View
-                      showThreeOptionsDialog(
-                          tapDownDetails.globalPosition, event);
-                    },
-                    child: Container(
-                      height: 3.h,
-                      width: 3.h,
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                            colors: [
-                              Color(0xFFFF00FF),
-                              Color(0xFF8F00FF),
-                            ],
-                            begin: FractionalOffset(0.0, 0.0),
-                            end: FractionalOffset(1.0, 0.0),
-                            stops: [0.0, 1.0],
-                            tileMode: TileMode.clamp),
-                        borderRadius: BorderRadius.circular(5),
-                        border: Border.all(color: whiteColor),
-                      ),
-                      child: const Center(
-                        child: Icon(
-                          Icons.more_vert,
-                          color: whiteColor,
-                          size: 15,
-                        ),
-                      ),
-                    ),
-                  ),
+                  //     // Open three options dialog - Edit, Delete, View
+                  //     showThreeOptionsDialog(
+                  //         tapDownDetails.globalPosition, event);
+                  //   },
+                  //   child: Container(
+                  //     height: 3.h,
+                  //     width: 3.h,
+                  //     decoration: BoxDecoration(
+                  //       gradient: const LinearGradient(
+                  //           colors: [
+                  //             Color(0xFFFF00FF),
+                  //             Color(0xFF8F00FF),
+                  //           ],
+                  //           begin: FractionalOffset(0.0, 0.0),
+                  //           end: FractionalOffset(1.0, 0.0),
+                  //           stops: [0.0, 1.0],
+                  //           tileMode: TileMode.clamp),
+                  //       borderRadius: BorderRadius.circular(5),
+                  //       border: Border.all(color: whiteColor),
+                  //     ),
+                  //     child: const Center(
+                  //       child: Icon(
+                  //         Icons.more_vert,
+                  //         color: whiteColor,
+                  //         size: 15,
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
             ),

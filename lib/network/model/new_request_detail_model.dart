@@ -1,6 +1,6 @@
 class NewRequestDetailModel {
   EventData? eventData;
-  CoordinatorData? coordinatorData;
+  List<CoordinatorData>? coordinatorData;
   ContactInformationData? contactInformationData;
   List<SessionData>? sessionData;
 
@@ -15,8 +15,10 @@ class NewRequestDetailModel {
         ? EventData.fromJson(json['eventData'])
         : null;
     coordinatorData = json['coordinatorData'] != null
-        ? CoordinatorData.fromJson(json['coordinatorData'])
-        : null;
+        ? (json['coordinatorData'] as List)
+            .map((i) => CoordinatorData.fromJson(i))
+            .toList()
+        : <CoordinatorData>[];
     contactInformationData = json['contactInformationData'] != null
         ? ContactInformationData.fromJson(json['contactInformationData'])
         : null;
@@ -29,18 +31,19 @@ class NewRequestDetailModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.eventData != null) {
-      data['eventData'] = this.eventData!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (eventData != null) {
+      data['eventData'] = eventData!.toJson();
     }
-    if (this.coordinatorData != null) {
-      data['coordinatorData'] = this.coordinatorData!.toJson();
+    if (coordinatorData != null) {
+      data['coordinatorData'] =
+          coordinatorData!.map((v) => v.toJson()).toList();
     }
-    if (this.contactInformationData != null) {
-      data['contactInformationData'] = this.contactInformationData!.toJson();
+    if (contactInformationData != null) {
+      data['contactInformationData'] = contactInformationData!.toJson();
     }
-    if (this.sessionData != null) {
-      data['sessionData'] = this.sessionData!.map((v) => v.toJson()).toList();
+    if (sessionData != null) {
+      data['sessionData'] = sessionData!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -162,10 +165,10 @@ class SessionEstimate {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['sessionId'] = this.sessionId;
-    data['estimateSession'] = this.estimateSession;
-    data['_id'] = this.sId;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['sessionId'] = sessionId;
+    data['estimateSession'] = estimateSession;
+    data['_id'] = sId;
     return data;
   }
 }
@@ -184,10 +187,10 @@ class Terms {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['halfDayHours'] = this.halfDayHours;
-    data['fullDayHours'] = this.fullDayHours;
-    data['overTimeHours'] = this.overTimeHours;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['halfDayHours'] = halfDayHours;
+    data['fullDayHours'] = fullDayHours;
+    data['overTimeHours'] = overTimeHours;
     return data;
   }
 }
@@ -204,9 +207,9 @@ class Tax {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['taxName'] = this.taxName;
-    data['taxValue'] = this.taxValue;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['taxName'] = taxName;
+    data['taxValue'] = taxValue;
     return data;
   }
 }
@@ -227,11 +230,11 @@ class CoordinatorData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['fullName'] = this.fullName;
-    data['email'] = this.email;
-    data['mobile'] = this.mobile;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['fullName'] = fullName;
+    data['email'] = email;
+    data['mobile'] = mobile;
     return data;
   }
 }
@@ -262,13 +265,13 @@ class ContactInformationData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['firstName'] = this.firstName;
-    data['lastName'] = this.lastName;
-    data['mobile'] = this.mobile;
-    data['email'] = this.email;
-    data['company'] = this.company;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['firstName'] = firstName;
+    data['lastName'] = lastName;
+    data['mobile'] = mobile;
+    data['email'] = email;
+    data['company'] = company;
     return data;
   }
 }
@@ -309,12 +312,12 @@ class SessionData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['sessionName'] = this.sessionName;
-    data['sessionStart'] = this.sessionStart;
-    data['sessionEnd'] = this.sessionEnd;
-    data['positionsCount'] = this.positionsCount;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['sessionName'] = sessionName;
+    data['sessionStart'] = sessionStart;
+    data['sessionEnd'] = sessionEnd;
+    data['positionsCount'] = positionsCount;
     data['sessionContactPoint'] = sessionContactPoint;
     data['mobile'] = mobile;
     data['sessionLocation'] = sessionLocation;

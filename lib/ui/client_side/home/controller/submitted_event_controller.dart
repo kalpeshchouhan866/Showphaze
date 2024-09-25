@@ -533,6 +533,7 @@ class SubmittedEventsController extends GetxController {
   hitGetActionRequiredDetailApi(eventIds) async {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       isLoading.value = true;
+      CustomWidgets.showLoader();
     });
 
     UserModel userModel = Get.find<Storage>().restoreUserData();
@@ -541,6 +542,7 @@ class SubmittedEventsController extends GetxController {
         .get("${ApiUrls.getEventInformation}/${eventIds.toString()}")
         .then((value) {
       isLoading.value = false;
+      Get.back();
       if (value != null) {
         var response = SingleResponse<NewRequestDetailModel>.fromJson(
           value.data,
@@ -794,6 +796,30 @@ class SubmittedEventsController extends GetxController {
           } else {
             newRequestList.value = response.data?.events ?? [];
           }
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      } else {
+        CustomWidgets.errorSnackBar(content: "Something went wrong");
+      }
+    });
+  }
+
+  Future<void> hitGetSessionPositions(String sessionId) async {
+    CustomWidgets.showLoader();
+    await DioClient()
+        .get(
+      "${ApiUrls.getSessionPositions}/$sessionId",
+    )
+        .then((value) async {
+      Get.back();
+      if (value != null && value.statusCode == 200) {
+        var response = SingleResponse<RequestPositionData>.fromJson(
+          value.data,
+          (json) => RequestPositionData.fromJson(json),
+        );
+        if (response.success ?? false) {
+          newRequestPositionDetailsList.value = response.data?.positions ?? [];
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }

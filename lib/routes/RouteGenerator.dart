@@ -6,6 +6,8 @@ import 'package:showphaze/ui/admin/drawer/message_settings_screen.dart';
 import 'package:showphaze/ui/admin/home/estimate/estimate_detail_screen.dart';
 import 'package:showphaze/ui/admin/home/estimate/view_comments_screen.dart';
 import 'package:showphaze/ui/admin/home/new_request/admin_postion_screen.dart';
+import 'package:showphaze/ui/admin/home/new_request/admin_send_oppurtunity_screen.dart';
+import 'package:showphaze/ui/admin/home/new_request/admin_view_oppurtunity_screen.dart';
 import 'package:showphaze/ui/admin/message/admin_contractor_chat_screen.dart';
 import 'package:showphaze/ui/admin/notification/admin_notification_screen.dart';
 import 'package:showphaze/ui/admin/positions/positions_details_screen.dart';
@@ -220,6 +222,12 @@ class RouteGenerator {
         break;
       case Routes.adminPositionsDetailsScreen:
         widgetScreen = const PositionsDetailsScreen();
+        break;
+      case Routes.adminSendOppurtunityScreen:
+        widgetScreen = const AdminSendOppurtunityScreen();
+        break;
+      case Routes.adminViewOppurtunityScreen:
+        widgetScreen = const AdminViewOppurtunityScreen();
         break;
 
       default:
