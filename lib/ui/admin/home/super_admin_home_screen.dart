@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/network/model/new_request_event_model.dart';
 import 'package:showphaze/ui/client_side/home/controller/submitted_event_controller.dart';
+import 'package:showphaze/ui/create_event/build_your_event_screen.dart';
+import 'package:showphaze/ui/create_event/controller/build_your_event_controller.dart';
 import 'package:sizer/sizer.dart';
 
 import 'package:showphaze/routes/Routes.dart';
@@ -100,6 +102,8 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
                               height: 1.h,
                             ),
                             Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Expanded(
                                   child: CustomTextField(
@@ -125,28 +129,34 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
                                 SizedBox(
                                   width: 2.w,
                                 ),
-                                Container(
-                                  height: 5.5.h,
-                                  width: 5.5.h,
-                                  margin: const EdgeInsets.only(bottom: 5),
-                                  decoration: BoxDecoration(
-                                    gradient: const LinearGradient(
-                                        colors: [
-                                          Color(0xFFFF00FF),
-                                          Color(0xFF8F00FF),
-                                        ],
-                                        begin: FractionalOffset(0.0, 0.0),
-                                        end: FractionalOffset(1.0, 0.0),
-                                        stops: [0.0, 1.0],
-                                        tileMode: TileMode.clamp),
-                                    borderRadius: BorderRadius.circular(5),
-                                    border: Border.all(color: whiteColor),
-                                  ),
-                                  child: const Center(
-                                    child: Icon(
-                                      Icons.add,
-                                      color: whiteColor,
-                                      size: 25,
+                                InkWell(
+                                  onTap: (){
+                                    Get.toNamed(Routes.adminNewEventScreen);
+                                    // Navigator.push(context, MaterialPageRoute(builder: (context) => const BuildYourEventScreen()));
+                                  },
+                                  child: Container(
+                                    height: 5.5.h,
+                                    width: 5.5.h,
+                                    // margin: const EdgeInsets.only(bottom: 5),
+                                    decoration: BoxDecoration(
+                                      gradient: const LinearGradient(
+                                          colors: [
+                                            Color(0xFFFF00FF),
+                                            Color(0xFF8F00FF),
+                                          ],
+                                          begin: FractionalOffset(0.0, 0.0),
+                                          end: FractionalOffset(1.0, 0.0),
+                                          stops: [0.0, 1.0],
+                                          tileMode: TileMode.clamp),
+                                      borderRadius: BorderRadius.circular(5),
+                                      border: Border.all(color: whiteColor),
+                                    ),
+                                    child: const Center(
+                                      child: Icon(
+                                        Icons.add,
+                                        color: whiteColor,
+                                        size: 25,
+                                      ),
                                     ),
                                   ),
                                 )
@@ -263,7 +273,7 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
                             SizedBox(
                               height: 1.h,
                             ),
-                            commonList(0),
+                            Expanded(child: commonList(0)),
                           ],
                         ),
                       ]))

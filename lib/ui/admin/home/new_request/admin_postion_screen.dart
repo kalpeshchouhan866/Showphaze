@@ -1,10 +1,20 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:showphaze/network/client/api_url.dart';
+import 'package:showphaze/network/client/dio_client.dart';
 import 'package:showphaze/network/model/admin_model/event.dart';
+import 'package:showphaze/network/model/common_models/single_model.dart';
 import 'package:showphaze/network/model/new_request_detail_model.dart';
 import 'package:showphaze/network/model/new_request_details_position_list.dart';
 import 'package:showphaze/network/model/new_request_event_model.dart';
+import 'package:showphaze/network/model/session_info_model.dart';
+import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/routes/Routes.dart';
+import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/ui/client_side/home/controller/submitted_event_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
@@ -12,6 +22,7 @@ import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
+import 'package:showphaze/widgets/phone_formatter.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../../widgets/custom_dropdown.dart';
@@ -53,6 +64,7 @@ class _AdminPositionScreenState extends State<AdminPositionScreen> {
               ?.where((element) => element.sId == id)
               .first ??
           SessionData();
+
       List<PositionsDetails> positionsDetailsList =
           submittedEventsController.newRequestPositionDetailsList;
 
@@ -74,7 +86,8 @@ class _AdminPositionScreenState extends State<AdminPositionScreen> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center
+              ,
               children: [
                 CommonToolBar(),
                 SizedBox(
@@ -82,7 +95,7 @@ class _AdminPositionScreenState extends State<AdminPositionScreen> {
                 ),
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     CustomText(
                       text: eventData.eventName ?? "",
@@ -216,7 +229,7 @@ class _AdminPositionScreenState extends State<AdminPositionScreen> {
                                         children: [
                                           InkWell(
                                             onTap: () {
-                                              _showEditDialog();
+                                              // _showEditDialog(sessionData,sessionData.sessionStart, sessionData.sessionEnd);
                                             },
                                             child: Image(
                                               image: const AssetImage(
@@ -378,7 +391,26 @@ class _AdminPositionScreenState extends State<AdminPositionScreen> {
     );
   }
 
-  void _showEditDialog() {
+  TextEditingController sessionNameEditController = TextEditingController();
+  TextEditingController sessionStartDateEditController =
+  TextEditingController();
+  TextEditingController sessionEndDateEditController = TextEditingController();
+  TextEditingController sessionPointOfContactEditController =
+  TextEditingController();
+  TextEditingController sessionContactPhoneEditController =
+  TextEditingController();
+  TextEditingController sessionCheckInLocationEditController =
+  TextEditingController();
+
+  void _showEditDialog(SessionData model, startDate, endDates) {
+    sessionNameEditController.text = model.sessionName ?? "";
+    sessionStartDateEditController.text =
+        CustomWidgets.formattedStringDateYy(model.sessionStart ?? "");
+    sessionEndDateEditController.text =
+        CustomWidgets.formattedStringDateYy(model.sessionEnd ?? "");
+    sessionPointOfContactEditController.text = model.sessionContactPoint ?? "";
+    sessionContactPhoneEditController.text = model.mobile ?? "";
+    sessionCheckInLocationEditController.text = model.sessionLocation ?? "";
     showDialog(
       context: Get.context!,
       builder: (_) => AlertDialog(
@@ -387,217 +419,280 @@ class _AdminPositionScreenState extends State<AdminPositionScreen> {
         backgroundColor: Colors.black,
         content: Container(
           width: double.infinity,
-          height: 68.h,
+          height: 66.h,
           margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
           padding: const EdgeInsets.all(15),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CustomTextField(
-                controller: TextEditingController(),
-                hintText: "Type here to search position...",
-                // borderColor: pinkColor,
-                prefixIcon: "assets/images/ic_search.png",
-                surfixIconColor: pinkColor,
-              ),
-              SizedBox(
-                height: 0.5.h,
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: CustomDropdownButton(
-                      items: [],
-                      onChanged: (onChanged) {},
-                      selectedValue: "Select date",
-                      heading: "Start Date",
-                    ),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: CustomText(
+                    text: "Edit Session",
+                    textColor: whiteColor,
+                    textSize: 15,
                   ),
-                  SizedBox(
-                    width: 3.w,
-                  ),
-                  Expanded(
-                      child: CustomDropdownButton(
-                    items: [],
-                    onChanged: (value) {},
-                    heading: "Complexity",
-                    selectedValue: "Select Option",
-                  )),
-                ],
-              ),
-              SizedBox(
-                height: 0.5.h,
-              ),
-              Row(
-                children: [
-                  Expanded(
-                      child: CustomTextField(
-                          controller: TextEditingController(),
-                          heading: "Time In ",
-                          hintText: "Select Time",
-                          suffixIcon: "assets/images/ic_white_clock.png")),
-                  SizedBox(
-                    width: 3.w,
-                  ),
-                  Expanded(
-                      child: CustomTextField(
-                          controller: TextEditingController(),
-                          heading: "Time End ",
-                          hintText: "Select Time",
-                          suffixIcon: "assets/images/ic_white_clock.png")),
-                ],
-              ),
-              SizedBox(
-                height: 1.5.h,
-              ),
-              Row(
-                children: [
-                  Expanded(
-                      child: CustomTextField(
-                    onChanged: (value) {},
-                    prefixIcon: "assets/images/ic_minus.png",
-                    suffixIcon: "assets/images/ic_plus.png",
-                    heading: "Quantity",
-                    controller: TextEditingController(text: "0"),
-                    textAlign: TextAlign.center,
-                  )),
-                  SizedBox(
-                    width: 3.w,
-                  ),
-                  Expanded(
-                      child: CustomDropdownButton(
-                    items: [],
-                    onChanged: (value) {},
-                    heading: "Attire",
-                    selectedValue: "Select Option",
-                  )),
-                ],
-              ),
-              SizedBox(
-                height: 1.5.h,
-              ),
-              CustomText(
-                text: "Select An Option",
-                textSize: 12,
-                fontWeight: FontWeight.w300,
-                textColor: whiteColor,
-              ),
-              SizedBox(
-                height: 1.h,
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: InkWell(
-                      onTap: () {
-                        // contactInfoController
-                        //     .radioOption.value = 0;
-                      },
-                      child: Row(
-                        children: [
-                          Container(
-                              height: 2.2.h,
-                              width: 2.2.h,
-                              decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                      color: whiteColor, width: 1.5)),
-                              child: Container(
-                                height: 2.h,
-                                width: 2.h,
-                                decoration: const BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Colors.transparent),
-                              )),
-                          CustomText(
-                            text: "  Launch Provided",
-                            textSize: 12,
-                            fontWeight: FontWeight.w300,
-                            textColor: whiteColor,
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 1.h,
-                  ),
-                  Expanded(
-                    child: InkWell(
-                      onTap: () {
-                        // contactInfoController
-                        //     .radioOption.value = 1;
-                      },
-                      child: Row(
-                        children: [
-                          Container(
-                              height: 2.2.h,
-                              width: 2.2.h,
-                              decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                      color: whiteColor, width: 1.5)),
-                              child: Container(
-                                height: 2.h,
-                                width: 2.h,
-                                decoration: const BoxDecoration(
-                                    shape: BoxShape.circle, color: pinkColor),
-                              )),
-                          CustomText(
-                            text: "  1 Hour Walkaway",
-                            textSize: 12,
-                            fontWeight: FontWeight.w300,
-                            textColor: pinkColor,
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 2.h,
-              ),
-              CustomTextField(
-                controller: TextEditingController(),
-                heading: "Additional Comment",
-                hintText: "Type here...",
-                textInputAction: TextInputAction.next,
-                maxLength: 10,
-              ),
-              SizedBox(
-                height: 2.h,
-              ),
-              SizedBox(
-                height: 5.h,
-                child: Row(
+                ),
+                SizedBox(
+                  height: 1.h,
+                ),
+                CustomTextField(
+                  controller: sessionNameEditController,
+                  hintText: "Type here",
+                  heading: "Session name",
+                ),
+                SizedBox(
+                  height: 0.5.h,
+                ),
+                Row(
                   children: [
                     Expanded(
-                      child: CustomButton(
-                        onTap: () {},
-                        color: pinkColor,
-                        title: 'Edit',
-                      ),
-                    ),
+                        child: InkWell(
+                          onTap: () {
+                            _selectDateEditSession(
+                                context, true, startDate, endDates);
+                          },
+                          child: CustomTextField(
+                              enabled: false,
+                              controller: sessionStartDateEditController,
+                              heading: "Session Start",
+                              hintText: "Select Date",
+                              suffixIcon: "assets/images/ic_calender.png"),
+                        )),
                     SizedBox(
-                      width: 2.w,
+                      width: 3.w,
                     ),
                     Expanded(
-                        child: CustomStrokeBtn(
-                      onTap: () {},
-                      title: 'Cancel',
-                    ))
+                        child: InkWell(
+                          onTap: () {
+                            _selectDateEditSession(
+                                context, false, startDate, endDates);
+                          },
+                          child: CustomTextField(
+                              enabled: false,
+                              controller: sessionEndDateEditController,
+                              heading: "Session End",
+                              hintText: "Select Date",
+                              suffixIcon: "assets/images/ic_calender.png"),
+                        )),
                   ],
                 ),
-              )
-            ],
+                SizedBox(
+                  height: 0.5.h,
+                ),
+                CustomTextField(
+                  controller: sessionPointOfContactEditController,
+                  heading: "Session Point Of Contact",
+                  hintText: "Type here",
+                  textInputAction: TextInputAction.next,
+                ),
+                SizedBox(
+                  height: 0.5.h,
+                ),
+                CustomTextField(
+                  controller: sessionContactPhoneEditController,
+                  heading: "Contact Phone",
+                  hintText: "Type here",
+                  textInputAction: TextInputAction.next,
+                  maxLength: 12,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    PhoneNumberFormatter(),
+                  ],
+                ),
+                SizedBox(
+                  height: 0.5.h,
+                ),
+                CustomTextField(
+                  controller: sessionCheckInLocationEditController,
+                  heading: "Session Check-In Location",
+                  hintText: "Type here",
+                  textInputAction: TextInputAction.next,
+                ),
+                SizedBox(
+                  height: 2.h,
+                ),
+                SizedBox(
+                  height: 5.h,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: CustomButton(
+                          onTap: () {
+                            hitUpdateSessionApi(model);
+                          },
+                          color: pinkColor,
+                          title: 'Edit',
+                        ),
+                      ),
+                      SizedBox(
+                        width: 2.w,
+                      ),
+                      Expanded(
+                          child: CustomStrokeBtn(
+                            onTap: () {
+                              Get.back();
+                            },
+                            title: 'Cancel',
+                          ))
+                    ],
+                  ),
+                )
+              ],
+            ),
           ),
         ),
       ),
     );
+  }
+  hitUpdateSessionApi(SessionData model) async {
+    if (sessionNameEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please enter session name");
+      return;
+    }
+    if (sessionStartDateEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please select start date");
+      return;
+    }
+    if (sessionEndDateEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(content: "Please select end date");
+      return;
+    }
+    if (sessionPointOfContactEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(
+          content: "Please enter session point of contact");
+      return;
+    }
+    if (sessionContactPhoneEditController.text.trim().isNotEmpty) {
+      if (sessionContactPhoneEditController.text.length < 10) {
+        CustomWidgets.errorSnackBar(
+            content: "Please enter valid contact phone");
+        return false;
+      }
+    }
+    if (sessionCheckInLocationEditController.text.trim().isEmpty) {
+      CustomWidgets.errorSnackBar(
+          content: "Please enter session check in location");
+      return;
+    }
+
+    String startDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
+        .parse(sessionStartDateEditController.text.trim()));
+    String endDate = DateFormat('yyyy-MM-dd').format(DateFormat('MM/dd/yyyy')
+        .parse(sessionEndDateEditController.text.trim()));
+
+    var map = {
+      "sessionName": sessionNameEditController.text.trim(),
+      "sessionStart": startDate.replaceAll("/", "-"),
+      "sessionEnd": endDate.replaceAll("/", "-"),
+      "sessionContactPoint": sessionPointOfContactEditController.text.trim(),
+      "mobile": sessionContactPhoneEditController.text.trim(),
+      "sessionLocation": sessionCheckInLocationEditController.text.trim()
+    };
+
+    CustomWidgets.showLoader();
+    await DioClient()
+        .put("${ApiUrls.updateSessionData}/${model.sId ?? ""}", map)
+        .then((value) async {
+      Get.back();
+      if (value != null) {
+        var response = SingleResponse<SessionInfoModel>.fromJson(
+          value.data,
+              (json) => SessionInfoModel.fromJson(json),
+        );
+        if (response.success ?? false) {
+          UserModel userModel = Get.find<Storage>().restoreUserData();
+          Map previousValues = {};
+          Map updatedValues = {};
+          if (model.sessionName != sessionNameEditController.text.trim()) {
+            previousValues["sessionName"] = model.sessionName;
+            updatedValues["sessionName"] =
+                sessionNameEditController.text.trim();
+          }
+          if (model.sessionStart != startDate) {
+            previousValues["sessionStart"] = model.sessionStart;
+            updatedValues["sessionStart"] = startDate;
+          }
+          if (model.sessionEnd != endDate) {
+            previousValues["sessionEnd"] = model.sessionEnd;
+            updatedValues["sessionEnd"] = endDate;
+          }
+          if (model.sessionContactPoint !=
+              sessionPointOfContactEditController.text.trim()) {
+            previousValues["sessionContactPoint"] = model.sessionContactPoint;
+            updatedValues["sessionContactPoint"] =
+                sessionPointOfContactEditController.text.trim();
+          }
+          if (model.mobile != sessionContactPhoneEditController.text.trim()) {
+            previousValues["mobile"] = model.mobile;
+            updatedValues["mobile"] =
+                sessionContactPhoneEditController.text.trim();
+          }
+          if (model.sessionLocation !=
+              sessionCheckInLocationEditController.text.trim()) {
+            previousValues["sessionLocation"] = model.sessionLocation;
+            updatedValues["sessionLocation"] =
+                sessionCheckInLocationEditController.text.trim();
+          }
+          log("previousValues: $previousValues");
+          log("updatedValues: $updatedValues");
+          if (previousValues.isNotEmpty && updatedValues.isNotEmpty) {
+            await DioClient()
+                .put("${ApiUrls.addLog}/${response.data?.eventId ?? ""}", {
+              "actionById": userModel.id,
+              "description": "${response.data?.sessionName} session is edited",
+              "previousValues": previousValues,
+              "updatedValues": updatedValues,
+            });
+          }
+          Get.back();
+          submittedEventsController.sessionsList.refresh();
+          submittedEventsController.hitGetSessionsApi();
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
+  }
+
+  DateTime selectedDateEditSession = DateTime.now();
+  Future<void> _selectDateEditSession(
+      BuildContext context, bool fromDate, startDate, endDates) async {
+    final DateTime? picked = await showDatePicker(
+        context: context,
+        initialDate: parseDateTime(startDate.toString()),
+        firstDate: parseDateTime(startDate.toString()),
+        lastDate: parseDateTime(endDates.toString()));
+    if (picked != null && picked != selectedDateEditSession) {
+      setState(() {
+        selectedDateEditSession = picked;
+        if (fromDate) {
+          sessionStartDateEditController.text =
+              CustomWidgets.formattedStringDateYy(
+                  selectedDateEditSession.toIso8601String());
+        } else {
+          sessionEndDateEditController.text =
+              CustomWidgets.formattedStringDateYy(
+                  selectedDateEditSession.toIso8601String());
+        }
+      });
+    }
+  }
+  parseDateTime(String? dateTimeString) {
+    if (dateTimeString == null || dateTimeString.isEmpty) {
+      return null; // Return null if the input is null or empty
+    }
+
+    try {
+      return DateTime.parse(dateTimeString);
+    } catch (e) {
+      // Handle parsing errors, e.g., log the error or return null
+      log('Error parsing date: $e');
+      return null;
+    }
   }
 }

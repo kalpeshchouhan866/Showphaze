@@ -923,29 +923,29 @@ class _EventDetailScreenState extends State<EventDetailScreen>
     });
   }
 
-  DateTime selectedDateEditSession = DateTime.now();
-  Future<void> _selectDateEditSession(
-      BuildContext context, bool fromDate, startDate, endDates) async {
-    final DateTime? picked = await showDatePicker(
-        context: context,
-        initialDate: parseDateTime(startDate.toString()),
-        firstDate: parseDateTime(startDate.toString()),
-        lastDate: parseDateTime(endDates.toString()));
-    if (picked != null && picked != selectedDateEditSession) {
-      setState(() {
-        selectedDateEditSession = picked;
-        if (fromDate) {
-          sessionStartDateEditController.text =
-              CustomWidgets.formattedStringDateYy(
-                  selectedDateEditSession.toIso8601String());
-        } else {
-          sessionEndDateEditController.text =
-              CustomWidgets.formattedStringDateYy(
-                  selectedDateEditSession.toIso8601String());
-        }
-      });
+    DateTime selectedDateEditSession = DateTime.now();
+    Future<void> _selectDateEditSession(
+        BuildContext context, bool fromDate, startDate, endDates) async {
+      final DateTime? picked = await showDatePicker(
+          context: context,
+          initialDate: parseDateTime(startDate.toString()),
+          firstDate: parseDateTime(startDate.toString()),
+          lastDate: parseDateTime(endDates.toString()));
+      if (picked != null && picked != selectedDateEditSession) {
+        setState(() {
+          selectedDateEditSession = picked;
+          if (fromDate) {
+            sessionStartDateEditController.text =
+                CustomWidgets.formattedStringDateYy(
+                    selectedDateEditSession.toIso8601String());
+          } else {
+            sessionEndDateEditController.text =
+                CustomWidgets.formattedStringDateYy(
+                    selectedDateEditSession.toIso8601String());
+          }
+        });
+      }
     }
-  }
 
   parseDateTime(String? dateTimeString) {
     if (dateTimeString == null || dateTimeString.isEmpty) {

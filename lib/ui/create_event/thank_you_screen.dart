@@ -31,7 +31,7 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomWidgets.noAppBar(),
+      appBar: CustomWidgets.customAppBar(),
       body: Container(
         height: double.infinity,
         decoration: const BoxDecoration(

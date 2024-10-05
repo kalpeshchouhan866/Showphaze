@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:showphaze/ui/admin/admin_main_screen.dart';
 import 'package:showphaze/ui/admin/contractors/contractors_details_screen.dart';
 import 'package:showphaze/ui/admin/contractors/contractors_screen.dart';
+import 'package:showphaze/ui/admin/create_event/build_new_event_screen.dart';
 import 'package:showphaze/ui/admin/drawer/message_settings_screen.dart';
 import 'package:showphaze/ui/admin/home/estimate/estimate_detail_screen.dart';
 import 'package:showphaze/ui/admin/home/estimate/view_comments_screen.dart';
@@ -228,6 +229,9 @@ class RouteGenerator {
         break;
       case Routes.adminViewOppurtunityScreen:
         widgetScreen = const AdminViewOppurtunityScreen();
+        break;
+      case Routes.adminNewEventScreen:
+        widgetScreen = const AdminNewEventScreen();
         break;
 
       default:

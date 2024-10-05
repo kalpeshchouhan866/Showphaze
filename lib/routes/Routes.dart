@@ -54,6 +54,7 @@ class Routes {
   static const String adminPositionsDetailsScreen = "/adminPositionsDetailsScreen";
   static const String adminSendOppurtunityScreen = "/adminSendOppurtunityScreen";
   static const String adminViewOppurtunityScreen = "/adminViewOppurtunityScreen";
+  static const String adminNewEventScreen = "/adminNewEventScreen";
 
 
 
