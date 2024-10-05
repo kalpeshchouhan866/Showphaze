@@ -322,10 +322,19 @@ class CustomWidgets {
       return date;
     }
     if (date == '') return '';
-    var inputDate = DateTime.parse(date);
-    var outputFormat = DateFormat('MM/dd/yyyy');
-    var outputDate = outputFormat.format(inputDate);
-    return outputDate;
+    if (date.contains('-')) {
+      var inputFormat = DateFormat('MM-dd-yyyy'); // Define the expected input format
+      var inputDate = inputFormat.parse(date); // Parse the date
+      var outputFormat = DateFormat('MM/dd/yyyy'); // Define the desired output format
+      var outputDate = outputFormat.format(inputDate); // Format the date
+      return outputDate;
+    } else {
+      // If the date is already in a valid format for DateTime.parse
+      var inputDate = DateTime.parse(date);
+      var outputFormat = DateFormat('MM/dd/yyyy');
+      var outputDate = outputFormat.format(inputDate);
+      return outputDate;
+    }
   }
 
   static formattedStringDate(String date) {
