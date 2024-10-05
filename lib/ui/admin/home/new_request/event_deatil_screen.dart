@@ -8,6 +8,7 @@ import 'package:showphaze/network/client/api_url.dart';
 import 'package:showphaze/network/client/dio_client.dart';
 import 'package:showphaze/network/model/admin_model/admin_user.dart';
 import 'package:showphaze/network/model/common_models/single_model.dart';
+import 'package:showphaze/network/model/event_logs_model.dart';
 import 'package:showphaze/network/model/new_request_detail_model.dart';
 import 'package:showphaze/network/model/new_request_event_model.dart';
 import 'package:showphaze/network/model/session_info_model.dart';
@@ -53,6 +54,8 @@ class _EventDetailScreenState extends State<EventDetailScreen>
     });
     submittedEventsController.hitGetActionRequiredDetailApi(eventData.sId ?? 0);
     submittedUserAdminController.hitGetAllCoordinatorsApi();
+    submittedEventsController.hitGetRequestLogsApi(eventData.sId);
+
     super.initState();
   }
 
@@ -120,86 +123,87 @@ class _EventDetailScreenState extends State<EventDetailScreen>
                             controller: tabController,
                             children: [
                           pageEventDetail(),
-                          ListView.builder(
-                              shrinkWrap: true,
-                              itemCount: 8,
-                              itemBuilder: (context, index) {
-                                return InkWell(
-                                  onTap: () {
-                                    // Get.toNamed(Routes.reportIssueScreen);
-                                  },
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 15, vertical: 15),
-                                    margin: const EdgeInsets.only(bottom: 10),
-                                    decoration: BoxDecoration(
-                                        color: index.isEven
-                                            ? whiteColor.withAlpha(30)
-                                            : Colors.transparent,
-                                        border: Border.all(
-                                            color: whiteColor.withAlpha(30),
-                                            width: 1.5),
-                                        borderRadius: BorderRadius.circular(5)),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        CustomText(
-                                          text: 'Log Title Here',
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w300,
-                                          textSize: 10,
-                                        ),
-                                        CustomText(
-                                          text:
-                                              "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sed libero sit amet urna hendrerit sollicitudin.",
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w300,
-                                          textSize: 9,
-                                        ),
-                                        SizedBox(
-                                          height: 1.h,
-                                        ),
-                                        Row(
-                                          children: [
-                                            CustomText(
-                                              text: 'Muhammad Asad',
-                                              textColor: greenColor,
-                                              fontWeight: FontWeight.w300,
-                                              textSize: 8,
-                                            ),
-                                            Expanded(
-                                              child: Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.end,
-                                                children: [
-                                                  CustomText(
-                                                    text: 'Activity Time:  ',
-                                                    textColor: whiteColor
-                                                        .withAlpha(90),
-                                                    fontWeight: FontWeight.w300,
-                                                    textSize: 9,
-                                                  ),
-                                                  CustomText(
-                                                    text:
-                                                        '10:12 am jan 20, 2024',
-                                                    textAlign: TextAlign.end,
-                                                    textColor: whiteColor,
-                                                    fontWeight: FontWeight.w300,
-                                                    textSize: 9,
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ],
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              }),
+                          pageEventLogs()
+                          // ListView.builder(
+                          //     shrinkWrap: true,
+                          //     itemCount: 8,
+                          //     itemBuilder: (context, index) {
+                          //       return InkWell(
+                          //         onTap: () {
+                          //           // Get.toNamed(Routes.reportIssueScreen);
+                          //         },
+                          //         child: Container(
+                          //           padding: const EdgeInsets.symmetric(
+                          //               horizontal: 15, vertical: 15),
+                          //           margin: const EdgeInsets.only(bottom: 10),
+                          //           decoration: BoxDecoration(
+                          //               color: index.isEven
+                          //                   ? whiteColor.withAlpha(30)
+                          //                   : Colors.transparent,
+                          //               border: Border.all(
+                          //                   color: whiteColor.withAlpha(30),
+                          //                   width: 1.5),
+                          //               borderRadius: BorderRadius.circular(5)),
+                          //           child: Column(
+                          //             crossAxisAlignment:
+                          //                 CrossAxisAlignment.start,
+                          //             children: [
+                          //               CustomText(
+                          //                 text: 'Log Title Here',
+                          //                 textColor: whiteColor,
+                          //                 fontWeight: FontWeight.w300,
+                          //                 textSize: 10,
+                          //               ),
+                          //               CustomText(
+                          //                 text:
+                          //                     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus sed libero sit amet urna hendrerit sollicitudin.",
+                          //                 textColor: whiteColor,
+                          //                 fontWeight: FontWeight.w300,
+                          //                 textSize: 9,
+                          //               ),
+                          //               SizedBox(
+                          //                 height: 1.h,
+                          //               ),
+                          //               Row(
+                          //                 children: [
+                          //                   CustomText(
+                          //                     text: 'Muhammad Asad',
+                          //                     textColor: greenColor,
+                          //                     fontWeight: FontWeight.w300,
+                          //                     textSize: 8,
+                          //                   ),
+                          //                   Expanded(
+                          //                     child: Row(
+                          //                       crossAxisAlignment:
+                          //                           CrossAxisAlignment.start,
+                          //                       mainAxisAlignment:
+                          //                           MainAxisAlignment.end,
+                          //                       children: [
+                          //                         CustomText(
+                          //                           text: 'Activity Time:  ',
+                          //                           textColor: whiteColor
+                          //                               .withAlpha(90),
+                          //                           fontWeight: FontWeight.w300,
+                          //                           textSize: 9,
+                          //                         ),
+                          //                         CustomText(
+                          //                           text:
+                          //                               '10:12 am jan 20, 2024',
+                          //                           textAlign: TextAlign.end,
+                          //                           textColor: whiteColor,
+                          //                           fontWeight: FontWeight.w300,
+                          //                           textSize: 9,
+                          //                         ),
+                          //                       ],
+                          //                     ),
+                          //                   ),
+                          //                 ],
+                          //               )
+                          //             ],
+                          //           ),
+                          //         ),
+                          //       );
+                          //     }),
                         ]))
                   ],
                 ),
@@ -209,6 +213,92 @@ class _EventDetailScreenState extends State<EventDetailScreen>
         ),
       ),
     );
+  }
+
+  pageEventLogs() {
+    return Obx(() {
+      return (submittedEventsController.requestLogsList.isEmpty)
+          ? Center(
+              child: CustomText(
+                text: "No Logs Found",
+                textColor: whiteColor,
+              ),
+            )
+          : ListView.builder(
+              shrinkWrap: true,
+              itemCount: submittedEventsController.requestLogsList.length,
+              itemBuilder: (context, index) {
+                EventLogsModel model =
+                    submittedEventsController.requestLogsList[index];
+                return Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    margin: const EdgeInsets.only(bottom: 10),
+                    decoration: BoxDecoration(
+                        color: index.isEven
+                            ? whiteColor.withAlpha(30)
+                            : Colors.transparent,
+                        border: Border.all(
+                            color: whiteColor.withAlpha(30), width: 1.5),
+                        borderRadius: BorderRadius.circular(5)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomText(
+                          text: model.eventName ?? "",
+                          textColor: whiteColor,
+                          fontWeight: FontWeight.w300,
+                          textSize: 12,
+                        ),
+                        CustomText(
+                          text: model.description ?? "",
+                          textColor: whiteColor,
+                          fontWeight: FontWeight.w300,
+                          textSize: 10,
+                        ),
+                        SizedBox(
+                          height: 1.h,
+                        ),
+                        Row(
+                          children: [
+                            CustomText(
+                              text: model.actionByUserName ?? '',
+                              textColor: greenColor,
+                              fontWeight: FontWeight.w300,
+                              textSize: 8,
+                            ),
+                            Expanded(
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  CustomText(
+                                    text: 'Activity Time:  ',
+                                    textColor: whiteColor.withAlpha(90),
+                                    fontWeight: FontWeight.w300,
+                                    textSize: 9,
+                                  ),
+                                  CustomText(
+                                    text: model.activityTime != null
+                                        ? CustomWidgets
+                                            .formattedStringDateTimeWithFormatIOSNotification(
+                                                model.activityTime ?? "",
+                                                "hh:mm a MM/dd/yyyy")
+                                        : '10:12 am jan 20, 2024',
+                                    textAlign: TextAlign.end,
+                                    textColor: whiteColor,
+                                    fontWeight: FontWeight.w300,
+                                    textSize: 9,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        )
+                      ],
+                    ));
+              });
+    });
   }
 
   pageEventDetail() {
@@ -234,6 +324,7 @@ class _EventDetailScreenState extends State<EventDetailScreen>
                         ))
                     .toList(),
                 onDeleted: (value) {
+                  setState(() {});
                   WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
                     CustomWidgets.showLoader();
                   });
@@ -1019,7 +1110,6 @@ class CoordinatorDropdownButton extends StatelessWidget {
           children: [
             Container(
               height: 6.h,
-              // or adjust it according to your needs
               width: MediaQuery.of(context).orientation == Orientation.portrait
                   ? MediaQuery.of(context).size.width
                   : MediaQuery.of(context).size.width * 0.8,
@@ -1056,47 +1146,7 @@ class CoordinatorDropdownButton extends StatelessWidget {
                             color: lightWhiteColor,
                           ),
                         )
-                      : Wrap(
-                          spacing: 8.0,
-                          runSpacing: 4.0,
-                          children: selectedItems
-                                  ?.map(
-                                    (role) => InkWell(
-                                      onTap: () {
-                                        selectedItems?.remove(role);
-                                        onDeleted(role.sId);
-                                      },
-                                      child: Chip(
-                                        label: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Text(
-                                              role.fullName ?? "",
-                                              style: const TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: 12),
-                                            ),
-                                            const SizedBox(
-                                              width: 4,
-                                            ),
-                                            const Icon(
-                                              Icons.close,
-                                              color: whiteColor,
-                                              size: 15,
-                                            ),
-                                          ],
-                                        ),
-                                        backgroundColor: pinkColor,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                              50), // Adjust to make the chip cylindrical
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                  .toList() ??
-                              [],
-                        ),
+                      : null,
                   icon: const Icon(Icons.keyboard_arrow_down,
                       color: Colors.transparent),
                   iconEnabledColor: Colors.transparent,
@@ -1119,14 +1169,64 @@ class CoordinatorDropdownButton extends StatelessWidget {
                 ),
               ),
             ),
-            const Positioned.fill(
+            Positioned(
+              top: 0,
+              right: 0,
+              left: 2.w,
+              child: Wrap(
+                spacing: 8.0,
+                runSpacing: 4.0,
+                children: selectedItems
+                        ?.map(
+                          (role) => GestureDetector(
+                            onTap: () {
+                              selectedItems?.remove(role);
+                              onDeleted(role.sId);
+                            },
+                            child: Chip(
+                              label: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    role.fullName ?? "",
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    width: 4,
+                                  ),
+                                  const Icon(
+                                    Icons.close,
+                                    color: whiteColor,
+                                    size: 15,
+                                  ),
+                                ],
+                              ),
+                              backgroundColor: pinkColor,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                    50), // Adjust to make the chip cylindrical
+                              ),
+                            ),
+                          ),
+                        )
+                        .toList() ??
+                    [],
+              ),
+            ),
+            Positioned.fill(
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Padding(
                   padding: EdgeInsets.only(right: 10),
-                  child: Icon(
-                    Icons.keyboard_arrow_down_sharp,
-                    color: Colors.white,
+                  child: GestureDetector(
+                    onTap: () {},
+                    child: const Icon(
+                      Icons.keyboard_arrow_down_sharp,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),

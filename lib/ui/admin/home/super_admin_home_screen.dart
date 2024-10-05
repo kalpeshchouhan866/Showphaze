@@ -165,7 +165,7 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
                             SizedBox(
                               height: 1.h,
                             ),
-                            Expanded(child: commonList(0)),
+                            Expanded(child: commonList(tabController.index)),
                           ],
                         ),
                         Column(
@@ -219,9 +219,11 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
                             SizedBox(
                               height: 1.h,
                             ),
-                            Expanded(child: commonList(1))
+                            Expanded(child: commonList(tabController.index))
                           ],
                         ),
+
+
                         Column(
                           children: [
                             CustomText(
@@ -274,6 +276,7 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
                               height: 1.h,
                             ),
                             Expanded(child: commonList(0)),
+                            commonList(tabController.index),
                           ],
                         ),
                       ]))
@@ -292,7 +295,7 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
       list = searchController.text.isEmpty
           ? submittedEventsController.newRequestList
           : submittedEventsController.newRequestSearchList;
-    } else if (tabIndex == 1) {}
+    } else if (tabIndex == 1) {}else if (tabIndex == 2) {}
 
     return ListView.builder(
         shrinkWrap: true,
