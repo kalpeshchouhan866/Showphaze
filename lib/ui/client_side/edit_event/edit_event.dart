@@ -240,7 +240,7 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
         );
         if (response.success ?? false) {
           Get.back();
-          submittedEventsController.hitGetNewRequestApi();
+          submittedEventsController.hitNewRequestsSuperAdminApi();
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -529,7 +529,7 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
             ),
             isCrossBtnShown: false,
             textEditingController: venueAddress1Controller,
-            googleAPIKey: "YOUR_GOOGLE_API_KEY",
+            googleAPIKey: "AIzaSyAPQhuPckap8IecTrmVKovVLvOU_KIEU2I",
             inputDecoration: InputDecoration(
               border: InputBorder.none,
               hintText: "Type here...",

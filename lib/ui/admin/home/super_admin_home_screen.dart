@@ -13,6 +13,7 @@ import 'package:showphaze/widgets/custom_widgets.dart';
 
 import '../../../widgets/colors.dart';
 import '../../../widgets/custom_text.dart';
+import '../../client_side/edit_event/edit_event.dart';
 
 class SuperAdminHomeScreen extends StatefulWidget {
   const SuperAdminHomeScreen({super.key});
@@ -310,6 +311,12 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
                 Get.toNamed(Routes.estimateDetailScreen);
               }
             },
+            onLongPress: () {
+              submittedEventsController.eventId
+                  .value = event.sId ?? "";
+              _showDialogNewRequest(
+                  event, index, 1);
+            },
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
               margin: const EdgeInsets.only(bottom: 10),
@@ -404,6 +411,13 @@ class _SuperAdminHomeScreenState extends State<SuperAdminHomeScreen>
         });
   }
 
+  void _showDialogNewRequest(Events eventModel, int index, dynamic dialog) {
+    showDialog(
+      context: Get.context!,
+      builder: (_) => EventDialogNewRequest(
+          eventModel: eventModel, index: index, dialog: dialog),
+    );
+  }
   showThreeOptionsDialog(dynamic offset, Events event) {
     showMenu(
         context: context,
