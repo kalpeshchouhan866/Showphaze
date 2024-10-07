@@ -8,6 +8,8 @@ import 'package:showphaze/network/model/content_model.dart';
 import 'package:dio/dio.dart' as Dio;
 
 import 'package:file_picker/file_picker.dart';
+import 'package:showphaze/network/model/new_request_detail_model.dart';
+import 'package:showphaze/network/model/new_request_event_model.dart';
 import 'package:showphaze/ui/client_side/home/controller/submitted_event_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_button.dart';
@@ -18,9 +20,10 @@ import 'package:sizer/sizer.dart';
 import '../../../network/model/common_models/single_model.dart';
 class NewRequestResourceTab extends StatelessWidget {
   final TabController tabController1;
-   NewRequestResourceTab({super.key, required this.tabController1});
+  final SubmittedEventsController submittedEventsController;
+  final Events eventData;
+   const NewRequestResourceTab({super.key, required this.tabController1, required this.submittedEventsController, required this.eventData});
 
-  final submittedEventsController = Get.put(SubmittedEventsController());
 
   @override
   Widget build(BuildContext context) {
@@ -58,10 +61,12 @@ class NewRequestResourceTab extends StatelessWidget {
                         submittedEventsController
                             .hitGetScheduleApi();
                       } else {
+                        submittedEventsController.eventId.value = eventData.sId!;
                         submittedEventsController
                             .hitGetContentApi();
                       }
                     },
+
                     tabs: const [
                       Tab(
                         text: 'Schedule/Run of Show',
@@ -166,7 +171,7 @@ class NewRequestResourceTab extends StatelessWidget {
                                       .showLoader();
                                   await DioClient()
                                       .patchMultipartApi(
-                                      "${ApiUrls.uploadScheduleFiles}/${submittedEventsController.eventId.value}",
+                                      "${ApiUrls.uploadScheduleFiles}/${eventData.sId}",
                                       formData)
                                       .then((value) {
                                     Get.back();
@@ -287,7 +292,7 @@ class NewRequestResourceTab extends StatelessWidget {
                                       .showLoader();
                                   await DioClient()
                                       .patchMultipartApi(
-                                      "${ApiUrls.uploadContentFiles}/${submittedEventsController.eventId.value}",
+                                      "${ApiUrls.uploadContentFiles}/${eventData.sId}",
                                       formData)
                                       .then((value) {
                                     Get.back();
