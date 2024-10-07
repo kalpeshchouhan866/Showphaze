@@ -6,14 +6,17 @@ class CustomDropdownButton extends StatelessWidget {
   final List<String> items;
   final String? selectedValue;
   final String? heading;
+  final String? suggestion;
   final ValueChanged<String?> onChanged;
 
   const CustomDropdownButton({
-    Key? key,
+    super.key,
     required this.items,
     this.selectedValue,
-    required this.onChanged, this.heading,
-  }) : super(key: key);
+    required this.onChanged,
+    this.heading,
+    this.suggestion,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +28,7 @@ class CustomDropdownButton extends StatelessWidget {
           child: Text(
             heading ?? "",
             style: TextStyle(
-              color:  Colors.white ,
+              color: Colors.white,
               fontWeight: FontWeight.w300,
               fontSize: 12.sp,
             ),
@@ -35,7 +38,8 @@ class CustomDropdownButton extends StatelessWidget {
         Stack(
           children: [
             Container(
-              height: 5.h, // or adjust it according to your needs
+              height: 6.h,
+              // or adjust it according to your needs
               width: MediaQuery.of(context).orientation == Orientation.portrait
                   ? MediaQuery.of(context).size.width
                   : MediaQuery.of(context).size.width * 0.8,
@@ -46,26 +50,34 @@ class CustomDropdownButton extends StatelessWidget {
               ),
               child: DropdownButtonHideUnderline(
                 child: DropdownButton<String>(
+                  icon: const Icon(Icons.keyboard_arrow_down,
+                      color: Colors.transparent),
+                  // Add this line
                   iconEnabledColor: Colors.transparent,
+                  // This is no longer necessary
+
                   isExpanded: true,
                   isDense: true,
                   dropdownColor: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   hint: Text(
-                    selectedValue ?? "Select City",
+                    ((selectedValue ?? '') == '')
+                        ? (suggestion ?? '')
+                        : (selectedValue ?? ''),
                     style: TextStyle(
-                      fontSize: 9.sp,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.white,
-                    ),
+                        fontSize: isTab() ? 8.sp : 12.sp,
+                        fontWeight: FontWeight.w500,
+                        color: ((selectedValue ?? '') == '')
+                            ? lightWhiteColor
+                            : whiteColor),
                   ),
                   items: items.map((String value) {
                     return DropdownMenuItem<String>(
                       value: value,
                       child: Text(
                         value,
-                        style: const TextStyle(
-                          fontSize: 13,
+                        style: TextStyle(
+                          fontSize: isTab() ? 8.sp : 11.sp,
                         ),
                       ),
                     );
@@ -78,8 +90,11 @@ class CustomDropdownButton extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Padding(
-                  padding: EdgeInsets.only(right: 15),
-                  child: Icon(Icons.keyboard_arrow_down_sharp,color: Colors.white,),
+                  padding: EdgeInsets.only(right: 10),
+                  child: Icon(
+                    Icons.keyboard_arrow_down_sharp,
+                    color: Colors.white,
+                  ),
                 ),
               ),
             )

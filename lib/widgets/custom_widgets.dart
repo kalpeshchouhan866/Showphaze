@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:showphaze/network/model/new_request_event_model.dart';
 import 'package:sizer/sizer.dart';
 
 import '../routes/Routes.dart';
@@ -108,8 +110,7 @@ class CustomWidgets {
                       height: 15,
                     ),
                     CustomText(
-                      text:
-                          "This will take up to 20 seconds depending on the word count.",
+                      text: "Please wait...",
                       textSize: 12,
                       textAlign: TextAlign.center,
                       fontWeight: FontWeight.w500,
@@ -163,18 +164,32 @@ class CustomWidgets {
   }
 
   static showScreenLoader() {
-    return Container(
-      height: Get.height,
-      width: Get.width,
-      child: Center(
-        child: Container(
-          height: 80,
-          width: 80,
-          decoration: BoxDecoration(
-              color: whiteColor, borderRadius: BorderRadius.circular(10)),
-          child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.asset('assets/images/loader.gif')),
+    return Center(
+      child: Container(
+        height: 15.h,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
+        margin: const EdgeInsets.all(30),
+        decoration: BoxDecoration(
+            color: blackColor, borderRadius: BorderRadius.circular(10)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const CupertinoActivityIndicator(
+              color: whiteColor,
+              radius: 15,
+            ),
+            const SizedBox(
+              height: 15,
+            ),
+            CustomText(
+              text: "Please wait...",
+              textSize: 12,
+              textAlign: TextAlign.center,
+              fontWeight: FontWeight.w500,
+              textColor: Colors.white,
+            ),
+          ],
         ),
       ),
     );
@@ -246,30 +261,30 @@ class CustomWidgets {
         duration: duration);
   }
 
-  // static CachedNetworkImage cachedNetworkImageCustom(
-  //         {required String imageUrl,
-  //         double? height,
-  //         double? width,
-  //         bool isShowLoader = true,
-  //         BoxFit fit = BoxFit.cover,
-  //         Color? color}) =>
-  //     CachedNetworkImage(
-  //         fit: fit,
-  //         imageUrl: imageUrl,
-  //         height: height,
-  //         width: width,
-  //         memCacheHeight: 500,
-  //         // memCacheHeight: 800,
-  //         // memCacheWidth: 800,
-  //         // cacheManager: CacheManager(Config("fluttercampus",
-  //         //     stalePeriod: const Duration(days: 2), maxNrOfCacheObjects: 200
-  //         //   //one week cache period
-  //         // )),
-  //         filterQuality: FilterQuality.high,
-  //         placeholder: (context, url) => CupertinoActivityIndicator(
-  //               color: color ?? Colors.grey,
-  //             ),
-  //         errorWidget: (context, url, error) => Container());
+  static CachedNetworkImage cachedNetworkImageCustom(
+          {required String imageUrl,
+          double? height,
+          double? width,
+          bool isShowLoader = true,
+          BoxFit fit = BoxFit.cover,
+          Color? color}) =>
+      CachedNetworkImage(
+          fit: fit,
+          imageUrl: imageUrl,
+          height: height,
+          width: width,
+          // memCacheHeight: 500,
+          // memCacheHeight: 800,
+          // memCacheWidth: 800,
+          // cacheManager: CacheManager(Config("fluttercampus",
+          //     stalePeriod: const Duration(days: 2), maxNrOfCacheObjects: 200
+          //   //one week cache period
+          // )),
+          filterQuality: FilterQuality.high,
+          placeholder: (context, url) => CupertinoActivityIndicator(
+                color: color ?? Colors.grey,
+              ),
+          errorWidget: (context, url, error) => Container());
 
   static String getGreetings() {
     var hour = DateTime.now().hour;
@@ -282,7 +297,86 @@ class CustomWidgets {
     return 'Good Evening';
   }
 
+  static String formattedStringDated(String date) {
+    if (date.isEmpty) return '';
+    try {
+      // Check if the date string has a time component and adjust parsing accordingly
+      DateTime inputDate;
+      if (date.contains('T') || date.contains('Z')) {
+        inputDate = DateTime.parse(date); // ISO 8601 format with time
+      } else {
+        // Assume the date is in 'yyyy-MM-dd' format without time
+        inputDate = DateFormat('yyyy-MM-dd').parse(date);
+      }
+      var outputFormat = DateFormat('yyyy-MM-dd');
+      var outputDate = outputFormat.format(inputDate);
+      return outputDate;
+    } catch (e) {
+      print('Error parsing date: $e');
+      return ''; // or return a default value like 'Invalid Date'
+    }
+  }
+
+  static String formattedStringDates(String date) {
+    if (date.contains('/')) {
+      return date;
+    }
+    if (date == '') return '';
+    if (date.contains('-')) {
+      var inputFormat = DateFormat('MM-dd-yyyy'); // Define the expected input format
+      var inputDate = inputFormat.parse(date); // Parse the date
+      var outputFormat = DateFormat('MM/dd/yyyy'); // Define the desired output format
+      var outputDate = outputFormat.format(inputDate); // Format the date
+      return outputDate;
+    } else {
+      // If the date is already in a valid format for DateTime.parse
+      var inputDate = DateTime.parse(date);
+      var outputFormat = DateFormat('MM/dd/yyyy');
+      var outputDate = outputFormat.format(inputDate);
+      return outputDate;
+    }
+  }
+
   static formattedStringDate(String date) {
+    var inputDate = DateTime.parse(date);
+    var outputFormat = DateFormat('MM/dd/yyy');
+    var outputDate = outputFormat.format(inputDate);
+    return outputDate;
+  }
+
+  static formattedStringDateYy(String date) {
+    if (date.isEmpty) return '';
+    if (date.contains('/')) {
+      return date;
+    }
+    var inputDate = DateTime.parse(date);
+    var outputFormat = DateFormat('MM/dd/yyyy');
+    var outputDate = outputFormat.format(inputDate);
+    return outputDate;
+  }
+
+  static formattedStringDateMonYyyy(String date) {
+    if (date.isEmpty) return '';
+    if (date.contains('/')) {
+      return date;
+    }
+    var inputDate = DateTime.parse(date);
+    var outputFormat = DateFormat('dd MMM, yyyy');
+    var outputDate = outputFormat.format(inputDate);
+    return outputDate;
+  }
+
+  static formattedStringTime(String date) {
+    if (!date.contains("T")) {
+      return date;
+    }
+    var inputDate = DateTime.parse(date).toLocal();
+    var outputFormat = DateFormat('hh:mm a');
+    var outputDate = outputFormat.format(inputDate);
+    return outputDate;
+  }
+
+  static formattedStringDate2(String date) {
     var inputDate = DateTime.parse(date);
     var outputFormat = DateFormat('MM/dd/yyyy');
     var outputDate = outputFormat.format(inputDate);
@@ -291,7 +385,7 @@ class CustomWidgets {
 
   static formattedStringDateTime(String date) {
     var inputDate = DateTime.parse(date);
-    var outputFormat = DateFormat('MM/dd/yyyy hh:mm a');
+    var outputFormat = DateFormat('yyyy-MM-dd hh:mm a');
     var outputDate = outputFormat.format(inputDate);
     return outputDate;
   }
@@ -303,11 +397,46 @@ class CustomWidgets {
     return outputDate;
   }
 
-  static formattedStringDateTimeWithFormatIOS(String date, String format) {
-    var inputDate = DateTime.parse(date).toLocal();
+/*  static formattedStringDateTimeWithFormatIOS(String date, String format) {
+    var inputFormat = DateFormat('yyyy-MM-dd');
+    var inputDate = inputFormat.parse(date).toLocal();
     var outputFormat = DateFormat(format);
     var outputDate = outputFormat.format(inputDate);
     return outputDate;
+  }*/
+
+  static String formattedStringDateTimeWithFormatIOS(
+      String date, String format) {
+    try {
+      if (date.isEmpty) {
+        return '';
+      }
+      var inputFormat = DateFormat('yyyy-MM-dd');
+      var inputDate = inputFormat.parse(date).toLocal();
+      var outputFormat = DateFormat(format);
+      var outputDate = outputFormat.format(inputDate);
+      return outputDate;
+    } catch (e) {
+      print('Error parsing date: $e');
+      return '';
+    }
+  }
+
+  static String formattedStringDateTimeWithFormatIOSNotification(
+      String date, String format) {
+    try {
+      if (date.isEmpty) {
+        return '';
+      }
+      // var inputFormat = DateFormat('yyyy-MM-ddTHH:mm:ss.SSSZ');
+      var inputDate = DateTime.parse(date).toLocal();
+      var outputFormat = DateFormat(format);
+      var outputDate = outputFormat.format(inputDate);
+      return outputDate;
+    } catch (e) {
+      print('Error parsing date: $e');
+      return '';
+    }
   }
 
   static formattedStringDateTimeWithFormat(String date, String format) {
@@ -327,12 +456,61 @@ class CustomWidgets {
       int.parse(timeParts[2].split('.')[0]),
       int.parse(timeParts[2].split('.')[1]),
     );
-
     // Convert to local time
     DateTime localTime = utcTime.toLocal();
     var outputFormat = DateFormat(format);
     var outputDate = outputFormat.format(localTime);
     return outputDate;
+  }
+
+  static String formatMobileNumber(String? rawNumber) {
+    if (rawNumber == null || rawNumber.isEmpty || rawNumber == 'null') {
+      return '';
+      // throw ArgumentError('Mobile number cannot be null or empty');
+    }
+
+    // Remove any non-digit characters from the raw number
+    String digitsOnly = rawNumber.replaceAll(RegExp(r'\D'), '');
+
+    // Check if the number of digits is exactly 10
+    // if (digitsOnly.length != 10) {
+    // return '';
+    // throw ArgumentError('Mobile number must contain exactly 10 digits');
+    // }
+
+    // Format the number as XXX-XXX-XXXX
+    String formattedNumber =
+        '${digitsOnly.substring(0, 3)}-${digitsOnly.substring(3, 6)}-${digitsOnly.substring(6)}';
+
+    return formattedNumber;
+  }
+
+  static String combineDateAndTime(String date, String timeString) {
+// Parse date
+    DateTime parsedDate = date.contains('/')
+        ? DateFormat('MM/dd/yyyy').parse(date)
+        : DateTime.parse(date);
+    int hour = int.parse(timeString.split(":")[0]);
+    hour = timeString.contains("AM")
+        ? (hour == 12 ? 0 : hour) // Convert 12 AM to 0 hours
+        : (hour == 12
+            ? 12
+            : hour + 12); // Keep 12 PM as 12 hours, add 12 for other PM times
+    // Parse time
+    TimeOfDay parsedTime = TimeOfDay(
+      hour: hour,
+      minute: int.parse(timeString.split(":")[1].split(" ")[0]),
+    );
+
+    // Combine date and time into a DateTime object
+    DateTime combinedDateTime = DateTime(
+      parsedDate.year,
+      parsedDate.month,
+      parsedDate.day,
+      parsedTime.hour,
+      parsedTime.minute,
+    );
+    return combinedDateTime.toUtc().toIso8601String();
   }
 
   static double roundOfValue(double val, int places) {
@@ -356,9 +534,42 @@ class CustomWidgets {
     return stringSimilarList;
   }
 
+  static String formatEventAddress(
+      {String? venue,
+      String? venueAddressLine1,
+      String? venueAddressLine2,
+      String? venueCity,
+      String? venueState,
+      String? venueZipCode}) {
+    String address = '';
+    address = venue ?? '';
+    if (venueAddressLine1 != null && venueAddressLine1.isNotEmpty) {
+      address += ', $venueAddressLine1';
+    }
+    if (venueAddressLine2 != null && venueAddressLine2.isNotEmpty) {
+      address += '\n$venueAddressLine2';
+    }
+    if (venueCity != null && venueCity.isNotEmpty) {
+      address += '\n$venueCity';
+    }
+    if (venueState != null && venueState.isNotEmpty) {
+      address += ', $venueState';
+    }
+    if (venueZipCode != null && venueZipCode.isNotEmpty) {
+      address += ', $venueZipCode';
+    }
+
+    return address;
+  }
 
   static noDataPlaceHolder() {
-    return Center(child: CustomText(text: "No data found"));
+    return Container(
+        height: Get.height / 2,
+        child: Center(
+            child: CustomText(
+          text: "No data found",
+          textColor: whiteColor,
+        )));
   }
 
   static String removeStringNullValue(String value) {
@@ -371,7 +582,6 @@ class CustomWidgets {
     final DateFormat formatter = DateFormat('yyyy-MM-dd HH:mm:ss');
     return formatter.format(DateTime.now().toUtc());
   }
-
 
   static Widget commonMoreDataInItem(String title, String value) {
     return Row(
@@ -408,5 +618,11 @@ class CustomWidgets {
         ),
       ],
     );
+  }
+
+  static bool getIsTab() {
+    final data = MediaQueryData.fromWindow(WidgetsBinding.instance.window);
+
+    return data.size.shortestSide >= 600;
   }
 }

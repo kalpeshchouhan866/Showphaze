@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart';
 import 'package:sizer/sizer.dart';
 
 import 'colors.dart';
@@ -29,7 +30,7 @@ class CustomText extends StatelessWidget {
       this.lineHeight,
       this.fontStyle,
       this.capitalise,
-      this.textSize=16,
+      this.textSize = 16,
       this.textColor,
       this.overflow});
 
@@ -44,12 +45,13 @@ class CustomText extends StatelessWidget {
           TextStyle(
             color: textColor ?? blackColor,
             height: lineHeight,
-            fontSize: textSize!.sp,
+            fontSize: isTab() ? ((textSize ?? 0) - 4).sp : textSize?.sp ?? 0,
             fontWeight: fontWeight ?? FontWeight.w400,
-            decorationColor:textColor,
+            decorationColor: textColor,
             decoration: underline != null && underline == true
                 ? TextDecoration.underline
                 : null,
+                
           ),
     );
   }

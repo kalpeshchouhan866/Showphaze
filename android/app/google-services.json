@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "72247618597",
+    "project_id": "arcane-incline-424018-p7",
+    "storage_bucket": "arcane-incline-424018-p7.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:72247618597:android:3ecc97a25d76d9e1a923cc",
+        "android_client_info": {
+          "package_name": "com.app.showphaze"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPQhuPckap8IecTrmVKovVLvOU_KIEU2I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
