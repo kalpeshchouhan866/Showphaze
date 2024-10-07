@@ -34,7 +34,7 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
 
   void _onItemTapped(int index) {
     if (index == 3) {
-      _scaffoldKey.currentState?.openDrawer();
+      _scaffoldKey.currentState?.openEndDrawer();
       return;
     }
     setState(() {
@@ -49,7 +49,7 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
     return SafeArea(
         child: Scaffold(
       key: _scaffoldKey,
-      drawer: Drawer(
+      endDrawer: Drawer(
           child: Container(
         height: double.infinity,
         decoration: BoxDecoration(

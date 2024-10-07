@@ -16,9 +16,10 @@ import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/ui/admin/users/controller/user_admin_controller.dart';
+import 'package:showphaze/ui/admin/widget/new_request_event_detail_tab.dart';
+import 'package:showphaze/ui/admin/widget/new_request_resource_tab.dart';
 import 'package:showphaze/ui/client_side/home/controller/submitted_event_controller.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
-import 'package:showphaze/widgets/custom_dropdown.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:showphaze/widgets/phone_formatter.dart';
@@ -37,24 +38,33 @@ class EventDetailScreen extends StatefulWidget {
 }
 
 class _EventDetailScreenState extends State<EventDetailScreen>
-    with SingleTickerProviderStateMixin {
-  late TabController tabController;
+    with TickerProviderStateMixin {
+  late TabController tabController, tabController1;
   SubmittedEventsController submittedEventsController =
       Get.put(SubmittedEventsController());
+
   SubmitUserAdmin submittedUserAdminController = Get.put(SubmitUserAdmin());
   NewRequestDetailModel event = NewRequestDetailModel();
   Events eventData = Events();
+  
+
+  
   UserData selectedCoordinator = UserData();
   @override
   void initState() {
     eventData = Get.arguments as Events;
-    tabController = TabController(length: 2, vsync: this);
+    tabController = TabController(length: 3, vsync: this);
     tabController.addListener(() {
+      setState(() {});
+    });
+    tabController1 = TabController(length: 2, vsync: this);
+    tabController1.addListener(() {
       setState(() {});
     });
     submittedEventsController.hitGetActionRequiredDetailApi(eventData.sId ?? 0);
     submittedUserAdminController.hitGetAllCoordinatorsApi();
     submittedEventsController.hitGetRequestLogsApi(eventData.sId);
+    
 
     super.initState();
   }
@@ -110,6 +120,9 @@ class _EventDetailScreenState extends State<EventDetailScreen>
                               text: 'Event Details',
                             ),
                             Tab(
+                              text: 'Resources',
+                            ),
+                            Tab(
                               text: 'Event Log ',
                             ),
                           ]),
@@ -123,6 +136,7 @@ class _EventDetailScreenState extends State<EventDetailScreen>
                             controller: tabController,
                             children: [
                           pageEventDetail(),
+                              NewRequestResourceTab(tabController1: tabController1,),
                           pageEventLogs()
                           // ListView.builder(
                           //     shrinkWrap: true,
@@ -214,6 +228,8 @@ class _EventDetailScreenState extends State<EventDetailScreen>
       ),
     );
   }
+
+
 
   pageEventLogs() {
     return Obx(() {
@@ -310,387 +326,12 @@ class _EventDetailScreenState extends State<EventDetailScreen>
       List<SessionData> sessionData = event.sessionData ?? [];
       List<UserData> getAllAdminCoordinatorsList =
           submittedUserAdminController.getAllAdminCoordinatorsList;
-      return SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CoordinatorDropdownButton(
-                selectedItems: event.coordinatorData ?? [], // Add this line
-                heading: "Assign Coordinator",
-                items: getAllAdminCoordinatorsList
-                    .map((e) => CoordinatorData(
-                          fullName: e.fullName,
-                          sId: e.sId,
-                        ))
-                    .toList(),
-                onDeleted: (value) {
-                  setState(() {});
-                  WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-                    CustomWidgets.showLoader();
-                  });
-                  DioClient()
-                      .patch("${ApiUrls.removeCoordinator}/${eventData.sId}", {
-                    "coordinatorId": value,
-                  }).then((value) {
-                    Get.back();
-                    if (value != null) {
-                      var response =
-                          SingleResponse<NewRequestDetailModel>.fromJson(
-                        value.data,
-                        (json) => NewRequestDetailModel.fromJson(json),
-                      );
-                      if (response.success ?? false) {
-                        // CustomWidgets.successSnackBar(
-                        //     content: response.message.toString());
-                        submittedEventsController
-                            .hitGetActionRequiredDetailApi(eventData.sId ?? 0);
-                      } else {
-                        CustomWidgets.errorSnackBar(
-                            content: response.message.toString());
-                      }
-                    }
-                  });
-                },
-                onChanged: (value) {
-                  selectedCoordinator = getAllAdminCoordinatorsList
-                      .firstWhere((element) => element.sId == value);
-                  log("Selected Coordinator: ${selectedCoordinator.fullName}");
-                  setState(() {});
-                  WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-                    CustomWidgets.showLoader();
-                  });
-                  DioClient()
-                      .patch("${ApiUrls.assignCoordinator}/${eventData.sId}", {
-                    "assignCoordinatorId": selectedCoordinator.sId,
-                  }).then((value) {
-                    Get.back();
-                    if (value != null) {
-                      var response =
-                          SingleResponse<NewRequestDetailModel>.fromJson(
-                        value.data,
-                        (json) => NewRequestDetailModel.fromJson(json),
-                      );
-                      if (response.success ?? false) {
-                        // CustomWidgets.successSnackBar(
-                        //     content: response.message.toString());
-                        submittedEventsController
-                            .hitGetActionRequiredDetailApi(eventData.sId ?? 0);
-                      } else {
-                        CustomWidgets.errorSnackBar(
-                            content: response.message.toString());
-                      }
-                    }
-                  });
-                }),
-            SizedBox(
-              height: 1.h,
-            ),
-            CustomText(
-              text: "Event Information",
-              textColor: whiteColor,
-              textSize: 15,
-            ),
-            SizedBox(
-              height: 0.5.h,
-            ),
-            Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                  border: Border.all(color: pinkColor),
-                  borderRadius: BorderRadius.circular(5)),
-              padding: const EdgeInsets.all(15),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomText(
-                    text: "Event Name:",
-                    textColor: pinkColor,
-                    textSize: 11,
-                  ),
-                  CustomText(
-                    text: eventData.eventName ?? "",
-                    textColor: whiteColor,
-                    textSize: 12,
-                  ),
-                  SizedBox(
-                    height: 0.5.h,
-                  ),
-                  Row(
-                    children: [
-                      Expanded(
-                          child: Row(
-                        children: [
-                          CustomText(
-                            text: "Date Start: ",
-                            textColor: pinkColor,
-                            textSize: 11,
-                          ),
-                          CustomText(
-                            text: CustomWidgets.formattedStringDates(
-                                eventData.eventStart ?? ""),
-                            textColor: whiteColor,
-                            textSize: 12,
-                          ),
-                        ],
-                      )),
-                      Expanded(
-                          child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          CustomText(
-                            text: "Date Ends: ",
-                            textColor: pinkColor,
-                            textSize: 11,
-                          ),
-                          CustomText(
-                            text: CustomWidgets.formattedStringDates(
-                                eventData.eventEnd ?? ""),
-                            textColor: whiteColor,
-                            textSize: 12,
-                          ),
-                        ],
-                      ))
-                    ],
-                  ),
-                  SizedBox(
-                    height: 1.h,
-                  ),
-                  CustomText(
-                    text: "Venue Address: ",
-                    textColor: pinkColor,
-                    textSize: 11,
-                  ),
-                  CustomText(
-                    text:
-                        "${eventData.eventVenue}, ${eventData.location ?? ""}",
-                    textColor: whiteColor,
-                    textSize: 12,
-                  ),
-                  SizedBox(
-                    height: 0.5.h,
-                  )
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 1.h,
-            ),
-            CustomText(
-              text: "Contact Information",
-              textColor: whiteColor,
-              textSize: 15,
-            ),
-            SizedBox(
-              height: 0.5.h,
-            ),
-            Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                  border: Border.all(color: pinkColor),
-                  borderRadius: BorderRadius.circular(5)),
-              padding: const EdgeInsets.all(15),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CustomText(
-                        text: "Full Name: ",
-                        textColor: pinkColor,
-                        textSize: 11,
-                      ),
-                      Expanded(
-                        child: CustomText(
-                          text:
-                              "${contactInformationData.firstName ?? ""} ${contactInformationData.lastName ?? ""}",
-                          textColor: whiteColor,
-                          textSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 0.5.h,
-                  ),
-                  Row(
-                    children: [
-                      CustomText(
-                        text: "Phone: ",
-                        textColor: pinkColor,
-                        textSize: 11,
-                      ),
-                      Expanded(
-                        child: CustomText(
-                          text: CustomWidgets.formatMobileNumber(
-                              contactInformationData.mobile ?? ""),
-                          textColor: whiteColor,
-                          textSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 0.5.h,
-                  ),
-                  Row(
-                    children: [
-                      CustomText(
-                        text: "Email: ",
-                        textColor: pinkColor,
-                        textSize: 11,
-                      ),
-                      Expanded(
-                        child: CustomText(
-                          text: contactInformationData.email ?? "",
-                          textColor: whiteColor,
-                          textSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 0.5.h,
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CustomText(
-                        text: "Company Name: ",
-                        textColor: pinkColor,
-                        textSize: 12,
-                      ),
-                      CustomText(
-                        text: contactInformationData.company ?? "",
-                        textColor: whiteColor,
-                        textSize: 12,
-                      ),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 0.5.h,
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 1.h,
-            ),
-            Center(
-              child: CustomText(
-                text: "Sessions",
-                textColor: whiteColor,
-                textSize: 15,
-              ),
-            ),
-            SizedBox(
-              height: 0.5.h,
-            ),
-            ListView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: sessionData.length,
-                itemBuilder: (context, index) {
-                  SessionData session = sessionData[index];
-                  return InkWell(
-                    onTap: () {
-                      Get.toNamed(
-                        Routes.adminPositionScreen,
-                        arguments: {
-                          'startDate': session.sessionStart,
-                          'endDate': session.sessionEnd,
-                          "id": session.sId,
-                        },
-                      );
-                    },
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(15),
-                      margin: const EdgeInsets.only(bottom: 15),
-                      decoration: BoxDecoration(
-                          border: Border.all(color: pinkColor),
-                          borderRadius: BorderRadius.circular(5)),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              CustomText(
-                                text: session.sessionName ?? "",
-                                textColor: whiteColor,
-                                textSize: 13,
-                              ),
-                              SizedBox(
-                                width: 2.w,
-                              ),
-                              Image(
-                                image: const AssetImage(
-                                    "assets/images/ic_star.png"),
-                                height: 2.h,
-                              ),
-                              SizedBox(
-                                width: 2.w,
-                              ),
-                              CustomText(
-                                text:
-                                    "${session.positionsCount ?? ""} Positions",
-                                textColor: pinkColor,
-                                fontWeight: FontWeight.w300,
-                                textSize: 12,
-                              ),
-                            ],
-                          ),
-                          SizedBox(
-                            height: 1.h,
-                          ),
-                          CustomText(
-                            text:
-                                "Start from ${CustomWidgets.formattedStringDateMonYyyy(session.sessionStart ?? '')} - Ends at ${CustomWidgets.formattedStringDateMonYyyy(session.sessionEnd ?? '')}",
-                            textColor: whiteColor,
-                            fontWeight: FontWeight.w300,
-                            textSize: 10,
-                          ),
-                          SizedBox(
-                            height: 1.5.h,
-                          ),
-                          Row(
-                            children: [
-                              InkWell(
-                                onTap: () {
-                                  _showEditDialog(session, session.sessionStart,
-                                      session.sessionEnd);
-                                },
-                                child: Image(
-                                  image: const AssetImage(
-                                      "assets/images/ic_edit_admin.png"),
-                                  height: 4.25.h,
-                                ),
-                              ),
-                              SizedBox(
-                                width: 4.w,
-                              ),
-                              InkWell(
-                                onTap: () {
-                                  _showDialog();
-                                },
-                                child: Image(
-                                  image: const AssetImage(
-                                      "assets/images/ic_delete_admin.png"),
-                                  height: 4.2.h,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                })
-          ],
-        ),
-      );
+      return NewRequestEventDetailTab(getAllAdminCoordinatorsList: getAllAdminCoordinatorsList, event: event, eventData: eventData, contactInformationData: contactInformationData, sessionData: sessionData, submittedEventsController: submittedEventsController, selectedCoordinator: selectedCoordinator);
     });
   }
+
+
+
 
   void _showDialog() {
     showDialog(
@@ -1220,7 +861,7 @@ class CoordinatorDropdownButton extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Padding(
-                  padding: EdgeInsets.only(right: 10),
+                  padding: const EdgeInsets.only(right: 10),
                   child: GestureDetector(
                     onTap: () {},
                     child: const Icon(

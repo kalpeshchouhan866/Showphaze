@@ -758,19 +758,19 @@ class _AdminNewEventScreenState extends State<AdminNewEventScreen> {
               SizedBox(
                 height: 2.h,
               ),
-              // SizedBox(
-              //   width: 50.w,
-              //   child: Center(
-              //     child: CustomButton(
-              //       onTap: () {
-              //         hitAddSessionApi();
-              //       },
-              //       color: pinkColor,
-              //       title: 'Continue',
-              //       textColor: whiteColor,
-              //     ),
-              //   ),
-              // ),
+              SizedBox(
+                width: 50.w,
+                child: Center(
+                  child: CustomButton(
+                    onTap: () {
+                      hitAddSessionApi();
+                    },
+                    color: pinkColor,
+                    title: 'Continue',
+                    textColor: whiteColor,
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -873,6 +873,7 @@ class _AdminNewEventScreenState extends State<AdminNewEventScreen> {
           buildYourEventController.hitGetSessionsApi();
           SessionInfoModel sessionInfoModel =
               response.data ?? SessionInfoModel();
+
           Get.find<Storage>().storeSessionInfo(sessionInfoModel);
           buildYourEventController.sessionInfoModel.value = sessionInfoModel;
           buildYourEventController.sessionIndex.value = 2;
