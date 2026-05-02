@@ -5,7 +5,8 @@ class EventLogsData {
   String? updatedAt;
   int? v;
 
-  EventLogsData({this.sId, this.logsData, this.createdAt, this.updatedAt, this.v});
+  EventLogsData(
+      {this.sId, this.logsData, this.createdAt, this.updatedAt, this.v});
 
   EventLogsData.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -48,6 +49,7 @@ class EventLogsModel {
   String? userName;
   String? userRole;
   String? eventName;
+  String? eventTimeZone;
 
   EventLogsModel({
     this.actionById,
@@ -64,6 +66,7 @@ class EventLogsModel {
     this.userName,
     this.userRole,
     this.eventName,
+    this.eventTimeZone,
   });
 
   EventLogsModel.fromJson(Map<String, dynamic> json) {
@@ -71,12 +74,14 @@ class EventLogsModel {
     description = json['description'];
     positionId = json['positionId'];
     sessionId = json['sessionId'];
-    previousValues = json['previousValues'] != null
-        ? PreviousValues.fromJson(json['previousValues'])
-        : null;
-    updatedValues = json['updatedValues'] != null
-        ? PreviousValues.fromJson(json['updatedValues'])
-        : null;
+    previousValues =
+        json['previousValues'] != null && json['previousValues'] is Map
+            ? PreviousValues.fromJson(json['previousValues'])
+            : null;
+    updatedValues =
+        json['updatedValues'] != null && json['updatedValues'] is Map
+            ? PreviousValues.fromJson(json['updatedValues'])
+            : null;
     activityTime = json['activityTime'];
     sId = json['_id'];
     actionByUserName = json['actionByUserName'];
@@ -85,6 +90,7 @@ class EventLogsModel {
     userName = json['userName'];
     userRole = json['userRole'];
     eventName = json['eventName'];
+    eventTimeZone = json['eventTimeZone'];
   }
 
   Map<String, dynamic> toJson() {
@@ -107,22 +113,101 @@ class EventLogsModel {
     data['userName'] = userName;
     data['userRole'] = userRole;
     data['eventName'] = eventName;
+    data['eventTimeZone'] = eventTimeZone;
     return data;
   }
 }
 
 class PreviousValues {
   String? comments;
+  String? timeIn;
+  String? timeOut;
+  String? actualStart;
+  String? actualEnd;
+  String? contractorActualStart;
+  String? contractorActualEnd;
+  String? oT;
+  String? dT;
+  String? contractorOT;
+  String? contractorDT;
+  String? actualMidnightOT;
+  String? contractorActualMidnightOT;
+  String? mealPenalty;
+  String? mealPenaltyHours;
+  String? contractorMealPenalty;
+  String? contractorMealPenaltyHours;
+  String? name;
+  dynamic profit;
+  dynamic grandTotalEstimate;
 
-  PreviousValues({this.comments});
+  PreviousValues({
+    this.comments,
+    this.timeIn,
+    this.timeOut,
+    this.actualStart,
+    this.actualEnd,
+    this.contractorActualStart,
+    this.contractorActualEnd,
+    this.oT,
+    this.dT,
+    this.contractorOT,
+    this.contractorDT,
+    this.actualMidnightOT,
+    this.contractorActualMidnightOT,
+    this.mealPenalty,
+    this.mealPenaltyHours,
+    this.contractorMealPenalty,
+    this.contractorMealPenaltyHours,
+    this.name,
+    this.profit,
+    this.grandTotalEstimate,
+  });
 
   PreviousValues.fromJson(Map<String, dynamic> json) {
     comments = json['comments'];
+    timeIn = json['timeIn'];
+    timeOut = json['timeOut'];
+    actualStart = json['actualStart'];
+    actualEnd = json['actualEnd'];
+    contractorActualStart = json['contractorActualStart'];
+    contractorActualEnd = json['contractorActualEnd'];
+    oT = json['oT']?.toString();
+    dT = json['dT']?.toString();
+    contractorOT = json['contractorOT']?.toString();
+    contractorDT = json['contractorDT']?.toString();
+    actualMidnightOT = json['actualMidnightOT']?.toString();
+    contractorActualMidnightOT = json['contractorActualMidnightOT']?.toString();
+    mealPenalty = json['mealPenalty'];
+    mealPenaltyHours = json['mealPenaltyHours']?.toString();
+    contractorMealPenalty = json['contractorMealPenalty'];
+    contractorMealPenaltyHours = json['contractorMealPenaltyHours']?.toString();
+    name = json['name'];
+    profit = json['profit'];
+    grandTotalEstimate = json['grandTotalEstimate'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['comments'] = comments;
+    data['timeIn'] = timeIn;
+    data['timeOut'] = timeOut;
+    data['actualStart'] = actualStart;
+    data['actualEnd'] = actualEnd;
+    data['contractorActualStart'] = contractorActualStart;
+    data['contractorActualEnd'] = contractorActualEnd;
+    data['oT'] = oT;
+    data['dT'] = dT;
+    data['contractorOT'] = contractorOT;
+    data['contractorDT'] = contractorDT;
+    data['actualMidnightOT'] = actualMidnightOT;
+    data['contractorActualMidnightOT'] = contractorActualMidnightOT;
+    data['mealPenalty'] = mealPenalty;
+    data['mealPenaltyHours'] = mealPenaltyHours;
+    data['contractorMealPenalty'] = contractorMealPenalty;
+    data['contractorMealPenaltyHours'] = contractorMealPenaltyHours;
+    data['name'] = name;
+    data['profit'] = profit;
+    data['grandTotalEstimate'] = grandTotalEstimate;
     return data;
   }
 }

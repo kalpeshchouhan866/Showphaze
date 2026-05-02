@@ -7,8 +7,8 @@ import 'custom_text.dart';
 class CustomButtonIcon extends StatelessWidget {
 
 
-  CustomButtonIcon({
-    Key? key,
+  const CustomButtonIcon({
+    super.key,
     required this.onTap,
     required this.color,
     required this.title,
@@ -16,7 +16,7 @@ class CustomButtonIcon extends StatelessWidget {
     this.isElevation = 2.0,
     this.textColor = whiteColor,
     this.textSize = 14,
-  }) : super(key: key);
+  });
 
   final Function() onTap;
   final Color color;
@@ -35,11 +35,11 @@ class CustomButtonIcon extends StatelessWidget {
       child: ElevatedButton(
         style: ButtonStyle(
             elevation:
-                MaterialStateProperty.resolveWith((states) => isElevation),
-            backgroundColor: MaterialStateColor.resolveWith((states) => color),
+                WidgetStateProperty.resolveWith((states) => isElevation),
+            backgroundColor: WidgetStateColor.resolveWith((states) => color),
             shadowColor:
-                MaterialStateColor.resolveWith((states) => shadowColor),
-            shape: MaterialStateProperty.resolveWith(
+                WidgetStateColor.resolveWith((states) => shadowColor),
+            shape: WidgetStateProperty.resolveWith(
               (states) => RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),

@@ -1,32 +1,32 @@
 import 'dart:async';
 import 'dart:developer';
 
-import 'package:flutter/cupertino.dart';
+import 'package:awesome_notifications/awesome_notifications.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
+
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
-import 'package:package_info/package_info.dart';
+
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:showphaze/network/client/api_url.dart';
 import 'package:showphaze/network/client/dio_client.dart';
-import 'package:showphaze/network/model/promotion_data_model.dart';
+
+import 'package:showphaze/network/model/common_models/single_model.dart';
+
 import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/network/notifications_services.dart';
+
 import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/routes/constants_keys.dart';
+import 'package:showphaze/services/deep_link_service.dart';
 import 'package:showphaze/storage/get_storage.dart';
+
 import 'package:showphaze/ui/onboarding_contractor/controller/onboarding_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
-import 'package:showphaze/widgets/custom_button.dart';
-import 'package:showphaze/widgets/custom_storke_btn.dart';
-import 'package:showphaze/widgets/custom_text.dart';
-import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:showphaze/widgets/my_upgrade_alert.dart';
-import 'package:showphaze/widgets/phone_formatter.dart';
-import 'package:sizer/sizer.dart';
 import 'package:upgrader/upgrader.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -36,67 +36,311 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  // Create and reuse a single Upgrader instance.
+  final Upgrader upgraderInstance = Upgrader(
+    messages: UpgraderMessages(code: 'en'),
+    languageCode: 'en',
+    // debugLogging: true,
+    // debugDisplayAlways: true,
+    durationUntilAlertAgain: Duration.zero, // Add this line
+  );
   OnboardingController onboardingController = Get.put(OnboardingController());
+
+  UserModel userModel = UserModel();
+  late String token;
 
   @override
   void initState() {
     super.initState();
 
-    UserModel userModel = Get.find<Storage>().restoreUserData() ?? UserModel();
-    onboardingController.userModel.value = userModel;
-    String token = Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
+    userModel = Get.find<Storage>().restoreUserData();
+    token = Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
 
-    Timer(const Duration(seconds: 3), () async {
-      // get available version
-      final appcast = Appcast();
-      final AppcastItem bestItem = appcast.bestItem() ?? AppcastItem();
-      final String? availableVersion = bestItem.displayVersionString;
+    // 🔥 FIX: Delay observable update
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      onboardingController.userModel.value = userModel;
+    });
 
-      // get current app version
-      final PackageInfo packageInfo = await PackageInfo.fromPlatform();
-      final installedVersion = packageInfo.version;
-      log("Installed version: $installedVersion");
-      log("Available version: $availableVersion");
+    _checkNotificationLaunch();
+  }
 
-      if ((availableVersion != installedVersion) &&
-          (availableVersion != null)) {
-        log("Update available");
+  Timer? _timer;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+// 🔥 NEW METHOD: Check if app was launched from notification
+  Future<void> _checkNotificationLaunch() async {
+    // print('🚀 SPLASH: Checking notification sources...');
+
+    // Check AwesomeNotifications (local notifications)
+    // ReceivedAction? awesomeAction = await AwesomeNotifications()
+    //     .getInitialNotificationAction(removeFromActionEvents: false);
+
+    // Check Firebase (backend notifications) - THIS IS THE KEY!
+    RemoteMessage? firebaseMessage =
+        await FirebaseMessaging.instance.getInitialMessage();
+
+    // print('🔔 SPLASH: AwesomeAction = ${awesomeAction?.payload}');
+    // print('🔔 SPLASH: FirebaseMessage = ${firebaseMessage?.data}');
+
+    // Handle Firebase notification (from backend)
+    if (firebaseMessage != null) {
+      // print('✅ SPLASH: Handling Firebase notification from terminated state');
+
+      // Wait for GetX and app to be ready
+      await Future.delayed(const Duration(milliseconds: 1500));
+      // await _waitForGetXReady();
+
+      // Navigate based on Firebase message
+      NotificationServices().handleNotificationActionSplash(firebaseMessage);
+      // _handleFirebaseNotification(firebaseMessage);
+      return; // Don't do normal splash navigation
+    }
+
+    // Handle AwesomeNotifications (local notifications)
+    // if (awesomeAction != null) {
+    //   print('✅ SPLASH: Handling AwesomeNotification from terminated state');
+
+    //   await Future.delayed(const Duration(milliseconds: 1500));
+    //   // await _waitForGetXReady();
+
+    //   NotificationServices().handleNotificationAction(awesomeAction);
+    //   return; // Don't do normal splash navigation
+    // }
+
+    // Normal app launch - proceed with existing logic
+    // print('📱 SPLASH: Normal launch - proceeding with version check');
+
+    // Delay navigation to allow Upgrader to fetch version info.
+    _timer = Timer(const Duration(seconds: 3), () async {
+      // Check if the version info is available.
+      final versionInfo = upgraderInstance.state.versionInfo;
+      if (versionInfo == null) {
+        log("Version info not available yet. Waiting a bit longer...");
+        _timer = Timer(const Duration(seconds: 2), () => navigateNext());
+      } else {
+        await navigateNext();
+      }
+    });
+  }
+
+  Future<void> navigateNext() async {
+    // ✅ Check if user is already on onboarding screen (from contractor signup deep link)
+    final currentRoute = Get.currentRoute;
+    if (currentRoute == Routes.onboardingScreen) {
+      log('⚠️ User already on onboarding screen, skipping splash navigation');
+      return;
+    }
+
+    // Get current installed version.
+    final PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    final installedVersion = packageInfo.version;
+
+    // Retrieve the store version from Upgrader.
+    final versionInfo = upgraderInstance.state.versionInfo;
+
+    log("Installed version: $installedVersion");
+    if (versionInfo != null) {
+      log("Store version: ${versionInfo.appStoreVersion}");
+    }
+
+    // Check for update
+    if (versionInfo != null) {
+      if (versionInfo.installedVersion! < versionInfo.appStoreVersion) {
+        log("Update available. Waiting for user to update via dialog.");
         return;
+      } else {
+        log("App is up to date. Proceeding with navigation.");
+      }
+    }
+
+    // ✅ Check for pending deep link FIRST
+    final deepLinkService = DeepLinkService();
+    final pendingQRData = deepLinkService.getPendingQRData();
+    final hasDeepLink = pendingQRData != null || deepLinkService.isFromDeepLink;
+
+    if (hasDeepLink) {
+      log('🔗 SPLASH: Deep link detected, checking auth status');
+    }
+
+    // Navigation logic
+    // Re-read token to get the latest value (in case it was cleared by logout)
+    token = Get.find<Storage>().getValue(ConstantKeys.userToken) ?? "";
+
+    if (token.isNotEmpty) {
+      // User is logged in
+      log('✅ User is logged in (token exists)');
+
+      // If userModel is empty or missing critical data, fetch it first
+      if (userModel.id == null || (userModel.userRole ?? "").isEmpty) {
+        log('⚠️ UserModel is incomplete, fetching profile...');
+        await updateUserProfile();
+        // Re-read userModel after update
+        userModel = Get.find<Storage>().restoreUserData();
       }
 
-      if (token.isNotEmpty) {
-        if ((userModel.userRole ?? "") == "client") {
-          Get.offAllNamed(Routes.clientMainScreen);
-        } else if ((userModel.userRole ?? "") == "superAdmin") {
-          Get.offAllNamed(Routes.adminHomeScreen);
-        } else if ((userModel.userRole ?? "") == "admin") {
-          Get.offAllNamed(Routes.adminHomeScreen);
+      try {
+        final username = (userModel.name ??
+                "${userModel.firstName ?? ''} ${userModel.lastName ?? ''}")
+            .trim();
+        Posthog().identify(userId: userModel.id ?? '', userProperties: {
+          "name": username.isEmpty ? (userModel.email ?? '') : username,
+          "email": userModel.email ?? '',
+          "role": userModel.userRole ?? '',
+        });
+      } catch (e) {
+        log("Posthog identify error: $e");
+      }
+
+      if ((userModel.userRole ?? "") == "client") {
+        await updateUserProfile();
+        if (!(userModel.smsPermissionStatus ?? false) &&
+            !(userModel.termsAcceptedAt?.isNotEmpty ?? false)) {
+          // Client needs to accept terms
+          if (hasDeepLink) {
+            // Store QR data for after terms acceptance
+            if (pendingQRData != null) {
+              deepLinkService.storePendingQRData(pendingQRData);
+            }
+          }
+          Get.offAllNamed(Routes.termsAndSmsConsentScreen,
+              arguments: {"isFromClient": true});
         } else {
-          if (!(userModel.isRoleInformationAdded ?? false)) {
-            Get.offAllNamed(Routes.onboardingScreen,
-                arguments: {"isFromLogin": true, "page": 1});
-          } else if (!(userModel.isCareerGoalsAdded ?? false)) {
-            Get.offAllNamed(Routes.onboardingScreen,
-                arguments: {"isFromLogin": true, "page": 2});
-          } else if (((userModel.roleExperience ?? []).isEmpty)) {
-            Get.offAllNamed(Routes.onboardingScreen,
-                arguments: {"isFromLogin": true, "page": 3});
+          Get.offAllNamed(Routes.clientMainScreen);
+        }
+      } else if ((userModel.userRole ?? "") == "FreelanceEC") {
+        await updateUserProfile();
+        if (!(userModel.smsPermissionStatus ?? false) &&
+            !(userModel.termsAcceptedAt?.isNotEmpty ?? false)) {
+          // Client needs to accept terms
+          if (hasDeepLink) {
+            // Store QR data for after terms acceptance
+            if (pendingQRData != null) {
+              deepLinkService.storePendingQRData(pendingQRData);
+            }
+          }
+          Get.offAllNamed(Routes.termsAndSmsConsentScreen,
+              arguments: {"isFromClient": false, "isFromFreelanceEC": true});
+        } else {
+          Get.offAllNamed(Routes.freelanceMainScreen);
+        }
+      } else if ((userModel.userRole ?? "") == "superAdmin" ||
+          (userModel.userRole ?? "") == "admin" ||
+          (userModel.userRole ?? "") == "coordinator") {
+        // Admin/Coordinator
+        Get.offAllNamed(Routes.adminHomeScreen);
+      } else {
+        // Contractor
+        await fetchContractorDetail();
+
+        if (!(userModel.smsPermissionStatus ?? false) &&
+            !(userModel.termsAcceptedAt?.isNotEmpty ?? false)) {
+          // Contractor needs to accept terms
+          log('⚠️ Contractor needs to complete terms');
+          if (hasDeepLink && pendingQRData != null) {
+            deepLinkService.storePendingQRData(pendingQRData);
+          }
+          Get.offAllNamed(Routes.termsAndSmsConsentScreen,
+              arguments: {"isFromClient": false});
+        } else if (!(userModel.isApproved ?? false)) {
+          // Contractor not approved
+          log('⚠️ Contractor not approved yet');
+          if (hasDeepLink && pendingQRData != null) {
+            deepLinkService.storePendingQRData(pendingQRData);
+          }
+          Get.offAllNamed(Routes.contractorProfileScreen);
+        } else {
+          // ✅ Contractor is approved and terms accepted
+          if (hasDeepLink && pendingQRData != null) {
+            // log('🎯 SPLASH: Contractor approved + deep link, navigating to ScanQrDetailScreen');
+            // print(
+            //     '🎯 SPLASH: Contractor approved + deep link, navigating to ScanQrDetailScreen');
+
+            // // Set deep link flag
+            // deepLinkService.setDeepLinkFlag();
+
+            // // Navigate DIRECTLY to ScanQrDetailScreen
+            // Get.offAllNamed(Routes.scanQrDetailScreen,
+            //     arguments: {'qrData': pendingQRData});
+            return; // Critical: prevent falling through to homeScreen
           } else {
+            // Normal contractor flow - no deep link
+            print('📱 No deep link, going to normal home screen');
+            log('📱 No deep link, going to normal home screen');
             Get.offAllNamed(Routes.homeScreen);
           }
         }
-      } else {
-        Get.offAllNamed(Routes.loginOptionScreen);
       }
-      // _showMyDialog();
-    });
+    } else {
+      // User is NOT logged in
+      log('🔐 User not logged in');
 
-    /// raffle commit for now
-    // call function every 10 seconds
-    /* Timer.periodic(const Duration(seconds: 180), (timer) {
-      // log("Pop up called");
-      _showMyDialog();
-    });*/
+      if (hasDeepLink && pendingQRData != null) {
+        // Store QR data for after login
+        log('🔗 Storing QR data for after login');
+        deepLinkService.storePendingQRData(pendingQRData);
+      }
+
+      Get.offAllNamed(Routes.loginOptionScreen);
+    }
+  }
+
+  Future<void> fetchContractorDetail() async {
+    await DioClient()
+        .get("${ApiUrls.getContractor}/${userModel.id}")
+        .then((value) {
+      if (value != null) {
+        var response = SingleResponse<UserModel>.fromJson(
+          value.data,
+          (json) => UserModel.fromJson(json),
+        );
+        if (response.success ?? false) {
+          if (mounted) {
+            setState(() {
+              userModel = response.data ?? UserModel();
+            });
+          } else {
+            userModel = response.data ?? UserModel();
+          }
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      }
+    });
+  }
+
+  Future<void> updateUserProfile() async {
+    try {
+      String url;
+      if ((userModel.userRole ?? "") == "FreelanceEC") {
+        url = ApiUrls.getUserProfileFreelanceEc;
+      } else {
+        url = ApiUrls.getUserProfile;
+      }
+      final value = await DioClient().get(url);
+      if (value != null && value.statusCode == 200) {
+        final storage = Get.find<Storage>();
+        final existingUser = storage.restoreUserData();
+        final newUser = UserModel.fromJson(value.data['data']);
+
+        if (mounted) {
+          setState(() {
+            userModel = newUser;
+          });
+        } else {
+          userModel = newUser;
+        }
+
+        final mergedUser = existingUser.copyWithNonNull(newUser);
+        storage.storeUserData(mergedUser);
+      }
+    } catch (e) {
+      log("Error updating user profile: $e");
+    }
   }
 
   @override
@@ -106,43 +350,36 @@ class _SplashScreenState extends State<SplashScreen> {
       shouldPopScope: () => false,
       showIgnore: false,
       showLater: false,
-      upgrader: Upgrader(
-        messages: UpgraderMessages(
-          code: 'en',
-        ),
-        languageCode: 'en',
-        //debugDisplayAlways: true,
-        debugLogging: false,
-      ),
+      upgrader: upgraderInstance,
       child: Scaffold(
-        // appBar: CustomWidgets.noAppBar(),
         backgroundColor: blackColor,
         body: Container(
+          width: double.infinity,
           decoration: const BoxDecoration(
             image: DecorationImage(
-              image: AssetImage("assets/images/ic_splashbg.png"),
+              image: AssetImage("assets/images/App_screenV2.png"),
               fit: BoxFit.cover,
             ),
           ),
-          child: SafeArea(
+          child: const SafeArea(
             child: Padding(
-              padding: const EdgeInsets.all(25),
+              padding: EdgeInsets.all(25),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image(
-                    image: const AssetImage(
-                      "assets/images/ic_splash_logo.png",
-                    ),
-                    height: 15.h,
-                  ),
-                  CustomText(
-                    text: "PROFESSIONAL CREWS FOR PRODUCTIONS AND EVENTS",
-                    fontWeight: FontWeight.w500,
-                    textAlign: TextAlign.center,
-                    textColor: whiteColor,
-                    textSize: 18,
-                  )
+                  // Image(
+                  //   image: const AssetImage(
+                  //     "assets/images/ic_loginbg.png",
+                  //   ),
+                  //   height: 15.h,
+                  // ),
+                  // CustomText(
+                  //   text: "PROFESSIONAL CREWS FOR PRODUCTIONS AND EVENTS",
+                  //   fontWeight: FontWeight.w500,
+                  //   textAlign: TextAlign.center,
+                  //   textColor: whiteColor,
+                  //   textSize: 18,
+                  // )
                 ],
               ),
             ),
@@ -151,8 +388,9 @@ class _SplashScreenState extends State<SplashScreen> {
       ),
     );
   }
+}
 
-  /// raffle Widget commit for now
+/// raffle Widget commit for now
 /*  Future<void> _showMyDialog() async {
     // get local promotion data
     PromotionDataModel promotionDataModel =
@@ -202,7 +440,7 @@ class _SplashScreenState extends State<SplashScreen> {
       UserModel userModel = Get.find<Storage>().restoreUserData();
       Map<String, dynamic> body = {
         "userName": nameController.text,
-        "email": emailController.text,
+        "email": CustomWidgets.sanitizeEmail(emailController.text),
         "mobile": phoneController.text.replaceAll("-", ""),
         "userId": userModel.id,
         "deviceToken": deviceToken,
@@ -392,4 +630,4 @@ class _SplashScreenState extends State<SplashScreen> {
       }),
     );
   }*/
-}
+// }

@@ -6,25 +6,28 @@ import 'colors.dart';
 class CustomBottomNavigationBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onItemTapped;
+  final bool hasNewMessages;
 
-  CustomBottomNavigationBar({
+  const CustomBottomNavigationBar({
+    super.key,
     required this.currentIndex,
     required this.onItemTapped,
+    this.hasNewMessages = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       color: pinkColor,
-      padding: EdgeInsets.symmetric(vertical: 10,horizontal: 10),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
       child: Row(
         children: [
           Expanded(
               child:
-              _buildNavItem("assets/images/ic_home_admin.png", 'Home', 0)),
+                  _buildNavItem("assets/images/ic_home_admin.png", 'Home', 0)),
           Expanded(
-              child: _buildNavItem("assets/images/ic_mail.png",
-                  'Messages', 1)),
+              child: _buildNavItem("assets/images/ic_mail.png", 'Messages', 1,
+                  showNotification: hasNewMessages)),
           Expanded(
               child: _buildNavItem(
                   "assets/images/ic_profile_admin.png", 'Profile', 2)),
@@ -36,15 +39,16 @@ class CustomBottomNavigationBar extends StatelessWidget {
     );
   }
 
-  Widget _buildNavItem(String icon, String label, int index) {
+  Widget _buildNavItem(String icon, String label, int index,
+      {bool showNotification = false}) {
     bool isSelected = currentIndex == index;
     return InkWell(
       onTap: () => onItemTapped(index),
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(
           color:
-          isSelected ? Colors.white.withOpacity(0.3) : Colors.transparent,
+              isSelected ? Colors.white.withOpacity(0.3) : Colors.transparent,
           borderRadius: BorderRadius.circular(5),
         ),
         child: Column(
@@ -54,10 +58,10 @@ class CustomBottomNavigationBar extends StatelessWidget {
               image: AssetImage(icon),
               height: 3.h,
             ),
-            SizedBox(height: 4),
+            const SizedBox(height: 4),
             Text(
               label,
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.white,
                 fontSize: 12,
               ),

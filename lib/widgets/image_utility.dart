@@ -14,19 +14,23 @@ import 'custom_button.dart';
 
 class ImagePickerUtility {
   // /// Pick image from Gallery and return cropped image
-  static Future<File> pickImageFromGallery() async {
+  static Future<File?> pickImageFromGallery() async {
     checkPermsissions();
     var path = await ImagePicker().pickImage(source: ImageSource.gallery);
-    CroppedFile? croppedPath = await cropSelectedImage(path!.path);
-    return File(croppedPath?.path??"");
+    if (path == null) return null; // User cancelled
+    CroppedFile? croppedPath = await cropSelectedImage(path.path);
+    if (croppedPath == null) return null; // User cancelled cropping
+    return File(croppedPath.path);
   }
 
   /// Pick image from Camera and return cropped image
-  static Future pickImageFromCamera() async {
+  static Future<File?> pickImageFromCamera() async {
     checkPermsissions();
     var path = await ImagePicker().pickImage(source: ImageSource.camera);
-    CroppedFile? croppedPath = await cropSelectedImage(path!.path);
-    return File(croppedPath?.path??"");
+    if (path == null) return null; // User cancelled
+    CroppedFile? croppedPath = await cropSelectedImage(path.path);
+    if (croppedPath == null) return null; // User cancelled cropping
+    return File(croppedPath.path);
   }
 
   static String generateRandomString(int len) {
@@ -37,20 +41,21 @@ class ImagePickerUtility {
 
   /// Takes image input
   static Future cropSelectedImage(String filePath) async {
-    return await ImageCropper()
-        .cropImage(sourcePath: filePath,compressQuality: 100, aspectRatio: 
-     const CropAspectRatio(ratioX: 1.0, ratioY: 1.0)
-    , uiSettings: [
-      AndroidUiSettings(
-          toolbarTitle: 'Cropper',
-          toolbarColor: Colors.black,
-          toolbarWidgetColor: Colors.white,
-          initAspectRatio: CropAspectRatioPreset.original,
-          lockAspectRatio: false),
-      IOSUiSettings(
-        title: 'Cropper',
-      ),
-    ]);
+    return await ImageCropper().cropImage(
+        sourcePath: filePath,
+        compressQuality: 100,
+        aspectRatio: const CropAspectRatio(ratioX: 1.0, ratioY: 1.0),
+        uiSettings: [
+          AndroidUiSettings(
+              toolbarTitle: 'Cropper',
+              toolbarColor: Colors.black,
+              toolbarWidgetColor: Colors.white,
+              initAspectRatio: CropAspectRatioPreset.original,
+              lockAspectRatio: false),
+          IOSUiSettings(
+            title: 'Cropper',
+          ),
+        ]);
   }
 
   static Future checkPermsissions() async {

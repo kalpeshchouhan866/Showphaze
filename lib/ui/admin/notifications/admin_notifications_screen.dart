@@ -1,12 +1,8 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/ui/home/notification/controller/notification_controller.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:sizer/sizer.dart';
-import 'package:swipe_refresh/swipe_refresh.dart';
-import '../../../network/model/notification_model.dart';
 import '../../../widgets/colors.dart';
 import '../../../widgets/custom_text.dart';
 import '../../../widgets/custom_widgets.dart';
@@ -15,7 +11,8 @@ class AdminNotificationScreen extends StatefulWidget {
   const AdminNotificationScreen({super.key});
 
   @override
-  State<AdminNotificationScreen> createState() => _AdminNotificationScreenState();
+  State<AdminNotificationScreen> createState() =>
+      _AdminNotificationScreenState();
 }
 
 class _AdminNotificationScreenState extends State<AdminNotificationScreen>
@@ -31,6 +28,8 @@ class _AdminNotificationScreenState extends State<AdminNotificationScreen>
       setState(() {});
     });
     notificationController.hitGetNotificationsApi();
+    notificationController.hitGetNotificationCountApi();
+
     super.initState();
   }
 
@@ -71,11 +70,11 @@ class _AdminNotificationScreenState extends State<AdminNotificationScreen>
             children: [
               Center(
                   child: CustomText(
-                    text: "Notifications".toUpperCase(),
-                    textColor: greenColor,
-                    fontWeight: FontWeight.w500,
-                    textSize: 20,
-                  )),
+                text: "Notifications".toUpperCase(),
+                textColor: greenColor,
+                fontWeight: FontWeight.w500,
+                textSize: 20,
+              )),
               SizedBox(
                 height: 1.5.h,
               ),
@@ -111,54 +110,54 @@ class _AdminNotificationScreenState extends State<AdminNotificationScreen>
                       physics: const NeverScrollableScrollPhysics(),
                       controller: tabController,
                       children: [
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                          height: 2.h,
+                        ),
+                        Row(
                           children: [
+                            Expanded(
+                              child: InkWell(
+                                onTap: () {
+                                  _selectDate(context, true);
+                                },
+                                child: CustomTextField(
+                                  controller: dateFromController,
+                                  enabled: false,
+                                  hintText: "Select Date",
+                                  heading: "Date From",
+                                  suffixIcon: "assets/images/ic_calender.png",
+                                ),
+                              ),
+                            ),
                             SizedBox(
-                              height: 2.h,
+                              width: 3.w,
                             ),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: InkWell(
-                                    onTap: () {
-                                      _selectDate(context, true);
-                                    },
-                                    child: CustomTextField(
-                                      controller: dateFromController,
-                                      enabled: false,
-                                      hintText: "Select Date",
-                                      heading: "Date From",
-                                      suffixIcon: "assets/images/ic_calender.png",
-                                    ),
-                                  ),
+                            Expanded(
+                              child: InkWell(
+                                onTap: () {
+                                  _selectDate(context, false);
+                                },
+                                child: CustomTextField(
+                                  controller: dateToController,
+                                  enabled: false,
+                                  hintText: "Select Date",
+                                  heading: "Date To",
+                                  suffixIcon: "assets/images/ic_calender.png",
                                 ),
-                                SizedBox(
-                                  width: 3.w,
-                                ),
-                                Expanded(
-                                  child: InkWell(
-                                    onTap: () {
-                                      _selectDate(context, false);
-                                    },
-                                    child: CustomTextField(
-                                      controller: dateToController,
-                                      enabled: false,
-                                      hintText: "Select Date",
-                                      heading: "Date To",
-                                      suffixIcon: "assets/images/ic_calender.png",
-                                    ),
-                                  ),
-                                ),
-                              ],
+                              ),
                             ),
-                            commonListView(
-                                notificationController.notificationList.value)
                           ],
                         ),
                         commonListView(
                             notificationController.notificationList.value)
-                      ]))
+                      ],
+                    ),
+                    commonListView(
+                        notificationController.notificationList.value)
+                  ]))
             ],
           ),
         );
@@ -181,70 +180,74 @@ class _AdminNotificationScreenState extends State<AdminNotificationScreen>
               children: [
                 notificationModel is String
                     ? Column(
-                  children: [
-                    SizedBox(
-                      height: 2.h,
-                    ),
-                    CustomText(
-                      text: notificationModel,
-                      textAlign: TextAlign.end,
-                      textColor: whiteColor,
-                      fontWeight: FontWeight.w300,
-                      textSize: 9,
-                    ),
-                  ],
-                )
-                    :
-                Container(
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-                  margin: const EdgeInsets.only(top: 10),
-                  decoration: BoxDecoration(
-                      color: whiteColor.withAlpha(30),
-                      border: Border.all(
-                          color: whiteColor.withAlpha(30), width: 1.5),
-                      borderRadius: BorderRadius.circular(5)),
-                  child: Row(
-                    children: [
-                      Image(
-                        image: AssetImage("assets/images/ic_calender.png"),
-                        height: 4.5.h,
+                        children: [
+                          SizedBox(
+                            height: 2.h,
+                          ),
+                          CustomText(
+                            text: notificationModel,
+                            textAlign: TextAlign.end,
+                            textColor: whiteColor,
+                            fontWeight: FontWeight.w300,
+                            textSize: 9,
+                          ),
+                        ],
+                      )
+                    : Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 15, vertical: 15),
+                        margin: const EdgeInsets.only(top: 10),
+                        decoration: BoxDecoration(
+                            color: whiteColor.withAlpha(30),
+                            border: Border.all(
+                                color: whiteColor.withAlpha(30), width: 1.5),
+                            borderRadius: BorderRadius.circular(5)),
+                        child: Row(
+                          children: [
+                            Image(
+                              image:
+                                  const AssetImage("assets/images/ic_calender.png"),
+                              height: 4.5.h,
+                            ),
+                            SizedBox(
+                              width: 3.w,
+                            ),
+                            Expanded(
+                                child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                CustomText(
+                                  text:
+                                      notificationModel.notificationTitle ?? "",
+                                  textColor: whiteColor,
+                                  fontWeight: FontWeight.w500,
+                                  textSize: 10,
+                                ),
+                                CustomText(
+                                  text: notificationModel
+                                          .notificationDescription ??
+                                      '',
+                                  textColor: whiteColor,
+                                  fontWeight: FontWeight.w300,
+                                  textSize: 10,
+                                ),
+                                CustomText(
+                                  text: notificationModel.createdAt != null
+                                      ? CustomWidgets
+                                          .formattedStringDateTimeWithFormatIOS(
+                                              notificationModel.createdAt ?? "",
+                                              "E MM/dd/yyyy - hh:mm a")
+                                      : 'May 12, 2024 - 10:00 AM',
+                                  textAlign: TextAlign.end,
+                                  textColor: whiteColor,
+                                  fontWeight: FontWeight.w300,
+                                  textSize: 9,
+                                ),
+                              ],
+                            ))
+                          ],
+                        ),
                       ),
-                      SizedBox(
-                        width: 3.w,
-                      ),
-                      Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              CustomText(
-                                text: notificationModel.notificationTitle ?? "",
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w500,
-                                textSize: 10,
-                              ),
-                              CustomText(
-                                text:
-                                notificationModel.notificationDescription ?? '',
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w300,
-                                textSize: 10,
-                              ),
-                              CustomText(
-                                text: notificationModel.createdAt != null
-                                    ? CustomWidgets.formattedStringDateTimeWithFormatIOS(
-                                    notificationModel.createdAt ?? "","MM/dd/yyyy - hh:mm a")
-                                    : 'May 12, 2024 - 10:00 AM',
-                                textAlign: TextAlign.end,
-                                textColor: whiteColor,
-                                fontWeight: FontWeight.w300,
-                                textSize: 9,
-                              ),
-                            ],
-                          ))
-                    ],
-                  ),
-                ),
               ],
             );
           }),

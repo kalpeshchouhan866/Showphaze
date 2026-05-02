@@ -1,24 +1,14 @@
-import 'dart:io';
-
-import 'package:dio/dio.dart';
-import 'package:file_picker/file_picker.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/network/model/content_model.dart';
-import 'package:showphaze/routes/Routes.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
-import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
-import 'package:dio/dio.dart' as Dio;
 import 'package:url_launcher/url_launcher.dart';
-import '../../../network/client/api_url.dart';
-import '../../../network/client/dio_client.dart';
-import '../../../network/model/common_models/single_model.dart';
 import 'controller/resorcues_controller.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 
 class ContentDetailScreen extends StatefulWidget {
   const ContentDetailScreen({super.key});
@@ -47,18 +37,7 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: CustomWidgets.noAppBar(),
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: const AssetImage("assets/images/ic_loginbg.png"),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Colors.black.withOpacity(0.7),
-              BlendMode.darken,
-            ),
-          ),
-        ),
+      body: CustomBackgroundContainer(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: Column(
@@ -70,33 +49,31 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
               Container(
                 width: double.infinity,
                 padding:
-                const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                    const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                 margin: const EdgeInsets.only(bottom: 10),
                 decoration: BoxDecoration(
                     border:
-                    Border.all(color: whiteColor.withAlpha(30), width: 1.5),
+                        Border.all(color: whiteColor.withAlpha(30), width: 1.5),
                     borderRadius: BorderRadius.circular(5)),
                 child: Column(
                   children: [
                     CustomText(
                       text:
-                      resourcesController.resourcesModel.value.eventName ??
-                          "",
+                          resourcesController.resourcesModel.value.eventName ??
+                              "",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                     ),
                     CustomText(
                       text:
-                      "Client: ${resourcesController.resourcesModel.value
-                          .positionName ?? ""}",
+                          "Client: ${resourcesController.resourcesModel.value.positionName ?? ""}",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                       textSize: 11,
                     ),
                     CustomText(
                       text:
-                      "Crew Lead : ${resourcesController.resourcesModel.value
-                          .venue ?? ""}",
+                          "Crew Lead : ${resourcesController.resourcesModel.value.venue ?? ""}",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                       textSize: 11,
@@ -111,10 +88,10 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                 text: resourcesController.index.value == 0
                     ? 'Power Point Presentations'
                     : resourcesController.index.value == 1
-                    ? 'Video Files'
-                    : resourcesController.index.value == 2
-                    ? 'Audio Files'
-                    : 'Others',
+                        ? 'Video Files'
+                        : resourcesController.index.value == 2
+                            ? 'Audio Files'
+                            : 'Others',
                 textAlign: TextAlign.start,
                 textColor: greenColor,
                 fontWeight: FontWeight.w600,
@@ -130,10 +107,10 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                   List<ContentModel> list = listIndex == 0
                       ? resourcesController.pptList
                       : listIndex == 1
-                      ? resourcesController.videoList
-                      : listIndex == 2
-                      ? resourcesController.musicList
-                      : resourcesController.otherList;
+                          ? resourcesController.videoList
+                          : listIndex == 2
+                              ? resourcesController.musicList
+                              : resourcesController.otherList;
 
                   return ListView.builder(
                       shrinkWrap: true,
@@ -147,9 +124,9 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                                 .showDownloadDialog(contentModel);
                           },
                           child: Container(
-                            padding: EdgeInsets.symmetric(
+                            padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 8),
-                            margin: EdgeInsets.only(bottom: 10),
+                            margin: const EdgeInsets.only(bottom: 10),
                             decoration: BoxDecoration(
                                 color: index.isEven
                                     ? whiteColor.withAlpha(30)
@@ -163,15 +140,15 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                                 Image(
                                   image: listIndex == 0
                                       ? const AssetImage(
-                                      "assets/images/ic_powerpoint.png")
+                                          "assets/images/ic_powerpoint.png")
                                       : listIndex == 1
-                                      ? const AssetImage(
-                                      "assets/images/ic_video.png")
-                                      : listIndex == 2
-                                      ? const AssetImage(
-                                      "assets/images/ic_music.png")
-                                      : const AssetImage(
-                                      "assets/images/ic_folder.png"),
+                                          ? const AssetImage(
+                                              "assets/images/ic_video.png")
+                                          : listIndex == 2
+                                              ? const AssetImage(
+                                                  "assets/images/ic_music.png")
+                                              : const AssetImage(
+                                                  "assets/images/ic_folder.png"),
                                   height: 4.h,
                                 ),
                                 SizedBox(
@@ -179,26 +156,22 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                                 ),
                                 Expanded(
                                     child: CustomText(
-                                      text: contentModel.fileName ?? '',
-                                      textAlign: TextAlign.start,
-                                      textColor: whiteColor,
-                                      fontWeight: FontWeight.w500,
-                                      textSize: 10,
-                                    )),
+                                  text: contentModel.fileName ?? '',
+                                  textAlign: TextAlign.start,
+                                  textColor: whiteColor,
+                                  fontWeight: FontWeight.w500,
+                                  textSize: 10,
+                                )),
                                 Expanded(
                                     child: CustomText(
-                                      text: contentModel.uploadDate != null
-                                          ? "Added: " +
-                                          CustomWidgets
-                                              .formattedStringDateTimeWithFormatIOS(
-                                              contentModel.uploadDate ?? "",
-                                              "dd MMM, yyyy")
-                                          : '',
-                                      textAlign: TextAlign.end,
-                                      textColor: whiteColor,
-                                      fontWeight: FontWeight.w500,
-                                      textSize: 10,
-                                    ))
+                                  text: contentModel.uploadDate != null
+                                      ? "Added: ${CustomWidgets.formattedStringDateTimeWithFormatIOS(contentModel.uploadDate ?? "", "E MM/dd/yyyy")}"
+                                      : '',
+                                  textAlign: TextAlign.end,
+                                  textColor: whiteColor,
+                                  fontWeight: FontWeight.w500,
+                                  textSize: 10,
+                                ))
                               ],
                             ),
                           ),
@@ -206,6 +179,7 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                       });
                 }),
               ),
+
               /// Temporary Remove
               /*CustomButton(
                   onTap: () async {
@@ -232,7 +206,7 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                           .split('.')
                           .last;
 
-                      print(fileType);
+                      log(fileType);
 
                       if (resourcesController.index.value == 0) {
                         if (fileType != "pptx") {
@@ -317,12 +291,4 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
     );
   }
 
-  void _launchURL(String url) async {
-    final Uri uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    } else {
-      throw 'Could not launch $uri';
-    }
-  }
 }

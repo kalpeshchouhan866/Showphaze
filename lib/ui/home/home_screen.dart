@@ -1,17 +1,26 @@
-import 'package:flutter/cupertino.dart';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:showphaze/ui/home/notification/notification_screen.dart';
-import 'package:showphaze/ui/home/oppertunities/opportunities_screen.dart';
+import 'package:showphaze/services/deep_link_service.dart';
+import 'package:showphaze/ui/home/messages/contractor_message_screen.dart';
+import 'package:showphaze/ui/home/notesOneToOne/controller/notes_controller.dart';
+import 'package:showphaze/ui/home/notesOneToOne/controller/notes_message_controller.dart';
+import 'package:showphaze/ui/home/notification/controller/notification_controller.dart';
+import 'package:showphaze/ui/home/oppertunities/new_opportunities_screen.dart';
 import 'package:showphaze/ui/home/resources/resources_screen.dart';
 import 'package:showphaze/ui/home/schedule/schedule_screen.dart';
 import 'package:showphaze/widgets/common_heading.dart';
 import 'package:showphaze/widgets/custom_text.dart';
-import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 
+import '../../routes/constants_keys.dart';
 import '../../widgets/colors.dart';
+import '../../routes/Routes.dart';
+import '../../storage/get_storage.dart';
+import '../../widgets/custom_widgets.dart';
+import '../onboarding_contractor/controller/onboarding_controller.dart';
 import 'controller/home_controller.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -23,8 +32,57 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   PageController pageController = PageController();
-
+  final notificationController = Get.put(NotificationController());
+  final notesController = Get.find<NotesController>();
+  final notesMessageController = Get.put(NotesMessageController());
   final homeController = Get.put(HomeController());
+  OnboardingController onboardingController = Get.put(OnboardingController());
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      homeController.pageIndex.value = 0;
+      notificationController.hitGetNotificationCountApi();
+      notesController.hitGetAllNotesCountApi();
+
+      await onboardingController.updateUserProfile(showLoader: true);
+
+      // Check for pending contractor signup dialog
+      DeepLinkService().showPendingContractorDialog();
+
+      // Detect contractorType change — if changed, redirect to agreement screen
+      await _checkAndHandleContractorTypeChange();
+    });
+
+    // Remove deep link processing - no longer needed here
+    // QR data is now handled directly in RouteGenerator and after login
+  }
+
+  Future<void> _checkAndHandleContractorTypeChange() async {
+    // Fetch fresh profile from server - but maybe skip if we just logged in?
+
+    // If the server says agreements are not yet accepted, show the agreement screen
+    final userData = Get.find<Storage>().restoreUserData();
+    final bool? isAgreementAccepted = userData.isAgreementAccepted;
+    final String? contractorType = userData.contractorType;
+    final bool? isApproved = userData.isApproved;
+
+    if (contractorType != null &&
+        contractorType.isNotEmpty &&
+        contractorType != "NA" &&
+        contractorType != "TBD") {
+      if (isAgreementAccepted == false && isApproved == true) {
+        Get.toNamed(Routes.documentAndContractsScreen);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    homeController.pageIndex.value = 0;
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +92,7 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: Obx(() {
         return Container(
           padding: const EdgeInsets.all(15),
-          height: isTab()?10.h:12.h,
+          height: isTab() ? 10.h : 12.h,
           color: pinkColor,
           child: Center(
             child: Row(
@@ -44,62 +102,83 @@ class _HomeScreenState extends State<HomeScreen> {
                     "assets/images/ic_opportunties.png",
                     homeController.pageIndex.value == 0,
                     0),
+                commonBottomBarItem('Schedule', "assets/images/ic_schedule.png",
+                    homeController.pageIndex.value == 1, 1),
+                // commonBottomBarItem(
+                //     'Notifications',
+                //     "assets/images/ic_notification.png",
+                //     homeController.pageIndex.value == 2,
+                //     2),
                 commonBottomBarItem(
-                    'Schedule',
-                    "assets/images/ic_schedule.png",
-                    homeController.pageIndex.value == 1,
-                    1),
-                commonBottomBarItem(
-                    'Notifications',
-                    "assets/images/ic_notification.png",
+                    'Training',
+                    "assets/images/ic_resources.png",
                     homeController.pageIndex.value == 2,
                     2),
-                commonBottomBarItem(
-                    'Resources',
-                    "assets/images/ic_resources.png",
-                    homeController.pageIndex.value == 3,
-                    3),
+                commonBottomBarItem('Message', "assets/images/ic_mail.png",
+                    homeController.pageIndex.value == 3, 3),
               ],
             ),
           ),
         );
       }),
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: const AssetImage("assets/images/ic_loginbg.png"),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Colors.black.withOpacity(0.7),
-              BlendMode.darken,
-            ),
-          ),
-        ),
-
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.max,
+      body: Obx(() {
+        return Stack(
           children: [
-            SizedBox(height: 4.h,),
-            CommonHeading(),
-            Expanded(
-                child: PageView(
-                    controller: pageController,
-                    physics: const NeverScrollableScrollPhysics(),
-                    onPageChanged: (index) {
-                      homeController.pageIndex.value = index;
-                    },
-                    children: const [
-                  OpportunitiesScreen(),
-                  ScheduleScreen(),
-                  NotificationScreen(),
-                  ResourceScreen()
-                ])),
-
+            CustomBackgroundContainer(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.max,
+                children: [
+                  Obx(() {
+                    // Conditionally display CommonHeading
+                    return homeController.pageIndex.value != 3
+                        ? SizedBox(
+                            height: 4.h,
+                          )
+                        : const SizedBox.shrink();
+                  }),
+                  Obx(() {
+                    // Conditionally display CommonHeading
+                    return homeController.pageIndex.value != 3
+                        ? CommonHeading()
+                        : const SizedBox.shrink();
+                  }),
+                  Expanded(
+                      child: PageView(
+                          controller: pageController,
+                          physics: const NeverScrollableScrollPhysics(),
+                          onPageChanged: (index) {
+                            homeController.pageIndex.value = index;
+                          },
+                          children: const [
+                        NewOpportunitiesScreen(),
+                        ScheduleScreen(),
+                        // NotificationScreen(),
+                        ResourceScreen(),
+                        ContractorMessageScreen()
+                      ])),
+                ],
+              ),
+            ),
+            if (onboardingController.isScreenLoading.value)
+              Positioned.fill(
+                child: Container(
+                  color: Colors.transparent,
+                  child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.all(15),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.5),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: CustomWidgets.cupertino(),
+                    ),
+                  ),
+                ),
+              ),
           ],
-        ),
-      ),
+        );
+      }),
     );
   }
 
@@ -126,11 +205,14 @@ class _HomeScreenState extends State<HomeScreen> {
               SizedBox(
                 height: 0.5.h,
               ),
-              CustomText(
-                text: title,
-                textColor: isSelected ? whiteColor : whiteColor.withAlpha(120),
-                textSize: 9,
-                fontWeight: FontWeight.w300,
+              Expanded(
+                child: CustomText(
+                  text: title,
+                  textColor:
+                      isSelected ? whiteColor : whiteColor.withAlpha(120),
+                  textSize: 9,
+                  fontWeight: FontWeight.w300,
+                ),
               )
             ],
           ),

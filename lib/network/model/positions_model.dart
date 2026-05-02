@@ -38,16 +38,19 @@ class Positions {
   String? positionBrief;
   List<String>? equipmentRequired;
   List<String>? tag;
-  int? defaultRate;
-  int? contractorRate;
-  int? contractorCount;
+  num? defaultRate;
+  num? contractorRate;
+  num? contractorCount;
   bool? isActive;
+  bool? isFullDay;
+  bool? isBackupPosition;
   bool? isDeleted;
   List<UpdatedPositionData>? updatedPositionData;
   String? createdAt;
   String? updatedAt;
   int? iV;
   int? experience;
+  bool? isAddOption;
 
   Positions(
       {this.sId,
@@ -56,10 +59,13 @@ class Positions {
       this.positionBrief,
       this.equipmentRequired,
       this.tag,
+      this.isAddOption,
       this.defaultRate,
       this.contractorRate,
       this.contractorCount,
       this.isActive,
+      this.isFullDay,
+      this.isBackupPosition,
       this.isDeleted,
       this.updatedPositionData,
       this.createdAt,
@@ -75,9 +81,12 @@ class Positions {
     equipmentRequired = json['equipmentRequired'].cast<String>();
     tag = json['tag'].cast<String>();
     defaultRate = json['defaultRate'];
+    isAddOption = json['isAddOption'];
     contractorRate = json['contractorRate'];
     contractorCount = json['contractorCount'];
     isActive = json['isActive'];
+    isFullDay = json['isFullDay'];
+    isBackupPosition = json['isBackupPosition'];
     isDeleted = json['isDeleted'];
     if (json['updatedPositionData'] != null) {
       updatedPositionData = <UpdatedPositionData>[];
@@ -102,6 +111,9 @@ class Positions {
     data['contractorRate'] = contractorRate;
     data['contractorCount'] = contractorCount;
     data['isActive'] = isActive;
+    data['isFullDay'] = isFullDay;
+    data['isBackupPosition'] = isBackupPosition;
+    data['isAddOption'] = isAddOption;
     data['isDeleted'] = isDeleted;
     if (updatedPositionData != null) {
       data['updatedPositionData'] =
@@ -118,13 +130,13 @@ class Positions {
   }
 
   String userAsString() {
-    return '${positionName}';
+    return '$positionName';
   }
 }
 
 class UpdatedPositionData {
   String? sessionId;
-  int? estimateAppliedRate;
+  num? estimateAppliedRate;
   String? sId;
   String? createdAt;
   String? updatedAt;
@@ -157,5 +169,4 @@ class UpdatedPositionData {
     data['contractorId'] = contractorId;
     return data;
   }
-
 }

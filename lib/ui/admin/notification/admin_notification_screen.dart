@@ -1,14 +1,11 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/ui/home/notification/controller/notification_controller.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:sizer/sizer.dart';
-import 'package:swipe_refresh/swipe_refresh.dart';
 
-import '../../../network/model/notification_model.dart';
 import '../../../widgets/colors.dart';
 import '../../../widgets/custom_text.dart';
 import '../../../widgets/custom_widgets.dart';
@@ -64,20 +61,8 @@ class _AdminNotificationScreenState extends State<AdminNotificationScreen>
     return Scaffold(
       appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: const AssetImage(
-              "assets/images/ic_loginbg.png",
-            ),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Colors.black.withOpacity(0.7),
-              BlendMode.darken,
-            ),
-          ),
-        ),
+      body: CustomBackgroundContainer(
+        
         child: Obx(() {
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -197,6 +182,8 @@ class _AdminNotificationScreenState extends State<AdminNotificationScreen>
 
   Future<void> _refresh() async {
     notificationController.hitGetNotificationsApi();
+    notificationController.hitGetNotificationCountApi();
+
   }
 
   commonListView(List<dynamic> list) {
@@ -208,7 +195,7 @@ class _AdminNotificationScreenState extends State<AdminNotificationScreen>
             return Column(
               children: [
                 index == 0
-                    ? CustomText(
+                    ? const CustomText(
                         text: "May 12, 2024",
                         textAlign: TextAlign.end,
                         textColor: whiteColor,
@@ -228,13 +215,13 @@ class _AdminNotificationScreenState extends State<AdminNotificationScreen>
                   child: Row(
                     children: [
                       Image(
-                        image: AssetImage("assets/images/ic_calender.png"),
+                        image: const AssetImage("assets/images/ic_calender.png"),
                         height: 4.5.h,
                       ),
                       SizedBox(
                         width: 3.w,
                       ),
-                      Expanded(
+                      const Expanded(
                           child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

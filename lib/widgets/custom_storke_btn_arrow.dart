@@ -1,19 +1,18 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sizer/sizer.dart';
 import 'colors.dart';
 import 'custom_text.dart';
 
 class CustomStrokeBtnArrow extends StatelessWidget {
   const CustomStrokeBtnArrow({
-    Key? key,
+    super.key,
     required this.onTap,
     required this.title,
     this.isElevation = 2.0,
     this.textColor = appColor,
     this.textSize = 13,
-  }) : super(key: key);
+  });
 
   final Function() onTap;
   final Color textColor;

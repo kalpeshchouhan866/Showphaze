@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
 import '../../routes/Routes.dart';
 import '../../widgets/colors.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text.dart';
-import '../../widgets/custom_text_field.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 
 class CompleteForgotPasswordScreen extends StatefulWidget {
   const CompleteForgotPasswordScreen({super.key});
@@ -20,25 +19,16 @@ class _State extends State<CompleteForgotPasswordScreen> {
 
   bool isFromClient = false;
   bool isFromAdmin = false;
+  bool isFromFreelanceEC = false;
   @override
   Widget build(BuildContext context) {
     isFromAdmin = Get.arguments?["isFromAdmin"] ?? false;
     isFromClient = Get.arguments?["isFromClient"] ?? false;
+    isFromFreelanceEC = Get.arguments?["isFromFreelanceEC"] ?? false;
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: const AssetImage("assets/images/ic_loginbg.png"),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Colors.black.withOpacity(0.7),
-              BlendMode.darken,
-            ),
-          ),
-        ),
+      body: CustomBackgroundContainer(
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(15),
@@ -51,17 +41,17 @@ class _State extends State<CompleteForgotPasswordScreen> {
                   ),
                   height: 15.h,
                 ),
-                CustomText(
-                  text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
-                  fontWeight: FontWeight.w400,
-                  textAlign: TextAlign.center,
-                  textColor: whiteColor,
-                  textSize: 16,
-                ),
+                // CustomText(
+                //   text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                //   fontWeight: FontWeight.w400,
+                //   textAlign: TextAlign.center,
+                //   textColor: whiteColor,
+                //   textSize: 16,
+                // ),
                 SizedBox(
-                  height: 15.h,
+                  height: 12.h,
                 ),
-                CustomText(
+                const CustomText(
                   text: "Forgot Password",
                   fontWeight: FontWeight.w500,
                   textAlign: TextAlign.center,
@@ -71,8 +61,8 @@ class _State extends State<CompleteForgotPasswordScreen> {
                 SizedBox(
                   height: 7.h,
                 ),
-                CustomText(
-                  text: "We have send you a new password to your email.",
+                const CustomText(
+                  text: "A new password has been sent to your email address.",
                   fontWeight: FontWeight.w500,
                   textAlign: TextAlign.center,
                   textColor: greenColor,
@@ -83,9 +73,10 @@ class _State extends State<CompleteForgotPasswordScreen> {
                 ),
                 CustomButton(
                     onTap: () {
-                      Get.toNamed(Routes.loginScreen, arguments: {
-                        "isFromAdmin": isFromAdmin,
-                        "isFromClient": isFromClient
+                      Get.offAndToNamed(Routes.loginScreen, arguments: {
+                        "isFromAdmin": isFromAdmin || isFromFreelanceEC,
+                        "isFromClient": isFromClient,
+                        "isFromFreelanceEC": isFromFreelanceEC,
                       });
                     },
                     color: const Color(0xffD175B6),

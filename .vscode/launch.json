@@ -1,0 +1,88 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Showphaze - Dev (Debug)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_dev.dart",
+      "args": [
+        "--flavor",
+        "dev",
+        "--dart-define=BASE_URL=https://devapi-app.showphaze.com/mobile"
+        // "--dart-define=BASE_URL=https://lzns7dsz-8000.inc1.devtunnels.ms/mobile"
+      ]
+    },
+    {
+      "name": "Showphaze - Prod (Debug)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_prod.dart",
+      "args": [
+        "--flavor",
+        "prod",
+        "--dart-define=BASE_URL=https://api-app.showphaze.com/mobile"
+      ]
+    },
+    {
+      "name": "Showphaze - Dev (Run Without Debug)",
+      "request": "launch",
+      "type": "dart",
+      "noDebug": true,
+      "program": "lib/main_dev.dart",
+      "args": [
+        "--flavor",
+        "dev",
+        "--dart-define=BASE_URL=https://devapi-app.showphaze.com/mobile"
+      ]
+    },
+    {
+      "name": "Showphaze - Dev (Profile)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile",
+      "program": "lib/main_dev.dart",
+      "args": [
+        "--flavor",
+        "dev",
+        "--dart-define=BASE_URL=https://devapi-app.showphaze.com/mobile"
+      ]
+    },
+    {
+      "name": "Showphaze - Prod (Profile)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile",
+      "program": "lib/main_prod.dart",
+      "args": [
+        "--flavor",
+        "prod",
+        "--dart-define=BASE_URL=https://api-app.showphaze.com/mobile"
+      ]
+    },
+    {
+      "name": "Showphaze - Dev (Release)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release",
+      "program": "lib/main_dev.dart",
+      "args": [
+        "--flavor",
+        "dev",
+        "--dart-define=BASE_URL=https://devapi-app.showphaze.com/mobile"
+      ]
+    },
+    {
+      "name": "Showphaze - Prod (Release)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release",
+      "program": "lib/main_prod.dart",
+      "args": [
+        "--flavor",
+        "prod",
+        "--dart-define=BASE_URL=https://api-app.showphaze.com/mobile"
+      ]
+    }
+  ]
+}

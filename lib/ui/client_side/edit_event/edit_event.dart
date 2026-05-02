@@ -11,7 +11,10 @@ import 'package:showphaze/network/model/common_models/single_model.dart';
 import 'package:showphaze/network/model/new_request_event_model.dart';
 import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/storage/get_storage.dart';
+import 'package:showphaze/ui/admin/controllers/admin_events_controller.dart';
+import 'package:showphaze/ui/admin/widget/manage_client_tab.dart';
 import 'package:showphaze/ui/client_side/home/controller/submitted_event_controller.dart';
+import 'package:showphaze/utils/get_state_short_name.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
@@ -22,7 +25,7 @@ import 'package:showphaze/widgets/phone_formatter.dart';
 import 'package:sizer/sizer.dart';
 
 class EventDialogNewRequest extends StatefulWidget {
-  final Events eventModel;
+  final dynamic eventModel;
   final int index;
   final dynamic dialog;
 
@@ -41,6 +44,7 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
   late TabController tabController;
 
   final submittedEventsController = Get.put(SubmittedEventsController());
+  final adminEventsController = Get.put(AdminEventsController());
 
   late TextEditingController nameController;
   late TextEditingController lastNameController;
@@ -51,7 +55,7 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
   late TextEditingController startDateController;
   late TextEditingController endDateController;
   late TextEditingController venueController;
-  late TextEditingController poNumberController;
+  // late TextEditingController poNumberController;
   late TextEditingController venueAddress1Controller;
   late TextEditingController venueAddress2Controller;
   late TextEditingController venueCityController;
@@ -61,7 +65,8 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
   @override
   void initState() {
     super.initState();
-    tabController = TabController(length: 2, vsync: this);
+    tabController = TabController(length: 3, vsync: this);
+    debugPrint("Event Model Data: ${widget.eventModel.contactInformation}");
     nameController = TextEditingController(
         text: widget.eventModel.contactInformation?.firstName ?? "");
     lastNameController = TextEditingController(
@@ -82,8 +87,8 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
             widget.eventModel.eventEnd ?? ""));
     venueController =
         TextEditingController(text: widget.eventModel.venue ?? "");
-    poNumberController =
-        TextEditingController(text: widget.eventModel.poNumber ?? "");
+    // poNumberController =
+    //     TextEditingController(text: widget.eventModel.poNumber ?? "");
     venueAddress1Controller =
         TextEditingController(text: widget.eventModel.venueAddressLine1 ?? "");
     venueAddress2Controller =
@@ -108,7 +113,7 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
     startDateController.dispose();
     endDateController.dispose();
     venueController.dispose();
-    poNumberController.dispose();
+    // poNumberController.dispose();
     venueAddress1Controller.dispose();
     venueAddress2Controller.dispose();
     venueCityController.dispose();
@@ -136,7 +141,7 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
           padding: const EdgeInsets.all(15),
           child: Column(
             children: [
-              CustomText(
+              const CustomText(
                 text: "Edit Event",
                 textColor: Colors.white,
               ),
@@ -161,9 +166,13 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
                   ),
                   labelColor: Colors.white,
                   unselectedLabelColor: Colors.white,
+                  isScrollable: isTab() ? false : true,
+                  tabAlignment:
+                      isTab() ? TabAlignment.fill : TabAlignment.start,
                   tabs: const [
                     Tab(text: 'Edit Contact Information'),
                     Tab(text: 'Edit Event'),
+                    Tab(text: 'Manage Client'),
                   ],
                 ),
               ),
@@ -175,6 +184,14 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
                   children: [
                     contactInfoForm(widget.eventModel),
                     editEventForm(widget.eventModel),
+                    ManageClientTab(
+                      id: widget.eventModel.userId == null
+                          ? ""
+                          : (widget.eventModel.userId is String
+                              ? widget.eventModel.userId ?? ""
+                              : widget.eventModel.userId.id ?? ""),
+                      eventId: widget.eventModel.sId!,
+                    )
                   ],
                 ),
               ),
@@ -186,13 +203,13 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
   }
 
   hitUpdateContactInfoApi(Events eventModel) async {
-    if (nameController.text.trim().isEmpty &&
-        companyController.text.trim().isEmpty) {
+    final userModel = Get.find<Storage>().restoreUserData();
+    if (nameController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter first name");
       return;
     }
-    if (lastNameController.text.trim().isEmpty &&
-        companyController.text.trim().isEmpty) {
+
+    if (lastNameController.text.trim().isEmpty) {
       CustomWidgets.errorSnackBar(content: "Please enter last name");
       return;
     }
@@ -208,22 +225,22 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
       CustomWidgets.errorSnackBar(content: "Please enter phone number");
       return;
     }
-    if (numberController.text.length < 10) {
+    if (numberController.text.replaceAll("-", "").trim().length < 10) {
       CustomWidgets.errorSnackBar(content: "Please enter valid phone number");
-      return false;
+      return;
     }
-    if (companyController.text.trim().isEmpty &&
-        nameController.text.trim().isEmpty) {
-      CustomWidgets.errorSnackBar(content: "Please enter company name");
-      return false;
-    }
+    // if (companyController.text.trim().isEmpty &&
+    //     nameController.text.trim().isEmpty) {
+    //   CustomWidgets.errorSnackBar(content: "Please enter company name");
+    //   return false;
+    // }
 
     var map = {
       "eventId": eventModel.sId,
       "firstName": nameController.text.trim(),
       "lastName": lastNameController.text.trim(),
-      "mobile": numberController.text.trim(),
-      "email": emailController.text.trim(),
+      "mobile": numberController.text.replaceAll("-", "").trim(),
+      "email": CustomWidgets.sanitizeEmail(emailController.text),
       "company": companyController.text.trim()
     };
     CustomWidgets.showLoader();
@@ -231,16 +248,22 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
         .put(
             "${ApiUrls.updateContactInformation}/${eventModel.contactInformation?.sId ?? ""}",
             map)
-        .then((value) {
-      Get.back();
+        .then((value) async {
+      CustomWidgets.hideLoader();
+
       if (value != null) {
         var response = SingleResponse<Events>.fromJson(
           value.data,
           (json) => Events.fromJson(json),
         );
         if (response.success ?? false) {
-          Get.back();
-          submittedEventsController.hitNewRequestsSuperAdminApi();
+          if (userModel.userRole == "client") {
+            await submittedEventsController.hitGetNewRequestApi();
+            Get.back();
+          } else {
+            await adminEventsController.hitNewRequestsSuperAdminApi();
+            Get.back();
+          }
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -248,7 +271,7 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
     });
   }
 
-  Widget contactInfoForm(Events eventModel) {
+  Widget contactInfoForm(dynamic eventModel) {
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -294,7 +317,7 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
             hintText: "abc@xyz.com",
             textInputType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
-            enabled: false,
+            // enabled: false,
           ),
           SizedBox(
             height: 0.5.h,
@@ -310,7 +333,12 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
           Row(
             children: [
               Expanded(
-                child: CustomStrokeBtn(onTap: () => Get.back(), title: "Close"),
+                child: CustomStrokeBtn(
+                    onTap: () {
+                      Get.back();
+                      Get.back();
+                    },
+                    title: "Close"),
               ),
               SizedBox(width: 4.w),
               Expanded(
@@ -365,9 +393,9 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
     String startDate = DateFormat('yyyy-MM-dd').format(
-        DateFormat('MM/dd/yyyy').parse(startDateController.text.trim()));
-    String endDate = DateFormat('yyyy-MM-dd')
-        .format(DateFormat('MM/dd/yyyy').parse(endDateController.text.trim()));
+        DateFormat('E MM/dd/yyyy').parse(startDateController.text.trim()));
+    String endDate = DateFormat('yyyy-MM-dd').format(
+        DateFormat('E MM/dd/yyyy').parse(endDateController.text.trim()));
 
     var map = {
       "userId": userModel.id,
@@ -375,7 +403,7 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
       "eventStart": startDate,
       "eventEnd": endDate,
       "venue": venueController.text.trim(),
-      "poNumber": poNumberController.text.trim(),
+      // "poNumber": poNumberController.text.trim(),
       "venueAddressLine1": venueAddress1Controller.text.trim(),
       "venueAddressLine2": venueAddress2Controller.text.trim(),
       "venueCity": venueCityController.text.trim(),
@@ -389,17 +417,24 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
 
     CustomWidgets.showLoader();
     await DioClient()
-        .put("${ApiUrls.updateEvent}/${eventModel.sId ?? ""}", map)
+        .put("${ApiUrls.updateEvent}/${eventModel.sId}", map)
         .then((value) async {
-      Get.back();
+      CustomWidgets.hideLoader();
       if (value != null) {
         var response = SingleResponse<Events>.fromJson(
           value.data,
           (json) => Events.fromJson(json),
         );
         if (response.success ?? false) {
-          Get.back();
-          submittedEventsController.hitGetNewRequestApi();
+          if (userModel.userRole == "client") {
+            await submittedEventsController.hitGetNewRequestApi();
+            Get.back();
+          } else {
+            await adminEventsController.hitNewRequestsSuperAdminApi();
+            Get.back();
+          }
+          // await submittedEventsController.hitNewRequestsSuperAdminApi();
+          // Get.back();
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
@@ -407,15 +442,20 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
     });
   }
 
-  Widget editEventForm(Events eventModel) {
+  Widget editEventForm(dynamic eventModel) {
     DateTime selectedDate = DateTime.now();
     DateTime endDate = DateTime.now();
 
-    Future<void> _selectDate(BuildContext context, bool fromDate) async {
+    Future<void> selectDate(BuildContext context, bool fromDate) async {
       final DateTime? picked = await showDatePicker(
           context: context,
           initialDate: DateTime.now(),
-          firstDate: DateTime.now(),
+          firstDate: fromDate
+              ? DateTime(1900)
+              : startDateController.text.isNotEmpty
+                  ? DateFormat('EEE MM/dd/yyyy')
+                      .parse(startDateController.text.trim())
+                  : DateTime.now(),
           lastDate: DateTime(3000));
       if (picked != null && picked != selectedDate) {
         setState(() {
@@ -454,7 +494,7 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
               Expanded(
                 child: InkWell(
                   onTap: () {
-                    _selectDate(context, true);
+                    selectDate(context, true);
                   },
                   child: CustomTextField(
                     heading: "Event Start  ",
@@ -473,7 +513,7 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
               Expanded(
                 child: InkWell(
                   onTap: () {
-                    _selectDate(context, false);
+                    selectDate(context, false);
                   },
                   child: CustomTextField(
                     heading: "Event End ",
@@ -499,17 +539,17 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
             textInputAction: TextInputAction.next,
             maxLines: 1,
           ),
-          SizedBox(
-            height: 1.h,
-          ),
-          CustomTextField(
-            controller: poNumberController,
-            heading: "PO Number",
-            hintText: "Type here...",
-            textInputType: TextInputType.text,
-            textInputAction: TextInputAction.next,
-            maxLength: 10,
-          ),
+          // SizedBox(
+          //   height: 1.h,
+          // ),
+          // CustomTextField(
+          //   controller: poNumberController,
+          //   heading: "PO Number",
+          //   hintText: "Type here...",
+          //   textInputType: TextInputType.text,
+          //   textInputAction: TextInputAction.next,
+          //   maxLength: 10,
+          // ),
           SizedBox(
             height: 1.h,
           ),
@@ -529,7 +569,7 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
             ),
             isCrossBtnShown: false,
             textEditingController: venueAddress1Controller,
-            googleAPIKey: "AIzaSyAPQhuPckap8IecTrmVKovVLvOU_KIEU2I",
+            googleAPIKey: ApiUrls.googleBaseUrl,
             inputDecoration: InputDecoration(
               border: InputBorder.none,
               hintText: "Type here...",
@@ -548,7 +588,6 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
             debounceTime: 800,
             isLatLngRequired: true,
             getPlaceDetailWithLatLng: (Prediction prediction) async {
-              print("placeDetails$prediction");
               submittedEventsController.lat.value = prediction.lat ?? "";
               submittedEventsController.long.value = prediction.lng ?? "";
               List<Placemark> p = await placemarkFromCoordinates(
@@ -562,14 +601,57 @@ class _EventDialogNewRequestState extends State<EventDialogNewRequest>
                 if (place.country == 'Saudi Arabia') {
                   venueCityController.text = 'Riyadh';
                 }
-                venueStateController.text = place.administrativeArea ?? "";
+                // venueStateController.text = place.administrativeArea ?? "";
+                String? shortState =
+                    await getStateShortName(prediction.placeId!);
+
+                venueStateController.text =
+                    shortState ?? place.administrativeArea ?? "";
                 venueZipCodeController.text = place.postalCode ?? "";
               }
             },
+            // itemClick: (Prediction prediction) async {
+            //   venueAddress1Controller.text = prediction.description ?? "";
+            //   venueAddress1Controller.selection = TextSelection.fromPosition(
+            //       TextPosition(offset: (prediction.description ?? "").length));
+            // },
             itemClick: (Prediction prediction) async {
-              venueAddress1Controller.text = prediction.description ?? "";
+              List<Placemark> p = await placemarkFromCoordinates(
+                  double.parse(submittedEventsController.lat.value),
+                  double.parse(submittedEventsController.long.value));
+              Placemark place = p[0];
+              final fullAddress = prediction.description ?? "";
+              final parts = fullAddress.split(',');
+
+              // Set Address Line 1 to the first part of the address.
+              venueAddress1Controller.text =
+                  parts.isNotEmpty ? parts[0].trim() : "";
+
+              // If there are additional parts, combine them for Address Line 2.
+              if (parts.length > 1) {
+                List<String> addressParts =
+                    parts.sublist(1).map((p) => p.trim()).toList();
+
+                List<String> excludeKeywords = [
+                  "County",
+                  "City",
+                  "State",
+                  "Province",
+                  "${place.country}"
+                ];
+
+                addressParts.removeWhere((part) =>
+                    excludeKeywords.any((keyword) => part.contains(keyword)));
+
+                venueAddress2Controller.text = addressParts.join(', ').trim();
+              } else {
+                venueAddress2Controller.text = "";
+              }
+
+              // Optionally, update the selection of the text in Address Line 1.
               venueAddress1Controller.selection = TextSelection.fromPosition(
-                  TextPosition(offset: (prediction.description ?? "").length));
+                TextPosition(offset: venueAddress1Controller.text.length),
+              );
             },
           ),
           SizedBox(

@@ -1,0 +1,1604 @@
+import 'dart:developer';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+// import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
+import 'package:pdf/pdf.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:showphaze/network/client/api_url.dart';
+import 'package:showphaze/network/client/dio_client.dart';
+import 'package:showphaze/network/model/configured_estimate_model.dart';
+import 'package:showphaze/network/model/new_request_detail_model.dart';
+import 'package:showphaze/network/model/new_request_details_position_list.dart';
+import 'package:showphaze/ui/admin/home/approved_events/controller/admin_approved_event_controller.dart';
+import 'package:showphaze/ui/admin/home/approved_events/controller/admin_sow_and_po_controller.dart';
+import 'package:showphaze/ui/admin/home/estimate/controller/calculator.dart';
+import 'package:showphaze/ui/client_side/home/controller/submitted_event_controller.dart';
+import 'package:showphaze/widgets/colors.dart';
+import 'package:showphaze/widgets/custom_button.dart';
+import 'package:showphaze/widgets/custom_text.dart';
+import 'package:showphaze/widgets/custom_widgets.dart';
+import 'package:showphaze/widgets/phone_formatter.dart';
+import 'package:sizer/sizer.dart';
+import 'package:pdf/widgets.dart' as pw;
+
+void adminCreateInvoiceDialog(
+    EventData eventData,
+    List<SessionData> sessionData,
+    ContactInformationData contactInformationData) {
+  SubmittedEventsController submittedEventsController =
+      Get.put(SubmittedEventsController());
+  AdminApprovedEventController adminApprovedEventController =
+      Get.put(AdminApprovedEventController());
+
+  [];
+  showDialog(
+      context: Get.context!,
+      builder: (_) {
+        // int count = 1;
+// Calculate totals first
+
+        return Obx(() {
+          final currentSessionIds =
+              adminApprovedEventController?.currentConfig?.sessionId ?? [];
+
+          final filteredSessions = sessionData
+                  ?.where((session) => currentSessionIds.contains(session.sId))
+                  .toList() ??
+              [];
+          double subtotalAmount = (filteredSessions.fold(
+              0.0,
+              (sum, session) =>
+                  sum +
+                  (submittedEventsController.sessionPositions[session.sId]
+                          ?.fold(
+                              0.0,
+                              (s, p) =>
+                                  s! +
+                                  _calculatePositionTotal(
+                                      p,
+                                      submittedEventsController
+                                          .newRequestDetailModel
+                                          .value
+                                          .eventData)) ??
+                      0.0)));
+          double vatAmount =
+              (subtotalAmount * eventData.tax!.taxValue!.toDouble()) / 100.0;
+          double grandTotal = subtotalAmount + vatAmount;
+
+          return Dialog(
+            insetPadding: EdgeInsets.zero,
+            backgroundColor: Colors.black,
+            child: Container(
+              width: double.infinity,
+              margin: const EdgeInsets.all(15),
+              decoration: BoxDecoration(
+                  color: blackColor,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: pinkColor, width: 1)),
+              padding: const EdgeInsets.all(15),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    // Image.asset(
+                    //   'assets/images/ic_splash_logo.png',
+                    //   height: 5.h,
+                    // ),
+                    CustomText(
+                      text: "Invoice",
+                      textColor: whiteColor,
+                      textSize: 12,
+                    ),
+                    SizedBox(
+                      height: 1.5.h,
+                    ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Obx(() {
+                            final configs = adminApprovedEventController
+                                    ?.submittedConfiguredEstimateModel
+                                    .value
+                                    .configurations ??
+                                [];
+
+                            final reorderedConfigs = [
+                              ...configs.where(
+                                  (c) => c.estimateName == "Event Estimate"),
+                              ...configs.where(
+                                  (c) => c.estimateName != "Event Estimate"),
+                            ];
+
+                            adminApprovedEventController
+                                ?.submittedConfiguredEstimateModel
+                                .value
+                                .configurations = reorderedConfigs;
+
+                            return Flexible(
+                              child: Container(
+                                // height: 5.4.h,
+
+                                padding: const EdgeInsets.all(0),
+                                decoration: BoxDecoration(
+                                    border:
+                                        Border.all(color: pinkColor, width: 2),
+                                    borderRadius: BorderRadius.circular(5)),
+                                child: TabBar(
+                                  isScrollable: isTab() ? false : true,
+                                  tabAlignment: isTab()
+                                      ? TabAlignment.fill
+                                      : TabAlignment.start,
+                                  indicatorSize: TabBarIndicatorSize.tab,
+                                  labelStyle: TextStyle(
+                                      fontSize: isTab() ? 8.sp : 12.sp,
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: "Kanit"),
+                                  dividerColor: Colors.transparent,
+                                  onTap: adminApprovedEventController
+                                      ?.updateTabIndex,
+                                  indicator: BoxDecoration(
+                                    color: pinkColor,
+                                    shape: BoxShape.rectangle,
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                  labelColor: whiteColor,
+                                  indicatorPadding: const EdgeInsets.all(0),
+                                  padding: const EdgeInsets.all(0),
+                                  unselectedLabelColor: whiteColor,
+                                  controller: adminApprovedEventController
+                                      ?.configuredEstimateTabController,
+                                  tabs: reorderedConfigs?.map((config) {
+                                        final index = configs.indexOf(config);
+                                        final isSelected =
+                                            adminApprovedEventController
+                                                    ?.selectedConfigIndex
+                                                    .value ==
+                                                index;
+
+                                        return Tab(
+                                          child: Container(
+                                            padding: const EdgeInsets.all(0),
+                                            child: CustomText(
+                                              text: config.estimateName ?? "",
+                                              textColor:
+                                                  // adminApprovedEventController
+                                                  //             ?.selectedConfigIndex
+                                                  //             .value ==
+                                                  //         adminApprovedEventController
+                                                  //             ?.submittedConfiguredEstimateModel
+                                                  //             .value
+                                                  //             ?.configurations
+                                                  //             ?.indexOf(config)
+                                                  // ?
+                                                  whiteColor,
+                                              // : adminApprovedEventController
+                                              //     ?.getTabColor(config),
+                                              textSize: 12,
+                                            ),
+                                          ),
+                                        );
+                                      }).toList() ??
+                                      [], // if configurations is null, fallback to empty list
+                                ),
+                              ),
+                            );
+                          }),
+                          // const SizedBox(
+                          //     width:
+                          //         8), // Add spacing between TabBar and gear icon
+                          // IconButton(
+                          //   padding: const EdgeInsets.all(0),
+                          //   alignment: Alignment.center,
+                          //   icon: const Icon(Icons.settings,
+                          //       color: pinkColor, size: 20),
+                          //   onPressed: () {
+                          //     // Add your gear icon click handler
+                          //     // _showEstimateConfigDialog();
+                          //   },
+                          // ),
+                          // Flexible(
+                          //   child: Obx(
+                          //     () => CustomText(
+                          //       text: CustomWidgets.getCurrentStatusOfEstimate(
+                          //           adminApprovedEventController
+                          //                   ?.currentConfig ??
+                          //               Configuration(),
+                          //           isClient: false),
+                          //       textColor: greenColor,
+                          //       textAlign: TextAlign.center,
+                          //       textSize: 10,
+                          //     ),
+                          //   ),
+                          // ),
+                        ],
+                      ),
+                    ),
+
+                    SizedBox(
+                      height: 1.5.h,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              infoTitleValue('Date: ', "Feb 5, 2025"),
+                              infoTitleValue('Recipient: ',
+                                  "${contactInformationData.firstName} ${contactInformationData.lastName}"),
+                              infoTitleValue('Event: ',
+                                  "${eventData.eventName} - ${eventData.eventVenue}"),
+                              infoTitleValue('Email: ',
+                                  contactInformationData.email ?? "N/A"),
+                              infoTitleValue(
+                                  'Phone: ',
+                                  CustomWidgets.formatMobileNumber(
+                                      contactInformationData.mobile)),
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                            child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Image.asset(
+                              'assets/images/ic_splash_logo.png',
+                              height: 5.h,
+                              fit: BoxFit.contain,
+                            ),
+                            CustomText(
+                              text:
+                                  '1801 E 51st Street STE 365-266\nAustin, TX 78723\n(512) 365-0440\ninvoices@showphaze.com',
+                              textAlign: TextAlign.end,
+                              textColor: whiteColor,
+                              textSize: 10,
+                            ),
+                          ],
+                        )),
+                      ],
+                    ),
+                    SizedBox(height: 1.h),
+                    Center(
+                        child: CustomText(
+                      text: "Invoice",
+                      textSize: 14,
+                      textColor: Colors.lightBlueAccent,
+                      fontWeight: FontWeight.bold,
+                    )),
+                    const Divider(),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Container(
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: pinkColor)),
+                        padding: const EdgeInsets.symmetric(vertical: 5),
+                        child: DataTable(
+                          headingRowColor:
+                              const WidgetStatePropertyAll(pinkColor),
+                          columns: [
+                            tableColum('Item'),
+                            tableColum('Description'),
+                            tableColum('Quantity'),
+                            tableColum('FT'),
+                            tableColum('OT'),
+                            tableColum('DT'),
+                            tableColum('MP'),
+                            tableColum('Rate'),
+                            tableColum('Amount'),
+                          ],
+                          rows: [
+                            ...filteredSessions.expand((session) {
+                              final positionGroups =
+                                  <String, Map<String, dynamic>>{};
+
+                              submittedEventsController
+                                  .sessionPositions[session.sId]
+                                  ?.forEach((position) {
+                                // Calculate individual position metrics first
+                                final rate =
+                                    (position.estimateAppliedRate?.toDouble() ??
+                                                0) >
+                                            0
+                                        ? position.estimateAppliedRate
+                                                ?.toDouble() ??
+                                            0.0
+                                        : position.positionData?.defaultRate
+                                                ?.toDouble() ??
+                                            0.0;
+                                final quantity = position.quantity ?? 1;
+
+                                // Calculate break durations
+                                DateTime? break1 = DateTime.tryParse(
+                                    position?.firstBreak ?? "");
+                                DateTime? break1In = DateTime.tryParse(
+                                    position?.afterFirstBreakIn ?? "");
+                                DateTime? break2 = DateTime.tryParse(
+                                    position?.secondBreak ?? "");
+                                DateTime? break2In = DateTime.tryParse(
+                                    position?.afterSecondBreakIn ?? "");
+
+                                double? hoursDifferenceBreak2;
+                                double? hoursDifferenceBreak1;
+                                if (break1 != null && break1In != null) {
+                                  int differencebreak1 = break1In!
+                                      .difference(break1!)
+                                      .inMilliseconds;
+                                  int absoluteDifference1 =
+                                      differencebreak1.abs();
+                                  // Convert milliseconds to hours
+                                  hoursDifferenceBreak1 =
+                                      absoluteDifference1 / (1000 * 60 * 60);
+                                }
+
+                                if (break2 != null && break2In != null) {
+                                  int differencebreak2 = break2In!
+                                      .difference(break2!)
+                                      .inMilliseconds;
+                                  int absoluteDifference2 =
+                                      differencebreak2.abs();
+
+                                  // Convert milliseconds to hours
+                                  hoursDifferenceBreak2 =
+                                      absoluteDifference2 / (1000 * 60 * 60);
+                                }
+
+                                // Get the absolute value of the time difference
+                                double firstBreak = 0;
+                                double secondBreak = 0;
+                                if ((position?.selectOption ?? "")
+                                    .contains("1 hour walk away")) {
+                                  if (position?.timeIn == "TBD" ||
+                                      position?.timeOut == "TBD") {
+                                    firstBreak = hoursDifferenceBreak1 ?? 0;
+                                    secondBreak = hoursDifferenceBreak2 ?? 0;
+                                  } else {
+                                    firstBreak = hoursDifferenceBreak1 ?? 0;
+                                    secondBreak = hoursDifferenceBreak2 ?? 0;
+                                  }
+                                }
+                                // Calculate time differences
+                                final timeIn =
+                                    position.actualStart ?? position.timeIn;
+                                final timeOut =
+                                    position.actualEnd ?? position.timeOut;
+                                final timeDiffData = getDifferenceInHours(
+                                  CustomWidgets.utcToTimezoneDateAndTime(
+                                      timeIn!,
+                                      submittedEventsController
+                                              .newRequestDetailModel
+                                              .value
+                                              .eventData
+                                              ?.eventTimeZone ??
+                                          ""),
+                                  CustomWidgets.utcToTimezoneDateAndTime(
+                                      timeOut!,
+                                      submittedEventsController
+                                              .newRequestDetailModel
+                                              .value
+                                              .eventData
+                                              ?.eventTimeZone ??
+                                          ""),
+                                  position.selectOption ?? "",
+                                  terms: submittedEventsController
+                                      .newRequestDetailModel
+                                      .value
+                                      .eventData
+                                      ?.terms,
+                                );
+
+                                final breaks = {
+                                  "firstBreak": firstBreak,
+                                  "secondBreak": secondBreak,
+                                };
+
+                                // Get calculation data
+                                final data = Calculator.calcEstimateForPO(
+                                  submittedEventsController
+                                      .newRequestDetailModel
+                                      .value
+                                      .eventData
+                                      ?.terms,
+                                  rate.toDouble(),
+                                  timeDiffData,
+                                  breaks,
+                                  position.numberOfHours?.toDouble() ?? 0,
+                                  {
+                                    "givenOt": position.oT,
+                                    "givenDt": position.dT
+                                  },
+                                );
+
+                                // Calculate metrics
+                                final ftHours =
+                                    (data["ftHours"] ?? 0.0) * quantity;
+                                final otHours =
+                                    (data["otHours"] ?? 0.0) * quantity;
+                                final dtHours =
+                                    (data["dtHours"] ?? 0.0) * quantity;
+                                final mealHours = (double.tryParse(
+                                            position.mealPenaltyHours ?? "0") ??
+                                        0) *
+                                    quantity;
+                                final total = ((data["estimate"] ?? 0.0) +
+                                        (mealHours * rate * 1.5)) *
+                                    quantity;
+
+                                // Group by position ID (or name if ID not available)
+                                final key = position.positionId ??
+                                    position.positionName ??
+                                    "N/A";
+
+                                if (positionGroups.containsKey(key)) {
+                                  positionGroups[key] = {
+                                    'quantity':
+                                        positionGroups[key]!['quantity'] +
+                                            quantity,
+                                    'ftHours': positionGroups[key]!['ftHours'] +
+                                        ftHours,
+                                    'otHours': positionGroups[key]!['otHours'] +
+                                        otHours,
+                                    'dtHours': positionGroups[key]!['dtHours'] +
+                                        dtHours,
+                                    'mealHours':
+                                        positionGroups[key]!['mealHours'] +
+                                            mealHours,
+                                    'total':
+                                        positionGroups[key]!['total'] + total,
+                                    'rate':
+                                        rate, // Assuming same rate for same positions
+                                    'name': position.positionName,
+                                  };
+                                } else {
+                                  positionGroups[key] = {
+                                    'quantity': quantity,
+                                    'ftHours': ftHours,
+                                    'otHours': otHours,
+                                    'dtHours': dtHours,
+                                    'mealHours': mealHours,
+                                    'total': total,
+                                    'rate': rate,
+                                    'name': position.positionName,
+                                  };
+                                }
+
+                                // sessionTotal += total;
+                              });
+
+                              // Build rows for this session
+                              int count = 1;
+                              return [
+                                sessionNameRow(session.sessionName ?? "N/A"),
+                                ...positionGroups.values.map((group) {
+                                  final total = (group['total'] as double)
+                                      .toStringAsFixed(2);
+
+                                  return positionRowDate(
+                                    itemCount: '${count++}',
+                                    description: group['name'] ?? "",
+                                    quantity: '${group['quantity']} Pos',
+                                    ft: "${(group['ftHours'] as double).toStringAsFixed(2)} Hrs",
+                                    ot: "${(group['otHours'] as double).toStringAsFixed(2)} Hrs",
+                                    dt: "${(group['dtHours'] as double).toStringAsFixed(2)} Hrs",
+                                    mp: "${(group['mealHours'] as double).toStringAsFixed(2)} Hrs",
+                                    rate: "\$${group['rate']}",
+                                    amount: total,
+                                  );
+                                }).toList(),
+                              ];
+                            }),
+                            positionTaxAndTotal(
+                              "Tax(${eventData.tax?.taxValue}%)",
+                              "\$${(vatAmount ?? 0.0).toStringAsFixed(2)}",
+                            ),
+                            positionTaxAndTotal(
+                              "Grand Total",
+                              "\$${grandTotal}",
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 2.h),
+                    Row(
+                      children: [
+                        Expanded(
+                            child: CustomButton(
+                                onTap: () {
+                                  generatePdfPO(eventData, sessionData,
+                                      contactInformationData);
+                                },
+                                color: nameColor,
+                                title: 'Download PDF')),
+                        SizedBox(width: 2.w),
+                        Expanded(
+                            child: CustomButton(
+                                onTap: () async {
+                                  Get.back();
+                                  CustomWidgets.showLoader();
+                                  try {
+                                    final response = await DioClient().patch(
+                                        "${ApiUrls.markEventComplete}/${eventData.sId}",
+                                        {"markEventComplete": true});
+                                    Get.back();
+                                    if (response?.data != null) {
+                                      if (response?.data["success"] == true) {
+                                        CustomWidgets.successSnackBar(
+                                            content: response?.data['message']);
+                                      } else {
+                                        CustomWidgets.errorSnackBar(
+                                            content: response?.data["message"]);
+                                      }
+                                    }
+                                  } catch (e) {
+                                    Get.back();
+                                    CustomWidgets.errorSnackBar(
+                                        content: "Error: ${e.toString()}");
+                                  }
+                                },
+                                color: nameColor,
+                                title: 'Submit')),
+                      ],
+                    ),
+                    SizedBox(height: 2.h),
+                    CustomButton(
+                        onTap: () {
+                          Get.back();
+                        },
+                        color: nameColor,
+                        title: 'Cancel'),
+                  ],
+                ),
+              ),
+            ),
+          );
+        });
+      });
+}
+
+double grandTotalPO(List<PositionsDetails> positionData) {
+  double total = 0;
+  SubmittedEventsController submittedEventsController =
+      Get.put(SubmittedEventsController());
+  for (final model in positionData) {
+    num rate = model.updatedContractorRate ??
+        model.positionData?.contractorRate ??
+        0.0;
+    double hours = 0;
+    double overT = 0;
+    bool? afterFullTime;
+    DateTime? break1 = DateTime.tryParse(model.firstBreak ?? "");
+    DateTime? break1In = DateTime.tryParse(model.afterFirstBreakIn ?? "");
+    double? hoursDifferenceBreak1;
+    if (break1 != null && break1In != null) {
+      int differencebreak1 = break1In!.difference(break1!).inMilliseconds;
+      int absoluteDifference1 = differencebreak1.abs();
+      // Convert milliseconds to hours
+      hoursDifferenceBreak1 = absoluteDifference1 / (1000 * 60 * 60);
+    }
+
+    // Calculate hours based on actual start/end or time in/out
+    if (model.actualStart != null && model.actualEnd != null) {
+      // hours = getDifferenceInHours(
+      //     model.actualStart!, model.actualEnd!, model.selectOption!);
+      String timeIn = "";
+      String timeOut = "";
+      timeIn = CustomWidgets.utcToTimezoneDateAndTime(
+          model.actualStart!,
+          submittedEventsController
+                  .newRequestDetailModel.value.eventData?.eventTimeZone ??
+              "");
+
+      timeOut = CustomWidgets.utcToTimezoneDateAndTime(
+          model.actualEnd!,
+          submittedEventsController
+                  .newRequestDetailModel.value.eventData?.eventTimeZone ??
+              "");
+
+      final timeDiffData = getDifferenceInHours(
+        timeIn ?? "",
+        timeOut ?? "",
+        model.selectOption ?? "",
+        terms: submittedEventsController
+            .newRequestDetailModel.value.eventData?.terms,
+      );
+      hours = timeDiffData['timeDiff'] ?? 0;
+      afterFullTime = timeDiffData['afterFullTime'];
+      overT = timeDiffData['overtime'];
+    } else if (model.timeIn != null && model.timeOut != null) {
+      // hours = getDifferenceInHours(
+      //     model.timeIn!, model.timeOut!, model.selectOption!);
+      String timeIn = "";
+      String timeOut = "";
+      timeIn = CustomWidgets.utcToTimezoneDateAndTime(
+          model.timeIn!,
+          submittedEventsController
+                  .newRequestDetailModel.value.eventData?.eventTimeZone ??
+              "");
+
+      timeOut = CustomWidgets.utcToTimezoneDateAndTime(
+          model.timeOut!,
+          submittedEventsController
+                  .newRequestDetailModel.value.eventData?.eventTimeZone ??
+              "");
+
+      final timeDiffData = getDifferenceInHours(
+        timeIn ?? "",
+        timeOut ?? "",
+        model.selectOption ?? "",
+        terms: submittedEventsController
+            .newRequestDetailModel.value.eventData?.terms,
+      );
+      hours = timeDiffData['timeDiff'] ?? 0;
+      afterFullTime = timeDiffData['afterFullTime'];
+      overT = timeDiffData['overtime'];
+    }
+
+    // Adjust hours based on conditions
+
+    // Handle OT and DT calculations
+    double otHours = 0.0;
+    double dtHours = 0.0;
+    double mealHours = 0.0;
+    if (model.oT != null && model.oT.toString().isNotEmpty ||
+            model.dT != null && model.dT.toString().isNotEmpty
+        //  ||
+        // model.mealPenaltyHours != null &&
+        //     model.mealPenaltyHours.toString().isNotEmpty &&
+        //     !model.mealPenaltyHours!.contains("0")
+        ) {
+      otHours = double.parse(model.oT ?? "0");
+      dtHours = double.parse(model.dT ?? "0");
+      mealHours = double.parse(model.mealPenaltyHours!);
+
+      final hour = otHours + dtHours;
+      hours = hours - (hoursDifferenceBreak1 ?? 0) - hour; //- (overT)
+    } else {
+      if (hours > 10) {
+        mealHours = double.parse(model.mealPenaltyHours ?? "0");
+        double extraHours = 0;
+        extraHours = hours - 10; // Extra hours over 10
+
+        if (afterFullTime == false && model.oT == null) {
+          otHours = overT;
+        } else {
+          // Calculate overtime hours (up to 2 hours or the specified overtime limit)
+          otHours = extraHours <=
+                  (submittedEventsController.newRequestDetailModel.value
+                              .eventData?.terms?.overTimeHours ??
+                          2)
+                      .toDouble()
+              ? extraHours
+              : (submittedEventsController.newRequestDetailModel.value.eventData
+                          ?.terms?.overTimeHours ??
+                      2)
+                  .toDouble();
+          // Calculate double time hours for anything beyond overtime
+          dtHours = extraHours >
+                  (submittedEventsController.newRequestDetailModel.value
+                              .eventData?.terms?.overTimeHours ??
+                          2)
+                      .toDouble()
+              ? extraHours - otHours
+              : 0.0;
+        }
+
+        // Cap regular hours to 10
+        if (afterFullTime == false) {
+          hours = 10 - overT;
+        } else {
+          hours = 10;
+        }
+      }
+    }
+    if (hours <= 5) {
+      mealHours = double.parse(model.mealPenaltyHours ?? "0");
+
+      if (afterFullTime == false) {
+        hours = 5;
+        // otHours = overT;
+      } else {
+        hours = 5;
+      }
+    } else if (hours > 5 && hours < 10) {
+      mealHours = double.parse(model.mealPenaltyHours ?? "0");
+
+      if (afterFullTime == false) {
+        hours = 10 - overT;
+
+        // otHours = overT;
+      } else {
+        hours = 10;
+      }
+    }
+
+    // Calculate OT and DT rates
+    double otHoursRate = rate * 1.5 * otHours;
+    double dtHoursRate = rate * 2 * dtHours;
+    double mealPenalty = mealHours * rate * 1.5;
+
+    // Calculate total for the current position
+    double totalCount =
+        (rate * hours) + otHoursRate + dtHoursRate + mealPenalty;
+
+    // Add to the grand total
+    total += totalCount;
+  }
+
+  return total;
+}
+
+Map<String, dynamic> getDifferenceInHours(
+  String utcDate1,
+  String utcDate2,
+  String WA, {
+  Terms? terms,
+}) {
+  try {
+    // 1. Validate inputs.
+    if (utcDate1.isEmpty || utcDate2.isEmpty) {
+      throw Exception("Missing required inputs");
+    }
+
+    // 2. Parse the UTC date strings.
+    DateTime? date1 = DateTime.tryParse(utcDate1);
+    DateTime? date2 = DateTime.tryParse(utcDate2);
+    if (date1 == null || date2 == null) {
+      throw Exception("Invalid date format");
+    }
+
+    // 3. Adjust if date2 is before date1 (overnight shift adjustment).
+    if (date2.isBefore(date1)) {
+      date2 = date2.add(const Duration(days: 1));
+    }
+
+    // 4. Calculate the total time difference in hours.
+    int differenceInMs = date2.difference(date1).inMilliseconds;
+    double totalHours = differenceInMs / (1000 * 60 * 60);
+    double timeDiff = double.parse(totalHours.toStringAsFixed(2));
+
+    // 5. Determine the "full day" end time.
+    // Convert the full day threshold (in hours) into milliseconds.
+    int fullDayMilliseconds = (terms?.fullDayHours)! * 60 * 60 * 1000;
+    // Use whichever comes first: date1 + fullDay or date2.
+    DateTime candidateFullDay =
+        date1.add(Duration(milliseconds: fullDayMilliseconds));
+    DateTime fullTimeEnd =
+        candidateFullDay.isBefore(date2) ? candidateFullDay : date2;
+
+    // 6. Determine the overtime window (midnight to 8 AM).
+    // Decide which day's midnight to use: if the shift is at least 24 hours,
+    // use the day of date1; otherwise, use the day of date2.
+    const int dayInMs = 24 * 60 * 60 * 1000;
+    DateTime midnight;
+    if (date2.difference(date1).inMilliseconds >= dayInMs) {
+      midnight = DateTime(date1.year, date1.month, date1.day);
+    } else {
+      midnight = DateTime(date2.year, date2.month, date2.day);
+    }
+    DateTime midnightTo8amStart = midnight;
+    DateTime midnightTo8amEnd = midnight.add(const Duration(hours: 8));
+
+    // 7. Calculate the effective overlap between the shift and the overtime window.
+    // In the JavaScript version, the end of the overlap is taken as the earlier of
+    // midnight+8 hours and fullTimeEnd.
+    DateTime overlapStart =
+        date1.isAfter(midnightTo8amStart) ? date1 : midnightTo8amStart;
+    DateTime overlapEnd =
+        fullTimeEnd.isBefore(midnightTo8amEnd) ? fullTimeEnd : midnightTo8amEnd;
+
+    double overtimeHours = 0.0;
+    if (overlapEnd.isAfter(overlapStart)) {
+      overtimeHours =
+          overlapEnd.difference(overlapStart).inMilliseconds / (1000 * 60 * 60);
+      overtimeHours = double.parse(overtimeHours.toStringAsFixed(2));
+    }
+
+    // 8. Determine if the shift is "after full time"
+    // (i.e. the full-time period ends before the overtime window begins).
+    bool afterFullTime = false;
+
+    if (fullTimeEnd.hour <= midnightTo8amStart.hour) {
+      afterFullTime = true;
+    }
+
+    return {
+      "timeDiff": timeDiff,
+      "afterFullTime": afterFullTime,
+      "overtime": overtimeHours,
+    };
+  } catch (error) {
+    // In case of any error, return safe defaults.
+    return {
+      "timeDiff": 0.00,
+      "afterFullTime": true,
+      "overtime": 0.00,
+    };
+  }
+}
+
+// String calculateFullTime(PositionsDetails position) {
+//   log("numbers${position.numberOfHours}");
+//   if ((position.actualStart != null &&
+//           position.actualStart!.toUpperCase() == 'TBD') ||
+//       (position.timeIn != null && position.timeIn!.toUpperCase() == 'TBD') ||
+//       (position.actualEnd != null &&
+//           position.actualEnd!.toUpperCase() == 'TBD') ||
+//       (position.timeOut != null && position.timeOut!.toUpperCase() == 'TBD')) {
+//     return '${(position.numberOfHours)?.toStringAsFixed(2)} Hrs';
+//   }
+//   DateTime? startTime =
+//       parseDateTime(position.actualStart) ?? parseDateTime(position.timeIn);
+//   DateTime? endTime =
+//       parseDateTime(position.actualEnd) ?? parseDateTime(position.timeOut);
+
+//   if (startTime != null && endTime != null) {
+//     Duration duration = endTime.difference(startTime);
+//     double hours = duration.inMinutes / 60.0; // Convert minutes to hours
+//     return '${hours.toStringAsFixed(2)} Hrs'; // Format to 2 decimal places
+//   }
+
+//   return '0 Hrs'; // Default if times are missing
+// }
+
+// // Function to safely parse DateTime while handling "TBD" or invalid formats
+// DateTime? parseDateTime(String? dateString) {
+//   if (dateString == null ||
+//       dateString.trim().isEmpty ||
+//       dateString.toUpperCase() == "TBD") {
+//     return null;
+//   }
+
+//   try {
+//     return DateTime.parse(dateString);
+//   } catch (e) {
+//     return null; // Return null if parsing fails
+//   }
+// }
+
+DataColumn tableColum(String value) {
+  return DataColumn(
+      label: CustomText(
+    text: value,
+    textColor: whiteColor,
+    textSize: 9,
+  ));
+}
+
+DataRow sessionNameRow(String sessionName) {
+  return DataRow(color: const WidgetStatePropertyAll(blackShadow), cells: [
+    DataCell(CustomText(
+      text: sessionName,
+      textColor: whiteColor,
+      textSize: 9,
+    )),
+    const DataCell(SizedBox.shrink()),
+    const DataCell(SizedBox.shrink()),
+    const DataCell(SizedBox.shrink()),
+    const DataCell(SizedBox.shrink()),
+    const DataCell(SizedBox.shrink()),
+    const DataCell(SizedBox.shrink()),
+    const DataCell(SizedBox.shrink()),
+    const DataCell(SizedBox.shrink()),
+  ]);
+}
+
+DataRow positionTaxAndTotal(String field, String value) {
+  return DataRow(color: const WidgetStatePropertyAll(blackShadow), cells: [
+    const DataCell(SizedBox.shrink()),
+    const DataCell(SizedBox.shrink()),
+    const DataCell(SizedBox.shrink()),
+    const DataCell(SizedBox.shrink()),
+    const DataCell(SizedBox.shrink()),
+    const DataCell(SizedBox.shrink()),
+    const DataCell(SizedBox.shrink()),
+    DataCell(CustomText(
+      text: field,
+      textColor: whiteColor,
+      textSize: 9,
+    )),
+    DataCell(CustomText(
+      text: value,
+      textColor: whiteColor,
+      textSize: 9,
+    )),
+  ]);
+}
+
+DataRow positionRowDate(
+    {required String itemCount,
+    required String description,
+    required String quantity,
+    required String ft,
+    required String ot,
+    required String dt,
+    required String mp,
+    required String rate,
+    required String amount}) {
+  return DataRow(cells: [
+    DataCell(CustomText(
+      text: itemCount,
+      textColor: whiteColor,
+      textSize: 9,
+    )),
+    DataCell(CustomText(
+      text: description,
+      textColor: whiteColor,
+      textSize: 9,
+    )),
+    DataCell(CustomText(
+      text: quantity,
+      textColor: whiteColor,
+      textSize: 9,
+    )),
+    DataCell(CustomText(
+      text: ft,
+      textColor: whiteColor,
+      textSize: 9,
+    )),
+    DataCell(CustomText(
+      text: ot,
+      textColor: whiteColor,
+      textSize: 9,
+    )),
+    DataCell(CustomText(
+      text: dt,
+      textColor: whiteColor,
+      textSize: 9,
+    )),
+    DataCell(CustomText(
+      text: mp,
+      textColor: whiteColor,
+      textSize: 9,
+    )),
+    DataCell(CustomText(
+      text: rate,
+      textColor: whiteColor,
+      textSize: 9,
+    )),
+    DataCell(CustomText(
+      text: amount,
+      textColor: whiteColor,
+      textSize: 9,
+    )),
+  ]);
+}
+
+Widget infoTitleValue(String title, String value) {
+  return Column(
+    children: [
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CustomText(
+            text: title,
+            textColor: Colors.lightBlueAccent,
+            textSize: 9,
+          ),
+          Expanded(
+            child: CustomText(
+              text: value,
+              textColor: whiteColor,
+              textSize: 9,
+            ),
+          ),
+        ],
+      ),
+      SizedBox(
+        height: 0.5.h,
+      )
+    ],
+  );
+}
+
+double _calculatePositionTotal(PositionsDetails position, dynamic eventData) {
+  final rate = (position.estimateAppliedRate?.toDouble() ?? 0) > 0
+      ? position.estimateAppliedRate?.toDouble() ?? 0.0
+      : position.positionData?.defaultRate?.toDouble() ?? 0.0;
+
+  final quantity = position.quantity ?? 1;
+
+  // Calculate break durations
+  DateTime? break1 = DateTime.tryParse(position?.firstBreak ?? "");
+  DateTime? break1In = DateTime.tryParse(position?.afterFirstBreakIn ?? "");
+  DateTime? break2 = DateTime.tryParse(position?.secondBreak ?? "");
+  DateTime? break2In = DateTime.tryParse(position?.afterSecondBreakIn ?? "");
+
+  double? hoursDifferenceBreak2;
+  double? hoursDifferenceBreak1;
+  if (break1 != null && break1In != null) {
+    int differencebreak1 = break1In!.difference(break1!).inMilliseconds;
+    int absoluteDifference1 = differencebreak1.abs();
+    // Convert milliseconds to hours
+    hoursDifferenceBreak1 = absoluteDifference1 / (1000 * 60 * 60);
+  }
+
+  if (break2 != null && break2In != null) {
+    int differencebreak2 = break2In!.difference(break2!).inMilliseconds;
+    int absoluteDifference2 = differencebreak2.abs();
+
+    // Convert milliseconds to hours
+    hoursDifferenceBreak2 = absoluteDifference2 / (1000 * 60 * 60);
+  }
+
+  // Get the absolute value of the time difference
+  double firstBreak = 0;
+  double secondBreak = 0;
+  if ((position?.selectOption ?? "").contains("1 hour walk away")) {
+    if (position?.timeIn == "TBD" || position?.timeOut == "TBD") {
+      firstBreak = hoursDifferenceBreak1 ?? 0;
+      secondBreak = hoursDifferenceBreak2 ?? 0;
+    } else {
+      firstBreak = hoursDifferenceBreak1 ?? 0;
+      secondBreak = hoursDifferenceBreak2 ?? 0;
+    }
+  }
+  // Calculate time differences
+  final timeIn = position.actualStart ?? position.timeIn;
+  final timeOut = position.actualEnd ?? position.timeOut;
+  final timeDiffData = getDifferenceInHours(
+    CustomWidgets.utcToTimezoneDateAndTime(
+        timeIn!, eventData?.eventTimeZone ?? ""),
+    CustomWidgets.utcToTimezoneDateAndTime(
+        timeOut!, eventData?.eventTimeZone ?? ""),
+    position.selectOption ?? "",
+    terms: eventData?.terms,
+  );
+
+  final breaks = {
+    "firstBreak": firstBreak,
+    "secondBreak": secondBreak,
+  };
+
+  // Get calculation data
+  final data = Calculator.calcEstimateForPO(
+    eventData?.terms,
+    rate,
+    timeDiffData,
+    breaks,
+    position.numberOfHours?.toDouble() ?? 0,
+    {"givenOt": position.oT, "givenDt": position.dT},
+  );
+
+  // Calculate totals
+  final estimate = (data["estimate"] ?? 0.0) * quantity;
+  final mealHours = double.tryParse(position.mealPenaltyHours ?? "0") ?? 0.0;
+  final mealPenalty = mealHours * rate * 1.5;
+
+  return estimate + mealPenalty;
+}
+
+void generatePdfPO(EventData eventData, List<SessionData> sessionData,
+    ContactInformationData contactInformationData) async {
+  SubmittedEventsController submittedEventsController =
+      Get.put(SubmittedEventsController());
+  final pdf = pw.Document();
+  final logo = pw.MemoryImage(
+    (await rootBundle
+            .load('assets/images/Showphaze_Rebrand_Ampersand_Black.png'))
+        .buffer
+        .asUint8List(),
+  );
+  final double totalWidth =
+      PdfPageFormat.a4.width - 20; // Total width minus margins
+  final double columnWidth = totalWidth / 9; // Divide by the num
+  int count = 1;
+  double grandTotal = 0.0;
+
+  double subtotalAmount = (sessionData.fold(
+      0.0,
+      (sum, session) =>
+          sum +
+          (submittedEventsController.sessionPositions[session.sId]?.fold(
+                  0.0,
+                  (s, p) =>
+                      s! +
+                      _calculatePositionTotal(
+                          p,
+                          submittedEventsController
+                              .newRequestDetailModel.value.eventData)) ??
+              0.0)));
+  double vatAmount =
+      (subtotalAmount * eventData.tax!.taxValue!.toDouble()) / 100.0;
+  grandTotal = subtotalAmount + vatAmount;
+
+  pdf.addPage(
+    pw.MultiPage(
+      pageTheme: const pw.PageTheme(
+        // pageFormat: PdfPageFormat.a4.landscape,
+        // orientation: pw.PageOrientation.landscape,
+        margin: pw.EdgeInsets.all(10.0),
+      ),
+      build: (pw.Context context) => <pw.Widget>[
+        pw.Row(
+          mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            pw.Container(
+              width: PdfPageFormat.a4.width / 2 - 20,
+              child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  // common data
+                  pw.Text(
+                    'Date: ${DateFormat('MMM dd, yyyy').format(DateTime.tryParse(eventData.eventEnd ?? '') ?? DateTime.now())}',
+                    style: pw.TextStyle(
+                      fontSize: 10,
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
+                  pw.SizedBox(height: 10),
+                  pw.Text(
+                    'Recipient: ${contactInformationData.firstName ?? ''} ${contactInformationData.lastName ?? ''}',
+                    style: pw.TextStyle(
+                      fontSize: 10,
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
+                  pw.SizedBox(height: 10),
+                  pw.Text(
+                    'Event: ${eventData.eventName ?? ''} - ${eventData.eventVenue ?? ''}',
+                    style: pw.TextStyle(
+                      fontSize: 10,
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
+                  pw.SizedBox(height: 10),
+                  pw.Text(
+                    'Email: ${contactInformationData.email ?? ''}',
+                    style: pw.TextStyle(
+                      fontSize: 10,
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
+                  pw.SizedBox(height: 10),
+                  pw.Text(
+                    'Phone: ${PhoneNumberFormatter.formattedPhoneNumber(contactInformationData.mobile ?? '')}',
+                    style: pw.TextStyle(
+                      fontSize: 10,
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            pw.Container(
+              width: PdfPageFormat.a4.width / 2 - 20,
+              child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.end,
+                children: [
+                  // showphaze logo
+                  pw.Container(
+                    width: PdfPageFormat.a4.width * 0.25,
+                    alignment: pw.Alignment.centerRight,
+                    child: pw.Image(
+                      logo,
+                    ),
+                  ),
+                  // Address
+                  pw.SizedBox(height: 10),
+                  pw.Text(
+                    '1801 E 51st Street STE 365-266\nAustin, TX 78723\n(512) 365-0440\ninvoices@showphaze.com',
+                    style: pw.TextStyle(
+                      fontSize: 10,
+                      fontWeight: pw.FontWeight.bold,
+                      lineSpacing: 1.5,
+                    ),
+                    textAlign: pw.TextAlign.right,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        pw.SizedBox(height: 2.h),
+        pw.Container(
+          width: double.infinity,
+          alignment: pw.Alignment.center,
+          child: pw.Text(
+            'Invoice',
+            style: pw.TextStyle(
+              fontSize: 26,
+              fontWeight: pw.FontWeight.bold,
+            ),
+            textAlign: pw.TextAlign.center,
+          ),
+        ),
+        pw.SizedBox(height: 1.h),
+        pw.Divider(
+          color: PdfColors.black,
+          thickness: 1,
+        ),
+        pw.Container(
+          decoration: pw.BoxDecoration(
+            border: pw.Border.all(color: PdfColors.black),
+            borderRadius: pw.BorderRadius.circular(5),
+          ),
+          child: pw.Column(
+            mainAxisAlignment: pw.MainAxisAlignment.spaceEvenly,
+            children: [
+              pw.Container(
+                decoration: const pw.BoxDecoration(
+                  color: PdfColor.fromInt(0xffD175B6),
+                  borderRadius: pw.BorderRadius.only(
+                      topRight: pw.Radius.circular(5),
+                      topLeft: pw.Radius.circular(5)),
+                ),
+                padding: const pw.EdgeInsets.all(8),
+                child: pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceEvenly,
+                  children: [
+                    invoicePdfRow(columnWidth, 'Item'),
+                    invoicePdfRow(columnWidth, 'Description'),
+                    invoicePdfRow(columnWidth, 'Quantity'),
+                    invoicePdfRow(columnWidth, 'FT'),
+                    invoicePdfRow(columnWidth, 'OT'),
+                    invoicePdfRow(columnWidth, 'DT'),
+                    invoicePdfRow(columnWidth, 'MP'),
+                    invoicePdfRow(columnWidth, 'Rate'),
+                    invoicePdfRow(columnWidth, 'Amount'),
+                  ],
+                ),
+              ),
+              pw.SizedBox(height: 1.h),
+              pw.Column(
+                children: sessionData.map((session) {
+                  final positionGroups = <String, Map<String, dynamic>>{};
+                  submittedEventsController.sessionPositions[session.sId]
+                      ?.forEach((position) {
+                    // Calculate individual position metrics first
+                    final rate = position.positionData?.defaultRate ??
+                        position.updatedContractorRate ??
+                        0.0;
+                    final quantity = position.quantity ?? 1;
+
+                    // Calculate break durations
+                    DateTime? break1 =
+                        DateTime.tryParse(position?.firstBreak ?? "");
+                    DateTime? break1In =
+                        DateTime.tryParse(position?.afterFirstBreakIn ?? "");
+                    DateTime? break2 =
+                        DateTime.tryParse(position?.secondBreak ?? "");
+                    DateTime? break2In =
+                        DateTime.tryParse(position?.afterSecondBreakIn ?? "");
+
+                    double? hoursDifferenceBreak2;
+                    double? hoursDifferenceBreak1;
+                    if (break1 != null && break1In != null) {
+                      int differencebreak1 =
+                          break1In!.difference(break1!).inMilliseconds;
+                      int absoluteDifference1 = differencebreak1.abs();
+                      // Convert milliseconds to hours
+                      hoursDifferenceBreak1 =
+                          absoluteDifference1 / (1000 * 60 * 60);
+                    }
+
+                    if (break2 != null && break2In != null) {
+                      int differencebreak2 =
+                          break2In!.difference(break2!).inMilliseconds;
+                      int absoluteDifference2 = differencebreak2.abs();
+
+                      // Convert milliseconds to hours
+                      hoursDifferenceBreak2 =
+                          absoluteDifference2 / (1000 * 60 * 60);
+                    }
+
+                    // Get the absolute value of the time difference
+                    double firstBreak = 0;
+                    double secondBreak = 0;
+                    if ((position?.selectOption ?? "")
+                        .contains("1 hour walk away")) {
+                      if (position?.timeIn == "TBD" ||
+                          position?.timeOut == "TBD") {
+                        firstBreak = 1;
+                      } else {
+                        firstBreak = hoursDifferenceBreak1 ?? 0;
+                        secondBreak = hoursDifferenceBreak2 ?? 0;
+                      }
+                    }
+                    // Calculate time differences
+                    final timeIn = position.actualStart ?? position.timeIn;
+                    final timeOut = position.actualEnd ?? position.timeOut;
+                    final timeDiffData = getDifferenceInHours(
+                      CustomWidgets.utcToTimezoneDateAndTime(
+                          timeIn!,
+                          submittedEventsController.newRequestDetailModel.value
+                                  .eventData?.eventTimeZone ??
+                              ""),
+                      CustomWidgets.utcToTimezoneDateAndTime(
+                          timeOut!,
+                          submittedEventsController.newRequestDetailModel.value
+                                  .eventData?.eventTimeZone ??
+                              ""),
+                      position.selectOption ?? "",
+                      terms: submittedEventsController
+                          .newRequestDetailModel.value.eventData?.terms,
+                    );
+
+                    final breaks = {
+                      "firstBreak": firstBreak,
+                      "secondBreak": secondBreak,
+                    };
+
+                    // Get calculation data
+                    final data = Calculator.calcEstimateForPO(
+                      submittedEventsController
+                          .newRequestDetailModel.value.eventData?.terms,
+                      rate.toDouble(),
+                      timeDiffData,
+                      breaks,
+                      position.numberOfHours?.toDouble() ?? 0,
+                      {"givenOt": position.oT, "givenDt": position.dT},
+                    );
+
+                    // Calculate metrics
+                    final ftHours = (data["ftHours"] ?? 0.0) * quantity;
+                    final otHours = (data["otHours"] ?? 0.0) * quantity;
+                    final dtHours = (data["dtHours"] ?? 0.0) * quantity;
+                    final mealHours =
+                        (double.tryParse(position.mealPenaltyHours ?? "0") ??
+                                0) *
+                            quantity;
+                    final total =
+                        ((data["estimate"] ?? 0.0) + (mealHours * rate * 1.5)) *
+                            quantity;
+
+                    // Group by position ID (or name if ID not available)
+                    final key =
+                        position.positionId ?? position.positionName ?? "N/A";
+
+                    if (positionGroups.containsKey(key)) {
+                      positionGroups[key] = {
+                        'quantity': positionGroups[key]!['quantity'] + quantity,
+                        'ftHours': positionGroups[key]!['ftHours'] + ftHours,
+                        'otHours': positionGroups[key]!['otHours'] + otHours,
+                        'dtHours': positionGroups[key]!['dtHours'] + dtHours,
+                        'mealHours':
+                            positionGroups[key]!['mealHours'] + mealHours,
+                        'total': positionGroups[key]!['total'] + total,
+                        'rate': rate, // Assuming same rate for same positions
+                        'name': position.positionName,
+                      };
+                    } else {
+                      positionGroups[key] = {
+                        'quantity': quantity,
+                        'ftHours': ftHours,
+                        'otHours': otHours,
+                        'dtHours': dtHours,
+                        'mealHours': mealHours,
+                        'total': total,
+                        'rate': rate,
+                        'name': position.positionName,
+                      };
+                    }
+
+                    // sessionTotal += total;
+                  });
+
+                  List<pw.TableRow> rows = [
+                    ...positionGroups.values.map((group) {
+                      final total =
+                          (group['total'] as double).toStringAsFixed(2);
+                      return invoicePdfRowData(
+                        columnWidth: columnWidth,
+                        itemCount: '${count++}',
+                        description: group['name'] ?? "",
+                        quantity: '${group['quantity']} Pos',
+                        ft: "${(group['ftHours'] as double).toStringAsFixed(2)} Hrs",
+                        ot: "${(group['otHours'] as double).toStringAsFixed(2)} Hrs",
+                        dt: "${(group['dtHours'] as double).toStringAsFixed(2)} Hrs",
+                        mp: "${(group['mealHours'] as double).toStringAsFixed(2)} Hrs",
+                        rate: "\$${group['rate']}",
+                        amount: total,
+                      );
+                    })
+                  ];
+
+                  // Step 3: Return PDF widgets for each session
+                  return pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pdfSessionName(columnWidth, session.sessionName ?? "N/A"),
+                      pw.Divider(
+                        color: PdfColors.black,
+                        thickness: 1,
+                      ),
+                      pw.Table(
+                        children: rows, // Use the rows as TableRow widgets
+                      ),
+                    ],
+                  );
+                }).toList(),
+              ),
+
+              // Total
+              pw.Container(
+                padding: const pw.EdgeInsets.all(8),
+                child: pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.end,
+                  children: [
+                    pw.Container(
+                      width: PdfPageFormat.a4.width / 10,
+                      child: pw.Text(
+                        'Tax (${eventData.tax?.taxValue?.toStringAsFixed(0)}%)',
+                        style: pw.TextStyle(
+                          fontSize: 10,
+                          fontWeight: pw.FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    pw.SizedBox(
+                      width: 20,
+                    ),
+                    pw.Container(
+                      // width: PdfPageFormat.a4.width / 10,
+                      child: pw.Text(
+                        '\$${vatAmount.toStringAsFixed(2)}',
+                        style: pw.TextStyle(
+                          fontSize: 10,
+                          fontWeight: pw.FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              pw.Divider(
+                color: PdfColors.black,
+                thickness: 1,
+              ),
+              pw.Container(
+                padding: const pw.EdgeInsets.all(8),
+                child: pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.end,
+                  children: [
+                    pw.Container(
+                      width: PdfPageFormat.a4.width / 10,
+                      child: pw.Text(
+                        'Grand Total',
+                        style: pw.TextStyle(
+                          fontSize: 10,
+                          fontWeight: pw.FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    pw.SizedBox(
+                      width: 20,
+                    ),
+                    pw.Container(
+                      // width: PdfPageFormat.a4.width / 10,
+                      child: pw.Text(
+                        '\$${grandTotal.toStringAsFixed(2)}',
+                        style: pw.TextStyle(
+                          fontSize: 10,
+                          fontWeight: pw.FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        pw.Divider(
+          color: PdfColors.black,
+          thickness: 1,
+        ),
+        pw.SizedBox(height: 2.h),
+        pw.Center(
+          // width: PdfPageFormat.a4.width / 10,
+          child: pw.Text(
+            'This is a computer generated invoice. No signature is required.',
+            style: pw.TextStyle(
+              fontSize: 10,
+              fontWeight: pw.FontWeight.bold,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  // Download the pdf
+  final String dir = (await Directory.systemTemp.createTemp('invoice')).path;
+  final String path = '$dir/${eventData.eventName ?? 'PO'}-Invoice.pdf';
+  final File file = File.fromUri(Uri.parse(path));
+  await file.writeAsBytes(await pdf.save());
+  log('PDF saved to $path');
+  final box = Get.context!.findRenderObject() as RenderBox?;
+  if (await file.exists()) {
+    log('File exists: $path');
+    Share.shareXFiles([XFile(path)],
+        sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size);
+  } else {
+    log('File not found: $path');
+  }
+}
+
+pw.Container invoicePdfRow(double columnWidth, String title) {
+  return pw.Container(
+    width: columnWidth,
+    alignment: pw.Alignment.center,
+    child: pw.Text(
+      title,
+      style: pw.TextStyle(
+        fontSize: 10,
+        fontWeight: pw.FontWeight.bold,
+      ),
+    ),
+  );
+}
+
+pw.Container invoicePdfRow2(double columnWidth, String title) {
+  return pw.Container(
+    width: columnWidth,
+    alignment: pw.Alignment.center,
+    child: pw.Center(
+        child: pw.Text(
+      title,
+      textAlign: pw.TextAlign.center,
+      style: pw.TextStyle(
+        fontSize: 8,
+        fontWeight: pw.FontWeight.normal,
+      ),
+    )),
+  );
+}
+
+pw.TableRow invoicePdfRowData(
+    {required double columnWidth,
+    required String itemCount,
+    required String description,
+    required String quantity,
+    required String ft,
+    required String ot,
+    required String dt,
+    required String mp,
+    required String rate,
+    required String amount}) {
+  return pw.TableRow(children: [
+    pw.Column(children: [
+      pw.Container(
+        child: pw.Row(
+          mainAxisAlignment: pw.MainAxisAlignment.spaceEvenly,
+          children: [
+            invoicePdfRow2(columnWidth, itemCount),
+            invoicePdfRow2(columnWidth, description),
+            invoicePdfRow2(columnWidth, quantity),
+            invoicePdfRow2(columnWidth, ft),
+            invoicePdfRow2(columnWidth, ot),
+            invoicePdfRow2(columnWidth, dt),
+            invoicePdfRow2(columnWidth, mp),
+            invoicePdfRow2(columnWidth, rate),
+            invoicePdfRow2(columnWidth, amount),
+          ],
+        ),
+      ),
+      pw.Divider(
+        color: PdfColors.black,
+        thickness: 1,
+      ),
+    ])
+  ]);
+}
+
+pw.Container pdfSessionName(double columnWidth, String title) {
+  return pw.Container(
+    padding: const pw.EdgeInsets.only(left: 8),
+    child: pw.Text(
+      title,
+      style: pw.TextStyle(
+        fontSize: 8,
+        fontWeight: pw.FontWeight.normal,
+      ),
+    ),
+  );
+}

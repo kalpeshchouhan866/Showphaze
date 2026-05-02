@@ -1,14 +1,17 @@
 import 'dart:async';
+import 'dart:developer';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
+import 'package:showphaze/biometric_service/biometric_service.dart';
+import 'package:showphaze/network/model/common_models/list_response.dart';
+import 'package:showphaze/network/notifications_services.dart';
 import 'package:showphaze/routes/Routes.dart';
-import 'package:showphaze/ui/onboarding_contractor/onboarding_screen.dart';
+import 'package:showphaze/services/deep_link_service.dart';
+import 'package:showphaze/services/device_registration_service.dart';
+import 'package:showphaze/ui/biometric/biometric_widgets.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_button.dart';
-import 'package:showphaze/widgets/custom_storke_btn.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
@@ -21,9 +24,10 @@ import '../../network/model/user_model.dart';
 import '../../routes/constants_keys.dart';
 import '../../storage/get_storage.dart';
 import '../onboarding_contractor/controller/onboarding_controller.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 
 class SecurityPinScreen extends StatefulWidget {
-  const SecurityPinScreen({Key? key}) : super(key: key);
+  const SecurityPinScreen({super.key});
 
   @override
   State<SecurityPinScreen> createState() => _SecurityPinScreenState();
@@ -46,8 +50,13 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
 
   String userId = '';
   String email = '';
+  String deviceToken = '';
+  String password = '';
   bool isFromClient = false;
   bool isFromBuildEvent = false;
+  bool isFromFreelanceEC = false;
+
+  var biometricFailCount = 0.obs;
 
   final interval = const Duration(seconds: 1);
 
@@ -64,7 +73,6 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
     var duration = interval;
     timer = Timer.periodic(duration, (timer) {
       setState(() {
-        print(timer.tick);
         currentSeconds = timer.tick;
         if (timer.tick >= timerMaxSeconds) timer.cancel();
       });
@@ -80,6 +88,9 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
     email = Get.arguments["email"] ?? "";
     isFromClient = Get.arguments["isFromClient"] ?? false;
     isFromBuildEvent = Get.arguments["isFromBuildEvent"] ?? false;
+    isFromFreelanceEC = Get.arguments["isFromFreelanceEC"] ?? false;
+    password = Get.arguments["password"] ?? "";
+    deviceToken = Get.arguments["deviceToken"] ?? "";
     super.initState();
   }
 
@@ -94,18 +105,7 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: const AssetImage("assets/images/ic_loginbg.png"),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Colors.black.withOpacity(0.7),
-              BlendMode.darken,
-            ),
-          ),
-        ),
+      body: CustomBackgroundContainer(
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(15),
@@ -117,19 +117,19 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                   image: const AssetImage(
                     "assets/images/ic_splash_logo.png",
                   ),
-                  height: 15.h,
+                  height: isTab() ? 12.w : 15.h,
                 ),
-                Center(
-                  child: CustomText(
-                    text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
-                    fontWeight: FontWeight.w400,
-                    textAlign: TextAlign.center,
-                    textColor: whiteColor,
-                    textSize: 16,
-                  ),
-                ),
+                // Center(
+                //   child: CustomText(
+                //     text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                //     fontWeight: FontWeight.w400,
+                //     textAlign: TextAlign.center,
+                //     textColor: whiteColor,
+                //     textSize: 16,
+                //   ),
+                // ),
                 SizedBox(
-                  height: 8.h,
+                  height: 7.h,
                 ),
                 Center(
                   child: CustomText(
@@ -145,7 +145,7 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                 ),
                 Center(
                   child: CustomText(
-                    text: "We have send an OTP to your\nemail address: $email.",
+                    text: "An OTP has been sent to your email address: $email.",
                     fontWeight: FontWeight.w400,
                     textAlign: TextAlign.center,
                     textColor: whiteColor,
@@ -155,7 +155,7 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                 SizedBox(
                   height: 4.h,
                 ),
-                CustomText(
+                const CustomText(
                   text: "Enter the OTP to continue.",
                   textColor: Colors.white,
                   fontWeight: FontWeight.w300,
@@ -182,10 +182,11 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                           if ((value ?? "").isNotEmpty) {
                             focusNode2.requestFocus();
                           }
+                          return null;
                         },
                       ),
                     ),
-                    Center(
+                    const Center(
                       child: CustomText(
                         text: " - ",
                         textColor: whiteColor,
@@ -208,10 +209,11 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                           } else {
                             focusNode1.requestFocus();
                           }
+                          return null;
                         },
                       ),
                     ),
-                    Center(
+                    const Center(
                       child: CustomText(
                         text: " - ",
                         textColor: whiteColor,
@@ -234,10 +236,11 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                           } else {
                             focusNode2.requestFocus();
                           }
+                          return null;
                         },
                       ),
                     ),
-                    Center(
+                    const Center(
                       child: CustomText(
                         text: " - ",
                         textColor: whiteColor,
@@ -260,10 +263,11 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                           } else {
                             focusNode3.requestFocus();
                           }
+                          return null;
                         },
                       ),
                     ),
-                    Center(
+                    const Center(
                       child: CustomText(
                         text: " - ",
                         textColor: whiteColor,
@@ -286,10 +290,11 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                           } else {
                             focusNode4.requestFocus();
                           }
+                          return null;
                         },
                       ),
                     ),
-                    Center(
+                    const Center(
                       child: CustomText(
                         text: " - ",
                         textColor: whiteColor,
@@ -311,6 +316,7 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                           } else {
                             focusNode5.requestFocus();
                           }
+                          return null;
                         },
                       ),
                     ),
@@ -330,8 +336,8 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    CustomText(
-                      text: "Didn’t receive the OTP? ",
+                    const CustomText(
+                      text: "Didn't receive the OTP? ",
                       textColor: whiteColor,
                       textSize: 12,
                       fontWeight: FontWeight.w300,
@@ -371,7 +377,7 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
                     onTap: () {
                       Get.back();
                     },
-                    child: CustomText(
+                    child: const CustomText(
                       text: "Go Back",
                       textSize: 12,
                       underline: true,
@@ -387,10 +393,67 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
     );
   }
 
+  Future<bool> _handleBiometricSetupFailure(
+      String userId, dynamic response) async {
+    if (response == null || response.data == null) {
+      await onboardingController.biometricService.removeKeys(userId);
+      // CustomWidgets.errorSnackBar(
+      //     content: "Biometric data not found. Please set up biometrics again.");
+      return false;
+    }
+
+    var userListResponse = ListResponse<UserModel>.fromJson(
+      response.data,
+      (json) => UserModel.fromJson(json),
+    );
+
+    if (!(userListResponse.success ?? false) || userListResponse.data == null) {
+      await onboardingController.biometricService.removeKeys(userId);
+      // CustomWidgets.errorSnackBar(
+      //     content:
+      //         "Biometric registration not found. Please set up biometrics again.");
+      return false;
+    }
+
+    // Check if the userId exists in the response
+    bool userExists =
+        userListResponse.data!.any((user) => user.userId == userId);
+    if (!userExists) {
+      // await onboardingController.biometricService.removeKeys(userId);
+      // CustomWidgets.errorSnackBar(
+      //     content:
+      //         "Biometric registration not found. Please set up biometrics again.");
+      return false;
+    }
+
+    return true;
+  }
+
+  initializeFailedCount() async {
+    biometricFailCount.value =
+        await onboardingController.biometricService.failedAttempts;
+  }
+
   callResendCodeApi() async {
-    var formData = {"email": email};
+    var formData;
+    if (isFromFreelanceEC) {
+      formData = {
+        "email": email,
+        "password": password,
+        "deviceToken": deviceToken
+      };
+    } else {
+      formData = {"email": email};
+    }
+
     CustomWidgets.showLoader();
-    await DioClient().post(ApiUrls.resendOtp, formData).then((value) {
+    String url;
+    if (isFromFreelanceEC) {
+      url = ApiUrls.signInFreelanceEC;
+    } else {
+      url = ApiUrls.resendOtp;
+    }
+    await DioClient().post(url, formData).then((value) {
       Get.back();
       if (value != null) {
         if (value.data["status"] == 200) {
@@ -412,44 +475,165 @@ class _SecurityPinScreenState extends State<SecurityPinScreen> {
       CustomWidgets.errorSnackBar(content: "Please enter valid OTP");
       return;
     }
+    String deviceToken = await NotificationServices().getDeviceToken();
 
-    var formData = {
-      "otp": otp,
-      "email": email,
-    };
+    var formData = {"otp": otp, "email": email, "deviceToken": deviceToken};
     CustomWidgets.showLoader();
-    await DioClient().post(ApiUrls.verifyOtp, formData).then((value) {
-      Get.back();
-      if (value != null) {
-        var response = SingleResponse<UserModel>.fromJson(
-          value.data,
-          (json) => UserModel.fromJson(json),
-        );
-        if (response.success ?? false) {
-          UserModel userModel = response.data ?? UserModel();
-          onboardingController.userModel.value = userModel;
-          Get.find<Storage>().storeUserData(userModel);
-          Get.find<Storage>()
-              .storeValue(ConstantKeys.userToken, response.token ?? "");
-          Get.find<Storage>().storeValue(
-              ConstantKeys.refreshToken, response.refreshToken ?? "");
-          if ((userModel.userRole ?? "") == "client") {
-            if (isFromBuildEvent) {
-              Get.back();
-              Get.back();
-            } else {
-              Get.offAllNamed(Routes.clientMainScreen);
-            }
-          } else if ((userModel.userRole ?? "")
-              .toLowerCase()
-              .contains("admin")) {
-            Get.offAllNamed(Routes.adminHomeScreen);
-          } else {
-            Get.offAllNamed(Routes.homeScreen);
+    String url;
+    if (isFromFreelanceEC) {
+      url = ApiUrls.verifyOTPFreelanceEc;
+    } else {
+      url = ApiUrls.verifyOtp;
+    }
+    await DioClient().post(url, formData).then((value) async {
+      CustomWidgets.hideLoader(); // hide loader before biometric dialog
+      if (value == null) return;
+
+      var response = SingleResponse<UserModel>.fromJson(
+        value.data,
+        (json) => UserModel.fromJson(json),
+      );
+
+      if (!(response.success ?? false)) {
+        CustomWidgets.errorSnackBar(content: response.message.toString());
+        return;
+      }
+
+      // ──────────────────────────────────────────────────────
+      // 1. Store final token / user data
+      // ──────────────────────────────────────────────────────
+      UserModel userModel = response.data ?? UserModel();
+      onboardingController.userModel.value = userModel;
+      Get.find<Storage>().storeUserData(userModel);
+      Get.find<Storage>()
+          .storeValue(ConstantKeys.userToken, response.token ?? "");
+      Get.find<Storage>()
+          .storeValue(ConstantKeys.refreshToken, response.refreshToken ?? "");
+
+      // Start device registration service after successful 2FA login
+      await DeviceRegistrationService.instance.startPeriodicRegistration();
+
+      final userRole = userModel.userRole ?? "";
+      final fullName =
+          (userModel.firstName != null && userModel.lastName != null)
+              ? "${userModel.firstName} ${userModel.lastName}"
+              : userModel.name ?? "";
+
+      // ──────────────────────────────────────────────────────
+      // 2. **Ask for biometric** (only once, after OTP)
+      // ──────────────────────────────────────────────────────
+      final biometricService = BiometricService();
+      final checkBiometric = await biometricService.canCheckBiometrics();
+      await Future.delayed(Durations.short2);
+
+      if (checkBiometric) {
+        if (biometricFailCount.value >= 3) {
+          onboardingController.biometricService.resetAttempts;
+        }
+
+        bool isBiometricEnrolled =
+            await biometricService.isBiometricEnrolled(userId);
+        final deviceId = await biometricService.getOrCreateDeviceId();
+
+        // Helper to handle backend registration
+        Future<bool> backendRegistered() async {
+          final resp = await DioClient()
+              .get("${ApiUrls.getUsersList}?deviceId=$deviceId&userId=$userId");
+          return await _handleBiometricSetupFailure(userId, resp);
+        }
+
+        if (!isBiometricEnrolled) {
+          if (!await backendRegistered()) {
+            bool didSetup = await BiometricWidgets.showBiometricOptInDialog(
+              userId,
+              userRole,
+              email,
+              fullName,
+              Get.context!,
+            );
+            if (!didSetup) await backendRegistered();
           }
         } else {
-          CustomWidgets.errorSnackBar(content: response.message.toString());
+          if (!await backendRegistered()) {
+            bool didSetup = await BiometricWidgets.showBiometricOptInDialog(
+              userId,
+              userRole,
+              email,
+              fullName,
+              Get.context!,
+            );
+            if (!didSetup) await backendRegistered();
+          }
         }
+      }
+
+      final pendingQRData = DeepLinkService().getPendingQRData();
+      log('🔍 Checking for pending QR data: ${pendingQRData != null ? "Found" : "Not found"}');
+
+      // ✅ Navigation logic - Check for pending QR data FIRST
+      if (pendingQRData != null && pendingQRData.isNotEmpty) {
+        log('🔗 Pending QR data found after login');
+
+        // Only for contractors (not clients/admins)
+        if (userRole != "client" &&
+            userRole != "superAdmin" &&
+            userRole != "admin" &&
+            userRole != "coordinator" &&
+            userRole != "FreelanceEC") {
+          log('✅ User is contractor, navigating to ScanQrDetailScreen');
+
+          // Check if contractor needs to complete onboarding
+          if (!(userModel.smsPermissionStatus ?? false) &&
+              !(userModel.termsAcceptedAt?.isNotEmpty ?? false)) {
+            // Need to complete terms first, store QR data for after
+            log('⚠️ Contractor needs to complete terms first');
+            DeepLinkService().storePendingQRData(pendingQRData);
+            Get.offAllNamed(Routes.termsAndSmsConsentScreen,
+                arguments: {"isFromClient": false});
+            return;
+          }
+
+          if (userModel.isApproved != true) {
+            // Not approved yet, store QR data and go to profile
+            log('⚠️ Contractor not approved yet');
+            DeepLinkService().storePendingQRData(pendingQRData);
+            Get.offAllNamed(Routes.contractorProfileScreen);
+            return;
+          }
+
+          // ✅ All checks passed - Navigate DIRECTLY to ScanQrDetailScreen
+          log('🎯 Navigating DIRECTLY to ScanQrDetailScreen');
+          DeepLinkService().setDeepLinkFlag();
+
+          Get.offAllNamed(Routes.scanQrDetailScreen,
+              arguments: {'qrData': pendingQRData});
+          return;
+        } else {
+          // QR data exists but user is not a contractor
+          log('⚠️ QR data exists but user role is: $userRole (not contractor)');
+          // Clear the pending data since it's not applicable
+          DeepLinkService().getPendingQRData(); // This clears it
+        }
+      }
+
+      // ──────────────────────────────────────────────────────
+      // 3. Final navigation (unchanged)
+      // ──────────────────────────────────────────────────────
+      if ((userModel.userRole ?? "") == "client") {
+        if (isFromBuildEvent) {
+          Get.back();
+          Get.back();
+        } else {
+          Get.offAllNamed(Routes.clientMainScreen);
+        }
+      } else if ((userModel.userRole ?? "").toLowerCase().contains("admin")) {
+        Get.offAllNamed(Routes.adminHomeScreen);
+      } else if ((userModel.userRole ?? "")
+          .toLowerCase()
+          .contains("freelanceec")) {
+        Get.offAllNamed(Routes.freelanceMainScreen);
+      } else {
+        Get.offAllNamed(Routes.homeScreen);
       }
     });
   }

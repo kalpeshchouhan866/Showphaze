@@ -9,14 +9,14 @@ class PositionsInfoModel {
   PositionsInfoModel.fromJson(Map<String, dynamic> json) {
     message = json['message'];
     session =
-    json['Session'] != null ? new Session.fromJson(json['Session']) : null;
+        json['Session'] != null ? Session.fromJson(json['Session']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['message'] = this.message;
-    if (this.session != null) {
-      data['Session'] = this.session!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['message'] = message;
+    if (session != null) {
+      data['Session'] = session!.toJson();
     }
     return data;
   }
@@ -30,7 +30,7 @@ class Session {
   String? sessionEnd;
   String? sessionContactPoint;
   String? mobile;
-  String? sessionLocation;
+  String? meetingLocation;
   bool? isDeleted;
   List<Position>? position;
   String? createdAt;
@@ -39,18 +39,18 @@ class Session {
 
   Session(
       {this.sId,
-        this.eventId,
-        this.sessionName,
-        this.sessionStart,
-        this.sessionEnd,
-        this.sessionContactPoint,
-        this.mobile,
-        this.sessionLocation,
-        this.isDeleted,
-        this.position,
-        this.createdAt,
-        this.updatedAt,
-        this.iV});
+      this.eventId,
+      this.sessionName,
+      this.sessionStart,
+      this.sessionEnd,
+      this.sessionContactPoint,
+      this.mobile,
+      this.meetingLocation,
+      this.isDeleted,
+      this.position,
+      this.createdAt,
+      this.updatedAt,
+      this.iV});
 
   Session.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
@@ -60,12 +60,12 @@ class Session {
     sessionEnd = json['sessionEnd'];
     sessionContactPoint = json['sessionContactPoint'];
     mobile = json['mobile'];
-    sessionLocation = json['sessionLocation'];
+    meetingLocation = json['meetingLocation'];
     isDeleted = json['isDeleted'];
     if (json['position'] != null) {
       position = <Position>[];
       json['position'].forEach((v) {
-        position!.add(new Position.fromJson(v));
+        position!.add(Position.fromJson(v));
       });
     }
     createdAt = json['createdAt'];
@@ -74,22 +74,22 @@ class Session {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['eventId'] = this.eventId;
-    data['sessionName'] = this.sessionName;
-    data['sessionStart'] = this.sessionStart;
-    data['sessionEnd'] = this.sessionEnd;
-    data['sessionContactPoint'] = this.sessionContactPoint;
-    data['mobile'] = this.mobile;
-    data['sessionLocation'] = this.sessionLocation;
-    data['isDeleted'] = this.isDeleted;
-    if (this.position != null) {
-      data['position'] = this.position!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['eventId'] = eventId;
+    data['sessionName'] = sessionName;
+    data['sessionStart'] = sessionStart;
+    data['sessionEnd'] = sessionEnd;
+    data['sessionContactPoint'] = sessionContactPoint;
+    data['mobile'] = mobile;
+    data['meetingLocation'] = meetingLocation;
+    data['isDeleted'] = isDeleted;
+    if (position != null) {
+      data['position'] = position!.map((v) => v.toJson()).toList();
     }
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['__v'] = this.iV;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['__v'] = iV;
     return data;
   }
 }
@@ -103,17 +103,17 @@ class Position {
 
   Position(
       {this.positionId,
-        this.positionData,
-        this.sId,
-        this.createdAt,
-        this.updatedAt});
+      this.positionData,
+      this.sId,
+      this.createdAt,
+      this.updatedAt});
 
   Position.fromJson(Map<String, dynamic> json) {
     positionId = json['positionId'];
     if (json['positionData'] != null) {
       positionData = <PositionInfoDataModel>[];
       json['positionData'].forEach((v) {
-        positionData!.add(new PositionInfoDataModel.fromJson(v));
+        positionData!.add(PositionInfoDataModel.fromJson(v));
       });
     }
     sId = json['_id'];
@@ -122,16 +122,14 @@ class Position {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['positionId'] = this.positionId;
-    if (this.positionData != null) {
-      data['positionData'] = this.positionData!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['positionId'] = positionId;
+    if (positionData != null) {
+      data['positionData'] = positionData!.map((v) => v.toJson()).toList();
     }
-    data['_id'] = this.sId;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
+    data['_id'] = sId;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
     return data;
   }
 }
-
-

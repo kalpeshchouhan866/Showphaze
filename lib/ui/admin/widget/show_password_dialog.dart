@@ -1,106 +1,111 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:showphaze/network/model/new_request_detail_model.dart';
-import 'package:showphaze/ui/client_side/home/controller/submitted_event_controller.dart';
 import 'package:showphaze/widgets/colors.dart';
+import 'package:showphaze/widgets/custom_storke_btn.dart';
 import 'package:sizer/sizer.dart';
-import '../../../network/client/api_url.dart';
-import '../../../network/client/dio_client.dart';
-import '../../../network/model/user_model.dart';
-import '../../../storage/get_storage.dart';
 import '../../../widgets/custom_button.dart';
 import '../../../widgets/custom_text.dart';
 import '../../../widgets/custom_text_field.dart';
-import '../../../widgets/custom_widgets.dart';
 
-void showPasswordDialog(SessionData model, int index, SubmittedEventsController submittedEventsController) {
+class ShowPasswordDialog {
+  static Future<String?> showConfirmTextFieldDialog({
+    required VoidCallback onTap,
+    required String title,
+    String? btnText,
+    String? hintText,
+    bool isHaveValidation = true,
+    bool isPassword = false,
+  }) async {
+    final textController = TextEditingController();
+    final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  final passwordController = TextEditingController();
-  var isPasswordOn = false.obs;
-  showDialog(
-    context: Get.context!,
-    builder: (_) => AlertDialog(
-      contentPadding: EdgeInsets.zero,
-      insetPadding: EdgeInsets.zero,
-      backgroundColor: Colors.black,
-      content: SingleChildScrollView(
-        child: Container(
-          width: double.infinity,
-          margin: const EdgeInsets.all(15),
-          decoration: BoxDecoration(
-            color: blackColor,
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(color: pinkColor, width: 1),
-          ),
-          padding: const EdgeInsets.all(15),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              CustomText(
-                text: "Please enter the password to confirm",
-                textColor: whiteColor,
-                textAlign: TextAlign.center,
-                textSize: 12,
-              ),
-              SizedBox(height: 2.5.h),
-              Obx(() {
-                return CustomTextField(
-                  controller: passwordController,
-                  heading: "Password",
-                  hintText: "Enter password here",
-                  password: !isPasswordOn.value,
-                  maxLines: 1,
-                  textInputAction: TextInputAction.done,
-                  surfixIconColor: whiteColor,
-                  onTapSurfix: () {
-                    isPasswordOn.value = !isPasswordOn.value;
-                  },
-                  suffixIcon: isPasswordOn.value
-                      ? "assets/images/ic_password_off.png"
-                      : "assets/images/ic_password_on.png",
-                  prefixIcon: "assets/images/ic_password.png",
-                );
-              }),
-              SizedBox(height: 2.5.h),
-              CustomButton(
-                onTap: () async {
-                  Get.back();
-                  CustomWidgets.showLoader();
-                  await DioClient().patch(
-                    "${ApiUrls.deleteSession}/${model.sId ?? ""}",
-                    {"confirmationPassword": passwordController.text},
-                  ).then((value) async {
-                    Get.back();
-                    if (value != null) {
-                      if (value.statusCode == 200) {
-                        // Add Delete Log
-                        UserModel userModel =
-                        Get.find<Storage>().restoreUserData();
-                        await DioClient().put(
-                            "${ApiUrls.addLog}/${submittedEventsController.eventId.value}",
-                            {
-                              "actionById": userModel.id,
-                              "sessionId": model.sId,
-                              "description":
-                              "${model.sessionName} session is deleted",
-                            });
-                        submittedEventsController.sessionsList
-                            .removeAt(index);
-                        submittedEventsController.sessionsList.refresh();
-                        submittedEventsController.hitGetSessionsApi(
-                          hideLoader: true,
-                        );
-                      }
-                    }
-                  });
-                },
-                color: pinkColor,
-                title: "Submit",
-              ),
-            ],
+    return await showDialog<String>(
+      context: Get.context!,
+      builder: (_) => AlertDialog(
+        contentPadding: EdgeInsets.zero,
+        insetPadding: EdgeInsets.zero,
+        backgroundColor: Colors.black,
+        content: SingleChildScrollView(
+          child: Container(
+            width: double.infinity,
+            margin: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+              color: blackColor,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: pinkColor, width: 1),
+            ),
+            padding: const EdgeInsets.all(15),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CustomText(
+                  text: title,
+                  textColor: whiteColor,
+                  textAlign: TextAlign.center,
+                  textSize: 12,
+                ),
+                SizedBox(height: 2.5.h),
+                Form(
+                  key: formKey,
+                  child: Column(
+                    children: [
+                      CustomTextField(
+                        controller: textController,
+                        hintText: hintText ?? "Confirm",
+                        maxLines: 1,
+                        
+                        password: isPassword,
+                        textInputAction: TextInputAction.done,
+                        surfixIconColor: whiteColor,
+                        validator: (value) {
+                          if (isHaveValidation) {
+                            // Apply validation only if isHaveValidation is true
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter confirmation text';
+                            }
+                            if (value.trim().toLowerCase() != 'confirm') {
+                              return 'Confirmation text must be "confirm"';
+                            }
+                          }
+                          return null;
+                        },
+                      ),
+                      SizedBox(height: 2.5.h),
+                    ],
+                  ),
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: CustomStrokeBtn(
+                          onTap: () {
+                            Get.back();
+                          },
+                          title: "Cancel"),
+                    ),
+                    SizedBox(width: 2.h),
+                    Expanded(
+                      child: CustomButton(
+                        onTap: () {
+                          if (isHaveValidation &&
+                              formKey.currentState!.validate()) {
+                            onTap();
+                          } else {
+                            Get.back(result: textController.text);
+                          }
+                        },
+                        color: pinkColor,
+                        title: btnText ?? "Approve",
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

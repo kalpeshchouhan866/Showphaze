@@ -1,7 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
@@ -20,18 +20,7 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomWidgets.noAppBar(),
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: const AssetImage("assets/images/ic_loginbg.png"),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Colors.black.withOpacity(0.7),
-              BlendMode.darken,
-            ),
-          ),
-        ),
+      body: CustomBackgroundContainer(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10),
           child: Column(
@@ -40,7 +29,7 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
               SizedBox(
                 height: 2.h,
               ),
-              CustomText(
+              const CustomText(
                 text: "Message Settings",
                 textColor: whiteColor,
               ),
@@ -55,8 +44,9 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                 height: 2.h,
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                margin: EdgeInsets.only(bottom: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                margin: const EdgeInsets.only(bottom: 10),
                 decoration: BoxDecoration(
                     color: blackColor.withOpacity(0.6),
                     border: Border.all(color: pinkColor, width: 1),
@@ -64,9 +54,9 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                 child: Column(
                   children: [
                     Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                      margin: EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 10),
+                      margin: const EdgeInsets.only(bottom: 10),
                       decoration: BoxDecoration(
                           color: blackColor.withOpacity(0.6),
                           border: Border.all(color: pinkColor, width: 1),
@@ -74,14 +64,14 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                       child: Row(
                         children: [
                           Image(
-                            image: AssetImage(
+                            image: const AssetImage(
                                 "assets/images/ic_user_placeholder.png"),
                             height: 5.h,
                           ),
                           SizedBox(
                             width: 2.w,
                           ),
-                          CustomText(
+                          const CustomText(
                             text: 'Name Here',
                             textColor: whiteColor,
                             fontWeight: FontWeight.w500,
@@ -91,13 +81,14 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                             width: 3.w,
                           ),
                           Image(
-                            image: AssetImage("assets/images/ic_star.png"),
+                            image:
+                                const AssetImage("assets/images/ic_star.png"),
                             height: 2.h,
                           ),
                           SizedBox(
                             width: 3.w,
                           ),
-                          CustomText(
+                          const CustomText(
                             text: 'Client',
                             textColor: pinkColor,
                             fontWeight: FontWeight.w300,
@@ -107,9 +98,9 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                       ),
                     ),
                     Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                      margin: EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 10),
+                      margin: const EdgeInsets.only(bottom: 10),
                       decoration: BoxDecoration(
                           color: blackColor.withOpacity(0.6),
                           border: Border.all(color: pinkColor, width: 1),
@@ -117,14 +108,14 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                       child: Row(
                         children: [
                           Image(
-                            image: AssetImage(
+                            image: const AssetImage(
                                 "assets/images/ic_user_placeholder.png"),
                             height: 5.h,
                           ),
                           SizedBox(
                             width: 2.w,
                           ),
-                          CustomText(
+                          const CustomText(
                             text: 'Name Here',
                             textColor: whiteColor,
                             fontWeight: FontWeight.w500,
@@ -134,13 +125,14 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                             width: 3.w,
                           ),
                           Image(
-                            image: AssetImage("assets/images/ic_star.png"),
+                            image:
+                                const AssetImage("assets/images/ic_star.png"),
                             height: 2.h,
                           ),
                           SizedBox(
                             width: 3.w,
                           ),
-                          CustomText(
+                          const CustomText(
                             text: 'Contractor',
                             textColor: pinkColor,
                             fontWeight: FontWeight.w300,
@@ -150,8 +142,8 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                       ),
                     ),
                     Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 10),
                       decoration: BoxDecoration(
                           color: blackColor.withOpacity(0.6),
                           border: Border.all(color: pinkColor, width: 1),
@@ -159,14 +151,14 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                       child: Row(
                         children: [
                           Image(
-                            image: AssetImage(
+                            image: const AssetImage(
                                 "assets/images/ic_user_placeholder.png"),
                             height: 5.h,
                           ),
                           SizedBox(
                             width: 2.w,
                           ),
-                          CustomText(
+                          const CustomText(
                             text: 'Name Here',
                             textColor: whiteColor,
                             fontWeight: FontWeight.w500,
@@ -176,13 +168,14 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                             width: 3.w,
                           ),
                           Image(
-                            image: AssetImage("assets/images/ic_star.png"),
+                            image:
+                                const AssetImage("assets/images/ic_star.png"),
                             height: 2.h,
                           ),
                           SizedBox(
                             width: 3.w,
                           ),
-                          CustomText(
+                          const CustomText(
                             text: 'Coordinator',
                             textColor: pinkColor,
                             fontWeight: FontWeight.w300,
@@ -195,8 +188,8 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                 ),
               ),
               Container(
-                padding:
-                    const EdgeInsets.only(left: 15, top: 7, bottom: 7, right: 15),
+                padding: const EdgeInsets.only(
+                    left: 15, top: 7, bottom: 7, right: 15),
                 decoration: BoxDecoration(
                   color: whiteColor.withAlpha(25),
                   borderRadius: BorderRadius.circular(6),
@@ -204,21 +197,21 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                 child: Row(
                   children: [
                     Image(
-                      image:
-                          AssetImage("assets/images/ic_user_placeholder.png"),
+                      image: const AssetImage(
+                          "assets/images/ic_user_placeholder.png"),
                       height: 5.h,
                     ),
                     SizedBox(
                       width: 2.w,
                     ),
-                    CustomText(
+                    const CustomText(
                       text: 'Name Here',
                       textColor: whiteColor,
                       fontWeight: FontWeight.w500,
                       textSize: 12,
                     ),
-                    Spacer(),
-                    CustomText(
+                    const Spacer(),
+                    const CustomText(
                       text: 'Allow Chat:',
                       textColor: whiteColor,
                       fontWeight: FontWeight.w300,
@@ -242,16 +235,18 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                     ),
                     Image(
                       image:
-                      AssetImage("assets/images/ic_delete_admin.png"),
+                          const AssetImage("assets/images/ic_delete_admin.png"),
                       height: 3.5.h,
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: 1.h,),
+              SizedBox(
+                height: 1.h,
+              ),
               Container(
-                padding:
-                    const EdgeInsets.only(left: 15, top: 7, bottom: 7, right: 15),
+                padding: const EdgeInsets.only(
+                    left: 15, top: 7, bottom: 7, right: 15),
                 decoration: BoxDecoration(
                   color: whiteColor.withAlpha(25),
                   borderRadius: BorderRadius.circular(6),
@@ -259,21 +254,21 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                 child: Row(
                   children: [
                     Image(
-                      image:
-                          AssetImage("assets/images/ic_user_placeholder.png"),
+                      image: const AssetImage(
+                          "assets/images/ic_user_placeholder.png"),
                       height: 5.h,
                     ),
                     SizedBox(
                       width: 2.w,
                     ),
-                    CustomText(
+                    const CustomText(
                       text: 'Name Here',
                       textColor: whiteColor,
                       fontWeight: FontWeight.w500,
                       textSize: 12,
                     ),
-                    Spacer(),
-                    CustomText(
+                    const Spacer(),
+                    const CustomText(
                       text: 'Allow Chat:',
                       textColor: whiteColor,
                       fontWeight: FontWeight.w300,
@@ -297,16 +292,18 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                     ),
                     Image(
                       image:
-                      AssetImage("assets/images/ic_delete_admin.png"),
+                          const AssetImage("assets/images/ic_delete_admin.png"),
                       height: 3.5.h,
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: 1.h,),
+              SizedBox(
+                height: 1.h,
+              ),
               Container(
-                padding:
-                    const EdgeInsets.only(left: 15, top: 7, bottom: 7, right: 15),
+                padding: const EdgeInsets.only(
+                    left: 15, top: 7, bottom: 7, right: 15),
                 decoration: BoxDecoration(
                   color: whiteColor.withAlpha(25),
                   borderRadius: BorderRadius.circular(6),
@@ -314,21 +311,21 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                 child: Row(
                   children: [
                     Image(
-                      image:
-                          AssetImage("assets/images/ic_user_placeholder.png"),
+                      image: const AssetImage(
+                          "assets/images/ic_user_placeholder.png"),
                       height: 5.h,
                     ),
                     SizedBox(
                       width: 2.w,
                     ),
-                    CustomText(
+                    const CustomText(
                       text: 'Name Here',
                       textColor: whiteColor,
                       fontWeight: FontWeight.w500,
                       textSize: 12,
                     ),
-                    Spacer(),
-                    CustomText(
+                    const Spacer(),
+                    const CustomText(
                       text: 'Allow Chat:',
                       textColor: whiteColor,
                       fontWeight: FontWeight.w300,
@@ -352,16 +349,18 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                     ),
                     Image(
                       image:
-                      AssetImage("assets/images/ic_delete_admin.png"),
+                          const AssetImage("assets/images/ic_delete_admin.png"),
                       height: 3.5.h,
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: 1.h,),
+              SizedBox(
+                height: 1.h,
+              ),
               Container(
-                padding:
-                    const EdgeInsets.only(left: 15, top: 7, bottom: 7, right: 15),
+                padding: const EdgeInsets.only(
+                    left: 15, top: 7, bottom: 7, right: 15),
                 decoration: BoxDecoration(
                   color: whiteColor.withAlpha(25),
                   borderRadius: BorderRadius.circular(6),
@@ -369,21 +368,21 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                 child: Row(
                   children: [
                     Image(
-                      image:
-                          AssetImage("assets/images/ic_user_placeholder.png"),
+                      image: const AssetImage(
+                          "assets/images/ic_user_placeholder.png"),
                       height: 5.h,
                     ),
                     SizedBox(
                       width: 2.w,
                     ),
-                    CustomText(
+                    const CustomText(
                       text: 'Name Here',
                       textColor: whiteColor,
                       fontWeight: FontWeight.w500,
                       textSize: 12,
                     ),
-                    Spacer(),
-                    CustomText(
+                    const Spacer(),
+                    const CustomText(
                       text: 'Allow Chat:',
                       textColor: whiteColor,
                       fontWeight: FontWeight.w300,
@@ -407,7 +406,7 @@ class _MessageSettingsScreenState extends State<MessageSettingsScreen> {
                     ),
                     Image(
                       image:
-                      AssetImage("assets/images/ic_delete_admin.png"),
+                          const AssetImage("assets/images/ic_delete_admin.png"),
                       height: 3.5.h,
                     ),
                   ],

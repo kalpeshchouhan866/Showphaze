@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
@@ -13,15 +12,17 @@ import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 
+import '../../network/client/api_url.dart';
+
 class MapScreen extends StatefulWidget {
-  MapScreen({Key? key}) : super(key: key);
+  const MapScreen({super.key});
 
   @override
   _MapScreenState createState() => _MapScreenState();
 }
 
 class _MapScreenState extends State<MapScreen> {
-  Completer<GoogleMapController> _controller = Completer();
+  final Completer<GoogleMapController> _controller = Completer();
 
   static const CameraPosition _kGooglePlex = CameraPosition(
     target: LatLng(37.42796133580664, -122.085749655962),
@@ -62,7 +63,7 @@ class _MapScreenState extends State<MapScreen> {
   Widget _searchLocation() {
     return GooglePlaceAutoCompleteTextField(
         textEditingController: searchController,
-        googleAPIKey: "AIzaSyAPQhuPckap8IecTrmVKovVLvOU_KIEU2I",
+        googleAPIKey: ApiUrls.googleBaseUrl,
         inputDecoration: const InputDecoration(
           border: InputBorder.none,
           hintText: "Enter your venue location...",
@@ -82,7 +83,6 @@ class _MapScreenState extends State<MapScreen> {
         // default 600 ms,
         isLatLngRequired: true,
         getPlaceDetailWithLatLng: (Prediction prediction) {
-          print("placeDetails" + prediction.lng.toString());
           lat = prediction.lat!;
           lng = prediction.lat!;
 
@@ -132,7 +132,6 @@ class _MapScreenState extends State<MapScreen> {
     await _determinePosition().then((Position position) async {
       setState(() {
         _currentPosition = position;
-        print('CURRENT POS: $_currentPosition');
         _googleMapController!.animateCamera(
           CameraUpdate.newCameraPosition(
             CameraPosition(
@@ -143,9 +142,7 @@ class _MapScreenState extends State<MapScreen> {
         );
       });
       await _getAddress();
-    }).catchError((e) {
-      print(e);
-    });
+    }).catchError((e) {});
   }
 
   _getAddress() async {
@@ -169,12 +166,8 @@ class _MapScreenState extends State<MapScreen> {
         state = place.street!;
 
         searchController.text = _currentAddress;
-
-        print("------------>" + _currentAddress);
       });
-    } catch (e) {
-      print(e);
-    }
+    } catch (e) {}
   }
 
   @override
@@ -207,14 +200,14 @@ class _MapScreenState extends State<MapScreen> {
                   mapPickerController.mapMoving!();
                 },
                 onCameraMove: (cameraPosition) {
-                  this._cameraPosition = cameraPosition;
+                  _cameraPosition = cameraPosition;
                 },
                 onCameraIdle: () async {
                   // notify map stopped moving
                   mapPickerController.mapFinishedMoving!();
                   List<Placemark> p = await placemarkFromCoordinates(
-                      _cameraPosition?.target.latitude??37.42796133580664,
-                      _cameraPosition?.target.longitude??-122.085749655962);
+                      _cameraPosition?.target.latitude ?? 37.42796133580664,
+                      _cameraPosition?.target.longitude ?? -122.085749655962);
 
                   Placemark place = p[0];
 
@@ -229,8 +222,6 @@ class _MapScreenState extends State<MapScreen> {
 
                     lat = _cameraPosition!.target.latitude.toString();
                     lng = _cameraPosition!.target.longitude.toString();
-
-                    print("------------>" + _currentAddress);
                   });
                 },
               ),
@@ -267,15 +258,13 @@ class _MapScreenState extends State<MapScreen> {
                       ),
                       Container(
                         height: 55,
-
                         decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(5),
-                            ),
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(5),
+                        ),
                         child: Row(
                           children: [
                             Expanded(child: _searchLocation()),
-
                           ],
                         ),
                       ),
@@ -333,7 +322,7 @@ class _MapScreenState extends State<MapScreen> {
                           "city": city,
                           "street": state,
                           "country": country,
-                          "postalCode":postal_code
+                          "postalCode": postal_code
                         };
                         Navigator.pop(context, data);
                       },

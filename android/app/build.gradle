@@ -2,6 +2,8 @@ plugins {
     id "com.android.application"
     id "kotlin-android"
     id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.firebase.crashlytics" // Add Crashlytics plugin
+    id "com.newrelic.agent.android"  //<-- include this
 }
 
 def localProperties = new Properties()
@@ -22,6 +24,8 @@ if (flutterVersionName == null) {
 }
 
 apply plugin: 'com.google.gms.google-services'
+apply plugin: 'com.google.firebase.crashlytics' // Apply Crashlytics plugin
+apply plugin: 'newrelic' // <-- include this
 
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file('keystore.properties')
@@ -32,12 +36,13 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace "com.app.showphaze"
-    compileSdk 34
-    ndkVersion '27.0.11902837 rc2'
+    compileSdk 36
+    ndkVersion "27.2.12479018"
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled true // <-- Add this line
     }
 
     kotlinOptions {
@@ -53,37 +58,72 @@ android {
         applicationId "com.app.showphaze"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
-        minSdkVersion flutter.minSdkVersion
-        targetSdkVersion flutter.targetSdkVersion
+        minSdkVersion 24
+        targetSdkVersion 35
         versionCode flutterVersionCode.toInteger()
-        versionName flutterVersionName
+    versionName flutterVersionName
         multiDexEnabled true
+        
+        // Support for 16 KB memory page sizes (required for Android 15+)
+        ndk {
+            //noinspection ChromeOsAbiSupport
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+        }
     }
 
     signingConfigs {
         release {
-
-            storeFile file('./Showphaze-Flutter/android/app/signKey.jks')
+            storeFile file('../app/signKey.jks')
             storePassword 'Showphaze@1006'
             keyAlias 'key0'
             keyPassword 'Showphaze@1006'
 
         }
     }
+    // Generate separate APKs for different ABIs (supports 16 KB page sizes)
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+            universalApk true
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
-            //signingConfig signingConfigs.debug
+            // signingConfig signingConfigs.debug
             signingConfig signingConfigs.release
-
             // Add below lines for proguard
             minifyEnabled true
+            shrinkResources true
+            
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-
+        firebaseCrashlytics {
+            mappingFileUploadEnabled true
+        }
+        }
+        debug {
+            // Enable Crashlytics for debug builds
+            firebaseCrashlytics {
+                mappingFileUploadEnabled false
+            }
         }
     }
     buildToolsVersion '30.0.3'
+    flavorDimensions "env"
+    productFlavors {
+        dev {
+            dimension "env"
+            // applicationIdSuffix ".dev"
+            // versionNameSuffix "-dev"
+        }
+        prod {
+            dimension "env"
+        }
+    }
 }
 
 flutter {
@@ -91,7 +131,14 @@ flutter {
 }
 
 dependencies {
-    implementation 'com.android.support:multidex:1.0.3'
+    implementation 'com.android.support:multidex:2.0.1'
     implementation 'com.google.code.gson:gson:2.8.6'
     implementation project(':flutter_plugin_android_lifecycle')
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4' // <-- Add this line
+    implementation 'com.google.firebase:firebase-crashlytics:19.1.0'
+    implementation 'com.google.firebase:firebase-analytics:22.1.0'
+    implementation 'com.google.firebase:firebase-crashlytics-ndk:19.1.0'
+    implementation 'com.newrelic.agent.android:android-agent:7.+'
+    implementation "androidx.activity:activity-ktx:1.9.3"
+    
 }

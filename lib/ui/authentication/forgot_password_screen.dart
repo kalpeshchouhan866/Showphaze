@@ -9,6 +9,7 @@ import '../../widgets/colors.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text.dart';
 import '../../widgets/custom_text_field.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -21,26 +22,17 @@ class _State extends State<ForgotPasswordScreen> {
   final emailController = TextEditingController();
   bool isFromClient = false;
   bool isFromAdmin = false;
+  bool isFromFreelanceEC = false;
 
   @override
   Widget build(BuildContext context) {
     isFromAdmin = Get.arguments?["isFromAdmin"] ?? false;
     isFromClient = Get.arguments?["isFromClient"] ?? false;
+    isFromFreelanceEC = Get.arguments?["isFromFreelanceEC"] ?? false;
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: const AssetImage("assets/images/ic_loginbg.png"),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Colors.black.withOpacity(0.7),
-              BlendMode.darken,
-            ),
-          ),
-        ),
+      body: CustomBackgroundContainer(
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(15),
@@ -51,19 +43,19 @@ class _State extends State<ForgotPasswordScreen> {
                   image: const AssetImage(
                     "assets/images/ic_splash_logo.png",
                   ),
-                  height: 15.h,
+                  height: isTab() ? 12.w : 15.h,
                 ),
-                CustomText(
-                  text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
-                  fontWeight: FontWeight.w400,
-                  textAlign: TextAlign.center,
-                  textColor: whiteColor,
-                  textSize: 16,
-                ),
+                // CustomText(
+                //   text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                //   fontWeight: FontWeight.w400,
+                //   textAlign: TextAlign.center,
+                //   textColor: whiteColor,
+                //   textSize: 16,
+                // ),
                 SizedBox(
-                  height: 15.h,
+                  height: 10.h,
                 ),
-                CustomText(
+                const CustomText(
                   text: "Forgot Password",
                   fontWeight: FontWeight.w500,
                   textAlign: TextAlign.center,
@@ -73,7 +65,7 @@ class _State extends State<ForgotPasswordScreen> {
                 SizedBox(
                   height: 3.h,
                 ),
-                CustomText(
+                const CustomText(
                   text:
                       "Verify your email address to receive verfication code.",
                   fontWeight: FontWeight.w400,
@@ -110,7 +102,7 @@ class _State extends State<ForgotPasswordScreen> {
                   onTap: () {
                     Get.back();
                   },
-                  child: CustomText(
+                  child: const CustomText(
                     text: "Go Back",
                     textSize: 12,
                     underline: true,
@@ -135,23 +127,27 @@ class _State extends State<ForgotPasswordScreen> {
       return;
     }
 
-    var formData = {"email": emailController.text.trim()};
+    var formData = {"email": CustomWidgets.sanitizeEmail(emailController.text)};
     CustomWidgets.showLoader();
     // get user type
-    String url = isFromAdmin
-        ? ApiUrls.generateOTPForgotPasswordV1
-        : isFromClient
-            ? ApiUrls.generateOTPForgotPasswordV1
-            : ApiUrls.generateOTPForgotPasswordV2;
+    String url;
+    if (isFromFreelanceEC) {
+      url = ApiUrls.generateOTPForgotPasswordFreelanceEC;
+    } else if (isFromAdmin || isFromClient) {
+      url = ApiUrls.generateOTPForgotPasswordV1;
+    } else {
+      url = ApiUrls.generateOTPForgotPasswordV2;
+    }
     await DioClient().post(url, formData).then((value) {
       Get.back();
       if (value != null) {
         if (value.data["status"] == 200) {
           Get.toNamed(Routes.otpVerifyScreen, arguments: {
             "userId": value.data["data"],
-            "email": emailController.text.trim(),
+            "email": CustomWidgets.sanitizeEmail(emailController.text),
             "isFromAdmin": isFromAdmin,
-            "isFromClient": isFromClient
+            "isFromClient": isFromClient,
+            "isFromFreelanceEC": isFromFreelanceEC,
           });
         }
       }

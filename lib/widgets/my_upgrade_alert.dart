@@ -19,8 +19,13 @@ class AppUpgradeAlert extends UpgradeAlert {
 
 class _MyUpgradeAlertState extends UpgradeAlertState {
   @override
-  Widget button(bool cupertino, String? text, BuildContext context,
-      VoidCallback? onPressed) {
+  Widget button({
+    required BuildContext context,
+    required bool cupertino,
+    bool isDefaultAction = false,
+    void Function()? onPressed,
+    String? text,
+  }) {
     return cupertino
         ? CupertinoDialogAction(
             textStyle: widget.cupertinoButtonTextStyle,

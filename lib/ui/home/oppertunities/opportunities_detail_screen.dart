@@ -1,12 +1,12 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:showphaze/network/model/positions_model.dart';
+import 'package:showphaze/network/model/scheduled_Conflict_Contractors.dart';
 import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/storage/get_storage.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 import 'package:showphaze/widgets/custom_button.dart';
+import 'package:showphaze/widgets/custom_storke_btn.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:sizer/sizer.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -29,6 +29,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
   OpportunitiesModel opportunitiesModel = OpportunitiesModel();
 
   HomeController homeController = Get.put(HomeController());
+  var isLoading = false.obs;
 
   @override
   void initState() {
@@ -49,18 +50,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
     return Scaffold(
         appBar: CustomWidgets.noAppBar(),
         backgroundColor: blackColor,
-        body: Container(
-          height: double.infinity,
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: const AssetImage("assets/images/ic_loginbg.png"),
-              fit: BoxFit.cover,
-              colorFilter: ColorFilter.mode(
-                Colors.black.withOpacity(0.7),
-                BlendMode.darken,
-              ),
-            ),
-          ),
+        body: CustomBackgroundContainer(
           child: Padding(
             padding: const EdgeInsets.all(15),
             child: Column(
@@ -166,19 +156,21 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                   Expanded(
                                     child: Row(
                                       children: [
-                                        CustomText(
+                                        const CustomText(
                                           text: "Position: ",
                                           textColor: greenColor,
                                           textSize: 11,
                                           fontWeight: FontWeight.w400,
                                         ),
-                                        CustomText(
-                                          text:
-                                              opportunitiesModel.positionName ??
-                                                  "",
-                                          textColor: whiteColor,
-                                          textSize: 11,
-                                          fontWeight: FontWeight.w400,
+                                        Expanded(
+                                          child: CustomText(
+                                            text: opportunitiesModel
+                                                    .positionName ??
+                                                "",
+                                            textColor: whiteColor,
+                                            textSize: 11,
+                                            fontWeight: FontWeight.w400,
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -186,7 +178,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                   Expanded(
                                     child: Row(
                                       children: [
-                                        CustomText(
+                                        const CustomText(
                                           text: "Date Start: ",
                                           textColor: pinkColor,
                                           textSize: 11,
@@ -219,7 +211,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                   Expanded(
                                     child: Row(
                                       children: [
-                                        CustomText(
+                                        const CustomText(
                                           text: "Time In: ",
                                           textColor: pinkColor,
                                           textSize: 11,
@@ -228,12 +220,12 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                         CustomText(
                                           text: opportunitiesModel.timeIn !=
                                                   null
-                                              ? CustomWidgets
-                                                  .formattedStringDateTimeWithFormatIOSNotification(
-                                                      opportunitiesModel
-                                                              .timeIn ??
-                                                          "",
-                                                      "hh:mm a")
+                                              ? CustomWidgets.utcToTimezone(
+                                                  opportunitiesModel.timeIn ??
+                                                      "",
+                                                  opportunitiesModel
+                                                          .eventTimeZone ??
+                                                      "")
                                               : "",
                                           textColor: whiteColor,
                                           textSize: 11,
@@ -245,7 +237,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                   Expanded(
                                     child: Row(
                                       children: [
-                                        CustomText(
+                                        const CustomText(
                                           text: "Time End: ",
                                           textColor: pinkColor,
                                           textSize: 11,
@@ -254,12 +246,12 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                         CustomText(
                                           text: opportunitiesModel.timeEnd !=
                                                   null
-                                              ? CustomWidgets
-                                                  .formattedStringDateTimeWithFormatIOSNotification(
-                                                      opportunitiesModel
-                                                              .timeEnd ??
-                                                          "",
-                                                      "hh:mm a")
+                                              ? CustomWidgets.utcToTimezone(
+                                                  opportunitiesModel.timeEnd ??
+                                                      "",
+                                                  opportunitiesModel
+                                                          .eventTimeZone ??
+                                                      "")
                                               : "",
                                           textColor: whiteColor,
                                           textSize: 11,
@@ -279,7 +271,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                   Expanded(
                                     child: Row(
                                       children: [
-                                        CustomText(
+                                        const CustomText(
                                           text: "Complexity: ",
                                           textColor: pinkColor,
                                           textSize: 11,
@@ -298,7 +290,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                   Expanded(
                                     child: Row(
                                       children: [
-                                        CustomText(
+                                        const CustomText(
                                           text: "Attire: ",
                                           textColor: pinkColor,
                                           textSize: 11,
@@ -324,7 +316,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                               ),
                               Row(
                                 children: [
-                                  CustomText(
+                                  const CustomText(
                                     text: "Info: ",
                                     textColor: pinkColor,
                                     textSize: 11,
@@ -345,7 +337,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  CustomText(
+                                  const CustomText(
                                     text: "Comments: ",
                                     textColor: pinkColor,
                                     textSize: 11,
@@ -505,7 +497,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                 ),
                                 child: Column(
                                   children: [
-                                    CustomText(
+                                    const CustomText(
                                       text: 'Accept Opportunity',
                                       textColor: pinkColor,
                                     ),
@@ -518,10 +510,105 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                             child: SizedBox(
                                           height: 4.5.h,
                                           child: CustomButton(
-                                            onTap: () {
-                                              hitChangeStatusApi(true);
+                                            onTap: () async {
+                                              if (opportunitiesModel
+                                                      .contractorType ==
+                                                  "w2") {
+                                                final timeDiff = CustomWidgets
+                                                    .calculateTimeDifference(
+                                                        opportunitiesModel
+                                                            .timeIn!,
+                                                        opportunitiesModel
+                                                            .timeOut!,
+                                                        opportunitiesModel
+                                                            .eventTimeZone!);
+
+                                                if (timeDiff > 16) {
+                                                  showDialog(
+                                                    context: Get.context!,
+                                                    builder: (_) => AlertDialog(
+                                                      contentPadding:
+                                                          EdgeInsets.zero,
+                                                      insetPadding:
+                                                          EdgeInsets.zero,
+                                                      backgroundColor:
+                                                          Colors.black,
+                                                      content: Container(
+                                                        width: double.infinity,
+                                                        height: 28.h,
+                                                        margin: const EdgeInsets
+                                                            .all(15),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: blackColor,
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(6),
+                                                          border: Border.all(
+                                                              color: pinkColor,
+                                                              width: 1),
+                                                        ),
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(15),
+                                                        child: Column(
+                                                          children: [
+                                                            const CustomText(
+                                                              text: "Alert",
+                                                              textColor:
+                                                                  whiteColor,
+                                                            ),
+                                                            SizedBox(
+                                                              height: 2.h,
+                                                            ),
+                                                            const CustomText(
+                                                              text:
+                                                                  "You can't accept this opportunity, because work hours are more than 16 hours.",
+                                                              textColor:
+                                                                  whiteColor,
+                                                              textAlign:
+                                                                  TextAlign
+                                                                      .center,
+                                                              textSize: 12,
+                                                            ),
+                                                            SizedBox(
+                                                              height: 2.5.h,
+                                                            ),
+                                                            Row(
+                                                              children: [
+                                                                Expanded(
+                                                                  child:
+                                                                      Padding(
+                                                                    padding: EdgeInsets.symmetric(
+                                                                        horizontal: isTab()
+                                                                            ? 10.w
+                                                                            : 15.w),
+                                                                    child:
+                                                                        CustomStrokeBtn(
+                                                                      onTap:
+                                                                          () {
+                                                                        Get.back();
+                                                                      },
+                                                                      title:
+                                                                          "Close",
+                                                                    ),
+                                                                  ),
+                                                                )
+                                                              ],
+                                                            )
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  );
+                                                } else {
+                                                  hitChangeStatusApi(true);
+                                                }
+                                              } else {
+                                                hitChangeStatusApi(true);
+                                              }
                                             },
-                                            color: greenColor,
+                                            color: pinkColor,
                                             title: 'ACCEPT',
                                           ),
                                         )),
@@ -535,7 +622,7 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
                                             onTap: () {
                                               hitChangeStatusApi(false);
                                             },
-                                            color: pinkColor,
+                                            color: nameColor,
                                             title: 'DENY',
                                           ),
                                         ))
@@ -565,12 +652,119 @@ class _OpportunitiesDetailScreenState extends State<OpportunitiesDetailScreen> {
 
     await DioClient()
         .patch(
-            "${ApiUrls.updateOpportunityResponse}/${opportunitiesModel.opportunityId ?? ""}",
+            "${ApiUrls.updateOpportunityResponseV3}?positionId=${opportunitiesModel.positionId}&sessionId=${opportunitiesModel.sessionId}&Id=${opportunitiesModel.opportunityId}",
             map)
+
+        //${opportunitiesModel.opportunityId ?? ""}
         .then((value) {
       Get.back();
       if (value != null) {
-        if (value.data["status"] == 200) {
+        if (value.data["data"] == true) {
+          // log(
+          //     "List : ${value.data['scheduledConflictContractors']}");
+          var response = value.data["scheduledConflictContractors"] == null
+              ? []
+              : List<ScheduledConflictContractor>.from(value
+                  .data["scheduledConflictContractors"]!
+                  .map((x) => ScheduledConflictContractor.fromJson(x)));
+          showDialog(
+            context: Get.context!,
+            builder: (_) => AlertDialog(
+              contentPadding: EdgeInsets.zero,
+              insetPadding: const EdgeInsets.all(15),
+              backgroundColor: Colors.black,
+              content: Container(
+                width: double.infinity,
+                height: 25.h,
+                // constraints:
+                //     BoxConstraints(
+                //   maxWidth: MediaQuery.of(
+                //               context)
+                //           .size
+                //           .width *
+                //       1.0,
+                // ), // Maximum width
+                decoration: BoxDecoration(
+                  color: blackColor,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: pinkColor, width: 1),
+                ),
+                padding: const EdgeInsets.all(15),
+                child: Column(
+                  children: [
+                    const CustomText(
+                      text: "Conflict Alert",
+                      textColor: whiteColor,
+                    ),
+                    SizedBox(
+                      height: 2.h,
+                    ),
+                    const CustomText(
+                      text:
+                          "You have a schedule conflict with this opportunity!",
+                      textColor: whiteColor,
+                      textAlign: TextAlign.center,
+                      textSize: 12,
+                    ),
+                    SizedBox(
+                      height: 2.5.h,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomButton(
+                            color: pinkColor,
+                            textColor: whiteColor,
+                            onTap: () async {
+                              Get.back();
+                              isLoading.value = true;
+                              if (isLoading.value) {
+                                CustomWidgets.showLoader();
+                              }
+                              await DioClient()
+                                  .patch(
+                                      "${ApiUrls.updateResponseAnyway}?positionId=${opportunitiesModel.positionId}&sessionId=${homeController.sessionId.value}&Id=${opportunitiesModel.opportunityId}",
+                                      map)
+                                  .then((value) {
+                                isLoading.value = false;
+                                if (!isLoading.value) {
+                                  Get.back();
+                                }
+                                if (value != null) {
+                                  if (value.data["status"] == 200) {
+                                    if (isApproved) {
+                                      opportunitiesModel.applied = isApproved;
+                                    } else {
+                                      opportunitiesModel.declined = isApproved;
+                                    }
+                                    setState(() {});
+                                    homeController.hitGetOpportunitiesApi();
+                                  }
+                                }
+                              });
+                            },
+                            title: "Accept Anyway",
+                          ),
+                        ),
+                        SizedBox(
+                          width: 2.w,
+                        ),
+                        Expanded(
+                          child: CustomStrokeBtn(
+                            onTap: () {
+                              Get.back();
+                            },
+                            title: "Cancel",
+                          ),
+                        )
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        } else if (value.data["status"] == 200) {
           if (isApproved) {
             opportunitiesModel.applied = isApproved;
           } else {

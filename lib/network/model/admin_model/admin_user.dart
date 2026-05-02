@@ -1,3 +1,55 @@
+class UserDataModel {
+  String? message;
+  int? status;
+  bool? success;
+  List<UserData>? data;
+  Meta? meta;
+
+  UserDataModel({
+    this.message,
+    this.status,
+    this.success,
+    this.data,
+    this.meta,
+  });
+
+  UserDataModel copyWith({
+    String? message,
+    int? status,
+    bool? success,
+    List<UserData>? data,
+    Meta? meta,
+  }) =>
+      UserDataModel(
+        message: message ?? this.message,
+        status: status ?? this.status,
+        success: success ?? this.success,
+        data: data ?? this.data,
+        meta: meta ?? this.meta,
+      );
+
+  factory UserDataModel.fromJson(Map<String, dynamic> json) => UserDataModel(
+        message: json["message"],
+        status: json["status"],
+        success: json["success"],
+        data: json["data"] == null
+            ? []
+            : List<UserData>.from(
+                json["data"]!.map((x) => UserData.fromJson(x))),
+        meta: json["meta"] == null ? null : Meta.fromJson(json["meta"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "message": message,
+        "status": status,
+        "success": success,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+        "meta": meta?.toJson(),
+      };
+}
+
 class UserData {
   EmailNotificationPreference? emailNotificationPreference;
   String? sId;
@@ -14,6 +66,12 @@ class UserData {
   bool? isApproved;
   bool? isTwoFactorAuthentication;
   bool? otpUsed;
+  bool? canPositionEdit;
+  bool? canManageGusto;
+  bool? canUnflagContractors;
+  bool? canUnrestrictContractors;
+  bool? addAdpLink;
+  bool? allowResendCredentials;
   bool? ownCompany;
   bool? workIndividual;
   bool? isContractorFormCompleted;
@@ -24,7 +82,7 @@ class UserData {
   List<String>? preferredPositions;
   String? createdAt;
   String? updatedAt;
-  String? createdBy;
+  dynamic createdBy; // CHANGED TO DYNAMIC - can be String or CreatedBy object
   String? otp;
   String? otpExpiration;
   String? profileImage;
@@ -33,6 +91,22 @@ class UserData {
   String? firstName;
   String? lastName;
   int? assignedEvents;
+  ApprovedBy? approvedBy;
+
+  // === NEW FIELDS ADDED ===
+  bool? isContractorFlagged;
+  bool? isContractorRestricted;
+  bool? isBusinessProfile;
+  BusinessProfile? businessProfileId; // Can be null
+  bool? isOnBoarding;
+  bool? smsConsentStatusBySms;
+  bool? smsOptedOut;
+  List<dynamic>?
+      gustoData; // Usually empty list, keep as dynamic or String if IDs
+  List<String>? preferredAirportIds;
+  String? smsPermittedOn;
+  String? smsStoppedOn;
+  String? termsAcceptedAt;
 
   UserData({
     this.emailNotificationPreference,
@@ -50,6 +124,12 @@ class UserData {
     this.isApproved,
     this.isTwoFactorAuthentication,
     this.otpUsed,
+    this.canPositionEdit,
+    this.canManageGusto,
+    this.canUnflagContractors,
+    this.canUnrestrictContractors,
+    this.addAdpLink,
+    this.allowResendCredentials,
     this.ownCompany,
     this.workIndividual,
     this.isContractorFormCompleted,
@@ -68,22 +148,77 @@ class UserData {
     this.otpSecret,
     this.firstName,
     this.lastName,
-    this.assignedEvents, // Added field
+    this.assignedEvents,
+    this.approvedBy,
+    // New parameters
+    this.isContractorFlagged,
+    this.isContractorRestricted,
+    this.isBusinessProfile,
+    this.businessProfileId,
+    this.isOnBoarding,
+    this.smsConsentStatusBySms,
+    this.smsOptedOut,
+    this.gustoData,
+    this.preferredAirportIds,
+    this.smsPermittedOn,
+    this.smsStoppedOn,
+    this.termsAcceptedAt,
   });
 
+  // Helper method to get createdBy as String (userId)
+  String? get createdByUserId {
+    if (createdBy is String) {
+      return createdBy as String;
+    } else if (createdBy is CreatedBy) {
+      return (createdBy as CreatedBy).userId;
+    }
+    return null;
+  }
+
+  // Helper method to get createdBy as CreatedBy object
+  CreatedBy? get createdByObject {
+    if (createdBy is CreatedBy) {
+      return createdBy as CreatedBy;
+    }
+    return null;
+  }
+
+  // Helper method to get creator name
+  String? get createdByName {
+    if (createdBy is CreatedBy) {
+      return (createdBy as CreatedBy).name;
+    }
+    return null;
+  }
+
   factory UserData.fromJson(Map<String, dynamic> json) {
+    dynamic parsedCreatedBy;
+
+    // Handle createdBy - can be String or Object
+    if (json['createdBy'] != null) {
+      if (json['createdBy'] is String) {
+        parsedCreatedBy = json['createdBy']; // Keep as String
+      } else if (json['createdBy'] is Map<String, dynamic>) {
+        parsedCreatedBy =
+            CreatedBy.fromJson(json['createdBy']); // Parse as CreatedBy object
+      }
+    }
+
     return UserData(
       emailNotificationPreference: json['emailNotificationPreference'] != null
           ? EmailNotificationPreference.fromJson(
               json['emailNotificationPreference'])
           : null,
       sId: json['_id'],
-      eventId:
-          json['eventId'] != null ? List<String>.from(json['eventId']) : null,
-      eventNames: json['eventNames'] != null ? List<String>.from(json['eventNames']) : null,
+      eventId: json['eventId'] != null
+          ? List<String>.from(json['eventId'].map((x) => x.toString()))
+          : null,
+      eventNames: json['eventNames'] != null
+          ? List<String>.from(json['eventNames'])
+          : null,
       fullName: json['fullName'],
       email: json['email'],
-      mobile: json['mobile'],
+      mobile: json['mobile']?.toString(),
       citiesAbleToWork: json['citiesAbleToWork'] != null
           ? List<String>.from(json['citiesAbleToWork'])
           : null,
@@ -94,6 +229,12 @@ class UserData {
       isApproved: json['isApproved'],
       isTwoFactorAuthentication: json['isTwoFactorAuthentication'],
       otpUsed: json['otpUsed'],
+      canPositionEdit: json['canPositionEdit'],
+      canManageGusto: json['canManageGusto'],
+      canUnflagContractors: json['canUnflagContractors'],
+      canUnrestrictContractors: json['canUnrestrictContractors'],
+      addAdpLink: json['addAdpLink'],
+      allowResendCredentials: json['allowResendCredentials'],
       ownCompany: json['ownCompany'],
       workIndividual: json['workIndividual'],
       isContractorFormCompleted: json['isContractorFormCompleted'],
@@ -106,7 +247,7 @@ class UserData {
           : null,
       createdAt: json['createdAt'],
       updatedAt: json['updatedAt'],
-      createdBy: json['createdBy'],
+      createdBy: parsedCreatedBy, // DYNAMIC - can be String or CreatedBy
       otp: json['otp'],
       otpExpiration: json['otpExpiration'],
       profileImage: json['profileImage'],
@@ -115,10 +256,41 @@ class UserData {
       firstName: json['firstName'],
       lastName: json['lastName'],
       assignedEvents: json['assignedEvents'],
+      approvedBy: json['approvedBy'] != null
+          ? ApprovedBy.fromJson(json['approvedBy'])
+          : null,
+      // === NEW FIELDS ===
+      isContractorFlagged: json['isContractorFlagged'],
+      isContractorRestricted: json['isContractorRestricted'] ?? false,
+      isBusinessProfile: json['isBusinessProfile'],
+      businessProfileId: json['businessProfileId'] != null
+          ? (json['businessProfileId'] is String
+              ? BusinessProfile(sId: json['businessProfileId'])
+              : BusinessProfile.fromJson(json['businessProfileId']))
+          : null,
+      isOnBoarding: json['isOnBoarding'],
+      smsConsentStatusBySms: json['smsConsentStatusBySms'],
+      smsOptedOut: json['smsOptedOut'],
+      gustoData: json['gustoData'] ?? [],
+      preferredAirportIds: json['preferredAirportIds'] != null
+          ? List<String>.from(json['preferredAirportIds'])
+          : null,
+      smsPermittedOn: json['smsPermittedOn'],
+      smsStoppedOn: json['smsStoppedOn'],
+      termsAcceptedAt: json['termsAcceptedAt'],
     );
   }
 
   Map<String, dynamic> toJson() {
+    // Handle createdBy serialization
+    dynamic serializedCreatedBy;
+    if (createdBy is String) {
+      serializedCreatedBy = createdBy; // Keep as String
+    } else if (createdBy is CreatedBy) {
+      serializedCreatedBy =
+          (createdBy as CreatedBy).toJson(); // Convert to JSON
+    }
+
     return {
       'emailNotificationPreference': emailNotificationPreference?.toJson(),
       '_id': sId,
@@ -132,6 +304,12 @@ class UserData {
       'userRole': userRole,
       'isActive': isActive,
       'isDeleted': isDeleted,
+      'canPositionEdit': canPositionEdit,
+      'canManageGusto': canManageGusto,
+      'canUnflagContractors': canUnflagContractors,
+      'canUnrestrictContractors': canUnrestrictContractors,
+      'addAdpLink': addAdpLink,
+      'allowResendCredentials': allowResendCredentials,
       'isApproved': isApproved,
       'isTwoFactorAuthentication': isTwoFactorAuthentication,
       'otpUsed': otpUsed,
@@ -145,7 +323,7 @@ class UserData {
       'preferredPositions': preferredPositions,
       'createdAt': createdAt,
       'updatedAt': updatedAt,
-      'createdBy': createdBy,
+      'createdBy': serializedCreatedBy, // DYNAMIC serialization
       'otp': otp,
       'otpExpiration': otpExpiration,
       'profileImage': profileImage,
@@ -154,6 +332,199 @@ class UserData {
       'firstName': firstName,
       'lastName': lastName,
       'assignedEvents': assignedEvents,
+      'approvedBy': approvedBy?.toJson(),
+      // New fields in toJson
+      'isContractorFlagged': isContractorFlagged,
+      'isContractorRestricted': isContractorRestricted,
+      'isBusinessProfile': isBusinessProfile,
+      'businessProfileId': businessProfileId?.toJson(),
+      'isOnBoarding': isOnBoarding,
+      'smsConsentStatusBySms': smsConsentStatusBySms,
+      'smsOptedOut': smsOptedOut,
+      'gustoData': gustoData,
+      'preferredAirportIds': preferredAirportIds,
+      'smsPermittedOn': smsPermittedOn,
+      'smsStoppedOn': smsStoppedOn,
+      'termsAcceptedAt': termsAcceptedAt,
+    };
+  }
+}
+
+// === NEW CLASS: BusinessProfile ===
+class BusinessProfile {
+  String? sId;
+  String? companyName;
+  bool? isSameAddress;
+  ClientDetails? clientDetails;
+  bool? isDeleted;
+  String? companyAddress;
+  String? cOIAddress; // Note: key is "COIAddress" in JSON
+  int? iV; // __v in MongoDB
+  String? createdAt;
+  String? updatedAt;
+
+  BusinessProfile({
+    this.sId,
+    this.companyName,
+    this.isSameAddress,
+    this.clientDetails,
+    this.isDeleted,
+    this.companyAddress,
+    this.cOIAddress,
+    this.iV,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory BusinessProfile.fromJson(Map<String, dynamic> json) {
+    return BusinessProfile(
+      sId: json['_id'],
+      companyName: json['companyName'],
+      isSameAddress: json['isSameAddress'],
+      clientDetails: json['clientDetails'] != null
+          ? ClientDetails.fromJson(json['clientDetails'])
+          : null,
+      isDeleted: json['isDeleted'],
+      companyAddress: json['companyAddress'],
+      cOIAddress: json['COIAddress'],
+      iV: json['__v'],
+      createdAt: json['createdAt'],
+      updatedAt: json['updatedAt'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      '_id': sId,
+      'companyName': companyName,
+      'isSameAddress': isSameAddress,
+      'clientDetails': clientDetails?.toJson(),
+      'isDeleted': isDeleted,
+      'companyAddress': companyAddress,
+      'COIAddress': cOIAddress,
+      '__v': iV,
+      'createdAt': createdAt,
+      'updatedAt': updatedAt,
+    };
+  }
+}
+
+// === NEW CLASS: ClientDetails ===
+class ClientDetails {
+  Emails? emails;
+  String? companyAddress;
+  String? cOIAddress;
+
+  ClientDetails({
+    this.emails,
+    this.companyAddress,
+    this.cOIAddress,
+  });
+
+  factory ClientDetails.fromJson(Map<String, dynamic> json) {
+    return ClientDetails(
+      emails: json['emails'] != null ? Emails.fromJson(json['emails']) : null,
+      companyAddress: json['companyAddress'],
+      cOIAddress: json['COIAddress'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'emails': emails?.toJson(),
+      'companyAddress': companyAddress,
+      'COIAddress': cOIAddress,
+    };
+  }
+}
+
+// === NEW CLASS: Emails ===
+class Emails {
+  List<EmailContact>? estimateEmails;
+  List<EmailContact>? invoiceEmails;
+  List<EmailContact>? depositInvoiceEmails;
+
+  Emails({
+    this.estimateEmails,
+    this.invoiceEmails,
+    this.depositInvoiceEmails,
+  });
+
+  factory Emails.fromJson(Map<String, dynamic> json) {
+    return Emails(
+      estimateEmails: json['estimateEmails'] != null
+          ? (json['estimateEmails'] as List)
+              .map((e) => EmailContact.fromJson(e))
+              .toList()
+          : null,
+      invoiceEmails: json['invoiceEmails'] != null
+          ? (json['invoiceEmails'] as List)
+              .map((e) => EmailContact.fromJson(e))
+              .toList()
+          : null,
+      depositInvoiceEmails: json['depositInvoiceEmails'] != null
+          ? (json['depositInvoiceEmails'] as List)
+              .map((e) => EmailContact.fromJson(e))
+              .toList()
+          : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'estimateEmails': estimateEmails?.map((e) => e.toJson()).toList(),
+      'invoiceEmails': invoiceEmails?.map((e) => e.toJson()).toList(),
+      'depositInvoiceEmails':
+          depositInvoiceEmails?.map((e) => e.toJson()).toList(),
+    };
+  }
+}
+
+// === NEW CLASS: EmailContact ===
+class EmailContact {
+  String? name;
+  String? estimateEmail;
+  String? invoiceEmail;
+  String? depositInvoiceEmail;
+  String? estimateMobile;
+  String? invoiceMobile;
+  String? depositInvoiceMobile;
+  String? sId;
+
+  EmailContact({
+    this.name,
+    this.estimateEmail,
+    this.invoiceEmail,
+    this.depositInvoiceEmail,
+    this.estimateMobile,
+    this.invoiceMobile,
+    this.depositInvoiceMobile,
+    this.sId,
+  });
+
+  factory EmailContact.fromJson(Map<String, dynamic> json) {
+    return EmailContact(
+      name: json['name'],
+      estimateEmail: json['estimateEmail'],
+      invoiceEmail: json['invoiceEmail'],
+      depositInvoiceEmail: json['depositInvoiceEmail'],
+      estimateMobile: json['estimateMobile']?.toString(),
+      invoiceMobile: json['invoiceMobile']?.toString(),
+      depositInvoiceMobile: json['depositInvoiceMobile']?.toString(),
+      sId: json['_id'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'estimateEmail': estimateEmail,
+      'invoiceEmail': invoiceEmail,
+      'depositInvoiceEmail': depositInvoiceEmail,
+      'estimateMobile': estimateMobile,
+      'invoiceMobile': invoiceMobile,
+      'depositInvoiceMobile': depositInvoiceMobile,
+      '_id': sId,
     };
   }
 }
@@ -190,6 +561,54 @@ class EmailNotificationPreference {
   }
 }
 
+class ApprovedBy {
+  String? name;
+  String? userId;
+
+  ApprovedBy({
+    this.name,
+    this.userId,
+  });
+
+  ApprovedBy.fromJson(Map<String, dynamic> json) {
+    name = json['name'];
+    userId = json['userId'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['name'] = name;
+    data['userId'] = userId;
+    return data;
+  }
+}
+
+class CreatedBy {
+  String? name;
+  String? userId;
+  String? userRole;
+
+  CreatedBy({
+    this.name,
+    this.userId,
+    this.userRole,
+  });
+
+  CreatedBy.fromJson(Map<String, dynamic> json) {
+    name = json['name'];
+    userId = json['userId'];
+    userRole = json['userRole'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['name'] = name;
+    data['userId'] = userId;
+    data['userRole'] = userRole;
+    return data;
+  }
+}
+
 class Meta {
   int? totalCount;
   int? currentPage;
@@ -197,10 +616,7 @@ class Meta {
   int? totalPages;
 
   Meta({
-    this.totalCount,
-    this.currentPage,
     this.perPage,
-    this.totalPages,
   });
 
   // Constructor from JSON map

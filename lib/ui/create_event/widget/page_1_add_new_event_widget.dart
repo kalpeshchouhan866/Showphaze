@@ -31,7 +31,7 @@ class Page1AddNewEventWidget extends StatelessWidget {
                 SizedBox(
                   height: 1.h,
                 ),
-                CustomText(
+                const CustomText(
                   text: "Contact Information",
                   fontWeight: FontWeight.w400,
                   textAlign: TextAlign.center,
@@ -125,7 +125,7 @@ class Page1AddNewEventWidget extends StatelessWidget {
                               fit: BoxFit.fill,
                             ),
                           ),
-                          child: Center(
+                          child: const Center(
                             child: CustomText(
                               text: "Next",
                               textColor: whiteColor,

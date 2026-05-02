@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class PhoneNumberFormatter extends TextInputFormatter {
@@ -44,5 +43,39 @@ class PhoneNumberFormatter extends TextInputFormatter {
     }
 
     return buffer.toString();
+  }
+}
+
+class PercentageInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+      TextEditingValue oldValue, TextEditingValue newValue) {
+    // Remove any existing percentage signs
+    String newText = newValue.text.replaceAll('%', '').trim();
+
+    // If the new text is empty, return a value with just the %
+    if (newText.isEmpty) {
+      return const TextEditingValue(
+          text: '%', selection: TextSelection.collapsed(offset: 1));
+    }
+
+    // If the input is not a valid number, return the old value
+    final num? value = num.tryParse(newText);
+    if (value == null) {
+      return oldValue;
+    }
+
+    // Format the new value based on whether it's an integer or a decimal
+    String formattedValue =
+        value is int ? value.toString() : value.toStringAsFixed(1);
+
+    // Return the new value with the percentage sign
+    formattedValue += '%';
+
+    // Return the new value with the cursor positioned at the end
+    return TextEditingValue(
+      text: formattedValue,
+      selection: TextSelection.collapsed(offset: formattedValue.length),
+    );
   }
 }

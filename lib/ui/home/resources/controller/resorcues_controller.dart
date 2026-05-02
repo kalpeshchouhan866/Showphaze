@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
@@ -12,9 +11,7 @@ import 'package:sizer/sizer.dart';
 
 import '../../../../network/client/api_url.dart';
 import '../../../../network/client/dio_client.dart';
-import '../../../../network/model/common_models/single_model.dart';
 import '../../../../network/model/content_model.dart';
-import 'package:path/path.dart';
 
 import '../../../../widgets/colors.dart';
 import '../../../../widgets/custom_button.dart';
@@ -46,6 +43,12 @@ class ResourcesController extends GetxController {
 
   var downloadPercentage = 0.0.obs;
 
+  RxInt page = 1.obs;
+  RxInt limit = 10.obs;
+  RxInt totalPages = 0.obs;
+  RxBool isLoadingMore = false.obs;
+  ScrollController scrollController = ScrollController();
+
   hitGetResourcesApi({String search = ''}) async {
     isLoading.value = true;
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
@@ -55,24 +58,39 @@ class ResourcesController extends GetxController {
     String url = "";
 
     if (search.isEmpty) {
-      url = ApiUrls.getContractorEvents;
+      url =
+          "${ApiUrls.getContractorEventV2}?page=${page.value}&limit=${limit.value}";
     } else {
-      url = "${ApiUrls.getContractorEvents}?search=$search";
+      url = "${ApiUrls.getContractorEventV2}?search=$search";
     }
     resourcesSearchList.clear();
     await DioClient().get(url).then((value) {
-      Get.back();
+      CustomWidgets.hideLoader();
+
       isLoading.value = false;
       if (value != null) {
         var response = ListResponse<ResourcesModel>.fromJson(
             value.data, (json) => ResourcesModel.fromJson(json));
         if (search.isEmpty) {
-          resourcesList.value = response.data ?? [];
+          totalPages.value = value.data["totalPages"] ?? 0;
+          if (page.value == 1) {
+            resourcesList.clear();
+          }
+          resourcesList.addAll(response.data ?? []);
         } else {
           resourcesSearchList.value = response.data ?? [];
         }
       }
     });
+  }
+
+  Future<void> loadMoreResources() async {
+    if (!isLoadingMore.value && page.value < totalPages.value) {
+      isLoadingMore.value = true;
+      page.value += 1;
+      await hitGetResourcesApi();
+      isLoadingMore.value = false;
+    }
   }
 
   hitGetScheduleApi() async {
@@ -84,7 +102,7 @@ class ResourcesController extends GetxController {
     await DioClient()
         .get("${ApiUrls.scheduleFiles}/${resourcesId.value}")
         .then((value) {
-      Get.back();
+      CustomWidgets.hideLoader();
       isLoading.value = false;
       if (value != null) {
         var response = ListResponse<ContentModel>.fromJson(
@@ -106,7 +124,7 @@ class ResourcesController extends GetxController {
     await DioClient()
         .get("${ApiUrls.contentFiles}/${resourcesId.value}")
         .then((value) {
-      Get.back();
+      CustomWidgets.hideLoader();
       isLoading.value = false;
       if (value != null) {
         var response = ListResponse<ContentModel>.fromJson(
@@ -144,19 +162,15 @@ class ResourcesController extends GetxController {
 
       // Download the file
       await dio.download(url, savePath, onReceiveProgress: (received, total) {
-        if (total != -1) {
-          print("${(received / total * 100).toStringAsFixed(0)}%");
-        }
+        if (total != -1) {}
       });
-
-      print("File downloaded to: $savePath");
-    } catch (e) {
-      print("Error downloading file: $e");
-    }
+    } catch (e) {}
   }
 
   Future<void> downloadAndSaveFile(
       String url, String fileName, Function(double) onProgress) async {
+    CustomWidgets.showLoader();
+
     try {
       // Get the external storage directory
       var dir = await getExternalStorageDirectory();
@@ -181,7 +195,9 @@ class ResourcesController extends GetxController {
         // Open the file
       }
     } catch (e) {
-      print('Error downloading or saving file: $e');
+      debugPrint("Download error: $e");
+    } finally {
+      CustomWidgets.hideLoader();
     }
   }
 
@@ -195,15 +211,15 @@ class ResourcesController extends GetxController {
         content: Container(
           width: double.infinity,
           height: 25.h,
-          margin: EdgeInsets.all(15),
+          margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Column(
             children: [
-              CustomText(
+              const CustomText(
                 text: "Download",
                 textColor: whiteColor,
               ),
@@ -228,7 +244,6 @@ class ResourcesController extends GetxController {
                       child: CustomButton(
                           onTap: () {
                             Get.back();
-                            CustomWidgets.showLoader();
                             downloadAndSaveFile(
                               contentModel.url ?? "",
                               contentModel.fileName ?? "",
@@ -259,5 +274,18 @@ class ResourcesController extends GetxController {
         ),
       ),
     );
+  }
+
+  @override
+  void onInit() {
+    scrollController.addListener(() {
+      if (!isSearchEnable.value) {
+        if (scrollController.position.pixels ==
+            scrollController.position.maxScrollExtent) {
+          loadMoreResources();
+        }
+      }
+    });
+    super.onInit();
   }
 }

@@ -11,7 +11,7 @@ class EventEstimateModel {
     if (json['events'] != null) {
       events = <EventsEstimate>[];
       json['events'].forEach((v) {
-        events!.add(new EventsEstimate.fromJson(v));
+        events!.add(EventsEstimate.fromJson(v));
       });
     }
     currentPage = json['currentPage'];
@@ -20,13 +20,13 @@ class EventEstimateModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.events != null) {
-      data['events'] = this.events!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (events != null) {
+      data['events'] = events!.map((v) => v.toJson()).toList();
     }
-    data['currentPage'] = this.currentPage;
-    data['totalPages'] = this.totalPages;
-    data['totalEvents'] = this.totalEvents;
+    data['currentPage'] = currentPage;
+    data['totalPages'] = totalPages;
+    data['totalEvents'] = totalEvents;
     return data;
   }
 }
@@ -68,10 +68,13 @@ class EventsEstimate {
   String? updatedAt;
   int? iV;
   String? userId;
-  dynamic estimatedProfit;
-  dynamic grandTotalEstimate;
+  num? estimatedProfit;
+  num? grandTotalEstimate;
   ContactInformation? contactInformation;
   dynamic clientDetail;
+    String? eventTimeZone;
+  bool? eventEditedByClient;
+
 
   EventsEstimate(
       {this.terms,
@@ -113,11 +116,12 @@ class EventsEstimate {
       this.estimatedProfit,
       this.grandTotalEstimate,
       this.contactInformation,
+      this.eventEditedByClient,
       this.clientDetail});
 
   EventsEstimate.fromJson(Map<String, dynamic> json) {
-    terms = json['terms'] != null ? new Terms.fromJson(json['terms']) : null;
-    tax = json['tax'] != null ? new Tax.fromJson(json['tax']) : null;
+    terms = json['terms'] != null ? Terms.fromJson(json['terms']) : null;
+    tax = json['tax'] != null ? Tax.fromJson(json['tax']) : null;
     sId = json['_id'];
     contactInformationId = json['contactInformationId'];
     sessionId =
@@ -151,16 +155,17 @@ class EventsEstimate {
     markEventComplete = json['markEventComplete'];
     eventTimezone = json['eventTimezone'];
     jobNumber = json['jobNumber'];
+    eventEditedByClient = json['eventEditedByClient'] ?? false;
     if (json['estimate'] != null) {
       estimate = <Estimate>[];
       json['estimate'].forEach((v) {
-        estimate!.add(new Estimate.fromJson(v));
+        estimate!.add(Estimate.fromJson(v));
       });
     }
     if (json['estimateChat'] != null) {
       estimateChat = <EstimateChats>[];
       json['estimateChat'].forEach((v) {
-        estimateChat!.add(new EstimateChats.fromJson(v));
+        estimateChat!.add(EstimateChats.fromJson(v));
       });
     }
     createdAt = json['createdAt'];
@@ -170,63 +175,64 @@ class EventsEstimate {
     estimatedProfit = json['estimatedProfit'];
     grandTotalEstimate = json['grandTotalEstimate'];
     contactInformation = json['contactInformation'] != null
-        ? new ContactInformation.fromJson(json['contactInformation'])
+        ? ContactInformation.fromJson(json['contactInformation'])
         : null;
     clientDetail = json['clientDetail'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.terms != null) {
-      data['terms'] = this.terms!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (terms != null) {
+      data['terms'] = terms!.toJson();
     }
-    if (this.tax != null) {
-      data['tax'] = this.tax!.toJson();
+    if (tax != null) {
+      data['tax'] = tax!.toJson();
     }
-    data['_id'] = this.sId;
-    data['contactInformationId'] = this.contactInformationId;
-    data['sessionId'] = this.sessionId;
-    data['assignedCoordinatorId'] = this.assignedCoordinatorId;
-    data['assignedContractorId'] = this.assignedContractorId;
-    data['eventName'] = this.eventName;
-    data['eventStart'] = this.eventStart;
-    data['eventEnd'] = this.eventEnd;
-    data['venue'] = this.venue;
-    data['poNumber'] = this.poNumber;
-    data['venueAddressLine1'] = this.venueAddressLine1;
-    data['venueAddressLine2'] = this.venueAddressLine2;
-    data['venueCity'] = this.venueCity;
-    data['venueState'] = this.venueState;
-    data['venueZipCode'] = this.venueZipCode;
-    data['approved'] = this.approved;
-    data['isRejected'] = this.isRejected;
-    data['clientApproved'] = this.clientApproved;
-    data['submitted'] = this.submitted;
-    data['isDeleted'] = this.isDeleted;
-    data['isEstimateGenerated'] = this.isEstimateGenerated;
-    data['isEventEditedAfterEstimate'] = this.isEventEditedAfterEstimate;
-    data['newEstimateRequestValue'] = this.newEstimateRequestValue;
-    data['isNewEstimateRequest'] = this.isNewEstimateRequest;
-    data['showContractorInitials'] = this.showContractorInitials;
-    data['markEventComplete'] = this.markEventComplete;
-    data['eventTimezone'] = this.eventTimezone;
-    data['jobNumber'] = this.jobNumber;
-    if (this.estimate != null) {
-      data['estimate'] = this.estimate!.map((v) => v.toJson()).toList();
+    data['_id'] = sId;
+    data['contactInformationId'] = contactInformationId;
+    data['sessionId'] = sessionId;
+    data['assignedCoordinatorId'] = assignedCoordinatorId;
+    data['assignedContractorId'] = assignedContractorId;
+    data['eventName'] = eventName;
+    data['eventStart'] = eventStart;
+    data['eventEnd'] = eventEnd;
+    data['venue'] = venue;
+    data['poNumber'] = poNumber;
+    data['venueAddressLine1'] = venueAddressLine1;
+    data['venueAddressLine2'] = venueAddressLine2;
+    data['venueCity'] = venueCity;
+    data['venueState'] = venueState;
+    data['venueZipCode'] = venueZipCode;
+    data['approved'] = approved;
+    data['isRejected'] = isRejected;
+    data['clientApproved'] = clientApproved;
+    data['submitted'] = submitted;
+    data['isDeleted'] = isDeleted;
+    data['isEstimateGenerated'] = isEstimateGenerated;
+    data['isEventEditedAfterEstimate'] = isEventEditedAfterEstimate;
+    data['newEstimateRequestValue'] = newEstimateRequestValue;
+    data['isNewEstimateRequest'] = isNewEstimateRequest;
+    data['showContractorInitials'] = showContractorInitials;
+    data['markEventComplete'] = markEventComplete;
+    data['eventTimezone'] = eventTimezone;
+    data['eventEditedByClient'] = eventEditedByClient;
+    data['jobNumber'] = jobNumber;
+    if (estimate != null) {
+      data['estimate'] = estimate!.map((v) => v.toJson()).toList();
     }
-    if (this.estimateChat != null) {
-      data['estimateChat'] = this.estimateChat!.map((v) => v.toJson()).toList();
+    if (estimateChat != null) {
+      data['estimateChat'] = estimateChat!.map((v) => v.toJson()).toList();
     }
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['__v'] = this.iV;
-    data['userId'] = this.userId;
-    data['estimatedProfit'] = this.estimatedProfit;
-    data['grandTotalEstimate'] = this.grandTotalEstimate;
-    if (this.contactInformation != null) {
-      data['contactInformation'] = this.contactInformation!.toJson();
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['__v'] = iV;
+    data['userId'] = userId;
+    data['estimatedProfit'] = estimatedProfit;
+    data['grandTotalEstimate'] = grandTotalEstimate;
+    if (contactInformation != null) {
+      data['contactInformation'] = contactInformation!.toJson();
     }
-    data['clientDetail'] = this.clientDetail;
+    data['clientDetail'] = clientDetail;
     return data;
   }
 }
@@ -257,21 +263,21 @@ class EstimateChats {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['comment'] = this.comment;
-    data['name'] = this.name;
-    data['clientId'] = this.clientId;
-    data['_id'] = this.sId;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['comment'] = comment;
+    data['name'] = name;
+    data['clientId'] = clientId;
+    data['_id'] = sId;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
     return data;
   }
 }
 
 class Terms {
-  int? halfDayHours;
-  int? fullDayHours;
-  int? overTimeHours;
+  num? halfDayHours;
+  num? fullDayHours;
+  num? overTimeHours;
 
   Terms({this.halfDayHours, this.fullDayHours, this.overTimeHours});
 
@@ -282,10 +288,10 @@ class Terms {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['halfDayHours'] = this.halfDayHours;
-    data['fullDayHours'] = this.fullDayHours;
-    data['overTimeHours'] = this.overTimeHours;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['halfDayHours'] = halfDayHours;
+    data['fullDayHours'] = fullDayHours;
+    data['overTimeHours'] = overTimeHours;
     return data;
   }
 }
@@ -302,9 +308,9 @@ class Tax {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['taxName'] = this.taxName;
-    data['taxValue'] = this.taxValue;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['taxName'] = taxName;
+    data['taxValue'] = taxValue;
     return data;
   }
 }
@@ -323,10 +329,10 @@ class Estimate {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['sessionId'] = this.sessionId;
-    data['estimateSession'] = this.estimateSession;
-    data['_id'] = this.sId;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['sessionId'] = sessionId;
+    data['estimateSession'] = estimateSession;
+    data['_id'] = sId;
     return data;
   }
 }
@@ -372,18 +378,18 @@ class ContactInformation {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['_id'] = this.sId;
-    data['firstName'] = this.firstName;
-    data['lastName'] = this.lastName;
-    data['mobile'] = this.mobile;
-    data['email'] = this.email;
-    data['company'] = this.company;
-    data['isDeleted'] = this.isDeleted;
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['__v'] = this.iV;
-    data['eventId'] = this.eventId;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['firstName'] = firstName;
+    data['lastName'] = lastName;
+    data['mobile'] = mobile;
+    data['email'] = email;
+    data['company'] = company;
+    data['isDeleted'] = isDeleted;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['__v'] = iV;
+    data['eventId'] = eventId;
     return data;
   }
 }

@@ -5,45 +5,54 @@ class PositionInfoDataModel {
   String? timeIn;
   String? timeOut;
   int? quantity;
+  num? positionOrder;
   String? complexity;
   String? selectOption;
   String? additionalComments;
   String? attire;
+  bool? overNightShift;
+  bool? isBackupPosition;
+
   bool? isDeleted;
   bool? isGeneratedSow;
   bool? isGeneratedPo;
   String? sId;
-
+  num? numberOfHours;
   // List<Null>? reportedIssues;
   String? createdAt;
   String? updatedAt;
   bool? isExpand;
-   int? defaultRate;
-   int? contractorRate;
-   int? estimateAppliedRate;
+  num? defaultRate;
+  num? contractorRate;
+  num? estimateAppliedRate;
 
-  PositionInfoDataModel(
-      {this.positionId,
-      this.positionName,
-      this.startDate,
-      this.timeIn,
-      this.timeOut,
-      this.quantity,
-      this.complexity,
-      this.selectOption,
-      this.additionalComments,
-      this.attire,
-      this.isDeleted,
-      this.isGeneratedSow,
-      this.isGeneratedPo,
-      this.sId,
-      // this.reportedIssues,
-      this.createdAt,
-      this.updatedAt,
-      this.isExpand,
-        this.defaultRate,
-        this.contractorRate,
-        this.estimateAppliedRate,});
+  PositionInfoDataModel({
+    this.positionId,
+    this.positionName,
+    this.startDate,
+    this.timeIn,
+    this.timeOut,
+    this.quantity,
+    this.positionOrder,
+    this.complexity,
+    this.selectOption,
+    this.additionalComments,
+    this.isBackupPosition,
+    this.attire,
+    this.isDeleted,
+    this.isGeneratedSow,
+    this.isGeneratedPo,
+    this.sId,
+    this.numberOfHours,
+    this.overNightShift,
+    // this.reportedIssues,
+    this.createdAt,
+    this.updatedAt,
+    this.isExpand,
+    this.defaultRate,
+    this.contractorRate,
+    this.estimateAppliedRate,
+  });
 
   PositionInfoDataModel.fromJson(Map<String, dynamic> json) {
     positionId = json['positionId'];
@@ -51,15 +60,19 @@ class PositionInfoDataModel {
     startDate = json['startDate'];
     timeIn = json['timeIn'];
     timeOut = json['timeOut'];
+    overNightShift = json['overNightShift'];
     quantity = json['quantity'];
+    positionOrder = json['positionOrder'];
     complexity = json['complexity'];
     selectOption = json['selectOption'];
     additionalComments = json['additionalComments'];
     attire = json['attire'];
+    numberOfHours = json['numberOfHours'];
     isDeleted = json['isDeleted'];
     isGeneratedSow = json['isGeneratedSow'];
     isGeneratedPo = json['isGeneratedPo'];
     sId = json['_id'];
+    isBackupPosition = json['isBackupPosition'];
     if (json['reportedIssues'] != null) {
       // reportedIssues = <Null>[];
       // json['reportedIssues'].forEach((v) {
@@ -68,36 +81,40 @@ class PositionInfoDataModel {
     }
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
-    defaultRate = json['defaultRate'];
+    defaultRate = json['defaultRate'] ?? 0;
     contractorRate = json['contractorRate'];
     estimateAppliedRate = json['estimateAppliedRate'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['positionId'] = this.positionId;
-    data['positionName'] = this.positionName;
-    data['startDate'] = this.startDate;
-    data['timeIn'] = this.timeIn;
-    data['timeOut'] = this.timeOut;
-    data['quantity'] = this.quantity;
-    data['complexity'] = this.complexity;
-    data['selectOption'] = this.selectOption;
-    data['additionalComments'] = this.additionalComments;
-    data['attire'] = this.attire;
-    data['isDeleted'] = this.isDeleted;
-    data['isGeneratedSow'] = this.isGeneratedSow;
-    data['isGeneratedPo'] = this.isGeneratedPo;
-    data['_id'] = this.sId;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['positionId'] = positionId;
+    data['positionName'] = positionName;
+    data['startDate'] = startDate;
+    data['timeIn'] = timeIn;
+    data['timeOut'] = timeOut;
+    data['quantity'] = quantity;
+    data['positionOrder'] = positionOrder;
+    data['complexity'] = complexity;
+    data['selectOption'] = selectOption;
+    data['additionalComments'] = additionalComments;
+    data['attire'] = attire;
+    data['numberOfHours'] = numberOfHours;
+    data['overNightShift'] = overNightShift;
+    data['isDeleted'] = isDeleted;
+    data['isGeneratedSow'] = isGeneratedSow;
+    data['isGeneratedPo'] = isGeneratedPo;
+    data['_id'] = sId;
+    data['isBackupPosition'] = isBackupPosition;
     // if (this.reportedIssues != null) {
     //   data['reportedIssues'] =
     //       this.reportedIssues!.map((v) => v.toJson()).toList();
     // }
-    data['createdAt'] = this.createdAt;
-    data['updatedAt'] = this.updatedAt;
-    data['defaultRate'] = this.defaultRate;
-    data['contractorRate'] = this.contractorRate;
-    data['estimateAppliedRate'] = this.estimateAppliedRate;
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['defaultRate'] = defaultRate;
+    data['contractorRate'] = contractorRate;
+    data['estimateAppliedRate'] = estimateAppliedRate;
     return data;
   }
 }

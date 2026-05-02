@@ -8,8 +8,10 @@ import 'package:showphaze/network/model/common_models/single_model.dart';
 import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/storage/get_storage.dart';
 import 'package:showphaze/ui/admin/users/controller/user_admin_controller.dart';
+import 'package:showphaze/ui/admin/widget/custom_alert_dialog.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/common_toolbar.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
 import 'package:showphaze/widgets/custom_text.dart';
@@ -29,15 +31,26 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
   final submittedUserAdminController = Get.put(SubmitUserAdmin());
 
   UserData model = UserData();
+  UserModel? userModel;
 
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final phoneController = TextEditingController();
 
+  bool? canPositionEdit;
+  bool? canManageGusto;
+  bool? canUnflagContractors;
+  bool? canUnrestrictContractors;
+  bool? addAdpLink;
+  bool? allowResendCredentials;
+
   @override
   void initState() {
     model = Get.arguments;
+    userModel = Get.find<Storage>().restoreUserData() ?? UserModel();
+
     submittedUserAdminController.hitGetAdminUser(Id: model.sId);
+
     super.initState();
   }
 
@@ -49,18 +62,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
       body: Obx(() {
         UserData userData =
             submittedUserAdminController.getAllAdminUsersModel.value;
-        return Container(
-          height: double.infinity,
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: const AssetImage("assets/images/ic_loginbg.png"),
-              fit: BoxFit.cover,
-              colorFilter: ColorFilter.mode(
-                Colors.black.withOpacity(0.7),
-                BlendMode.darken,
-              ),
-            ),
-          ),
+        return CustomBackgroundContainer(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             child: Column(
@@ -80,39 +82,47 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                           textAlign: TextAlign.start,
                           textColor: whiteColor,
                           fontWeight: FontWeight.w300,
-                          textSize: 12.sp,
+                          textSize: isTab() ? 5.sp : 12.sp,
                         ),
                       ),
                       SizedBox(
                         width: 4.w,
                       ),
-                      Row(
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              _showEditDialog(userData);
-                            },
-                            child: Image(
-                              image: const AssetImage(
-                                  "assets/images/ic_edit_admin.png"),
-                              height: 4.25.h,
+                      if (userModel!.userRole != "admin")
+                        Row(
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                _showEditDialog(userData);
+                              },
+                              child: Image(
+                                image: const AssetImage(
+                                    "assets/images/ic_edit_admin.png"),
+                                height: 4.25.h,
+                              ),
                             ),
-                          ),
-                          SizedBox(
-                            width: 4.w,
-                          ),
-                          InkWell(
-                            onTap: () {
-                              hitDeleteUserInfoApi();
-                            },
-                            child: Image(
-                              image: const AssetImage(
-                                  "assets/images/ic_delete_admin.png"),
-                              height: 4.2.h,
+                            SizedBox(
+                              width: 4.w,
                             ),
-                          ),
-                        ],
-                      ),
+                            InkWell(
+                              onTap: () {
+                                CustomAlertDialog.showAlertDialog(
+                                    onTap: () {
+                                      Get.back();
+                                      hitDeleteUserInfoApi();
+                                    },
+                                    title: "Delete Admin",
+                                    subTitle:
+                                        "Are you sure you want to delete this admin?");
+                              },
+                              child: Image(
+                                image: const AssetImage(
+                                    "assets/images/ic_delete_admin.png"),
+                                height: 4.2.h,
+                              ),
+                            ),
+                          ],
+                        ),
                     ],
                   ),
                 ),
@@ -134,7 +144,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                CustomText(
+                                const CustomText(
                                   text: "Email: ",
                                   textColor: pinkColor,
                                   textSize: 9,
@@ -151,7 +161,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                CustomText(
+                                const CustomText(
                                   text: "Phone: ",
                                   textColor: pinkColor,
                                   textSize: 9,
@@ -179,7 +189,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                CustomText(
+                                const CustomText(
                                   text: "Date Added: ",
                                   textColor: pinkColor,
                                   textSize: 9,
@@ -188,7 +198,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                                   text: CustomWidgets
                                       .formattedStringDateTimeWithFormatIOS(
                                     userData.createdAt ?? "",
-                                    "MM/dd/yyyy",
+                                    "E MM/dd/yyyy",
                                   ),
                                   textColor: whiteColor,
                                   textSize: 9,
@@ -200,7 +210,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                CustomText(
+                                const CustomText(
                                   text: "Status: ",
                                   textColor: pinkColor,
                                   textSize: 9,
@@ -212,18 +222,191 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                                   textColor: whiteColor,
                                   textSize: 9,
                                 ),
+                                if (userModel!.userRole != "admin")
+                                  Transform.scale(
+                                    scale: 0.70,
+                                    child: Switch(
+                                      value: userData.isActive ?? false,
+                                      onChanged: (value) {
+                                        setState(() {
+                                          var value = userData.isActive == false
+                                              ? true
+                                              : false;
+                                          hitUpdateAdminUserIsActiveApi(
+                                              value: value);
+                                        });
+                                      },
+                                      activeColor: pinkColor,
+                                      activeTrackColor: whiteColor,
+                                      inactiveThumbColor: Colors.grey,
+                                      inactiveTrackColor: Colors.white,
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (userModel!.userRole != "admin")
+                        Row(
+                          children: [
+                            Transform.scale(
+                              scale: 0.70,
+                              child: Switch(
+                                value: userData.canPositionEdit ?? false,
+                                onChanged: (value) {
+                                  // setState(() {
+                                  //   var value =
+                                  //       userData.isActive == false ? true : false;
+                                  //   hitUpdateAdminUserIsActiveApi(value: value);
+                                  // });
+                                },
+                                activeColor: pinkColor,
+                                activeTrackColor: whiteColor,
+                                inactiveThumbColor: Colors.grey,
+                                inactiveTrackColor: Colors.white,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 1.w,
+                            ),
+                            const CustomText(
+                              text: "Ability to manage Positions Data",
+                              textColor: whiteColor,
+                              textSize: 10,
+                            ),
+                          ],
+                        ),
+
+                      if (userModel!.userRole != "admin")
+                        Row(
+                          children: [
+                            Transform.scale(
+                              scale: 0.70,
+                              child: Switch(
+                                value: userData.canManageGusto ?? false,
+                                onChanged: (value) {
+                                  // setState(() {
+                                  //   var value =
+                                  //       userData.isActive == false ? true : false;
+                                  //   hitUpdateAdminUserIsActiveApi(value: value);
+                                  // });
+                                },
+                                activeColor: pinkColor,
+                                activeTrackColor: whiteColor,
+                                inactiveThumbColor: Colors.grey,
+                                inactiveTrackColor: Colors.white,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 1.w,
+                            ),
+                            const CustomText(
+                              text: "Ability to update HR/Onboarding status",
+                              textColor: whiteColor,
+                              textSize: 10,
+                            ),
+                          ],
+                        ),
+
+                      if (userModel!.userRole != "admin")
+                        Row(
+                          children: [
+                            Transform.scale(
+                              scale: 0.70,
+                              child: Switch(
+                                value: userData.canUnflagContractors ?? false,
+                                onChanged: (value) {
+                                  // setState(() {
+                                  //   var value =
+                                  //       userData.isActive == false ? true : false;
+                                  //   hitUpdateAdminUserIsActiveApi(value: value);
+                                  // });
+                                },
+                                activeColor: pinkColor,
+                                activeTrackColor: whiteColor,
+                                inactiveThumbColor: Colors.grey,
+                                inactiveTrackColor: Colors.white,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 1.w,
+                            ),
+                            const CustomText(
+                              text: "Ability to Unflag Contractors",
+                              textColor: whiteColor,
+                              textSize: 10,
+                            ),
+                          ],
+                        ),
+                      if (userModel!.userRole != "admin")
+                        Row(
+                          children: [
+                            Transform.scale(
+                              scale: 0.70,
+                              child: Switch(
+                                value:
+                                    userData.canUnrestrictContractors ?? false,
+                                onChanged: (value) {
+                                  // setState(() {
+                                  //   var value =
+                                  //       userData.isActive == false ? true : false;
+                                  //   hitUpdateAdminUserIsActiveApi(value: value);
+                                  // });
+                                },
+                                activeColor: pinkColor,
+                                activeTrackColor: whiteColor,
+                                inactiveThumbColor: Colors.grey,
+                                inactiveTrackColor: Colors.white,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 1.w,
+                            ),
+                            const CustomText(
+                              text: "Ability to Unrestrict Contractors",
+                              textColor: whiteColor,
+                              textSize: 10,
+                            ),
+                          ],
+                        ),
+
+                      if (userModel!.userRole != "admin")
+                        Column(
+                          children: [
+                            Row(
+                              children: [
                                 Transform.scale(
                                   scale: 0.70,
                                   child: Switch(
-                                    value: userData.isActive ?? false,
+                                    value: userData.addAdpLink ?? false,
+                                    onChanged: (value) {},
+                                    activeColor: pinkColor,
+                                    activeTrackColor: whiteColor,
+                                    inactiveThumbColor: Colors.grey,
+                                    inactiveTrackColor: Colors.white,
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 1.w,
+                                ),
+                                const CustomText(
+                                  text:
+                                      "Ability to Add/Update Onboarding Links",
+                                  textColor: whiteColor,
+                                  textSize: 10,
+                                ),
+                              ],
+                            ),
+                            Row(
+                              children: [
+                                Transform.scale(
+                                  scale: 0.70,
+                                  child: Switch(
+                                    value: userData.allowResendCredentials ??
+                                        false,
                                     onChanged: (value) {
-                                      setState(() {
-                                        var value = userData.isActive == false
-                                            ? true
-                                            : false;
-                                        hitUpdateAdminUserIsActiveApi(
-                                            value: value);
-                                      });
+                                      // hitUpdateAdminUserIsActiveApi(value: value);
                                     },
                                     activeColor: pinkColor,
                                     activeTrackColor: whiteColor,
@@ -231,11 +414,19 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                                     inactiveTrackColor: Colors.white,
                                   ),
                                 ),
+                                SizedBox(
+                                  width: 1.w,
+                                ),
+                                const CustomText(
+                                  text: "Ability to reset contractor password",
+                                  textColor: whiteColor,
+                                  textSize: 10,
+                                ),
                               ],
                             ),
-                          ),
-                        ],
-                      ),
+                          ],
+                        ),
+
                       // const Divider(
                       //   color: pinkColor,
                       //   height: 20,
@@ -255,95 +446,285 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
     nameController.text = model.fullName ?? "";
     emailController.text = model.email ?? "";
     phoneController.text = model.mobile ?? "";
+    canPositionEdit = model.canPositionEdit ?? false;
+    canManageGusto = model.canManageGusto ?? false;
+    canUnflagContractors = model.canUnflagContractors ?? false;
+    canUnrestrictContractors = model.canUnrestrictContractors ?? false;
+    addAdpLink = model.addAdpLink ?? false;
+    allowResendCredentials = model.allowResendCredentials ?? false;
     showDialog(
       context: Get.context!,
-      builder: (_) => AlertDialog(
-        contentPadding: EdgeInsets.zero,
-        insetPadding: EdgeInsets.zero,
-        backgroundColor: Colors.black,
-        content: Container(
-          width: double.infinity,
-          height: 35.h,
-          margin: const EdgeInsets.all(15),
-          decoration: BoxDecoration(
-              color: blackColor,
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: pinkColor, width: 1)),
-          padding: const EdgeInsets.all(15),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: CustomText(
-                    text: "Edit ${model.fullName}",
-                    textColor: whiteColor,
-                    textSize: 15,
+      builder: (_) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          contentPadding: EdgeInsets.zero,
+          insetPadding: EdgeInsets.zero,
+          backgroundColor: Colors.black,
+          content: Container(
+            width: double.infinity,
+            // height: 35.h,
+            margin: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+                color: blackColor,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: pinkColor, width: 1)),
+            padding: const EdgeInsets.all(15),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: CustomText(
+                      text: "Edit ${model.fullName}",
+                      textColor: whiteColor,
+                      textSize: 15,
+                    ),
                   ),
-                ),
-                SizedBox(
-                  height: 1.h,
-                ),
-                CustomTextField(
-                  controller: nameController,
-                  hintText: "Type here",
-                  heading: "Full Name",
-                ),
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                CustomTextField(
-                  controller: phoneController,
-                  heading: "Phone Number",
-                  hintText: "Type here",
-                  textInputAction: TextInputAction.next,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    PhoneNumberFormatter(),
-                  ],
-                  textInputType: TextInputType.phone,
-                  maxLength: 12,
-                ),
-                SizedBox(
-                  height: 0.5.h,
-                ),
-                // CustomTextField(
-                //   controller: emailController,
-                //   heading: "Email",
-                //   hintText: "abc@xyz.com",
-                //   textInputType: TextInputType.emailAddress,
-                //   textInputAction: TextInputAction.next,
-                // ),
-                // SizedBox(
-                //   height: 2.h,
-                // ),
-                SizedBox(
-                  height: 5.h,
-                  child: Row(
+                  SizedBox(
+                    height: 1.h,
+                  ),
+                  CustomTextField(
+                    controller: nameController,
+                    hintText: "Type here",
+                    heading: "Full Name",
+                  ),
+                  SizedBox(
+                    height: 0.5.h,
+                  ),
+                  CustomTextField(
+                    controller: phoneController,
+                    heading: "Phone Number",
+                    hintText: "Type here",
+                    textInputAction: TextInputAction.next,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      PhoneNumberFormatter(),
+                    ],
+                    textInputType: TextInputType.phone,
+                    maxLength: 12,
+                  ),
+                  SizedBox(
+                    height: 0.5.h,
+                  ),
+                  // CustomTextField(
+                  //   controller: emailController,
+                  //   heading: "Email",
+                  //   hintText: "abc@xyz.com",
+                  //   textInputType: TextInputType.emailAddress,
+                  //   textInputAction: TextInputAction.next,
+                  // ),
+                  // SizedBox(
+                  //   height: 2.h,
+                  // ),
+                  Row(
                     children: [
-                      Expanded(
-                        child: CustomButton(
-                          onTap: () {
-                            hitUpdateUserInfoApi(model);
+                      Transform.scale(
+                        scale: 0.70,
+                        child: Switch(
+                          value: canPositionEdit ?? false,
+                          onChanged: (value) {
+                            setState(() {
+                              canPositionEdit = value;
+                            });
+                            // setState(() {
+                            //   var value =
+                            //       userData.isActive == false ? true : false;
+                            //   hitUpdateAdminUserIsActiveApi(value: value);
+                            // });
                           },
-                          color: pinkColor,
-                          title: 'Edit',
+                          activeColor: pinkColor,
+                          activeTrackColor: whiteColor,
+                          inactiveThumbColor: Colors.grey,
+                          inactiveTrackColor: Colors.white,
                         ),
                       ),
                       SizedBox(
-                        width: 2.w,
+                        width: 1.w,
                       ),
-                      Expanded(
-                          child: CustomStrokeBtn(
-                        onTap: () {
-                          Get.back();
-                        },
-                        title: 'Cancel',
-                      ))
+                      const CustomText(
+                        text: "Ability to manage Positions Data",
+                        textColor: whiteColor,
+                        textSize: 10,
+                      ),
                     ],
                   ),
-                )
-              ],
+                  Row(
+                    children: [
+                      Transform.scale(
+                        scale: 0.70,
+                        child: Switch(
+                          value: canManageGusto ?? false,
+                          onChanged: (value) {
+                            setState(() {
+                              canManageGusto = value;
+                            });
+                            // setState(() {
+                            //   var value =
+                            //       userData.isActive == false ? true : false;
+                            //   hitUpdateAdminUserIsActiveApi(value: value);
+                            // });
+                          },
+                          activeColor: pinkColor,
+                          activeTrackColor: whiteColor,
+                          inactiveThumbColor: Colors.grey,
+                          inactiveTrackColor: Colors.white,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 1.w,
+                      ),
+                      const CustomText(
+                        text: "Ability to update HR/Onboarding status",
+                        textColor: whiteColor,
+                        textSize: 10,
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Transform.scale(
+                        scale: 0.70,
+                        child: Switch(
+                          value: canUnflagContractors ?? false,
+                          onChanged: (value) {
+                            setState(() {
+                              canUnflagContractors = value;
+                            });
+                            // setState(() {
+                            //   var value =
+                            //       userData.isActive == false ? true : false;
+                            //   hitUpdateAdminUserIsActiveApi(value: value);
+                            // });
+                          },
+                          activeColor: pinkColor,
+                          activeTrackColor: whiteColor,
+                          inactiveThumbColor: Colors.grey,
+                          inactiveTrackColor: Colors.white,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 1.w,
+                      ),
+                      const CustomText(
+                        text: "Ability to unflag contractors",
+                        textColor: whiteColor,
+                        textSize: 10,
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Transform.scale(
+                        scale: 0.70,
+                        child: Switch(
+                          value: canUnrestrictContractors ?? false,
+                          onChanged: (value) {
+                            setState(() {
+                              canUnrestrictContractors = value;
+                            });
+                            // setState(() {
+                            //   var value =
+                            //       userData.isActive == false ? true : false;
+                            //   hitUpdateAdminUserIsActiveApi(value: value);
+                            // });
+                          },
+                          activeColor: pinkColor,
+                          activeTrackColor: whiteColor,
+                          inactiveThumbColor: Colors.grey,
+                          inactiveTrackColor: Colors.white,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 1.w,
+                      ),
+                      const CustomText(
+                        text: "Ability to unrestrict contractors",
+                        textColor: whiteColor,
+                        textSize: 10,
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Transform.scale(
+                        scale: 0.70,
+                        child: Switch(
+                          value: addAdpLink ?? false,
+                          onChanged: (value) {
+                            setState(() {
+                              addAdpLink = value;
+                            });
+                          },
+                          activeColor: pinkColor,
+                          activeTrackColor: whiteColor,
+                          inactiveThumbColor: Colors.grey,
+                          inactiveTrackColor: Colors.white,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 1.w,
+                      ),
+                      const CustomText(
+                        text: "Ability to Add/Update Onboarding Links",
+                        textColor: whiteColor,
+                        textSize: 10,
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Transform.scale(
+                        scale: 0.70,
+                        child: Switch(
+                          value: allowResendCredentials ?? false,
+                          onChanged: (value) {
+                            setState(() {
+                              allowResendCredentials = value;
+                            });
+                          },
+                          activeColor: pinkColor,
+                          activeTrackColor: whiteColor,
+                          inactiveThumbColor: Colors.grey,
+                          inactiveTrackColor: Colors.white,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 1.w,
+                      ),
+                      const CustomText(
+                        text: "Ability to reset contractor password",
+                        textColor: whiteColor,
+                        textSize: 10,
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 5.h,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: CustomButton(
+                            onTap: () {
+                              hitUpdateUserInfoApi(model);
+                            },
+                            color: pinkColor,
+                            title: 'Edit',
+                          ),
+                        ),
+                        SizedBox(
+                          width: 2.w,
+                        ),
+                        Expanded(
+                            child: CustomStrokeBtn(
+                          onTap: () {
+                            Get.back();
+                          },
+                          title: 'Cancel',
+                        ))
+                      ],
+                    ),
+                  )
+                ],
+              ),
             ),
           ),
         ),
@@ -368,14 +749,24 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
       CustomWidgets.errorSnackBar(content: "Please enter phone number");
       return;
     }
+    if (phoneController.text.replaceAll("-", "").trim().length < 10) {
+      CustomWidgets.errorSnackBar(content: "Please enter valid phone number");
+      return;
+    }
 
     UserModel userModel = Get.find<Storage>().restoreUserData();
 
     var map = {
       "createdBy": userModel.id,
       "fullName": nameController.text.trim(),
-      "mobile": phoneController.text.trim(),
-      "email": emailController.text.trim(),
+      "mobile": phoneController.text.replaceAll("-", "").trim(),
+      "email": CustomWidgets.sanitizeEmail(emailController.text),
+      "canPositionEdit": canPositionEdit,
+      "canManageGusto": canManageGusto,
+      "canUnflagContractors": canUnflagContractors,
+      "canUnrestrictContractors": canUnrestrictContractors,
+      "addAdpLink": addAdpLink,
+      "allowResendCredentials": allowResendCredentials,
     };
     CustomWidgets.showLoader();
     await DioClient()
@@ -404,8 +795,28 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
       "${ApiUrls.deleteAdminUser}/${model.sId}",
       {},
     ).then((value) {
-      Get.back();
-      Get.back(result: 'hit api');
+      CustomWidgets.hideLoader();
+
+      if (value != null) {
+        var response = SingleResponse<UserData>.fromJson(
+          value.data,
+          (json) => UserData.fromJson(value.data),
+        );
+        if (response.success ?? false) {
+          Get.back();
+          CustomWidgets.successSnackBar(content: response.message.toString());
+          submittedUserAdminController.getAllAdminUsersList
+              .removeWhere((element) => element.sId == model.sId);
+          // WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+          //   submittedUserAdminController.hitGetAllAdminApi();
+          //   Get.back();
+          // });
+        } else {
+          CustomWidgets.errorSnackBar(content: response.message.toString());
+        }
+      } else {
+        CustomWidgets.errorSnackBar(content: value!.statusMessage!);
+      }
     });
   }
 

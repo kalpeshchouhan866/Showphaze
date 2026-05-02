@@ -1,0 +1,1459 @@
+  // pageEstimateDetail(dynamic index) {
+  //   return Obx(() {
+  //     // Calculate contractor total
+  //     estimateController.fulldayHoursController.value.text =
+  //         estimateController.estimate.value.terms?.fullDayHours.toString() ??
+  //             "";
+  //     estimateController.halfdayHoursController.value.text =
+  //         estimateController.estimate.value.terms?.halfDayHours.toString() ??
+  //             "";
+  //     estimateController.overTimeHoursController.value.text =
+  //         estimateController.estimate.value.terms?.overTimeHours.toString() ??
+  //             "";
+  //     estimateController.taxController.value
+  //         .text = (estimateController.estimate.value.tax?.taxValue != null &&
+  //             estimateController.estimate.value.tax!.taxValue.toString() !=
+  //                 "null"
+  //         ? "% ${estimateController.estimate.value.tax?.taxValue.toString()}"
+  //         : "");
+  //     estimateController.taxNameController.value.text =
+  //         (estimateController.estimate.value.tax?.taxName ?? "");
+
+  //     estimateController.isEventEditedAfterEstimate.value;
+  //     return RefreshIndicator(
+  //       backgroundColor: pinkColor,
+  //       color: whiteColor,
+  //       onRefresh: () async {
+  //         await estimateController
+  //             .hitGetActionRequiredDetailApi(eventData.sId ?? 0);
+  //         estimateController.sessionsList.clear();
+  //         // If no sessions are stored, fetch from API
+  //         if (estimateController.sessionsList.isEmpty) {
+  //           estimateController.hitGetSessionsApi(
+  //               eventIds: eventData.sId, hideLoader: false);
+  //         }
+  //       },
+  //       child: SingleChildScrollView(
+  //         controller: _scrollController,
+  //         child: Column(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           children: [
+  //             // CustomDropdownButton(
+  //             //     selectedValue: "Search Coordinator",
+  //             //     heading: "Assign Coordinator",
+  //             //     items: ["Assign Coordinator1", "Assign Coordinator2"],
+  //             //     onChanged: (value) {}),
+  //             Obx(() {
+  //               return (estimateController.isEventEditedAfterEstimate.value ==
+  //                       true)
+  //                   ? Container(
+  //                       width: double.infinity,
+  //                       padding: const EdgeInsets.all(4),
+  //                       margin: const EdgeInsets.only(bottom: 4),
+  //                       decoration: BoxDecoration(
+  //                         color: pinkColor,
+  //                         border: Border.all(color: pinkColor),
+  //                         borderRadius: BorderRadius.circular(5),
+  //                       ),
+  //                       child: RichText(
+  //                         text: TextSpan(
+  //                           children: [
+  //                             TextSpan(
+  //                               text:
+  //                                   'The estimate for this event has been revised. Send the revised estimate to the client for approval.  ',
+  //                               style: TextStyle(
+  //                                 color: whiteColor,
+  //                                 fontSize: 11.sp,
+  //                                 fontWeight: FontWeight.w400,
+  //                               ),
+  //                             ),
+  //                             WidgetSpan(
+  //                               alignment: PlaceholderAlignment.baseline,
+  //                               baseline: TextBaseline.alphabetic,
+  //                               child: InkWell(
+  //                                 onTap: () {
+  //                                   FocusScope.of(context)
+  //                                       .requestFocus(_buttonFocusNode);
+  //                                   _scrollController.animateTo(
+  //                                     _scrollController
+  //                                         .position.maxScrollExtent,
+  //                                     duration:
+  //                                         const Duration(milliseconds: 300),
+  //                                     curve: Curves.easeInOut,
+  //                                   );
+  //                                 },
+  //                                 child: const CustomText(
+  //                                   text: "Send",
+  //                                   textColor: darkBlueColor,
+  //                                   textSize: 12,
+  //                                   fontWeight: FontWeight.w700,
+  //                                   underline: true,
+  //                                 ),
+  //                               ),
+  //                             ),
+  //                           ],
+  //                         ),
+  //                       ),
+  //                     )
+  //                   : const SizedBox.shrink();
+  //             }),
+
+  //             Obx(
+  //               () => CoordinatorEstDropdownButton(
+  //                   selectedItems: estimateController
+  //                           .newRequestDetailModel.value.coordinatorData ??
+  //                       [], // Add this line
+  //                   heading: "Assign Coordinator",
+  //                   subHeading: Row(
+  //                     children: [
+  //                       InkWell(
+  //                         onTap: () {
+  //                           generatePdfEstimate(
+  //                               estimateController
+  //                                   .newRequestDetailModel.value.eventData!,
+  //                               estimateController
+  //                                   .newRequestDetailModel.value.sessionData!,
+  //                               estimateController.newRequestDetailModel.value
+  //                                   .contactInformationData!,
+  //                               estimateController.sessionPositions,
+  //                               estimateController.result.value!,
+  //                               estimateController.currentConfig,
+  //                               estimateController
+  //                                   .currentConfig?.estimateNumber,
+  //                               estimateController.currentConfig?.PONumber);
+  //                         },
+  //                         child: Icon(
+  //                           Icons.log,
+  //                           color: pinkColor,
+  //                           size: 2.5.h,
+  //                         ),
+  //                       ),
+  //                       SizedBox(
+  //                         width: 2.w,
+  //                       ),
+  //                       InkWell(
+  //                         onTap: () async {
+  //                           await estimateController
+  //                               .hitGetAllSubmittedEstimateApi(
+  //                                   eventData.sId, true, true)
+  //                               .then((value) => {
+  //                                     if (value == true)
+  //                                       {
+  //                                         if (mounted)
+  //                                           EstimateBoxes.showHistoryDialog(
+  //                                               context,
+  //                                               estimateController
+  //                                                   .getAllSubmittedEstimate,
+  //                                               estimateController)
+  //                                       }
+  //                                   });
+  //                         },
+  //                         child: Icon(
+  //                           Icons.history,
+  //                           color: pinkColor,
+  //                           size: 2.5.h,
+  //                         ),
+  //                       ),
+  //                       SizedBox(
+  //                         width: 2.w,
+  //                       ),
+  //                     ],
+  //                   ),
+  //                   items: estimateController.getAllAdminCoordinatorsList
+  //                       .map((e) => CoordinatorData(
+  //                             fullName: e.fullName,
+  //                             sId: e.sId,
+  //                           ))
+  //                       .toList(),
+  //                   onDeleted: (value) {
+  //                     setState(() {});
+  //                     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+  //                       CustomWidgets.showLoader();
+  //                     });
+  //                     DioClient().patch(
+  //                         "${ApiUrls.removeCoordinator}/${estimateController.newRequestDetailModel.value.eventData!.sId}",
+  //                         {
+  //                           "coordinatorId": value,
+  //                         }).then((value) {
+  //                       Get.back();
+  //                       if (value != null) {
+  //                         var response =
+  //                             SingleResponse<NewRequestDetailModel>.fromJson(
+  //                           value.data,
+  //                           (json) => NewRequestDetailModel.fromJson(json),
+  //                         );
+  //                         if (response.success ?? false) {
+  //                           // CustomWidgets.successSnackBar(
+  //                           //     content: response.message.toString());
+  //                           estimateController.hitGetActionRequiredDetailApi(
+  //                               estimateController.estimate.value.sId ?? 0);
+  //                         } else {
+  //                           CustomWidgets.errorSnackBar(
+  //                               content: response.message.toString());
+  //                         }
+  //                       }
+  //                     });
+  //                   },
+  //                   onChanged: (value) {
+  //                     estimateController.selectedCoordinator.value =
+  //                         estimateController.getAllAdminCoordinatorsList.value
+  //                             .firstWhere((element) => element.sId == value);
+  //                     log("Selected Coordinator: ${estimateController.selectedCoordinator.value.firstName}");
+  //                     setState(() {});
+  //                     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+  //                       CustomWidgets.showLoader();
+  //                     });
+  //                     DioClient().patch(
+  //                         "${ApiUrls.assignCoordinator}/${estimateController.newRequestDetailModel.value.eventData?.sId ?? ""}",
+  //                         {
+  //                           "assignCoordinatorId": estimateController
+  //                               .selectedCoordinator.value.sId,
+  //                         }).then((value) {
+  //                       Get.back();
+  //                       if (value != null) {
+  //                         var response =
+  //                             SingleResponse<NewRequestDetailModel>.fromJson(
+  //                           value.data,
+  //                           (json) => NewRequestDetailModel.fromJson(json),
+  //                         );
+  //                         if (response.success ?? false) {
+  //                           // CustomWidgets.successSnackBar(
+  //                           //     content: response.message.toString());
+  //                           estimateController.hitGetActionRequiredDetailApi(
+  //                               estimateController.estimate.value.sId ?? 0);
+  //                         } else {
+  //                           CustomWidgets.errorSnackBar(
+  //                               content: response.message.toString());
+  //                         }
+  //                       }
+  //                     });
+  //                   }),
+  //             ),
+
+  //             SizedBox(
+  //               height: 1.h,
+  //             ),
+  //             EstimateEventInformationWidget(
+  //               eventData: estimateController.estimate.value,
+  //               contactInfo: estimateController.contactInfo,
+  //               clients: [
+  //                 ...?estimateController
+  //                     .newRequestDetailModel.value.secClientData,
+  //                 if (estimateController.newRequestDetailModel.value.client !=
+  //                     null)
+  //                   estimateController.newRequestDetailModel.value.client!
+  //               ],
+  //               extraContactEmails:
+  //                   estimateController.estimate.value.extraContactEmails ?? [],
+  //               onDeleteSuccess: (responseData) {
+  //                 if (responseData != null &&
+  //                     responseData['data'] != null &&
+  //                     responseData['data']['extraContactEmails'] != null) {
+  //                   var extraEmails =
+  //                       responseData['data']['extraContactEmails'];
+  //                   estimateController.newRequestDetailModel.update((val) {
+  //                     if (val?.eventData != null) {
+  //                       val!.eventData!.extraContactEmails =
+  //                           extraEmails.map<ExtraContactEmail>((email) {
+  //                         return ExtraContactEmail(
+  //                           name: email['name'],
+  //                           email: email['email'],
+  //                           id: email['_id'],
+  //                         );
+  //                       }).toList();
+  //                     }
+  //                   });
+  //                 }
+  //               },
+  //               onSuccess: (responseData) {
+  //                 if (responseData != null &&
+  //                     responseData['data'] != null &&
+  //                     responseData['data']['extraContactEmails'] != null) {
+  //                   var extraEmails =
+  //                       responseData['data']['extraContactEmails'];
+  //                   estimateController.newRequestDetailModel.update((val) {
+  //                     if (val?.eventData != null) {
+  //                       val!.eventData!.extraContactEmails =
+  //                           extraEmails.map<ExtraContactEmail>((email) {
+  //                         return ExtraContactEmail(
+  //                           name: email['name'],
+  //                           email: email['email'],
+  //                           id: email['_id'],
+  //                         );
+  //                       }).toList();
+  //                     }
+  //                   });
+  //                 }
+  //               },
+  //             ),
+
+  //             SizedBox(
+  //               height: 1.5.h,
+  //             ),
+  //             SizedBox(
+  //               width: 100.w,
+  //               child: Row(
+  //                 crossAxisAlignment: CrossAxisAlignment.center,
+  //                 children: [
+  //                   Obx(() {
+  //                     final configs = estimateController
+  //                             .submittedConfiguredEstimateModel
+  //                             .value
+  //                             .configurations ??
+  //                         [];
+
+  //                     final reorderedConfigs = [
+  //                       ...configs
+  //                           .where((c) => c.estimateName == "Event Estimate"),
+  //                       ...configs
+  //                           .where((c) => c.estimateName != "Event Estimate"),
+  //                     ];
+
+  //                     estimateController.submittedConfiguredEstimateModel.value
+  //                         .configurations = reorderedConfigs;
+  //                     return Flexible(
+  //                       flex: 2,
+  //                       child: IntrinsicWidth(
+  //                         child: Container(
+  //                           // height: 5.4.h,
+
+  //                           padding: const EdgeInsets.all(0),
+  //                           decoration: BoxDecoration(
+  //                               border: Border.all(color: pinkColor, width: 2),
+  //                               borderRadius: BorderRadius.circular(5)),
+  //                           child: TabBar(
+  //                             isScrollable: isTab() ? false : true,
+  //                             tabAlignment: isTab()
+  //                                 ? TabAlignment.fill
+  //                                 : TabAlignment.start,
+  //                             indicatorSize: TabBarIndicatorSize.tab,
+  //                             labelStyle: TextStyle(
+  //                                 fontSize: isTab() ? 8.sp : 12.sp,
+  //                                 fontWeight: FontWeight.w500,
+  //                                 fontFamily: "Kanit"),
+  //                             dividerColor: Colors.transparent,
+  //                             onTap: estimateController.updateTabIndex,
+  //                             indicator: BoxDecoration(
+  //                               color: estimateController.getTabColor(
+  //                                   estimateController.currentConfig ??
+  //                                       Configuration()),
+  //                               shape: BoxShape.rectangle,
+  //                               borderRadius: BorderRadius.circular(5),
+  //                             ),
+  //                             labelColor: whiteColor,
+  //                             indicatorPadding: const EdgeInsets.all(0),
+  //                             padding: const EdgeInsets.all(0),
+  //                             unselectedLabelColor: whiteColor,
+  //                             controller: estimateController
+  //                                 .configuredEstimateTabController,
+  //                             tabs: reorderedConfigs.map((config) {
+  //                               return Tab(
+  //                                 child: Container(
+  //                                   // height: 5.5.h,
+
+  //                                   decoration: const BoxDecoration(
+  //                                       // color: estimateController.getTabColor(config),
+  //                                       ),
+  //                                   padding: const EdgeInsets.all(0),
+  //                                   child: CustomText(
+  //                                     text: config.estimateName ?? "",
+  //                                     textColor: estimateController
+  //                                                 .selectedConfigIndex.value ==
+  //                                             estimateController
+  //                                                 .submittedConfiguredEstimateModel
+  //                                                 .value
+  //                                                 .configurations
+  //                                                 ?.indexOf(config)
+  //                                         ? whiteColor
+  //                                         : estimateController
+  //                                             .getTabColor(config),
+  //                                     textSize: 12,
+  //                                   ),
+  //                                 ),
+  //                               );
+  //                             }).toList(),
+  //                           ),
+  //                         ),
+  //                       ),
+  //                     );
+  //                   }),
+  //                   const SizedBox(
+  //                       width: 8), // Add spacing between TabBar and gear icon
+  //                   IconButton(
+  //                     padding: const EdgeInsets.all(0),
+  //                     alignment: Alignment.center,
+  //                     icon: const Icon(Icons.settings,
+  //                         color: pinkColor, size: 20),
+  //                     onPressed: () {
+  //                       // Add your gear icon click handler
+  //                       _showEstimateConfigDialog();
+  //                     },
+  //                   ),
+  //                   if (CustomWidgets.getCurrentStatusOfEstimate(
+  //                           estimateController.currentConfig ?? Configuration(),
+  //                           isClient: false)
+  //                       .isNotEmpty)
+  //                     Flexible(
+  //                       child: Obx(
+  //                         () => RichText(
+  //                           textAlign: TextAlign.center,
+  //                           text: TextSpan(
+  //                             children: [
+  //                               TextSpan(
+  //                                 text: "Status: ",
+  //                                 style: TextStyle(
+  //                                   color: whiteColor,
+  //                                   fontWeight: FontWeight.bold,
+  //                                   fontSize: 11.sp,
+  //                                   fontFamily: "Kanit",
+  //                                 ),
+  //                               ),
+  //                               TextSpan(
+  //                                 text:
+  //                                     CustomWidgets.getCurrentStatusOfEstimate(
+  //                                         estimateController.currentConfig ??
+  //                                             Configuration(),
+  //                                         isClient: false),
+  //                                 style: TextStyle(
+  //                                   color: greenColor,
+  //                                   fontWeight: FontWeight.bold,
+  //                                   fontSize: 11.sp,
+  //                                   fontFamily: "Kanit",
+  //                                 ),
+  //                               ),
+  //                             ],
+  //                           ),
+  //                         ),
+  //                       ),
+  //                     ),
+  //                 ],
+  //               ),
+  //             ),
+  //             SizedBox(
+  //               width: 40.w,
+  //               child: CustomTextField(
+  //                 heading: "PO Number:",
+  //                 controller: estimateController.estimatepoNumberController,
+  //                 hintText: "#00000",
+  //                 textInputType: TextInputType.text,
+  //                 textCapitalization: TextCapitalization.sentences,
+  //                 textColor: whiteColor,
+  //                 onSumbit: (value) {
+  //                   if (value != null && value.trim().isNotEmpty) {
+  //                     estimateController.editEstimatePONumber(
+  //                         configurationId:
+  //                             estimateController.currentConfig?.id ?? "",
+  //                         poNumber: value.trim(),
+  //                         invoicePONumber: value.trim(),
+  //                         eventId: eventData.sId);
+  //                     // Optionally refresh config data here
+  //                     // Optionally update local config value
+  //                     estimateController.currentConfig?.PONumber = value.trim();
+  //                   }
+  //                   return value;
+  //                 },
+  //               ),
+  //             ),
+  //             SizedBox(
+  //               height: 1.h,
+  //             ),
+
+  //             Row(
+  //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //               children: [
+  //                 const CustomText(
+  //                   text: "Sessions",
+  //                   textColor: whiteColor,
+  //                   textSize: 15,
+  //                 ),
+  //                 Row(
+  //                   children: [
+  //                     const CustomText(
+  //                       text: 'Show OT/DT Separately',
+  //                       textColor: whiteColor,
+  //                       textSize: 12,
+  //                       fontWeight: FontWeight.w400,
+  //                     ),
+  //                     SizedBox(
+  //                       width: 1.5.w,
+  //                     ),
+  //                     CustomSwitch(
+  //                       isActive: estimateController.showOTDTSeparately.value,
+  //                       onChanged: (value) {
+  //                         estimateController.showOTDTSeparately.value = value;
+  //                       },
+  //                     ),
+  //                   ],
+  //                 ),
+  //               ],
+  //             ),
+  //             SizedBox(
+  //               height: 0.5.h,
+  //             ),
+  //             Obx(
+  //               () => ListView.builder(
+  //                   shrinkWrap: true,
+  //                   physics: const NeverScrollableScrollPhysics(),
+  //                   itemCount:
+  //                       estimateController.currentConfig?.sessionId?.length,
+  //                   itemBuilder: (context, index) {
+  //                     final sessionId =
+  //                         estimateController.currentConfig?.sessionId?[index];
+
+  //                     // Safe session lookup with null check
+  //                     final sessionInfo = sessionId != null
+  //                         ? estimateController.sessionsList.firstWhereOrNull(
+  //                             (s) => s.sId == sessionId,
+  //                           )
+  //                         : null;
+
+  //                     if (sessionInfo == null) {
+  //                       return const SizedBox.shrink(); // or error widget
+  //                     }
+
+  //                     // final sessionInfo =
+  //                     //     estimateController.sessionsList[index];
+
+  //                     return InkWell(
+  //                       onTap: () {
+  //                         Get.toNamed(
+  //                           Routes.estimatePositionsAdminScreen,
+  //                           arguments: {
+  //                             'startDate': sessionInfo.sessionStart,
+  //                             'endDate': sessionInfo.sessionEnd,
+  //                             "id": sessionInfo.sId,
+  //                             "isFromEventTab": false,
+  //                             "isFromEstimateTab": true,
+  //                             "isHalfdayIncrement": estimateController
+  //                                 .isHalfDayPriceIncrement.value,
+  //                             "eventId": estimateController.estimate.value.sId
+  //                           },
+  //                         );
+  //                       },
+  //                       child: Container(
+  //                         width: double.infinity,
+  //                         padding: const EdgeInsets.all(10),
+  //                         margin: const EdgeInsets.only(bottom: 15),
+  //                         decoration: BoxDecoration(
+  //                             border: Border.all(color: pinkColor),
+  //                             borderRadius: BorderRadius.circular(5)),
+  //                         child: Column(
+  //                           crossAxisAlignment: CrossAxisAlignment.start,
+  //                           children: [
+  //                             Row(
+  //                               children: [
+  //                                 CustomText(
+  //                                   text: sessionInfo.sessionName ?? "",
+  //                                   textColor: whiteColor,
+  //                                   textSize: 13,
+  //                                 ),
+  //                                 SizedBox(
+  //                                   width: 2.w,
+  //                                 ),
+  //                                 Image(
+  //                                   image: const AssetImage(
+  //                                       "assets/images/ic_star.png"),
+  //                                   height: 2.h,
+  //                                 ),
+  //                                 SizedBox(
+  //                                   width: 2.w,
+  //                                 ),
+  //                                 CustomText(
+  //                                   text:
+  //                                       "${sessionInfo.positionsCount} Positions",
+  //                                   textColor: pinkColor,
+  //                                   fontWeight: FontWeight.w300,
+  //                                   textSize: 12,
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                             SizedBox(
+  //                               height: 1.h,
+  //                             ),
+  //                             CustomText(
+  //                               text:
+  //                                   "Start from ${CustomWidgets.formattedStringDateYy(estimateController.estimate.value.eventStart ?? "")} - Ends at ${CustomWidgets.formattedStringDateYy(estimateController.estimate.value.eventEnd ?? "")}",
+  //                               textColor: whiteColor,
+  //                               fontWeight: FontWeight.w300,
+  //                               textSize: 10,
+  //                             ),
+  //                             SizedBox(
+  //                               height: 1.0.h,
+  //                             ),
+  //                             if (!estimateController.showOTDTSeparately.value)
+  //                               Row(
+  //                                 mainAxisAlignment:
+  //                                     MainAxisAlignment.spaceBetween,
+  //                                 children: [
+  //                                   CustomText(
+  //                                     text:
+  //                                         "Total: \$ ${estimateController.result.value?.positionEachSessionTotals![sessionId]?['regular'] ?? "0"}", //estimateController.totalEstimate.toStringAsFixed(2)
+  //                                     textColor: whiteColor,
+  //                                     fontWeight: FontWeight.w300,
+  //                                     textSize: 10,
+  //                                   ),
+  //                                   const CustomText(
+  //                                     text:
+  //                                         "View Details", //estimateController.totalEstimate.toStringAsFixed(2)
+  //                                     textColor: greenColor,
+  //                                     fontWeight: FontWeight.w700,
+  //                                     underline: true,
+  //                                     textSize: 10,
+  //                                   ),
+  //                                 ],
+  //                               )
+  //                             else
+  //                               Row(
+  //                                 mainAxisAlignment:
+  //                                     MainAxisAlignment.spaceBetween,
+  //                                 children: [
+  //                                   Column(
+  //                                     crossAxisAlignment:
+  //                                         CrossAxisAlignment.start,
+  //                                     children: [
+  //                                       CustomText(
+  //                                         text:
+  //                                             "Total (exc. OT/DT): \$ ${estimateController.result.value?.positionEachSessionTotals![sessionId]?['totalExcOTDT']?.toStringAsFixed(2) ?? "0"}", //totalExcOTDT.toStringAsFixed(2)
+  //                                         textColor: whiteColor,
+  //                                         fontWeight: FontWeight.w300,
+  //                                         textSize: 10,
+  //                                       ),
+  //                                       CustomText(
+  //                                         text:
+  //                                             "OT/DT: \$ ${estimateController.result.value?.positionEachSessionTotals![sessionId]?['totalOTDT']?.toStringAsFixed(2) ?? "0"}", //totalOTDT.toStringAsFixed(2)
+  //                                         textColor: whiteColor,
+  //                                         fontWeight: FontWeight.w300,
+  //                                         textSize: 10,
+  //                                       ),
+  //                                       CustomText(
+  //                                         text:
+  //                                             "Total (inc. OT/DT): \$ ${estimateController.result.value?.positionEachSessionTotals![sessionId]?['regular'] ?? "0"}",
+  //                                         textColor: whiteColor,
+  //                                         fontWeight: FontWeight.w300,
+  //                                         textSize: 10,
+  //                                       ),
+  //                                     ],
+  //                                   ),
+  //                                   const CustomText(
+  //                                     text:
+  //                                         "View Details", //estimateController.totalEstimate.toStringAsFixed(2)
+  //                                     textColor: greenColor,
+  //                                     fontWeight: FontWeight.w700,
+  //                                     underline: true,
+  //                                     textSize: 10,
+  //                                   ),
+  //                                 ],
+  //                               ),
+  //                             // SizedBox(
+  //                             //   height: 1.5.h,
+  //                             // ),
+  //                             // Row(
+  //                             //   children: [
+  //                             //     InkWell(
+  //                             //       onTap: () {
+  //                             //         _showEditDialog(sessionInfo,sessionInfo.sessionStart,sessionInfo.sessionEnd  );
+  //                             //       },
+  //                             //       child: Image(
+  //                             //         image: AssetImage(
+  //                             //             "assets/images/ic_edit_admin.png"),
+  //                             //         height: 4.25.h,
+  //                             //       ),
+  //                             //     ),
+  //                             //     SizedBox(
+  //                             //       width: 4.w,
+  //                             //     ),
+  //                             //     InkWell(
+  //                             //       onTap: () {
+  //                             //         showPasswordDialog(sessionInfo,index);
+  //                             //       },
+  //                             //       child: Image(
+  //                             //         image: AssetImage(
+  //                             //             "assets/images/ic_delete_admin.png"),
+  //                             //         height: 4.2.h,
+  //                             //       ),
+  //                             //     ),
+  //                             //   ],
+  //                             // ),
+  //                           ],
+  //                         ),
+  //                       ),
+  //                     );
+  //                   }),
+  //             ),
+  //             const CustomText(
+  //               text: "Total",
+  //               textColor: whiteColor,
+  //               textSize: 15,
+  //             ),
+  //             SizedBox(
+  //               height: 0.5.h,
+  //             ),
+  //             Container(
+  //                 width: double.infinity,
+  //                 padding: const EdgeInsets.all(10),
+  //                 margin: const EdgeInsets.only(bottom: 15),
+  //                 decoration: BoxDecoration(
+  //                   border: Border.all(color: pinkColor),
+  //                   borderRadius: BorderRadius.circular(5),
+  //                 ),
+  //                 child: Column(
+  //                     crossAxisAlignment: CrossAxisAlignment.start,
+  //                     children: [
+  //                       ListView.builder(
+  //                         shrinkWrap: true,
+  //                         physics: const NeverScrollableScrollPhysics(),
+  //                         itemCount: estimateController
+  //                             .currentConfig?.sessionId?.length,
+  //                         itemBuilder: (context, index) {
+  //                           // final sessionEstimate =
+  //                           //     estimateController.sessionsList[index];
+
+  //                           // // Fetch positions from sessionPositions using sessionId
+  //                           // final sessionId = sessionEstimate.sId;
+  //                           // final sessionPositionData = estimateController
+  //                           //         .sessionPositions[sessionId] ??
+  //                           //     [];
+  //                           final sessionId = estimateController
+  //                               .currentConfig?.sessionId?[index];
+
+  //                           final sessionEstimate = sessionId != null
+  //                               ? estimateController.sessionsList
+  //                                   .firstWhereOrNull(
+  //                                   (s) => s.sId == sessionId,
+  //                                 )
+  //                               : null;
+
+  //                           // Handle missing sessions gracefully
+  //                           if (sessionEstimate == null) {
+  //                             return const SizedBox.shrink(); // or error widget
+  //                           }
+
+  //                           return !estimateController.showOTDTSeparately.value
+  //                               ? Row(
+  //                                   children: [
+  //                                     Expanded(
+  //                                       flex: 2,
+  //                                       child: CustomText(
+  //                                         text:
+  //                                             "${sessionEstimate.sessionName}:",
+  //                                         textColor: pinkColor,
+  //                                         textAlign: TextAlign.end,
+  //                                         textSize: 10,
+  //                                       ),
+  //                                     ),
+  //                                     SizedBox(
+  //                                       width: 1.w,
+  //                                     ),
+  //                                     Expanded(
+  //                                       child: CustomText(
+  //                                         text:
+  //                                             "\$ ${estimateController.result.value?.positionEachSessionTotals![sessionId]?['regular'] ?? "0"}", //estimateController.totalEstimate.toStringAsFixed(2)
+  //                                         textColor: whiteColor,
+  //                                         textAlign: TextAlign.end,
+  //                                         textSize: 10,
+  //                                       ),
+  //                                     ),
+  //                                   ],
+  //                                 )
+  //                               : Row(
+  //                                   children: [
+  //                                     Expanded(
+  //                                       flex: 2,
+  //                                       child: CustomText(
+  //                                         text:
+  //                                             "${sessionEstimate.sessionName}(exc. OT/DT):",
+  //                                         textColor: pinkColor,
+  //                                         textAlign: TextAlign.end,
+  //                                         textSize: 10,
+  //                                       ),
+  //                                     ),
+  //                                     SizedBox(
+  //                                       width: 1.w,
+  //                                     ),
+  //                                     Expanded(
+  //                                       child: CustomText(
+  //                                         text:
+  //                                             "\$ ${estimateController.result.value?.positionEachSessionTotals![sessionId]?['totalExcOTDT']?.toStringAsFixed(2) ?? "0"}", //totalExcOTDT.toStringAsFixed(2)
+  //                                         textColor: whiteColor,
+  //                                         textAlign: TextAlign.end,
+  //                                         textSize: 10,
+  //                                       ),
+  //                                     ),
+  //                                   ],
+  //                                 );
+  //                         },
+  //                       ),
+  //                       Divider(
+  //                         height: 1.h,
+  //                         indent: 20.h,
+  //                         color: pinkColor,
+  //                       ),
+  //                       _buildConfigSpecificTotal(),
+  //                       // !estimateController.showOTDTSeparately.value
+  //                       //     ? Row(
+  //                       //         children: [
+  //                       //           Expanded(
+  //                       //             flex: 2,
+  //                       //             child: CustomText(
+  //                       //               text: "Total:",
+  //                       //               textColor: pinkColor,
+  //                       //               textAlign: TextAlign.end,
+  //                       //               textSize: 10,
+  //                       //             ),
+  //                       //           ),
+  //                       //           SizedBox(
+  //                       //             width: 1.w,
+  //                       //           ),
+  //                       //           Expanded(
+  //                       //             child: CustomText(
+  //                       //               text:
+  //                       //                   "${estimateController.result.value?.totalEstimate ?? "0"}", // totalEstimate.toString(),
+  //                       //               // estimateController.grandTotal.toStringAsFixed(2),
+  //                       //               textColor: whiteColor,
+  //                       //               textAlign: TextAlign.end,
+  //                       //               textSize: 10,
+  //                       //             ),
+  //                       //           )
+  //                       //         ],
+  //                       //       )
+  //                       //     : Column(
+  //                       //         children: [
+  //                       //           Row(
+  //                       //             children: [
+  //                       //               Expanded(
+  //                       //                 flex: 2,
+  //                       //                 child: CustomText(
+  //                       //                   text: "Estimate (exc. OT/DT):",
+  //                       //                   textColor: pinkColor,
+  //                       //                   textAlign: TextAlign.end,
+  //                       //                   textSize: 10,
+  //                       //                 ),
+  //                       //               ),
+  //                       //               SizedBox(
+  //                       //                 width: 1.w,
+  //                       //               ),
+  //                       //               Expanded(
+  //                       //                 child: CustomText(
+  //                       //                   text:
+  //                       //                       "${estimateController.result.value?.totalExcOTDT ?? "0"}", //totalExcOTDT.toString(),
+  //                       //                   // estimateController.grandTotal.toStringAsFixed(2),
+  //                       //                   textColor: whiteColor,
+  //                       //                   textAlign: TextAlign.end,
+  //                       //                   textSize: 10,
+  //                       //                 ),
+  //                       //               )
+  //                       //             ],
+  //                       //           ),
+  //                       //           Row(
+  //                       //             children: [
+  //                       //               Expanded(
+  //                       //                 flex: 2,
+  //                       //                 child: CustomText(
+  //                       //                   text: "Estimate OT/DT :",
+  //                       //                   textColor: pinkColor,
+  //                       //                   textAlign: TextAlign.end,
+  //                       //                   textSize: 10,
+  //                       //                 ),
+  //                       //               ),
+  //                       //               SizedBox(
+  //                       //                 width: 1.w,
+  //                       //               ),
+  //                       //               Expanded(
+  //                       //                 child: CustomText(
+  //                       //                   text:
+  //                       //                       "${estimateController.result.value?.totalOTDT ?? "0"}", //totalOTDT.toString(),
+  //                       //                   // estimateController.grandTotal.toStringAsFixed(2),
+  //                       //                   textColor: whiteColor,
+  //                       //                   textAlign: TextAlign.end,
+  //                       //                   textSize: 10,
+  //                       //                 ),
+  //                       //               )
+  //                       //             ],
+  //                       //           ),
+  //                       //         ],
+  //                       //       ),
+  //                       SizedBox(
+  //                         height: 1.h,
+  //                       ),
+  //                       Row(
+  //                         children: [
+  //                           Expanded(
+  //                             child: Row(
+  //                               children: [
+  //                                 const CustomText(
+  //                                   text: "Tax Name: ",
+  //                                   textColor: pinkColor,
+  //                                   textSize: 10,
+  //                                 ),
+  //                                 SizedBox(width: 1.w),
+  //                                 SizedBox(
+  //                                   width: 15.h,
+  //                                   child: CustomTextField(
+  //                                     controller: estimateController
+  //                                         .taxNameController.value,
+  //                                     maxLines: 1,
+  //                                     height: 4.h,
+  //                                     hintText: "Tax",
+  //                                     borderColor: pinkColor,
+  //                                     borderRadius: 5,
+  //                                     onSumbit: (p0) {
+  //                                       estimateController
+  //                                           .estimate.value.tax?.taxName = p0!;
+  //                                       estimateController
+  //                                           .calculateInBackground();
+  //                                       DioClient().put(
+  //                                           "${ApiUrls.updateEventTermsTax}?eventId=${estimateController.estimate.value.sId}",
+  //                                           {
+  //                                             "tax": estimateController
+  //                                                 .estimate.value.tax,
+  //                                             "terms": estimateController
+  //                                                 .estimate.value.terms,
+  //                                           });
+  //                                       return p0!;
+  //                                     },
+  //                                   ),
+  //                                 ),
+  //                                 SizedBox(width: 1.w),
+  //                                 SizedBox(
+  //                                   width: 10.h,
+  //                                   child: CustomTextField(
+  //                                     controller: estimateController
+  //                                         .taxController.value,
+  //                                     maxLines: 1,
+  //                                     height: 4.h,
+  //                                     textInputType: TextInputType.text,
+  //                                     inputFormatters: [
+  //                                       FilteringTextInputFormatter.digitsOnly
+  //                                     ],
+  //                                     hintText: "% 0.00",
+  //                                     borderColor: pinkColor,
+  //                                     borderRadius: 5,
+  //                                     onSumbit: (value) {
+  //                                       estimateController.estimate.value.tax
+  //                                           ?.taxValue = int.tryParse(value!
+  //                                               .replaceAll('%', '')
+  //                                               .trim()) ??
+  //                                           0;
+  //                                       estimateController
+  //                                               .taxController.value.text =
+  //                                           value!.replaceAll("%", '').trim();
+  //                                       estimateController
+  //                                           .calculateInBackground();
+  //                                       DioClient().put(
+  //                                           "${ApiUrls.updateEventTermsTax}?eventId=${estimateController.estimate.value.sId}",
+  //                                           {
+  //                                             "tax": estimateController
+  //                                                 .estimate.value.tax,
+  //                                             "terms": estimateController
+  //                                                 .estimate.value.terms,
+  //                                           });
+  //                                       return value.replaceAll("%", '').trim();
+  //                                     },
+  //                                   ),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //                           Obx(() {
+  //                             // Calculate configuration-specific total
+  //                             double configTotal = 0;
+  //                             estimateController.currentConfig?.sessionId
+  //                                 ?.forEach((sessionId) {
+  //                               configTotal += estimateController.result.value
+  //                                           ?.positionEachSessionTotals?[
+  //                                       sessionId]?['regular'] ??
+  //                                   0;
+  //                             });
+
+  //                             // Calculate VAT for current configuration
+  //                             double vatAmount = configTotal *
+  //                                 (estimateController
+  //                                         .estimate.value.tax?.taxValue ??
+  //                                     0) /
+  //                                 100;
+  //                             estimateController.vatAmount.value = vatAmount;
+
+  //                             return Center(
+  //                               child: CustomText(
+  //                                 text: "\$ ${vatAmount.toStringAsFixed(2)}",
+  //                                 textColor: whiteColor,
+  //                                 textAlign: TextAlign.center,
+  //                                 textSize: 10,
+  //                               ),
+  //                             );
+  //                           })
+  //                         ],
+  //                       ),
+  //                       SizedBox(
+  //                         height: 1.h,
+  //                       ),
+  //                       _buildConfigSpecificGrandTotal()
+  //                     ])),
+  //             SizedBox(
+  //               height: 1.h,
+  //             ),
+  //             const CustomText(
+  //               text: "Terms",
+  //               textColor: whiteColor,
+  //               textSize: 15,
+  //             ),
+  //             SizedBox(
+  //               height: 0.5.h,
+  //             ),
+  //             Container(
+  //                 width: double.infinity,
+  //                 padding: const EdgeInsets.all(10),
+  //                 margin: const EdgeInsets.only(bottom: 15),
+  //                 decoration: BoxDecoration(
+  //                     border: Border.all(color: pinkColor),
+  //                     borderRadius: BorderRadius.circular(5)),
+  //                 child: Column(
+  //                     crossAxisAlignment: CrossAxisAlignment.start,
+  //                     children: [
+  //                       Row(
+  //                         children: [
+  //                           Expanded(
+  //                             child: Row(
+  //                               children: [
+  //                                 const CustomText(
+  //                                   text: "Half day hours: ",
+  //                                   textColor: pinkColor,
+  //                                   textSize: 10,
+  //                                 ),
+  //                                 // Container(
+  //                                 //   decoration: BoxDecoration(
+  //                                 //     border: Border.all(color: pinkColor),
+  //                                 //     borderRadius: BorderRadius.circular(5),
+  //                                 //   ),
+  //                                 //   padding: EdgeInsets.symmetric(horizontal: 5),
+  //                                 //   height: 4.h,
+  //                                 //   width: 18.w,
+  //                                 //   child:
+  //                                 //   Row(
+  //                                 //     mainAxisAlignment:
+  //                                 //         MainAxisAlignment.spaceBetween,
+  //                                 //     children: [
+  //                                 //       CustomText(
+  //                                 //         text: "0",
+  //                                 //         textColor: whiteColor,
+  //                                 //         textSize: 12,
+  //                                 //       ),
+  //                                 //       CustomText(
+  //                                 //         text: "hours",
+  //                                 //         textColor: whiteColor.withAlpha(90),
+  //                                 //         fontWeight: FontWeight.w300,
+  //                                 //         textSize: 12,
+  //                                 //       ),
+  //                                 //     ],
+  //                                 //   ),
+  //                                 // )
+  //                                 Expanded(
+  //                                   child: CustomTextField(
+  //                                     controller: estimateController
+  //                                         .halfdayHoursController.value,
+  //                                     maxLines: 1,
+  //                                     height: 4.h,
+  //                                     textInputType: TextInputType.text,
+  //                                     inputFormatters: [
+  //                                       FilteringTextInputFormatter.digitsOnly
+  //                                     ],
+  //                                     hintText: "hours",
+  //                                     borderColor: pinkColor,
+  //                                     borderRadius: 5,
+  //                                     onSumbit: (value) {
+  //                                       estimateController.estimate.value.terms
+  //                                               ?.halfDayHours =
+  //                                           int.tryParse(value!) ?? 0;
+  //                                       DioClient().put(
+  //                                           "${ApiUrls.updateEventTermsTax}?eventId=${estimateController.estimate.value.sId}",
+  //                                           {
+  //                                             "tax": estimateController
+  //                                                 .estimate.value.tax,
+  //                                             "terms": estimateController
+  //                                                 .estimate.value.terms,
+  //                                           });
+  //                                       estimateController
+  //                                           .calculateInBackground();
+  //                                       return value;
+  //                                     },
+  //                                   ),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //                           SizedBox(
+  //                             width: 1.w,
+  //                           ),
+  //                           Expanded(
+  //                             child: Row(
+  //                               mainAxisAlignment: MainAxisAlignment.end,
+  //                               children: [
+  //                                 const CustomText(
+  //                                   text: "Full day hours: ",
+  //                                   textColor: pinkColor,
+  //                                   textSize: 10,
+  //                                 ),
+  //                                 // Container(
+  //                                 //   decoration: BoxDecoration(
+  //                                 //     border: Border.all(color: pinkColor),
+  //                                 //     borderRadius: BorderRadius.circular(5),
+  //                                 //   ),
+  //                                 //   padding: EdgeInsets.symmetric(horizontal: 5),
+  //                                 //   height: 4.h,
+  //                                 //   width: 18.w,
+  //                                 //   child: Row(
+  //                                 //     mainAxisAlignment:
+  //                                 //         MainAxisAlignment.spaceBetween,
+  //                                 //     children: [
+  //                                 //       CustomText(
+  //                                 //         text: "0",
+  //                                 //         textColor: whiteColor,
+  //                                 //         textSize: 12,
+  //                                 //       ),
+  //                                 //       CustomText(
+  //                                 //         text: "hours",
+  //                                 //         textColor: whiteColor.withAlpha(90),
+  //                                 //         fontWeight: FontWeight.w300,
+  //                                 //         textSize: 12,
+  //                                 //       ),
+  //                                 //     ],
+  //                                 //   ),
+  //                                 // )
+
+  //                                 Expanded(
+  //                                   child: CustomTextField(
+  //                                     controller: estimateController
+  //                                         .fulldayHoursController.value,
+  //                                     maxLines: 1,
+  //                                     height: 4.h,
+  //                                     textInputType: TextInputType.text,
+  //                                     inputFormatters: [
+  //                                       FilteringTextInputFormatter.digitsOnly
+  //                                     ],
+  //                                     hintText: "hours",
+  //                                     borderColor: pinkColor,
+  //                                     borderRadius: 5,
+  //                                     onSumbit: (value) {
+  //                                       estimateController.estimate.value.terms
+  //                                               ?.fullDayHours =
+  //                                           int.tryParse(value!) ?? 0;
+
+  //                                       estimateController
+  //                                           .calculateInBackground();
+  //                                       DioClient().put(
+  //                                           "${ApiUrls.updateEventTermsTax}?eventId=${estimateController.estimate.value.sId}",
+  //                                           {
+  //                                             "tax": estimateController
+  //                                                 .estimate.value.tax,
+  //                                             "terms": estimateController
+  //                                                 .estimate.value.terms,
+  //                                           });
+  //                                       return value;
+  //                                       // estimateController.recalculateTotals();
+  //                                       // estimateController.contractRateCalculate();
+  //                                       // setState(() {});
+  //                                     },
+  //                                   ),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //                         ],
+  //                       ),
+  //                       SizedBox(
+  //                         height: 1.h,
+  //                       ),
+  //                       Row(
+  //                         children: [
+  //                           Expanded(
+  //                             child: Row(
+  //                               children: [
+  //                                 const CustomText(
+  //                                   text: "Overtime hours\n(after full day):",
+  //                                   textColor: pinkColor,
+  //                                   textSize: 10,
+  //                                 ),
+  //                                 SizedBox(
+  //                                   width: 1.w,
+  //                                 ),
+  //                                 // Container(
+  //                                 //   decoration: BoxDecoration(
+  //                                 //     border: Border.all(color: pinkColor),
+  //                                 //     borderRadius: BorderRadius.circular(5),
+  //                                 //   ),
+  //                                 //   padding: EdgeInsets.symmetric(horizontal: 5),
+  //                                 //   height: 4.h,
+  //                                 //   width: 18.w,
+  //                                 //   child: Row(
+  //                                 //     mainAxisAlignment:
+  //                                 //         MainAxisAlignment.spaceBetween,
+  //                                 //     children: [
+  //                                 //       CustomText(
+  //                                 //         text: "0",
+  //                                 //         textColor: whiteColor,
+  //                                 //         textSize: 12,
+  //                                 //       ),
+  //                                 //       CustomText(
+  //                                 //         text: "hours",
+  //                                 //         textColor: whiteColor.withAlpha(90),
+  //                                 //         fontWeight: FontWeight.w300,
+  //                                 //         textSize: 12,
+  //                                 //       ),
+  //                                 //     ],
+  //                                 //   ),
+  //                                 // )
+  //                                 Expanded(
+  //                                   child: CustomTextField(
+  //                                     controller: estimateController
+  //                                         .overTimeHoursController.value,
+  //                                     maxLines: 1,
+  //                                     height: 4.h,
+  //                                     textInputType: TextInputType.text,
+  //                                     inputFormatters: [
+  //                                       FilteringTextInputFormatter.digitsOnly
+  //                                     ],
+  //                                     hintText: "hours",
+  //                                     borderColor: pinkColor,
+  //                                     borderRadius: 5,
+  //                                     onSumbit: (value) {
+  //                                       estimateController.estimate.value.terms
+  //                                               ?.overTimeHours =
+  //                                           int.tryParse(value!) ?? 0;
+  //                                       estimateController
+  //                                           .calculateInBackground();
+  //                                       DioClient().put(
+  //                                           "${ApiUrls.updateEventTermsTax}?eventId=${estimateController.estimate.value.sId}",
+  //                                           {
+  //                                             "tax": estimateController
+  //                                                 .estimate.value.tax,
+  //                                             "terms": estimateController
+  //                                                 .estimate.value.terms,
+  //                                           });
+  //                                       return value;
+  //                                       // estimateController.recalculateTotals();
+  //                                       // setState(() {});
+  //                                       // // estimateController.contractRateCalculate();
+  //                                     },
+  //                                   ),
+  //                                 ),
+  //                               ],
+  //                             ),
+  //                           ),
+  //                           const Expanded(
+  //                             child: Center(
+  //                               child: CustomText(
+  //                                 text:
+  //                                     "Note: Rest of the hours will be double time hours",
+  //                                 textColor: whiteColor,
+  //                                 textAlign: TextAlign.center,
+  //                                 textSize: 10,
+  //                               ),
+  //                             ),
+  //                           ),
+  //                         ],
+  //                       ),
+  //                       SizedBox(
+  //                         height: 1.h,
+  //                       ),
+  //                       Row(
+  //                         children: [
+  //                           Transform.scale(
+  //                             scale: 0.3.w,
+  //                             child: Obx(
+  //                               () => Checkbox.adaptive(
+  //                                 visualDensity: VisualDensity.comfortable,
+  //                                 semanticLabel: "Half Day Price Increment",
+  //                                 checkColor: blackColor,
+  //                                 side: const BorderSide(color: whiteColor),
+  //                                 value: estimateController
+  //                                     .isHalfDayPriceIncrement.value,
+  //                                 onChanged: (value) async {
+  //                                   // setState(() {
+  //                                   estimateController
+  //                                       .isHalfDayPriceIncrement.value = value!;
+  //                                   await estimateController
+  //                                       .handleHalfDayPriceIncrementUpdate(
+  //                                           estimateController
+  //                                               .isHalfDayPriceIncrement.value,
+  //                                           sessionData:
+  //                                               estimateController.sessionsList,
+  //                                           eventTimeZone: estimateController
+  //                                               .estimate.value.eventTimeZone,
+  //                                           eventId: eventData.sId);
+
+  //                                   // });
+  //                                 },
+  //                                 activeColor: whiteColor,
+  //                               ),
+  //                             ),
+  //                           ),
+  //                           SizedBox(
+  //                             width: 1.w,
+  //                           ),
+  //                           const CustomText(
+  //                             text: "Half Day Price Increment",
+  //                             textColor: whiteColor,
+  //                             textSize: 10,
+  //                           ),
+  //                         ],
+  //                       ),
+  //                     ])),
+
+  //             SizedBox(
+  //               height: 1.h,
+  //             ),
+  //             Focus(
+  //               focusNode: _buttonFocusNode,
+  //               child: CustomButton(
+  //                   key: submitButtonKey,
+  //                   onTap: () async {
+  //                     SendClientEstimateWithEmailDialog
+  //                         .showClientEstimateWithEmailDialog(
+  //                       eventData.sId,
+  //                       (
+  //                         Map<String, dynamic> result,
+  //                       ) async {
+  //                         log(result);
+  //                         await estimateController.hitAddEstimateApi(
+  //                             isMasterConfig: estimateController
+  //                                         .currentConfig?.estimateName ==
+  //                                     "Event Estimate" ??
+  //                                 false,
+  //                             PONumber: estimateController
+  //                                 .estimatepoNumberController.text);
+  //                         await estimateController.hitSubmittedEstimateApi(
+  //                             isMasterConfig: estimateController
+  //                                         .currentConfig?.estimateName ==
+  //                                     "Event Estimate" ??
+  //                                 false,
+  //                             PONumber: estimateController
+  //                                 .estimatepoNumberController.text);
+
+  //                         // Update config
+  //                         estimateController.updateConfiguredEstimateSubmission(
+  //                             config: estimateController.currentConfig!,
+  //                             eventId: eventData.sId ?? "",
+  //                             configurationId:
+  //                                 estimateController.currentConfig?.id ?? "",
+  //                             payload: result);
+  //                       },
+  //                       [
+  //                         ...?estimateController
+  //                             .newRequestDetailModel.value.secClientData,
+  //                         if (estimateController
+  //                                 .newRequestDetailModel.value.client !=
+  //                             null)
+  //                           estimateController
+  //                               .newRequestDetailModel.value.client!
+  //                       ],
+  //                       estimateController.estimate.value.extraContactEmails ??
+  //                           [],
+  //                       (responseData) {
+  //                         var extraEmails =
+  //                             responseData['data']['extraContactEmails'];
+  //                         estimateController.newRequestDetailModel
+  //                             .update((val) {
+  //                           if (val?.eventData != null) {
+  //                             val!.eventData!.extraContactEmails =
+  //                                 extraEmails.map<ExtraContactEmail>((email) {
+  //                               return ExtraContactEmail(
+  //                                 name: email['name'],
+  //                                 email: email['email'],
+  //                                 id: email['_id'],
+  //                               );
+  //                             }).toList();
+  //                           }
+  //                         });
+  //                       },
+  //                     );
+
+  //                     if (estimateController
+  //                                 .currentConfig?.isEstimateApproved ==
+  //                             true &&
+  //                         estimateController
+  //                                 .currentConfig?.isEstimateSubmitted ==
+  //                             true) {
+  //                       SendClientEstimateWithEmailDialog
+  //                           .showClientEstimateWithEmailDialog(
+  //                         eventData.sId,
+  //                         (Map<String, dynamic> result) async {
+  //                           log(result);
+  //                           await Get.find<AdminEventsController>()
+  //                               .hitReviseEstimateApi(
+  //                                   estimateController.newRequestDetailModel
+  //                                       .value.sessionData!,
+  //                                   estimateController
+  //                                       .newRequestDetailModel.value.eventData!,
+  //                                   estimateController.newRequestDetailModel
+  //                                       .value.contactInformationData,
+  //                                   estimateController.currentConfig?.id ?? "",
+  //                                   estimateController
+  //                                       .submittedConfiguredEstimateModel);
+  //                         },
+  //                         [
+  //                           ...?estimateController
+  //                               .newRequestDetailModel.value.secClientData,
+  //                           if (estimateController
+  //                                   .newRequestDetailModel.value.client !=
+  //                               null)
+  //                             estimateController
+  //                                 .newRequestDetailModel.value.client!
+  //                         ],
+  //                         estimateController
+  //                                 .estimate.value.extraContactEmails ??
+  //                             [],
+  //                         (responseData) {
+  //                           var extraEmails =
+  //                               responseData['data']['extraContactEmails'];
+  //                           estimateController.newRequestDetailModel
+  //                               .update((val) {
+  //                             if (val?.eventData != null) {
+  //                               val!.eventData!.extraContactEmails =
+  //                                   extraEmails.map<ExtraContactEmail>((email) {
+  //                                 return ExtraContactEmail(
+  //                                   name: email['name'],
+  //                                   email: email['email'],
+  //                                   id: email['_id'],
+  //                                 );
+  //                               }).toList();
+  //                             }
+  //                           });
+  //                         },
+  //                       );
+  //                     }
+  //                   },
+  //                   color: nameColor,
+  //                   title: CustomWidgets.getEstimateButtonText(
+  //                           estimateController.currentConfig ?? Configuration(),
+  //                           isClient: false) ??
+  //                       ""),
+  //             ),
+  //             SizedBox(
+  //               height: 1.h,
+  //             ),
+  //             if (isFromGenEvent != true)
+  //               CustomStrokeBtn(
+  //                   onTap: () {
+  //                     Get.toNamed(
+  //                       Routes.viewCommentsScreen,
+  //                       arguments: {
+  //                         'eventName':
+  //                             estimateController.estimate.value.eventName,
+  //                         'startDate':
+  //                             estimateController.estimate.value.eventStart,
+  //                         'endDate': estimateController.estimate.value.eventEnd,
+  //                         'eventId': estimateController.estimate.value.sId,
+  //                         'isViewComments': true,
+  //                       },
+  //                     );
+  //                   },
+  //                   title: "View Comments"),
+  //             SizedBox(
+  //               height: 1.h,
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     );
+  //   });
+  // }

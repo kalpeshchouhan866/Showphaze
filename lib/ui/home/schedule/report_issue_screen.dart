@@ -1,14 +1,12 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_storke_btn.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:sizer/sizer.dart';
 import '../../../widgets/colors.dart';
-import '../../../widgets/custom_widgets.dart';
 
 class ReportIssueScreen extends StatefulWidget {
   const ReportIssueScreen({super.key});
@@ -23,18 +21,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
     return Scaffold(
         // appBar: CustomWidgets.noAppBar(),
         backgroundColor: blackColor,
-        body: Container(
-          height: double.infinity,
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: const AssetImage("assets/images/ic_loginbg.png"),
-              fit: BoxFit.cover,
-              colorFilter: ColorFilter.mode(
-                Colors.black.withOpacity(0.7),
-                BlendMode.darken,
-              ),
-            ),
-          ),
+        body: CustomBackgroundContainer(
           child: SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(15),
@@ -47,7 +34,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                           Get.back();
                         },
                         child: Image(
-                          image: AssetImage("assets/images/ic_back.png"),
+                          image: const AssetImage("assets/images/ic_back.png"),
                           height: 4.h,
                         ),
                       ),
@@ -71,15 +58,15 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                         children: [
                           Container(
                             width: double.infinity,
-                            padding: EdgeInsets.symmetric(
+                            padding: const EdgeInsets.symmetric(
                                 horizontal: 15, vertical: 15),
-                            margin: EdgeInsets.only(bottom: 10),
+                            margin: const EdgeInsets.only(bottom: 10),
                             decoration: BoxDecoration(
                                 border: Border.all(
                                     color: whiteColor.withAlpha(30),
                                     width: 1.5),
                                 borderRadius: BorderRadius.circular(5)),
-                            child: Column(
+                            child: const Column(
                               children: [
                                 CustomText(
                                   text: "Axis Event",
@@ -108,10 +95,10 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                             decoration: BoxDecoration(
                                 border: Border.all(color: pinkColor),
                                 borderRadius: BorderRadius.circular(6)),
-                            padding: EdgeInsets.all(15),
+                            padding: const EdgeInsets.all(15),
                             child: Column(
                               children: [
-                                Row(
+                                const Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     CustomText(
@@ -133,7 +120,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                                   color: pinkColor,
                                   height: 3.h,
                                 ),
-                                Row(
+                                const Row(
                                   children: [
                                     Expanded(
                                       child: Row(
@@ -177,7 +164,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                                   color: pinkColor,
                                   height: 3.h,
                                 ),
-                                Row(
+                                const Row(
                                   children: [
                                     Expanded(
                                       child: Row(
@@ -221,7 +208,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                                   color: pinkColor,
                                   height: 3.h,
                                 ),
-                                Row(
+                                const Row(
                                   children: [
                                     CustomText(
                                       text: "Info: ",
@@ -241,7 +228,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                                   color: pinkColor,
                                   height: 3.h,
                                 ),
-                                Row(
+                                const Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     CustomText(
@@ -293,16 +280,17 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
         backgroundColor: Colors.black,
         content: Container(
           width: double.infinity,
-          height: 38.h,
-          margin: EdgeInsets.all(15),
+          // height: 38.h,
+          margin: const EdgeInsets.all(15),
           decoration: BoxDecoration(
               color: blackColor,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: pinkColor, width: 1)),
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              CustomText(
+              const CustomText(
                 text: "Report An Issue",
                 textColor: whiteColor,
               ),

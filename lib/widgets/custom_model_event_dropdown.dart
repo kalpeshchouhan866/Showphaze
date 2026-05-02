@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/network/model/event_estimate_model.dart';
@@ -72,7 +71,7 @@ class _CustomSearchableEventDropdownState
                       containerHeight = maxHeight;
                     }
 
-                    return Container(
+                    return SizedBox(
                       height: containerHeight,
                       width: double.infinity,
                       /*decoration: BoxDecoration(
@@ -186,7 +185,7 @@ class _CustomSearchableEventDropdownState
   void _showOverlay() {
     if (_overlayEntry == null) {
       _overlayEntry = _createOverlayEntry();
-      Overlay.of(context)!.insert(_overlayEntry!);
+      Overlay.of(context).insert(_overlayEntry!);
     }
   }
 
@@ -228,9 +227,11 @@ class _CustomSearchableEventDropdownState
                       _showOverlay();
                     }
                   });
+                  return null;
                 },
                 onTap: () {
                   _showOverlay();
+                  return null;
                 },
               ),
               const Positioned.fill(

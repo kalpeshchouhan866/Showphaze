@@ -15,7 +15,7 @@ import 'package:sizer/sizer.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:io';
 import 'package:dio/dio.dart' as Dio;
-
+import 'package:showphaze/widgets/custom_background_container.dart';
 
 class ContentDetailScreen extends StatefulWidget {
   const ContentDetailScreen({super.key});
@@ -44,18 +44,7 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: CustomWidgets.noAppBar(),
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: const AssetImage("assets/images/ic_loginbg.png"),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Colors.black.withOpacity(0.7),
-              BlendMode.darken,
-            ),
-          ),
-        ),
+      body: CustomBackgroundContainer(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: Column(
@@ -67,33 +56,31 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
               Container(
                 width: double.infinity,
                 padding:
-                const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                    const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                 margin: const EdgeInsets.only(bottom: 10),
                 decoration: BoxDecoration(
                     border:
-                    Border.all(color: whiteColor.withAlpha(30), width: 1.5),
+                        Border.all(color: whiteColor.withAlpha(30), width: 1.5),
                     borderRadius: BorderRadius.circular(5)),
                 child: Column(
                   children: [
                     CustomText(
-                      text:
-                      submittedEventsController.resourcesModel.value.eventName ??
+                      text: submittedEventsController
+                              .resourcesModel.value.eventName ??
                           "",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                     ),
                     CustomText(
                       text:
-                      "Client: ${submittedEventsController.resourcesModel.value
-                          .positionName ?? ""}",
+                          "Client: ${submittedEventsController.resourcesModel.value.positionName ?? ""}",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                       textSize: 11,
                     ),
                     CustomText(
                       text:
-                      "Crew Lead : ${submittedEventsController.resourcesModel.value
-                          .venue ?? ""}",
+                          "Crew Lead : ${submittedEventsController.resourcesModel.value.venue ?? ""}",
                       textColor: whiteColor,
                       fontWeight: FontWeight.w400,
                       textSize: 11,
@@ -108,10 +95,10 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                 text: submittedEventsController.index.value == 0
                     ? 'Power Point Presentations'
                     : submittedEventsController.index.value == 1
-                    ? 'Video Files'
-                    : submittedEventsController.index.value == 2
-                    ? 'Audio Files'
-                    : 'Others',
+                        ? 'Video Files'
+                        : submittedEventsController.index.value == 2
+                            ? 'Audio Files'
+                            : 'Others',
                 textAlign: TextAlign.start,
                 textColor: greenColor,
                 fontWeight: FontWeight.w600,
@@ -127,10 +114,10 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                   List<ContentModel> list = listIndex == 0
                       ? submittedEventsController.pptList
                       : listIndex == 1
-                      ? submittedEventsController.videoList
-                      : listIndex == 2
-                      ? submittedEventsController.musicList
-                      : submittedEventsController.otherList;
+                          ? submittedEventsController.videoList
+                          : listIndex == 2
+                              ? submittedEventsController.musicList
+                              : submittedEventsController.otherList;
 
                   return ListView.builder(
                       shrinkWrap: true,
@@ -160,15 +147,15 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                                 Image(
                                   image: listIndex == 0
                                       ? const AssetImage(
-                                      "assets/images/ic_powerpoint.png")
+                                          "assets/images/ic_powerpoint.png")
                                       : listIndex == 1
-                                      ? const AssetImage(
-                                      "assets/images/ic_video.png")
-                                      : listIndex == 2
-                                      ? const AssetImage(
-                                      "assets/images/ic_music.png")
-                                      : const AssetImage(
-                                      "assets/images/ic_folder.png"),
+                                          ? const AssetImage(
+                                              "assets/images/ic_video.png")
+                                          : listIndex == 2
+                                              ? const AssetImage(
+                                                  "assets/images/ic_music.png")
+                                              : const AssetImage(
+                                                  "assets/images/ic_folder.png"),
                                   height: 4.h,
                                 ),
                                 SizedBox(
@@ -176,26 +163,22 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                                 ),
                                 Expanded(
                                     child: CustomText(
-                                      text: contentModel.fileName ?? '',
-                                      textAlign: TextAlign.start,
-                                      textColor: whiteColor,
-                                      fontWeight: FontWeight.w500,
-                                      textSize: 10,
-                                    )),
+                                  text: contentModel.fileName ?? '',
+                                  textAlign: TextAlign.start,
+                                  textColor: whiteColor,
+                                  fontWeight: FontWeight.w500,
+                                  textSize: 10,
+                                )),
                                 Expanded(
                                     child: CustomText(
-                                      text: contentModel.uploadDate != null
-                                          ? "Added: " +
-                                          CustomWidgets
-                                              .formattedStringDateTimeWithFormatIOS(
-                                              contentModel.uploadDate ?? "",
-                                              "dd MMM, yyyy")
-                                          : '',
-                                      textAlign: TextAlign.end,
-                                      textColor: whiteColor,
-                                      fontWeight: FontWeight.w500,
-                                      textSize: 10,
-                                    ))
+                                  text: contentModel.uploadDate != null
+                                      ? "Added: ${CustomWidgets.formattedStringDateTimeWithFormatIOS(contentModel.uploadDate ?? "", "E MM/dd/yyyy")}"
+                                      : '',
+                                  textAlign: TextAlign.end,
+                                  textColor: whiteColor,
+                                  fontWeight: FontWeight.w500,
+                                  textSize: 10,
+                                ))
                               ],
                             ),
                           ),
@@ -203,6 +186,7 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                       });
                 }),
               ),
+
               /// Temporary Remove
               CustomButton(
                   onTap: () async {
@@ -210,80 +194,73 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                     List<String> allowedExt = listIndex == 0
                         ? ["pptx"]
                         : listIndex == 1
-                        ? ["mp4"]
-                        : listIndex == 2
-                        ? ['mp3']
-                        : ["mp3", "ppt", "mp4", "jpg", "png"];
+                            ? ["mp4"]
+                            : listIndex == 2
+                                ? ['mp3']
+                                : ["mp3", "ppt", "mp4", "jpg", "png"];
 
                     FilePickerResult? result =
-                    await FilePicker.platform.pickFiles(
+                        await FilePicker.platform.pickFiles(
                       type: FileType.custom,
                       allowMultiple: false,
                       allowedExtensions: allowedExt,
                     );
 
                     if (result != null) {
-                      File file =
-                      File(result.files.single.path ?? "");
-                      String fileType = file.path
-                          .split('.')
-                          .last;
+                      File file = File(result.files.single.path ?? "");
+                      String fileType = file.path.split('.').last;
 
-                      print(fileType);
+
 
                       if (submittedEventsController.index.value == 0) {
                         if (fileType != "pptx") {
                           CustomWidgets.errorSnackBar(
-                              content:
-                              "Please upload only pptx files");
+                              content: "Please upload only pptx files");
                           return;
                         }
                       }
                       if (submittedEventsController.index.value == 1) {
                         if (fileType != "mp4") {
                           CustomWidgets.errorSnackBar(
-                              content:
-                              "Please upload only mp4 files");
+                              content: "Please upload only mp4 files");
                           return;
                         }
                       }
                       if (submittedEventsController.index.value == 2) {
                         if (fileType != "mp3") {
                           CustomWidgets.errorSnackBar(
-                              content:
-                              "Please upload only mp3 files");
+                              content: "Please upload only mp3 files");
                           return;
                         }
                       }
                       if (submittedEventsController.index.value == 3) {
-                        if (fileType != "mp3" && fileType != "ppt" &&
-                            fileType != "mp4" && fileType != "jpg" &&
+                        if (fileType != "mp3" &&
+                            fileType != "ppt" &&
+                            fileType != "mp4" &&
+                            fileType != "jpg" &&
                             fileType != "png") {
                           CustomWidgets.errorSnackBar(
                               content:
-                              "Please upload only mp3, ppt, mp4, jpg, png files");
+                                  "Please upload only mp3, ppt, mp4, jpg, png files");
                           return;
                         }
                       }
 
-
                       Dio.FormData formData = Dio.FormData.fromMap({
                         "files": Dio.MultipartFile.fromFileSync(file.path,
-                            filename: file.path
-                                .split('/')
-                                .last),
+                            filename: file.path.split('/').last),
                       });
                       CustomWidgets.showLoader();
                       await DioClient()
                           .patchMultipartApi(
-                          "${ApiUrls.uploadContentFiles}/${submittedEventsController.eventId.value}",
-                          formData)
+                              "${ApiUrls.uploadContentFiles}/${submittedEventsController.eventId.value}",
+                              formData)
                           .then((value) {
                         Get.back();
                         if (value != null) {
                           var response = SingleResponse<ContentModel>.fromJson(
                             value.data,
-                                (json) => ContentModel.fromJson(json),
+                            (json) => ContentModel.fromJson(json),
                           );
                           if (response.success ?? false) {
                             submittedEventsController.hitGetContentApi();
@@ -299,10 +276,10 @@ class _ContentDetailScreenState extends State<ContentDetailScreen>
                   title: submittedEventsController.index.value == 0
                       ? 'Upload Presentation'
                       : submittedEventsController.index.value == 1
-                      ? 'Upload Video'
-                      : submittedEventsController.index.value == 2
-                      ? 'Upload Audio'
-                      : 'Upload File'),
+                          ? 'Upload Video'
+                          : submittedEventsController.index.value == 2
+                              ? 'Upload Audio'
+                              : 'Upload File'),
               SizedBox(
                 height: 2.h,
               ),

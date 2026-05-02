@@ -12,6 +12,7 @@ import '../../widgets/colors.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text.dart';
 import '../../widgets/custom_text_field.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});
@@ -25,6 +26,14 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   final newPasswordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
 
+  bool isPasswordValid(String password) {
+    return password.length >= 8 &&
+        password.contains(RegExp(r'[A-Z]')) &&
+        password.contains(RegExp(r'[a-z]')) &&
+        password.contains(RegExp(r'[0-9]')) &&
+        password.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'));
+  }
+
   var isOldPasswordOn = false.obs;
   var isNewPasswordOn = false.obs;
   var isConfirmPasswordOn = false.obs;
@@ -33,41 +42,31 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: const AssetImage("assets/images/ic_loginbg.png"),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Colors.black.withOpacity(0.7),
-              BlendMode.darken,
-            ),
-          ),
-        ),
+      body: CustomBackgroundContainer(
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 15),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CommonToolBar(),
                 SizedBox(
                   height: 5.h,
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(20.0),
-                  child: CustomText(
-                    text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
-                    fontWeight: FontWeight.w400,
-                    textAlign: TextAlign.center,
-                    textColor: whiteColor,
-                    textSize: 16,
-                  ),
-                ),
+                // Padding(
+                //   padding: const EdgeInsets.all(20.0),
+                //   child: CustomText(
+                //     text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                //     fontWeight: FontWeight.w400,
+                //     textAlign: TextAlign.center,
+                //     textColor: whiteColor,
+                //     textSize: 16,
+                //   ),
+                // ),
                 SizedBox(
-                  height: 4.h,
+                  height: 8.h,
                 ),
-                CustomText(
+                const CustomText(
                   text: "Change Password",
                   fontWeight: FontWeight.w500,
                   textAlign: TextAlign.center,
@@ -114,6 +113,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                           : "assets/images/ic_password_on.png",
                       prefixIcon: "assets/images/ic_password.png");
                 }),
+                PasswordValidationWidget(controller: newPasswordController),
                 SizedBox(
                   height: 1.5.h,
                 ),
@@ -169,6 +169,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       url = ApiUrls.resetPasswordClient;
     } else if (userModel.userRole?.toLowerCase().contains("admin") ?? false) {
       url = ApiUrls.resetPasswordClient;
+    } else if (userModel.userRole == "FreelanceEC") {
+      url = ApiUrls.resetPasswordFreelanceEc;
     } else {
       url = ApiUrls.resetPassword;
     }
@@ -193,7 +195,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       CustomWidgets.errorSnackBar(content: "Please enter old password");
       return false;
     }
-    if (!CustomWidgets.validatePassword(newPasswordController.text.trim())) {
+    if (!isPasswordValid(newPasswordController.text.trim())) {
       CustomWidgets.errorSnackBar(
           content:
               "Password must contain at least one uppercase letter, one lowercase letter, one digit, one special character, and be at least 8 characters long");
@@ -210,5 +212,161 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     }
 
     return true;
+  }
+}
+
+// ...existing code...
+
+class PasswordValidationWidget extends StatefulWidget {
+  final TextEditingController controller;
+  const PasswordValidationWidget({super.key, required this.controller});
+
+  @override
+  State<PasswordValidationWidget> createState() =>
+      _PasswordValidationWidgetState();
+}
+
+class _PasswordValidationWidgetState extends State<PasswordValidationWidget> {
+  late String password;
+
+  @override
+  void initState() {
+    super.initState();
+    password = widget.controller.text;
+    widget.controller.addListener(_onTextChanged);
+  }
+
+  void _onTextChanged() {
+    setState(() {
+      password = widget.controller.text;
+    });
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_onTextChanged);
+    super.dispose();
+  }
+
+  final List<String> _passwordRequirements = [
+    "At least 8 characters",
+    "At least one uppercase letter",
+    "At least one lowercase letter",
+    "At least one number",
+    "At least one special character",
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    bool hasMinLength = password.length >= 8;
+    bool hasUppercase = password.contains(RegExp(r'[A-Z]'));
+    bool hasLowercase = password.contains(RegExp(r'[a-z]'));
+    bool hasDigit = password.contains(RegExp(r'[0-9]'));
+    bool hasSpecialChar = password.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'));
+
+    bool checkRequirement(String requirement) {
+      switch (requirement) {
+        case "At least 8 characters":
+          return hasMinLength;
+        case "At least one uppercase letter":
+          return hasUppercase;
+        case "At least one lowercase letter":
+          return hasLowercase;
+        case "At least one number":
+          return hasDigit;
+        case "At least one special character":
+          return hasSpecialChar;
+        default:
+          return false;
+      }
+    }
+
+    Color getColor(bool valid) => valid ? nameColor : Colors.red;
+    Icon getIcon(bool valid) => Icon(
+          valid ? Icons.check_circle : Icons.cancel,
+          color: getColor(valid),
+          size: 18,
+        );
+
+    return Padding(
+      padding:
+          const EdgeInsets.only(top: 8.0, left: 2.0, right: 2.0, bottom: 2.0),
+      // child: Column(
+      //   crossAxisAlignment: CrossAxisAlignment.start,
+      //   children: [
+      //     Row(
+      //       children: [
+      //         getIcon(hasMinLength),
+      //         const SizedBox(width: 4),
+      //         CustomText(
+      //           text: "At least 8 characters",
+      //           textColor: getColor(hasMinLength),
+      //           textSize: 11,
+      //         ),
+      //         const SizedBox(width: 10),
+      //         getIcon(hasUppercase),
+      //         const SizedBox(width: 4),
+      //         CustomText(
+      //           text: "At least one uppercase letter",
+      //           textColor: getColor(hasUppercase),
+      //           textSize: 11,
+      //         ),
+      //       ],
+      //     ),
+      //     const SizedBox(height: 2),
+      //     Row(
+      //       children: [
+      //         getIcon(hasLowercase),
+      //         const SizedBox(width: 4),
+      //         CustomText(
+      //           text: "At least one lowercase letter",
+      //           textColor: getColor(hasLowercase),
+      //           textSize: 11,
+      //         ),
+      //         const SizedBox(width: 10),
+      //         getIcon(hasDigit),
+      //         const SizedBox(width: 4),
+      //         CustomText(
+      //           text: "At least one number",
+      //           textColor: getColor(hasDigit),
+      //           textSize: 11,
+      //         ),
+      //       ],
+      //     ),
+      //     const SizedBox(height: 2),
+      //     Row(
+      //       children: [
+      //         getIcon(hasSpecialChar),
+      //         const SizedBox(width: 4),
+      //         CustomText(
+      //           text: "At least one special character",
+      //           textColor: getColor(hasSpecialChar),
+      //           textSize: 11,
+      //         ),
+      //       ],
+      //     ),
+      //   ],
+      // ),
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.start,
+        children: [
+          for (var requirement in _passwordRequirements)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                getIcon(checkRequirement(requirement)),
+                const SizedBox(width: 4),
+                CustomText(
+                  text: requirement,
+                  textColor: getColor(checkRequirement(requirement)),
+                  textSize: 11,
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
   }
 }

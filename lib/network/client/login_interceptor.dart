@@ -19,7 +19,7 @@ class LoggingInterceptors extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     log(
-        "--> ${options.method.toUpperCase()} ${"" + (options.baseUrl) + (options.path)}");
+        "--> ${options.method.toUpperCase()} ${"${options.baseUrl}${options.path}"}");
     log("Headers:");
     options.headers.forEach((k, v) => log('$k: $v'));
     log("queryParameters:");
@@ -31,7 +31,7 @@ class LoggingInterceptors extends Interceptor {
         log("Body:");
         var buffer = [];
         for(MapEntry<String, String> pair in formData.fields){
-          buffer.add(pair.key+ ':' + pair.value);
+          buffer.add('${pair.key}:${pair.value}');
         }
         log("Body:{${buffer.join(', ')}}");
       }catch(e){
@@ -43,7 +43,7 @@ class LoggingInterceptors extends Interceptor {
   }
 
   @override
-  void onError(DioError dioError, ErrorInterceptorHandler handler) {
+  void onError(DioException dioError, ErrorInterceptorHandler handler) {
     log(
         "<-- ${dioError.message} ${(dioError.response?.requestOptions != null ?
         (dioError.response!.requestOptions.baseUrl + dioError.response!.requestOptions.path) : 'URL')}");

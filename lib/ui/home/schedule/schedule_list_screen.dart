@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -11,6 +10,7 @@ import '../../../widgets/colors.dart';
 import '../../../widgets/common_toolbar.dart';
 import '../../../widgets/custom_text.dart';
 import '../../../widgets/custom_widgets.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 
 class ScheduleListScreen extends StatefulWidget {
   const ScheduleListScreen({super.key});
@@ -26,6 +26,13 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
   void initState() {
     super.initState();
     scheduleController.hitGetScheduleApiForList();
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    scheduleController.updateUserProfile();
+    super.dispose();
   }
 
   void _previousDate() {
@@ -86,18 +93,7 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: Colors.transparent,
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: const AssetImage("assets/images/ic_loginbg.png"),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Colors.black.withOpacity(0.7),
-              BlendMode.darken,
-            ),
-          ),
-        ),
+      body: CustomBackgroundContainer(
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
@@ -308,7 +304,11 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
                                         eventData.eventId ?? "";
                                     scheduleController.positionId.value =
                                         eventData.id ?? "";
-                                    Get.toNamed(Routes.scheduleDetailScreen);
+                                    Get.toNamed(Routes.scheduleDetailScreen,
+                                        arguments: {
+                                          "showNotes": eventData.positionName
+                                              ?.contains("Crew")
+                                        });
                                   },
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
@@ -326,38 +326,56 @@ class _ScheduleListScreenState extends State<ScheduleListScreen> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            CustomText(
-                                              text: eventData.eventName ?? "",
-                                              textColor: whiteColor,
-                                              fontWeight: FontWeight.w500,
-                                              textSize: 10,
-                                            ),
-                                            CustomText(
-                                              text:
-                                                  "${eventData.startTime != null ? CustomWidgets.formattedStringDateTimeWithFormatIOSNotification(eventData.startTime ?? "", "hh:mm a") : ""} - ${eventData.endTime != null ? CustomWidgets.formattedStringDateTimeWithFormatIOSNotification(eventData.endTime ?? "", "hh:mm a") : ""}",
-                                              textColor: whiteColor,
-                                              fontWeight: FontWeight.w500,
-                                              textSize: 10,
-                                            ),
-                                          ],
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              CustomText(
+                                                text: eventData.eventName ?? "",
+                                                textColor: whiteColor,
+                                                fontWeight: FontWeight.w500,
+                                                textSize: 10,
+                                              ),
+                                              eventData.startTime == "TBD" ||
+                                                      eventData.endTime == 'TBD'
+                                                  ? CustomText(
+                                                      text:
+                                                          "TBD: ${eventData.numberOfHours ?? ""} Hours",
+                                                      textColor: whiteColor,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      textSize: 10,
+                                                    )
+                                                  : CustomText(
+                                                      text:
+                                                          "${eventData.startTime != null ? CustomWidgets.utcToTimezone(eventData.startTime ?? "", eventData.eventTimeZone ?? "") : ""} - ${eventData.endTime != null ? CustomWidgets.utcToTimezone(eventData.endTime ?? "", eventData.eventTimeZone ?? "") : ""}",
+                                                      textColor: whiteColor,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      textSize: 10,
+                                                    ),
+                                            ],
+                                          ),
                                         ),
-                                        CustomText(
-                                          text: eventData.positionName ?? "",
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w500,
-                                          textAlign: TextAlign.center,
-                                          textSize: 10,
+                                        Expanded(
+                                          child: CustomText(
+                                            text:
+                                                "${eventData.positionName ?? ""}${eventData.positionOrder != null && eventData.positionOrder != 0 ? " -${eventData.positionOrder}" : ""}",
+                                            textColor: whiteColor,
+                                            fontWeight: FontWeight.w500,
+                                            textAlign: TextAlign.center,
+                                            textSize: 10,
+                                          ),
                                         ),
-                                        CustomText(
-                                          text: eventData.eventVenue ?? '',
-                                          textAlign: TextAlign.end,
-                                          textColor: whiteColor,
-                                          fontWeight: FontWeight.w300,
-                                          textSize: 10,
+                                        Expanded(
+                                          child: CustomText(
+                                            text: eventData.eventVenue ?? '',
+                                            textAlign: TextAlign.end,
+                                            textColor: whiteColor,
+                                            fontWeight: FontWeight.w300,
+                                            textSize: 10,
+                                          ),
                                         ),
                                       ],
                                     ),

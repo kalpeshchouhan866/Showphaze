@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/network/model/user_model.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
-import 'package:get/get.dart';
 import 'package:showphaze/routes/Routes.dart';
 import 'package:sizer/sizer.dart';
 import '../storage/get_storage.dart';
@@ -45,9 +44,12 @@ CommonHeadingClientLogin(bool isCreatingEvent) {
             child: Row(
               children: [
                 Expanded(
-                  child: Image(
-                    image: const AssetImage("assets/images/ic_splash_logo.png"),
-                    height: 5.h,
+                  child: SizedBox(
+                    height: 4.5.h,
+                    child: Align(
+                      alignment: Alignment.center,
+                      child: Image.asset("assets/images/ic_splash_logo.png"),
+                    ),
                   ),
                 ),
                 Expanded(

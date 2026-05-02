@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sizer/sizer.dart';
@@ -6,49 +5,53 @@ import 'colors.dart';
 import 'custom_text.dart';
 
 class CustomStrokeBtn extends StatelessWidget {
-
-
-  CustomStrokeBtn({
-    Key? key,
+  const CustomStrokeBtn({
+    super.key,
     required this.onTap,
     required this.title,
+    this.btnEnabled = true,
     this.isElevation = 2.0,
+    this.borderColor = whiteColor,
     this.textColor = whiteColor,
+    this.fontWeight = FontWeight.w500,
     this.textSize = 12,
-  }) : super(key: key);
+    this.width,
+    this.height,
+  });
 
   final Function() onTap;
+  final bool btnEnabled;
   final Color textColor;
+  final Color borderColor;
   final String title;
   final double isElevation;
+  final FontWeight fontWeight;
   final double textSize;
+  final double? width;
+  final double? height;
 
   @override
   Widget build(BuildContext context) {
     bool isTab = MediaQuery.of(context).size.shortestSide > 600;
     return SizedBox(
-      height:  5.5.h,
-      width: Get.width,
+      height: height ?? 5.5.h,
+      width: width ?? Get.width,
       child: ElevatedButton(
         style: ButtonStyle(
-            elevation:
-                MaterialStateProperty.resolveWith((states) => isElevation),
+            elevation: WidgetStateProperty.resolveWith((states) => isElevation),
             backgroundColor:
-                MaterialStateColor.resolveWith((states) =>Colors. transparent),
-
+                WidgetStateColor.resolveWith((states) => Colors.transparent),
             shadowColor:
-                MaterialStateColor.resolveWith((states) => Colors.transparent),
-            shape: MaterialStateProperty.resolveWith(
+                WidgetStateColor.resolveWith((states) => Colors.transparent),
+            shape: WidgetStateProperty.resolveWith(
               (states) => RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(6),
-                side: BorderSide(color: Colors.white)
-
-              ),
+                  borderRadius: BorderRadius.circular(6),
+                  side: BorderSide(color: borderColor ?? Colors.white)),
             )),
-        onPressed: onTap,
+        onPressed: btnEnabled ? onTap : null,
         child: CustomText(
           text: title,
-          fontWeight: FontWeight.w500,
+          fontWeight: fontWeight,
           textAlign: TextAlign.center,
           textSize: textSize,
           textColor: textColor,

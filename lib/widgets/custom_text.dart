@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:get/get.dart';
 import 'package:sizer/sizer.dart';
 
 import 'colors.dart';
@@ -17,27 +16,29 @@ class CustomText extends StatelessWidget {
   final FontStyle? fontStyle;
   final Color? textColor;
   final double? textSize;
-  final overflow;
+  final TextOverflow? overflow;
 
-  CustomText(
-      {required this.text,
-      this.style,
-      this.maxlines,
-      this.textAlign,
-      this.underline,
-      this.fontFamily,
-      this.fontWeight,
-      this.lineHeight,
-      this.fontStyle,
-      this.capitalise,
-      this.textSize = 16,
-      this.textColor,
-      this.overflow});
+  const CustomText({
+    super.key,
+    required this.text,
+    this.style,
+    this.maxlines,
+    this.textAlign,
+    this.underline,
+    this.fontFamily,
+    this.fontWeight,
+    this.lineHeight,
+    this.fontStyle,
+    this.capitalise,
+    this.textSize = 16,
+    this.textColor,
+    this.overflow,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Text(
-      capitalise != null && capitalise! ? text.toUpperCase() : text,
+      capitalise == true ? text.toUpperCase() : text,
       maxLines: maxlines,
       overflow: overflow,
       textAlign: textAlign,
@@ -48,10 +49,7 @@ class CustomText extends StatelessWidget {
             fontSize: isTab() ? ((textSize ?? 0) - 4).sp : textSize?.sp ?? 0,
             fontWeight: fontWeight ?? FontWeight.w400,
             decorationColor: textColor,
-            decoration: underline != null && underline == true
-                ? TextDecoration.underline
-                : null,
-                
+            decoration: underline == true ? TextDecoration.underline : null,
           ),
     );
   }

@@ -31,7 +31,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
 
   void _openDropdown() {
     _overlayEntry = _createOverlayEntry();
-    Overlay.of(context)!.insert(_overlayEntry!);
+    Overlay.of(context).insert(_overlayEntry!);
     setState(() {
       _isDropdownOpen = true;
     });
@@ -57,7 +57,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
           offset: Offset(0.0, size.height),
           child: Material(
             elevation: 4.0,
-            child: Container(
+            child: SizedBox(
               height: 200,
               child: ListView(
                 padding: EdgeInsets.zero,
@@ -89,7 +89,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
       child: GestureDetector(
         onTap: _toggleDropdown,
         child: Container(
-          padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+          padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(10),

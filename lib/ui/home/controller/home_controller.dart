@@ -22,6 +22,12 @@ class HomeController extends GetxController {
   var opportunitiesId = "".obs;
   var id = "".obs;
 
+  RxInt page = 1.obs;
+  RxInt limit = 10.obs;
+  RxInt totalPages = 0.obs;
+
+  RxBool isLoadingMore = false.obs;
+
   var isLoading = false.obs;
 
   hitGetOpportunitiesApi() async {
@@ -46,7 +52,7 @@ class HomeController extends GetxController {
           notRespondingList.clear();
           appliedList.clear();
           List<OpportunitiesModel> opportunitiesList = response.data ?? [];
-          opportunitiesList.forEach((element) {
+          for (var element in opportunitiesList) {
             if (element.response?.pending ?? false) {
               notRespondingList.add(element);
             }
@@ -56,13 +62,91 @@ class HomeController extends GetxController {
             if (element.response?.declined ?? false) {
               appliedList.add(element);
             }
-          });
+          }
         } else {
           CustomWidgets.errorSnackBar(content: response.message.toString());
         }
       }
     });
   }
+
+  // Future<void> updateUserProfile() async {
+  //   try {
+  //     final value = await DioClient().get(ApiUrls.getUserProfile);
+  //     if (value != null && value.statusCode == 200) {
+  //       // Get existing user data
+  //       final storage = Get.find<Storage>();
+  //       final existingUser = storage.restoreUserData();
+
+  //       // New data from server
+  //       final newUser = UserModel.fromJson(value.data['data']);
+
+  //       // Merge: update fields from newUser, keep others from existingUser
+  //       final mergedUser = existingUser.copyWithNonNull(newUser);
+
+  //       // Store merged user data
+  //       storage.storeUserData(mergedUser);
+  //     }
+  //   } catch (e) {
+
+  //   }
+  // }
+
+  // hitGetAppliedOpportunitiesApi() async {
+  //   isLoading.value = true;
+  //   WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+  //     CustomWidgets.showLoader();
+  //   });
+
+  //   // UserModel userModel = Get.find<Storage>().restoreUserData();
+
+  //   await DioClient()
+  //       .get(
+  //           "${ApiUrls.getAppliedOpportunities}?page=${page.value}&limit=${limit.value}")
+  //       .then((value) {
+  //     isLoading.value = false;
+  //     Get.back();
+  //     if (value != null) {
+  //       var response = ListResponse<OpportunitiesModel>.fromJson(
+  //         value.data,
+  //         (json) => OpportunitiesModel.fromJson(json),
+  //       );
+  //       if (response.success ?? false) {
+  //         // notRespondingList.clear();
+  //         // appliedList.clear();
+  //         List<OpportunitiesModel> opportunitiesList = response.data ?? [];
+  //         totalPages.value = response.meta!.totalPages ?? 1;
+
+  //         if (page.value == 1) {
+  //           appliedList.clear();
+  //         }
+  //         for (var element in opportunitiesList) {
+  //           if (element.response?.pending ?? false) {
+  //             notRespondingList.add(element);
+  //           }
+  //           if (element.response?.applied ?? false) {
+  //             appliedList.add(element);
+  //           }
+  //           if (element.response?.declined ?? false) {
+  //             appliedList.add(element);
+  //           }
+  //         }
+  //         update();
+  //       } else {
+  //         CustomWidgets.errorSnackBar(content: response.message.toString());
+  //       }
+  //     }
+  //   });
+  // }
+
+  // Future<void> loadMoreContractors() async {
+  //   if (!isLoadingMore.value) {
+  //     isLoadingMore.value = true;
+  //     page.value += 1;
+  //     await hitGetAppliedOpportunitiesApi();
+  //     isLoadingMore.value = false;
+  //   }
+  // }
 
   hitGetOpportunitiesByIdApi() async {
     isLoading.value = true;

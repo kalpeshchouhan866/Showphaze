@@ -12,7 +12,11 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.google.gms:google-services:4.3.15'  // Add this line
+        classpath "com.android.tools.build:gradle:8.7.3"
+        classpath 'com.google.gms:google-services:4.3.15'
+        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.9.8' // Add Crashlytics Gradle plugin
+        classpath "com.newrelic.agent.android:agent-gradle-plugin:7.6.6"
+
     }
 }
 

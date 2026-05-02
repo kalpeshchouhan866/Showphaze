@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:sizer/sizer.dart';
@@ -12,8 +12,7 @@ import '../../widgets/colors.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text.dart';
 import '../../widgets/custom_text_field.dart';
-import 'complete_forgot_password_screen.dart';
-import 'complete_forgot_password_screen.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 
 class OtpVerifyScreen extends StatefulWidget {
   const OtpVerifyScreen({super.key});
@@ -37,10 +36,36 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
   final focusNode5 = FocusNode();
   final focusNode6 = FocusNode();
 
+  bool isPasting = false;
+
+  List<TextEditingController> get otpControllers => [
+        otp1Controller,
+        otp2Controller,
+        otp3Controller,
+        otp4Controller,
+        otp5Controller,
+        otp6Controller,
+      ];
+
+  List<FocusNode> get focusNodes => [
+        focusNode1,
+        focusNode2,
+        focusNode3,
+        focusNode4,
+        focusNode5,
+        focusNode6,
+      ];
+
+  void handlePaste() {
+    setState(() => isPasting = true);
+    Future.delayed(Duration.zero, () => setState(() => isPasting = false));
+  }
+
   String userId = '';
   String email = '';
   bool isFromClient = false;
   bool isFromAdmin = false;
+  bool isFromFreelanceEC = false;
 
   final interval = const Duration(seconds: 1);
 
@@ -57,7 +82,6 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
     var duration = interval;
     timer = Timer.periodic(duration, (timer) {
       setState(() {
-        print(timer.tick);
         currentSeconds = timer.tick;
         if (timer.tick >= timerMaxSeconds) timer.cancel();
       });
@@ -71,6 +95,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
     email = Get.arguments["email"] ?? "";
     isFromClient = Get.arguments?["isFromClient"] ?? false;
     isFromAdmin = Get.arguments?["isFromAdmin"] ?? false;
+    isFromFreelanceEC = Get.arguments?["isFromFreelanceEC"] ?? false;
     super.initState();
   }
 
@@ -85,18 +110,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
     return Scaffold(
       // appBar: CustomWidgets.noAppBar(),
       backgroundColor: blackColor,
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: const AssetImage("assets/images/ic_loginbg.png"),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Colors.black.withOpacity(0.7),
-              BlendMode.darken,
-            ),
-          ),
-        ),
+      body: CustomBackgroundContainer(
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(15),
@@ -108,21 +122,23 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                   image: const AssetImage(
                     "assets/images/ic_splash_logo.png",
                   ),
-                  height: 15.h,
+                  height: isTab() ? 12.w : 15.h,
+
+                  // height: 15.h,
                 ),
-                Center(
-                  child: CustomText(
-                    text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
-                    fontWeight: FontWeight.w400,
-                    textAlign: TextAlign.center,
-                    textColor: whiteColor,
-                    textSize: 16,
-                  ),
-                ),
+                // Center(
+                //   child: CustomText(
+                //     text: "LET US TAKE CARE OF YOUR CREWING NEEDS",
+                //     fontWeight: FontWeight.w400,
+                //     textAlign: TextAlign.center,
+                //     textColor: whiteColor,
+                //     textSize: 16,
+                //   ),
+                // ),
                 SizedBox(
-                  height: 12.h,
+                  height: 8.h,
                 ),
-                Center(
+                const Center(
                   child: CustomText(
                     text: "Forgot Password",
                     fontWeight: FontWeight.w500,
@@ -137,7 +153,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                 Center(
                   child: CustomText(
                     text:
-                        "We have send a verification code to your\nemail address: $email.",
+                        "A verification code has been sent to your email address: $email.",
                     fontWeight: FontWeight.w400,
                     textAlign: TextAlign.center,
                     textColor: whiteColor,
@@ -147,7 +163,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                 SizedBox(
                   height: 4.h,
                 ),
-                CustomText(
+                const CustomText(
                   text: "Enter the code to continue.",
                   textColor: Colors.white,
                   fontWeight: FontWeight.w300,
@@ -170,14 +186,24 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                         borderRadius: 15,
                         focusNode: focusNode1,
                         expands: true,
+                        inputFormatters: [
+                          OtpInputFormatter(
+                            otpControllers,
+                            focusNodes,
+                            handlePaste,
+                          ),
+                        ],
                         onChanged: (value) {
-                          if ((value ?? "").isNotEmpty) {
+                          if (!isPasting &&
+                              (value ?? "").isNotEmpty &&
+                              value!.length == 1) {
                             focusNode2.requestFocus();
                           }
+                          return null;
                         },
                       ),
                     ),
-                    Center(
+                    const Center(
                       child: CustomText(
                         text: " - ",
                         textColor: whiteColor,
@@ -200,10 +226,11 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                           } else {
                             focusNode1.requestFocus();
                           }
+                          return null;
                         },
                       ),
                     ),
-                    Center(
+                    const Center(
                       child: CustomText(
                         text: " - ",
                         textColor: whiteColor,
@@ -226,10 +253,11 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                           } else {
                             focusNode2.requestFocus();
                           }
+                          return null;
                         },
                       ),
                     ),
-                    Center(
+                    const Center(
                       child: CustomText(
                         text: " - ",
                         textColor: whiteColor,
@@ -252,10 +280,11 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                           } else {
                             focusNode3.requestFocus();
                           }
+                          return null;
                         },
                       ),
                     ),
-                    Center(
+                    const Center(
                       child: CustomText(
                         text: " - ",
                         textColor: whiteColor,
@@ -278,10 +307,11 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                           } else {
                             focusNode4.requestFocus();
                           }
+                          return null;
                         },
                       ),
                     ),
-                    Center(
+                    const Center(
                       child: CustomText(
                         text: " - ",
                         textColor: whiteColor,
@@ -303,6 +333,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                           } else {
                             focusNode5.requestFocus();
                           }
+                          return null;
                         },
                       ),
                     ),
@@ -322,7 +353,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    CustomText(
+                    const CustomText(
                       text: "Didn’t receive the code? ",
                       textColor: whiteColor,
                       textSize: 12,
@@ -363,7 +394,7 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                     onTap: () {
                       Get.back();
                     },
-                    child: CustomText(
+                    child: const CustomText(
                       text: "Go Back",
                       textSize: 12,
                       underline: true,
@@ -382,11 +413,14 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
   callResendCodeApi() async {
     var formData = {"email": email};
     CustomWidgets.showLoader();
-    String url = isFromAdmin
-        ? ApiUrls.generateOTPForgotPasswordV1
-        : isFromClient
-            ? ApiUrls.generateOTPForgotPasswordV1
-            : ApiUrls.generateOTPForgotPasswordV2;
+    String url;
+    if (isFromFreelanceEC) {
+      url = ApiUrls.generateOTPForgotPasswordFreelanceEC;
+    } else if (isFromAdmin || isFromClient) {
+      url = ApiUrls.generateOTPForgotPasswordV1;
+    } else {
+      url = ApiUrls.generateOTPForgotPasswordV2;
+    }
     await DioClient().post(url, formData).then((value) {
       Get.back();
       if (value != null) {
@@ -412,9 +446,13 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
 
     var formData = {"otp": otp};
     CustomWidgets.showLoader();
-    await DioClient()
-        .post(ApiUrls.otpVerification + "/" + userId, formData)
-        .then((value) {
+    String url;
+    if (isFromFreelanceEC) {
+      url = ApiUrls.otpVerificationFreelanceEcForgotPassword;
+    } else {
+      url = ApiUrls.otpVerification;
+    }
+    await DioClient().post("$url/$userId", formData).then((value) {
       Get.back();
       if (value != null) {
         if (value.data["status"] == 200) {
@@ -424,10 +462,42 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
             "userId": userId,
             "email": email,
             "isFromAdmin": isFromAdmin,
-            "isFromClient": isFromClient
+            "isFromClient": isFromClient,
+            "isFromFreelanceEC": isFromFreelanceEC,
           });
         }
       }
     });
+  }
+}
+
+class OtpInputFormatter extends TextInputFormatter {
+  final List<TextEditingController> controllers;
+  final List<FocusNode> focusNodes;
+  final VoidCallback onPaste;
+
+  OtpInputFormatter(this.controllers, this.focusNodes, this.onPaste);
+
+  @override
+  TextEditingValue formatEditUpdate(
+      TextEditingValue oldValue, TextEditingValue newValue) {
+    if (newValue.text.length == 6) {
+      onPaste();
+      String otp = newValue.text;
+      for (int i = 0; i < controllers.length; i++) {
+        controllers[i].text = i < otp.length ? otp[i] : '';
+      }
+      focusNodes.last.requestFocus();
+      return TextEditingValue(
+        text: otp[0],
+        selection: const TextSelection.collapsed(offset: 1),
+      );
+    } else if (newValue.text.length > 1) {
+      return TextEditingValue(
+        text: newValue.text[0],
+        selection: const TextSelection.collapsed(offset: 1),
+      );
+    }
+    return newValue;
   }
 }

@@ -3,11 +3,14 @@ import 'package:geocoding/geocoding.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:showphaze/ui/create_event/controller/build_your_event_controller.dart';
+import 'package:showphaze/utils/get_state_short_name.dart';
 import 'package:showphaze/widgets/colors.dart';
 import 'package:showphaze/widgets/custom_button.dart';
 import 'package:showphaze/widgets/custom_text.dart';
 import 'package:showphaze/widgets/custom_text_field.dart';
 import 'package:sizer/sizer.dart';
+
+import '../../../network/client/api_url.dart';
 
 class Page2EventInformationWidget extends StatelessWidget {
   final TextEditingController eventNameController;
@@ -24,7 +27,22 @@ class Page2EventInformationWidget extends StatelessWidget {
   final Function hitAddEventApi;
   final PageController pageController;
   final Future<void> Function(BuildContext context, bool fromDate) selectDate;
-  const Page2EventInformationWidget({super.key, required this.eventNameController, required this.startDateController, required this.endDateController, required this.venueController, required this.poNumberController, required this.venueAddress1Controller, required this.buildYourEventController, required this.venueCityController, required this.venueStateController, required this.venueZipCodeController, required this.venueAddress2Controller, required this.hitAddEventApi, required this.pageController, required this.selectDate});
+  const Page2EventInformationWidget(
+      {super.key,
+      required this.eventNameController,
+      required this.startDateController,
+      required this.endDateController,
+      required this.venueController,
+      required this.poNumberController,
+      required this.venueAddress1Controller,
+      required this.buildYourEventController,
+      required this.venueCityController,
+      required this.venueStateController,
+      required this.venueZipCodeController,
+      required this.venueAddress2Controller,
+      required this.hitAddEventApi,
+      required this.pageController,
+      required this.selectDate});
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +61,7 @@ class Page2EventInformationWidget extends StatelessWidget {
                 SizedBox(
                   height: 0.5.h,
                 ),
-                Center(
+                const Center(
                   child: CustomText(
                     text: "Event Information",
                     fontWeight: FontWeight.w400,
@@ -145,7 +163,7 @@ class Page2EventInformationWidget extends StatelessWidget {
                   ),
                   isCrossBtnShown: false,
                   textEditingController: venueAddress1Controller,
-                  googleAPIKey: "AIzaSyAPQhuPckap8IecTrmVKovVLvOU_KIEU2I",
+                  googleAPIKey: ApiUrls.googleBaseUrl,
                   inputDecoration: InputDecoration(
                     border: InputBorder.none,
                     hintText: "Type here...",
@@ -166,7 +184,7 @@ class Page2EventInformationWidget extends StatelessWidget {
                   // default 600 ms,
                   isLatLngRequired: true,
                   getPlaceDetailWithLatLng: (Prediction prediction) async {
-                    // print("placeDetails$prediction");
+                    // log("placeDetails$prediction");
                     buildYourEventController.lat.value = prediction.lat ?? "";
                     buildYourEventController.long.value = prediction.lng ?? "";
                     List<Placemark> p = await placemarkFromCoordinates(
@@ -180,16 +198,37 @@ class Page2EventInformationWidget extends StatelessWidget {
                       if (place.country == 'Saudi Arabia') {
                         venueCityController.text = 'Riyadh';
                       }
+                      // venueStateController.text =
+                      //     place.administrativeArea ?? "";
+                      String? shortState =
+                          await getStateShortName(prediction.placeId!);
+
                       venueStateController.text =
-                          place.administrativeArea ?? "";
+                          shortState ?? place.administrativeArea ?? "";
                       venueZipCodeController.text = place.postalCode ?? "";
                     }
                   },
                   itemClick: (Prediction prediction) async {
-                    venueAddress1Controller.text = prediction.description ?? "";
+                    final fullAddress = prediction.description ?? "";
+                    final parts = fullAddress.split(',');
+
+                    // Set Address Line 1 to the first part of the address.
+                    venueAddress1Controller.text =
+                        parts.isNotEmpty ? parts[0].trim() : "";
+
+                    // If there are additional parts, combine them for Address Line 2.
+                    if (parts.length > 1) {
+                      venueAddress2Controller.text =
+                          parts.sublist(1).join(',').trim();
+                    } else {
+                      venueAddress2Controller.text = "";
+                    }
+
+                    // Optionally, update the selection of the text in Address Line 1.
                     venueAddress1Controller.selection =
-                        TextSelection.fromPosition(TextPosition(
-                            offset: (prediction.description ?? "").length));
+                        TextSelection.fromPosition(
+                      TextPosition(offset: venueAddress1Controller.text.length),
+                    );
                   },
                 ),
                 SizedBox(
@@ -277,11 +316,11 @@ class Page2EventInformationWidget extends StatelessWidget {
                         decoration: const BoxDecoration(
                           image: DecorationImage(
                             image:
-                            AssetImage("assets/images/ic_gredient_btn.png"),
+                                AssetImage("assets/images/ic_gredient_btn.png"),
                             fit: BoxFit.fill,
                           ),
                         ),
-                        child: Center(
+                        child: const Center(
                           child: CustomText(
                             text: "Next",
                             textColor: whiteColor,
@@ -424,7 +463,7 @@ class Page2EventInformationWidget extends StatelessWidget {
 //                 ),
 //                 isCrossBtnShown: false,
 //                 textEditingController: venueAddress1Controller,
-//                 googleAPIKey: "AIzaSyAPQhuPckap8IecTrmVKovVLvOU_KIEU2I",
+//                 googleAPIKey: ApiUrls.googleBaseUrl,
 //                 inputDecoration: InputDecoration(
 //                   border: InputBorder.none,
 //                   hintText: "Type here...",
@@ -445,7 +484,7 @@ class Page2EventInformationWidget extends StatelessWidget {
 //                 // default 600 ms,
 //                 isLatLngRequired: true,
 //                 getPlaceDetailWithLatLng: (Prediction prediction) async {
-//                   print("placeDetails$prediction");
+//                   log("placeDetails$prediction");
 //                   buildYourEventController.lat.value = prediction.lat ?? "";
 //                   buildYourEventController.long.value = prediction.lng ?? "";
 //                   List<Placemark> p = await placemarkFromCoordinates(

@@ -1,6 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:showphaze/storage/get_storage.dart';
+import 'package:showphaze/widgets/custom_background_container.dart';
 import 'package:showphaze/widgets/custom_widgets.dart';
 import 'package:get/get.dart';
 import 'package:sizer/sizer.dart';
@@ -21,25 +21,26 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
   final onboardingController = Get.put(OnboardingController());
 
   var isCreatingEvent;
+  var isRequestCrew;
 
   @override
   void initState() {
-    isCreatingEvent = Get.arguments;
+    if (Get.arguments.containsKey("isCreatingEvent")) {
+      isCreatingEvent = Get.arguments["isCreatingEvent"];
+    }
+    if (Get.arguments.containsKey("isRequestCrew")) {
+      isRequestCrew = Get.arguments["isRequestCrew"];
+    }
+    // isCreatingEvent = Get.arguments;
+
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomWidgets.customAppBar(),
-      body: Container(
-        height: double.infinity,
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assets/images/bg_login_options.png"),
-            fit: BoxFit.cover,
-          ),
-        ),
+      appBar: CustomWidgets.noAppBar(),
+      body: CustomBackgroundContainer(
         child: Padding(
           padding: const EdgeInsets.all(15),
           child: Column(
@@ -158,13 +159,13 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                   decoration: BoxDecoration(
                       border: Border.all(color: pinkColor),
                       borderRadius: BorderRadius.circular(6)),
-                  padding: EdgeInsets.all(15),
+                  padding: const EdgeInsets.all(15),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      CustomText(
-                        text: "Your event details has been submitted.",
+                      const CustomText(
+                        text: "Your event details have been submitted.",
                         fontWeight: FontWeight.w400,
                         textAlign: TextAlign.center,
                         textColor: whiteColor,
@@ -173,7 +174,7 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                       SizedBox(
                         height: 8.h,
                       ),
-                      CustomText(
+                      const CustomText(
                         text: "Thank You!",
                         fontWeight: FontWeight.w500,
                         textAlign: TextAlign.center,
@@ -183,7 +184,7 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                       SizedBox(
                         height: 7.h,
                       ),
-                      CustomText(
+                      const CustomText(
                         text:
                             "A summary has been sent to your email address. We will be in touch shortly with further details and next steps.",
                         fontWeight: FontWeight.w400,
@@ -216,13 +217,18 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                     Expanded(
                       child: CustomButton(
                         onTap: () {
-                          // if ((onboardingController.userModel.value.name ?? "")
-                          //     .isNotEmpty) {
-                          Get.find<Storage>().clearCreateEventInfo();
-                          //   Get.offAllNamed(Routes.clientMainScreen);
-                          // } else {
-                          Get.offAllNamed(Routes.loginOptionScreen);
-                          // }
+                          if (isRequestCrew == true) {
+                            Get.find<Storage>().clearCreateEventInfo();
+                            Get.offAllNamed(Routes.loginOptionScreen);
+                          } else {
+                            if ((onboardingController.userModel.value.id ?? "")
+                                .isNotEmpty) {
+                              Get.find<Storage>().clearCreateEventInfo();
+                              Get.offAllNamed(Routes.clientMainScreen);
+                            } else {
+                              Get.offAllNamed(Routes.loginOptionScreen);
+                            }
+                          }
                         },
                         color: whiteColor,
                         title: isCreatingEvent ? 'All Event' : 'Back Home',
@@ -237,7 +243,11 @@ class _ThankYouScreenState extends State<ThankYouScreen> {
                         onTap: () {
                           Get.back();
                           if (!isCreatingEvent) {
-                            Get.toNamed(Routes.buildYourEventScreen);
+                            Get.toNamed(Routes.buildYourEventScreen,
+                                arguments: {
+                                  "isCreatingEvent": isCreatingEvent,
+                                  "isRequestCrew": isRequestCrew
+                                });
                           } else {
                             Get.find<Storage>().clearCreateEventInfo();
                             Get.offAllNamed(Routes.clientMainScreen,

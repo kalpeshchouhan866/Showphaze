@@ -38,12 +38,40 @@ class Page3AddSessionWidget extends StatelessWidget {
   final Function showEditSessionDialog;
   final Function viewAllPositionsWidget;
   final Function viewAllPositionsForSessionWidget;
-  final Future<void> Function(BuildContext context, bool fromDate) selectDateSession;
+  final Future<void> Function(BuildContext context, bool fromDate)
+      selectDateSession;
   final Future<void> Function(BuildContext context, bool fromDate) selectTime;
 
-  final Future<void> Function(BuildContext context, bool fromDate) selectDatePosition;
-  const Page3AddSessionWidget({super.key, required this.scrollController, required this.buildYourEventController, required this.pageController, required this.sessionNameController, required this.sessionStartDateController, required this.sessionEndDateController, required this.sessionPointOfContact, required this.sessionContactPhoneController, required this.sessionCheckInLocation, required this.hitSkipSessionApi, required this.hitAddSessionApi, required this.hitAddPositionApi, required this.positionStartDateController, required this.additionalCommentController, required this.timeInController, required this.quantityController, required this.timeEndController, required this.selectDateSession, required this.onboardingController, required this.showDeleteSessionDialog, required this.selectTime, required this.selectDatePosition, required this.context, required this.showEditSessionDialog, required this.viewAllPositionsWidget, required this.viewAllPositionsForSessionWidget});
-
+  final Future<void> Function(BuildContext context, bool fromDate)
+      selectDatePosition;
+  const Page3AddSessionWidget(
+      {super.key,
+      required this.scrollController,
+      required this.buildYourEventController,
+      required this.pageController,
+      required this.sessionNameController,
+      required this.sessionStartDateController,
+      required this.sessionEndDateController,
+      required this.sessionPointOfContact,
+      required this.sessionContactPhoneController,
+      required this.sessionCheckInLocation,
+      required this.hitSkipSessionApi,
+      required this.hitAddSessionApi,
+      required this.hitAddPositionApi,
+      required this.positionStartDateController,
+      required this.additionalCommentController,
+      required this.timeInController,
+      required this.quantityController,
+      required this.timeEndController,
+      required this.selectDateSession,
+      required this.onboardingController,
+      required this.showDeleteSessionDialog,
+      required this.selectTime,
+      required this.selectDatePosition,
+      required this.context,
+      required this.showEditSessionDialog,
+      required this.viewAllPositionsWidget,
+      required this.viewAllPositionsForSessionWidget});
 
   @override
   Widget build(BuildContext context) {
@@ -55,14 +83,14 @@ class Page3AddSessionWidget extends StatelessWidget {
             buildYourEventController.sessionIndex.value == 0
                 ? addSessionWidget()
                 : buildYourEventController.sessionIndex.value == 1
-                ? viewAllSessionWidget()
-                : buildYourEventController.sessionIndex.value == 2
-                ? addPositionWidget()
-                : buildYourEventController.sessionIndex.value == 3
-                ? viewAllPositionsWidget()
-                : buildYourEventController.sessionIndex.value == 4
-                ? viewAllPositionsForSessionWidget()
-                : Container(),
+                    ? viewAllSessionWidget()
+                    : buildYourEventController.sessionIndex.value == 2
+                        ? addPositionWidget()
+                        : buildYourEventController.sessionIndex.value == 3
+                            ? viewAllPositionsWidget()
+                            : buildYourEventController.sessionIndex.value == 4
+                                ? viewAllPositionsForSessionWidget()
+                                : Container(),
             SizedBox(
               height: 1.h,
             ),
@@ -105,7 +133,7 @@ class Page3AddSessionWidget extends StatelessWidget {
                               fit: BoxFit.fill,
                             ),
                           ),
-                          child: Center(
+                          child: const Center(
                             child: CustomText(
                               text: "Next",
                               textColor: whiteColor,
@@ -144,7 +172,7 @@ class Page3AddSessionWidget extends StatelessWidget {
               SizedBox(
                 height: 0.5.h,
               ),
-              CustomText(
+              const CustomText(
                 text: "Sessions",
                 fontWeight: FontWeight.w400,
                 textAlign: TextAlign.center,
@@ -159,27 +187,27 @@ class Page3AddSessionWidget extends StatelessWidget {
                   buildYourEventController.sessionsList.isEmpty
                       ? Container()
                       : Expanded(
-                      child: CustomButton(
-                        onTap: () async {
-                          await buildYourEventController.hitGetSessionsApi();
-                          buildYourEventController.sessionIndex.value = 1;
-                        },
-                        color: pinkColor,
-                        textSize: 10,
-                        title: 'View All Sessions',
-                      )),
+                          child: CustomButton(
+                          onTap: () async {
+                            await buildYourEventController.hitGetSessionsApi();
+                            buildYourEventController.sessionIndex.value = 1;
+                          },
+                          color: pinkColor,
+                          textSize: 10,
+                          title: 'View All Sessions',
+                        )),
                   SizedBox(
                     width:
-                    buildYourEventController.sessionsList.isEmpty ? 0 : 3.w,
+                        buildYourEventController.sessionsList.isEmpty ? 0 : 3.w,
                   ),
                   Expanded(
                       child: CustomStrokeBtn(
-                        onTap: () {
-                          hitSkipSessionApi();
-                        },
-                        textSize: 10,
-                        title: 'Skip Sessions',
-                      ))
+                    onTap: () {
+                      hitSkipSessionApi();
+                    },
+                    textSize: 10,
+                    title: 'Skip Sessions',
+                  ))
                 ],
               ),
               SizedBox(
@@ -265,7 +293,7 @@ class Page3AddSessionWidget extends StatelessWidget {
               ),
               CustomTextField(
                 controller: sessionCheckInLocation,
-                heading: "Session Check-In Location",
+                heading: "Meeting Location",
                 hintText: "Type here...",
                 textInputType: TextInputType.text,
                 textInputAction: TextInputAction.next,
@@ -316,7 +344,7 @@ class Page3AddSessionWidget extends StatelessWidget {
               ),
               Stack(
                 children: [
-                  Center(
+                  const Center(
                     child: CustomText(
                       text: "Sessions",
                       fontWeight: FontWeight.w400,
@@ -346,7 +374,7 @@ class Page3AddSessionWidget extends StatelessWidget {
                     itemCount: buildYourEventController.sessionsList.length,
                     itemBuilder: (context, index) {
                       SessionInfoModel model =
-                      buildYourEventController.sessionsList[index];
+                          buildYourEventController.sessionsList[index];
                       int positionCount = 0;
 
                       for (SessionPosition position in model.position ?? []) {
@@ -359,7 +387,7 @@ class Page3AddSessionWidget extends StatelessWidget {
                               model;
                           buildYourEventController.positionDataList.clear();
                           for (SessionPosition position
-                          in model.position ?? []) {
+                              in model.position ?? []) {
                             buildYourEventController.positionDataList
                                 .addAll(position.positionData ?? []);
                           }
@@ -412,7 +440,7 @@ class Page3AddSessionWidget extends StatelessWidget {
                               ),
                               CustomText(
                                 text:
-                                "Start from ${model.sessionStart ?? ""} - Ends at ${model.sessionEnd ?? ""}",
+                                    "Start from ${model.sessionStart ?? ""} - Ends at ${model.sessionEnd ?? ""}",
                                 textColor: whiteColor,
                                 fontWeight: FontWeight.w300,
                                 textSize: 10,
@@ -507,7 +535,7 @@ class Page3AddSessionWidget extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Center(
+                        const Center(
                           child: CustomText(
                             text: "Sessions",
                             fontWeight: FontWeight.w400,
@@ -527,7 +555,7 @@ class Page3AddSessionWidget extends StatelessWidget {
                             children: [
                               CustomText(
                                 text: buildYourEventController
-                                    .sessionInfoModel.value.sessionName ??
+                                        .sessionInfoModel.value.sessionName ??
                                     "",
                                 fontWeight: FontWeight.w300,
                                 textAlign: TextAlign.center,
@@ -559,7 +587,7 @@ class Page3AddSessionWidget extends StatelessWidget {
                 child: CustomSearchableDropdown(
                   items: onboardingController.positionsList,
                   onChanged: (value) {
-                    buildYourEventController.positionData.value = value;
+                    buildYourEventController.selectedPositions.value = value;
                   },
                 ),
               ),
@@ -587,31 +615,31 @@ class Page3AddSessionWidget extends StatelessWidget {
                 children: [
                   Expanded(
                       child: InkWell(
-                        onTap: () {
-                          selectTime(context, true);
-                        },
-                        child: CustomTextField(
-                            controller: timeInController,
-                            enabled: false,
-                            heading: "Time In ",
-                            hintText: "Select Time",
-                            suffixIcon: "assets/images/ic_white_clock.png"),
-                      )),
+                    onTap: () {
+                      selectTime(context, true);
+                    },
+                    child: CustomTextField(
+                        controller: timeInController,
+                        enabled: false,
+                        heading: "Time In ",
+                        hintText: "Select Time",
+                        suffixIcon: "assets/images/ic_white_clock.png"),
+                  )),
                   SizedBox(
                     width: 3.w,
                   ),
                   Expanded(
                       child: InkWell(
-                        onTap: () {
-                          selectTime(context, false);
-                        },
-                        child: CustomTextField(
-                            controller: timeEndController,
-                            heading: "Time End ",
-                            enabled: false,
-                            hintText: "Select Time",
-                            suffixIcon: "assets/images/ic_white_clock.png"),
-                      )),
+                    onTap: () {
+                      selectTime(context, false);
+                    },
+                    child: CustomTextField(
+                        controller: timeEndController,
+                        heading: "Time End ",
+                        enabled: false,
+                        hintText: "Select Time",
+                        suffixIcon: "assets/images/ic_white_clock.png"),
+                  )),
                 ],
               ),
               SizedBox(
@@ -621,29 +649,29 @@ class Page3AddSessionWidget extends StatelessWidget {
                 children: [
                   Expanded(
                       child: CustomTextField(
-                        controller: quantityController,
-                        heading: "Quantity",
-                        textInputType: TextInputType.number,
-                        hintText: "0",
-                      )),
+                    controller: quantityController,
+                    heading: "Quantity",
+                    textInputType: TextInputType.number,
+                    hintText: "0",
+                  )),
                   SizedBox(
                     width: 3.w,
                   ),
                   Expanded(
                       child: CustomDropdownButton(
-                        items: const ["None", "Low", "Medium", "High"],
-                        onChanged: (value) {
-                          buildYourEventController.complexity.value = value ?? "";
-                        },
-                        heading: "Complexity",
-                        selectedValue: buildYourEventController.complexity.value,
-                      )),
+                    items: const ["None", "Low", "Medium", "High"],
+                    onChanged: (value) {
+                      buildYourEventController.complexity.value = value ?? "";
+                    },
+                    heading: "Complexity",
+                    selectedValue: buildYourEventController.complexity.value,
+                  )),
                 ],
               ),
               SizedBox(
                 height: 0.5.h,
               ),
-              CustomText(
+              const CustomText(
                 text: "Select An Option",
                 textSize: 12,
                 fontWeight: FontWeight.w300,
@@ -674,19 +702,19 @@ class Page3AddSessionWidget extends StatelessWidget {
                                 decoration: BoxDecoration(
                                     shape: BoxShape.circle,
                                     color: buildYourEventController
-                                        .radioOption.value ==
-                                        0
+                                                .radioOption.value ==
+                                            0
                                         ? pinkColor
                                         : Colors.transparent),
                               )),
                           CustomText(
-                            text: "  Lunch Provided",
+                            text: "  Meal Provided",
                             textSize: 12,
                             fontWeight: FontWeight.w300,
                             textColor:
-                            buildYourEventController.radioOption.value == 0
-                                ? pinkColor
-                                : whiteColor,
+                                buildYourEventController.radioOption.value == 0
+                                    ? pinkColor
+                                    : whiteColor,
                           )
                         ],
                       ),
@@ -715,8 +743,8 @@ class Page3AddSessionWidget extends StatelessWidget {
                                 decoration: BoxDecoration(
                                     shape: BoxShape.circle,
                                     color: buildYourEventController
-                                        .radioOption.value ==
-                                        1
+                                                .radioOption.value ==
+                                            1
                                         ? pinkColor
                                         : Colors.transparent),
                               )),
@@ -725,9 +753,9 @@ class Page3AddSessionWidget extends StatelessWidget {
                             textSize: 12,
                             fontWeight: FontWeight.w300,
                             textColor:
-                            buildYourEventController.radioOption.value == 1
-                                ? pinkColor
-                                : whiteColor,
+                                buildYourEventController.radioOption.value == 1
+                                    ? pinkColor
+                                    : whiteColor,
                           )
                         ],
                       ),
@@ -784,7 +812,7 @@ class Page3AddSessionWidget extends StatelessWidget {
                                 onTap: () {
                                   hitAddPositionApi();
                                 },
-                                child: CustomText(
+                                child: const CustomText(
                                   text: "Add Position",
                                   textColor: whiteColor,
                                   textSize: 12,
